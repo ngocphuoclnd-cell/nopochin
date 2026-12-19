@@ -234,6 +234,36 @@ const VI_EXTRA = {
 const VI_OVERRIDE = {
   一块儿: ["cùng nhau, một chỗ", "một miếng, một khối"],
   干: ["làm, làm việc, đảm nhiệm", "khô, sạch (gān)"],
+  // Chuẩn hóa nghĩa tiếng Việt ngắn gọn, tự nhiên cho các từ nền tảng HSK 1 (thay cho chú thích từ điển thô hoặc nghĩa cổ)
+  在: ["ở, đang ở (vị trí)", "đang (chỉ hành động đang diễn ra)"],
+  的: ["của (trợ từ sở hữu, nối định ngữ)"],
+  了: ["rồi, đã (trợ từ hoàn thành / đổi trạng thái)"],
+  他: ["anh ấy, ông ấy"],
+  她: ["cô ấy, chị ấy"],
+  它: ["nó (chỉ vật, con vật, sự việc)"],
+  这: ["này, đây"],
+  那: ["kia, đó, ấy"],
+  是: ["là", "đúng, phải, vâng"],
+  有: ["có"],
+  不: ["không, chẳng"],
+  你: ["bạn, anh, chị"],
+  好: ["tốt, khỏe, ngon, hay"],
+  很: ["rất, lắm"],
+  个: ["cái, chiếc, người (lượng từ thông dụng nhất)"],
+  本: ["quyển, cuốn (lượng từ cho sách, vở)"],
+  和: ["và, cùng với"],
+  也: ["cũng"],
+  上: ["trên, lên", "đi học, đi làm (上课, 上班)"],
+  下: ["dưới, xuống", "tan học, tan làm (下课, 下班)"],
+  吗: ["không? phải không? (trợ từ hỏi cuối câu)"],
+  呢: ["còn… thì sao?; đang… đấy (trợ từ hỏi / ngữ khí)"],
+  吧: ["nhé, đi thôi, chắc là (trợ từ gợi ý)"],
+  时间: ["thời gian, thì giờ"],
+  爸爸: ["bố, ba, cha"],
+  妈妈: ["mẹ, má"],
+  第: ["thứ… (chỉ số thứ tự: 第一 thứ nhất)"],
+  有的: ["có một số, có người, có cái"],
+  米饭: ["cơm, cơm trắng"],
 };
 // Các từ đa âm trong danh sách HSK gốc bị xếp thứ tự chữ cái vào nghĩa cổ/hiếm -> khóa đúng cách đọc chuẩn HSK
 const WORD_PY_OVERRIDE = {
@@ -400,9 +430,37 @@ for (const line of (await readBz2("cmn-vie_links.tsv.bz2")).split(/\r?\n/)) {
 }
 log(`Tatoeba: ${cmn.size} câu cmn, ${vieLinks.size} cặp Việt, ${eng.size} câu Anh`);
 
-// độ khó của chữ = cấp HSK thấp nhất của từ chứa nó
+// độ khó của chữ & từ ghép = cấp HSK thấp nhất để câu ví dụ HSK 1 không lẫn từ ghép HSK 5 (như 不见得)
 const charLevel = new Map();
-for (const w of words) for (const c of w.hz) charLevel.set(c, Math.min(charLevel.get(c) ?? 99, w.lv));
+const wordLevel = new Map();
+for (const w of words) {
+  wordLevel.set(w.hz, Math.min(wordLevel.get(w.hz) ?? 99, w.lv));
+  for (const c of w.hz) charLevel.set(c, Math.min(charLevel.get(c) ?? 99, w.lv));
+}
+const hskWordSet = new Set(words.map((w) => w.hz));
+function segmentSentence(text) {
+  const chars = [...text.replace(/[，。！？、：；“”‘’（）《》,.!?\s]/g, "")];
+  if (!chars.length || chars.some((c) => !/\p{Script=Han}/u.test(c))) return null;
+  const n = chars.length, cost = new Array(n + 1).fill(Infinity), back = new Array(n + 1).fill(0);
+  cost[0] = 0;
+  for (let j = 1; j <= n; j++) for (let len = 1; len <= Math.min(4, j); len++) {
+    const w = chars.slice(j - len, j).join("");
+    const c = len === 1 ? 1 : hskWordSet.has(w) ? 1 : cvBySimp.has(w) ? 1.5 : Infinity;
+    if (cost[j - len] + c < cost[j]) { cost[j] = cost[j - len] + c; back[j] = len; }
+  }
+  const out = [];
+  for (let j = n; j > 0; j -= back[j]) out.unshift(chars.slice(j - back[j], j).join(""));
+  return out;
+}
+
+const exVi = JSON.parse(await readFile(path.resolve("content/example-vi.json"), "utf8"));
+let customEx = {};
+try {
+  customEx = JSON.parse(await readFile(path.resolve("content/custom-examples.json"), "utf8"));
+} catch {
+  customEx = {};
+}
+
 const sentences = [];
 const charIndex = new Map();
 for (const [id, zh] of cmn) {
@@ -415,7 +473,15 @@ for (const [id, zh] of cmn) {
   const en = eng.get(engLinks.get(id));
   if (!vi && !en) continue;
   let diff = 0;
-  for (const c of chars) if (/\p{Script=Han}/u.test(c)) diff = Math.max(diff, charLevel.get(c) ?? 9);
+  const segs = segmentSentence(zh);
+  if (segs) {
+    for (const tk of segs) {
+      const lvTk = wordLevel.get(tk) ?? (tk.length > 1 ? Math.max(3, ...[...tk].map((c) => charLevel.get(c) ?? 9)) : (charLevel.get(tk) ?? 9));
+      diff = Math.max(diff, lvTk);
+    }
+  } else {
+    for (const c of chars) if (/\p{Script=Han}/u.test(c)) diff = Math.max(diff, charLevel.get(c) ?? 9);
+  }
   const s = { zh, vi, en, diff, len: hanCount };
   const idx = sentences.push(s) - 1;
   for (const c of new Set(chars)) {
@@ -424,18 +490,28 @@ for (const [id, zh] of cmn) {
   }
 }
 log(`Câu ví dụ hợp lệ: ${sentences.length}`);
-// bản dịch tiếng Việt do NopoChin biên soạn cho câu chưa có cặp Việt trên Tatoeba
-const exVi = JSON.parse(await readFile(path.resolve("content/example-vi.json"), "utf8"));
-let customEx = {};
-try {
-  customEx = JSON.parse(await readFile(path.resolve("content/custom-examples.json"), "utf8"));
-} catch {
-  customEx = {};
-}
+
+// Câu ví dụ siêu chuẩn HSK 1 cho các từ nền tảng để người mới đọc hiểu được ngay ở những bài đầu tiên
+const BEGINNER_EX_OVERRIDE = {
+  的: [{ zh: "他是我的老师。", vi: "Thầy ấy là giáo viên của tôi." }],
+  了: [{ zh: "我吃了早饭。", vi: "Tôi đã ăn sáng rồi." }],
+  我: [{ zh: "我是学生，我学习汉语。", vi: "Tôi là học sinh, tôi học tiếng Trung." }],
+  是: [{ zh: "她是中国人。", vi: "Cô ấy là người Trung Quốc." }],
+  你: [{ zh: "你好，你叫什么名字？", vi: "Xin chào, bạn tên là gì?" }],
+  在: [{ zh: "爸爸在家喝茶。", vi: "Bố đang ở nhà uống trà." }],
+  不: [{ zh: "我不喝茶，我喝水。", vi: "Tôi không uống trà, tôi uống nước." }],
+  有: [{ zh: "我有两个好朋友。", vi: "Tôi có hai người bạn tốt." }],
+  他: [{ zh: "他是我的同学。", vi: "Cậu ấy là bạn cùng lớp của tôi." }],
+  这: [{ zh: "这是我的书。", vi: "Đây là sách của tôi." }],
+};
 
 const usedCount = new Map();
 const byLevelFreq = [...words].sort((a, b) => a.lv - b.lv || (a.fq ?? 1e9) - (b.fq ?? 1e9));
 for (const w of byLevelFreq) {
+  if (w.lv === 1 && BEGINNER_EX_OVERRIDE[w.hz]) {
+    w.ex = BEGINNER_EX_OVERRIDE[w.hz].map((c) => ({ zh: c.zh, py: pinyinZh(c.zh), vi: c.vi }));
+    continue;
+  }
   const cs = [...w.hz];
   let best = null;
   for (const c of cs) {
@@ -447,7 +523,8 @@ for (const w of byLevelFreq) {
   for (const i of best) {
     const s = sentences[i];
     if (!s.zh.includes(w.hz)) continue;
-    const score = Math.max(0, s.diff - w.lv) * 10 + (s.vi ? 0 : 4) + Math.abs(s.len - 9) * 0.5 + (usedCount.get(s.zh) ?? 0) * 8;
+    const hasVi = !!(s.vi || exVi[s.zh]);
+    const score = Math.max(0, s.diff - w.lv) * 14 + (hasVi ? 0 : 50000) + Math.abs(s.len - (w.lv <= 2 ? 7 : 9)) * 0.5 + (usedCount.get(s.zh) ?? 0) * 8;
     cand.push([score, s]);
   }
   cand.sort((a, b) => a[0] - b[0]);
@@ -469,23 +546,7 @@ for (const w of words) {
 }
 
 // ---------- 6. Chia bài ----------
-// tách từ câu ví dụ (phục vụ dạng bài sắp xếp câu): ít từ nhất, ưu tiên từ HSK
-const hskWordSet = new Set(words.map((w) => w.hz));
-function segmentSentence(text) {
-  const chars = [...text.replace(/[，。！？、：；“”‘’（）《》,.!?\s]/g, "")];
-  if (chars.some((c) => !/\p{Script=Han}/u.test(c))) return null;
-  const n = chars.length, cost = new Array(n + 1).fill(Infinity), back = new Array(n + 1).fill(0);
-  cost[0] = 0;
-  for (let j = 1; j <= n; j++) for (let len = 1; len <= Math.min(4, j); len++) {
-    const w = chars.slice(j - len, j).join("");
-    const c = len === 1 ? 1 : hskWordSet.has(w) ? 1 : cvBySimp.has(w) ? 1.5 : Infinity;
-    if (cost[j - len] + c < cost[j]) { cost[j] = cost[j - len] + c; back[j] = len; }
-  }
-  const out = [];
-  for (let j = n; j > 0; j -= back[j]) out.unshift(chars.slice(j - back[j], j).join(""));
-  return out.length >= 3 && out.length <= 8 ? out : null;
-}
-for (const w of words) for (const e of w.ex ?? []) { const tk = segmentSentence(e.zh); if (tk) e.tk = tk; }
+for (const w of words) for (const e of w.ex ?? []) { const tk = segmentSentence(e.zh); if (tk && tk.length >= 3 && tk.length <= 8) e.tk = tk; }
 const LEVEL_NAMES = {
   1: ["HSK 1", "Nhập môn", "Chào hỏi, số đếm, gia đình, thời gian — đặt nền phát âm và chữ Hán cơ bản."],
   2: ["HSK 2", "Sơ cấp", "Mua sắm, ăn uống, đi lại — giao tiếp đơn giản hằng ngày."],
@@ -495,17 +556,52 @@ const LEVEL_NAMES = {
   6: ["HSK 6", "Cao trung cấp", "Văn viết, chuyên ngành, diễn đạt tinh tế."],
   7: ["HSK 7–9", "Cao cấp", "Học thuật, chuyên môn, thành ngữ — tiến tới trình độ gần bản ngữ."],
 };
+// Lộ trình sư phạm 10 bài đầu (Chặng 1) của HSK 1 dành cho người mới bắt đầu (thay vì đẩy hư từ 的, 了 lên Bài 1)
+const HSK1_CURATED_LESSONS = [
+  ["Chào hỏi & Lịch sự", ["我", "你", "您", "好", "谢谢", "不客气", "对不起", "没关系", "请", "再见"]],
+  ["Xưng hô & Giới thiệu", ["他", "她", "我们", "你们", "他们", "是", "叫", "什么", "名字", "人"]],
+  ["Trường lớp & Tiếng Trung", ["老师", "学生", "同学", "朋友", "中国", "汉语", "中文", "汉字", "吗", "呢"]],
+  ["Số đếm 0–9", ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"]],
+  ["Số lượng & Tuổi", ["十", "百", "千", "两", "几", "多少", "个", "本", "口", "岁"]],
+  ["Gia đình", ["家", "家人", "爸爸", "妈妈", "哥哥", "姐姐", "弟弟", "妹妹", "儿子", "女儿"]],
+  ["Sở hữu & Câu cơ bản", ["的", "有", "没有", "不", "很", "也", "都", "这", "那", "谁"]],
+  ["Thời gian & Ngày giờ", ["今天", "明天", "昨天", "现在", "年", "月", "日", "星期", "点", "分"]],
+  ["Ăn uống hằng ngày", ["吃", "喝", "水", "茶", "牛奶", "米饭", "面条儿", "包子", "饺子", "水果"]],
+  ["Đi lại & Địa điểm", ["在", "去", "来", "回", "到", "学校", "医院", "商店", "饭店", "了"]],
+];
+
 await mkdir(path.join(OUT, "hsk"), { recursive: true });
 await mkdir(SRC_DATA, { recursive: true });
 const meta = [];
 const charsUsed = new Set();
 for (let lv = 1; lv <= 7; lv++) {
-  const list = words.filter((w) => w.lv === lv).sort((a, b) => (a.fq ?? 1e9) - (b.fq ?? 1e9));
-  const lessons = [];
-  list.forEach((w, i) => {
+  const byFreq = words.filter((w) => w.lv === lv).sort((a, b) => (a.fq ?? 1e9) - (b.fq ?? 1e9));
+  // Cố định 100% w.id theo thứ tự gốc để không ảnh hưởng bất kỳ thẻ SRS hay dữ liệu đám mây nào đã lưu
+  byFreq.forEach((w, i) => {
     w.id = `h${lv}-${String(i + 1).padStart(4, "0")}`;
     for (const c of w.hz) charsUsed.add(c);
   });
+
+  const lessons = [];
+  let list = byFreq;
+  if (lv === 1) {
+    const byHz = new Map(byFreq.map((w) => [w.hz, w]));
+    const picked = new Set();
+    for (const [topicTitle, hzList] of HSK1_CURATED_LESSONS) {
+      const chunk = [];
+      for (const hz of hzList) {
+        const w = byHz.get(hz);
+        if (w && !picked.has(w.id)) {
+          picked.add(w.id);
+          chunk.push(w);
+        }
+      }
+      const idx = lessons.length + 1;
+      lessons.push({ id: `h1-l${String(idx).padStart(3, "0")}`, level: 1, index: idx, title: `Bài ${idx} · ${topicTitle}`, words: chunk });
+    }
+    list = byFreq.filter((w) => !picked.has(w.id));
+  }
+
   for (let i = 0; i < list.length; i += LESSON_SIZE) {
     const idx = lessons.length + 1;
     let chunk = list.slice(i, i + LESSON_SIZE);
@@ -515,10 +611,10 @@ for (let lv = 1; lv <= 7; lv++) {
   }
   const [name, short, desc] = LEVEL_NAMES[lv];
   // bỏ trường undefined cho nhẹ
-  const json = JSON.stringify({ level: lv, name, wordCount: list.length, lessons }, (k, v) => (v === undefined ? undefined : v));
+  const json = JSON.stringify({ level: lv, name, wordCount: byFreq.length, lessons }, (k, v) => (v === undefined ? undefined : v));
   await writeFile(path.join(OUT, "hsk", `${lv}.json`), json);
-  meta.push({ level: lv, name, short, desc, wordCount: list.length, lessonCount: lessons.length });
-  log(`${name}: ${list.length} từ, ${lessons.length} bài, ${(json.length / 1024).toFixed(0)} KB`);
+  meta.push({ level: lv, name, short, desc, wordCount: byFreq.length, lessonCount: lessons.length });
+  log(`${name}: ${byFreq.length} từ, ${lessons.length} bài, ${(json.length / 1024).toFixed(0)} KB`);
 }
 await writeFile(path.join(SRC_DATA, "levels.json"), JSON.stringify(meta, null, 2));
 
@@ -543,7 +639,17 @@ const addSyl = (pn, hz, rank) => {
   const cur = syl[s][t];
   if (!cur || rank < cur[1]) syl[s][t] = [hz, rank];
 };
-for (const w of words) if ([...w.hz].length === 1) addSyl(w.pn, w.hz, w.fq ?? 1e8);
+for (const w of words) {
+  if ([...w.hz].length === 1) {
+    addSyl(w.pn, w.hz, w.fq ?? 1e8);
+  } else {
+    const chs = [...w.hz];
+    const pns = w.pn.trim().split(/\s+/);
+    if (chs.length === pns.length) {
+      chs.forEach((ch, idx) => addSyl(pns[idx], ch, 1e7 + w.lv * 10000 + (w.fq ?? 9999)));
+    }
+  }
+}
 for (const [simp, es] of cvBySimp) if ([...simp].length === 1 && /\p{Script=Han}/u.test(simp)) for (const e of es) addSyl(e.pn, simp, 1e9);
 const sylOut = {};
 for (const [s, tones] of Object.entries(syl)) {

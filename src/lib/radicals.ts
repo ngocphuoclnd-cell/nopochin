@@ -118,6 +118,12 @@ export function charsForRadical(rad: RadicalItem, chars: Record<string, CharInfo
   return out;
 }
 
+/** Tra thông tin bộ thủ tiếng Việt từ ký hiệu bộ thủ trong chars.json */
+export function findRadicalVi(rad?: string): RadicalItem | undefined {
+  if (!rad) return undefined;
+  return RADICALS.find((r) => r.glyph === rad || r.variant === rad || r.match.includes(rad));
+}
+
 export interface RadicalQuestion {
   mode: "meaning" | "char";
   prompt: string;

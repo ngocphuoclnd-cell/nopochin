@@ -319,8 +319,13 @@ function LessonCard({ lesson, unlocked, progress, isCurrent }: { lesson: Lesson;
   return (
     <div className={`rounded-2xl border p-4 transition ${isCurrent ? "border-primary/50 bg-primary-soft/40 shadow-sm" : "border-border bg-surface"} ${!unlocked ? "opacity-70" : ""}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="font-extrabold">Bài {String(lesson.index).padStart(2, "0")}</span>
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="font-extrabold">
+            Bài {String(lesson.index).padStart(2, "0")}
+            {lesson.title.includes("·") && (
+              <span className="font-bold text-primary"> · {lesson.title.replace(/^Bài \d+\s*·\s*/, "")}</span>
+            )}
+          </span>
           <span className="text-xs text-muted">{lesson.words.length} từ</span>
         </div>
         <div className="flex items-center gap-2">

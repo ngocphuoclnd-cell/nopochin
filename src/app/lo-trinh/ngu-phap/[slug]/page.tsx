@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Target, Sigma, Lightbulb, AlertTriangle, Quote, Search } from "lucide-react";
+import { pinyin } from "pinyin-pro";
 import grammar from "@/data/grammar.json";
 import { levelLabel } from "@/lib/levels";
 import { SpeakButton } from "@/components/common/SpeakButton";
@@ -82,8 +83,19 @@ export default async function GrammarPage({ params }: { params: Promise<{ slug: 
           <div className="mt-3 space-y-3">
             {g.mistakes.map((m, i) => (
               <div key={i} className="grid sm:grid-cols-2 gap-2">
-                <div className="rounded-xl bg-danger-soft p-3"><div className="text-xs font-bold text-danger">✗ Sai</div><div className="han-sans text-lg line-through decoration-danger/50">{m.wrong}</div></div>
-                <div className="rounded-xl bg-jade-soft p-3"><div className="text-xs font-bold text-jade">✓ Đúng</div><div className="han-sans text-lg">{m.right}</div></div>
+                <div className="rounded-xl bg-danger-soft p-3">
+                  <div className="text-xs font-bold text-danger">✗ Sai</div>
+                  <div className="han-sans text-lg line-through decoration-danger/50">{m.wrong}</div>
+                  <div className="text-xs text-muted mt-0.5">{pinyin(m.wrong)}</div>
+                </div>
+                <div className="rounded-xl bg-jade-soft p-3 flex items-start justify-between gap-2">
+                  <div>
+                    <div className="text-xs font-bold text-jade">✓ Đúng</div>
+                    <div className="han-sans text-lg">{m.right}</div>
+                    <div className="text-xs text-muted mt-0.5">{pinyin(m.right)}</div>
+                  </div>
+                  <SpeakButton text={m.right} />
+                </div>
                 <div className="sm:col-span-2 text-sm text-muted">→ {m.note}</div>
               </div>
             ))}

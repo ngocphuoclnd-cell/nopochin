@@ -68,32 +68,32 @@ export function PinyinChart() {
   return (
     <section className="space-y-4">
       <div className="flex flex-col lg:flex-row gap-4 items-start">
-        <div className="card p-3 flex-1 min-w-0 w-full">
+        <div className="card p-2.5 flex-1 min-w-0 w-full order-2 lg:order-1">
           <div className="overflow-auto scrollbar-thin max-h-[560px]">
-            <table className="text-xs border-separate border-spacing-0.5">
+            <table className="text-[11px] border-separate border-spacing-0.5 w-full">
               <thead className="sticky top-0 z-10 bg-surface">
                 <tr>
                   <th className="sticky left-0 bg-surface z-20" />
-                  {INITIALS.map((i) => <th key={i || "0"} className="px-1.5 py-1 font-extrabold text-primary">{i || "∅"}</th>)}
+                  {INITIALS.map((i) => <th key={i || "0"} className="px-1 py-1 font-extrabold text-primary">{i || "∅"}</th>)}
                 </tr>
               </thead>
               <tbody>
                 {FINAL_GROUPS.map((g) => (
                   <Fragment key={g.name}>
                     <tr><td colSpan={INITIALS.length + 1} className="pt-2 pb-1 text-[10px] uppercase tracking-wider text-muted font-bold sticky left-0">{g.name}</td></tr>
-                    {g.finals.map((f) => (
+                    {FINAL_GROUPS && g.finals.map((f) => (
                       <tr key={f}>
-                        <th className="sticky left-0 bg-surface px-1.5 font-extrabold text-primary text-left">{f}</th>
+                        <th className="sticky left-0 bg-surface px-1 font-extrabold text-primary text-left">{f}</th>
                         {INITIALS.map((ini) => {
                           const sp = spell(ini, f);
                           const exists = sp && syl?.[sp[0]];
-                          if (!sp || !exists) return <td key={ini} className="w-11 h-8" />;
+                          if (!sp || !exists) return <td key={ini} className="w-8 xl:w-9 h-7" />;
                           const active = sel?.key === sp[0];
                           return (
                             <td key={ini}>
                               <button
                                 onClick={() => { setSel({ key: sp[0], label: sp[1] }); const t = Object.keys(syl?.[sp[0]] ?? {})[0]; if (t) play(sp[0], t); }}
-                                className={`w-11 h-8 rounded-md font-semibold transition ${active ? "bg-primary text-on-primary" : "bg-bg hover:bg-primary-soft"}`}
+                                className={`w-8 xl:w-9 h-7 rounded-md font-semibold transition ${active ? "bg-primary text-on-primary" : "bg-bg hover:bg-primary-soft"}`}
                               >
                                 {sp[1]}
                               </button>
@@ -108,7 +108,7 @@ export function PinyinChart() {
             </table>
           </div>
         </div>
-        <div className="card p-5 w-full lg:w-72 lg:sticky lg:top-20 shrink-0">
+        <div className="card p-4 w-full lg:w-64 lg:sticky lg:top-20 shrink-0 order-1 lg:order-2">
           <div className="text-xs font-bold uppercase tracking-wider text-muted">Âm tiết đang chọn</div>
           <div className="text-4xl font-extrabold mt-1">{sel?.label}</div>
           <div className="grid grid-cols-2 gap-2 mt-4">

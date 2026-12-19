@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Settings2, Download, Upload, Trash2, WifiOff, Cloud } from "lucide-react";
+import { Settings2, Download, Upload, Trash2, WifiOff, Cloud, Compass } from "lucide-react";
 import { useProgress, makeBackup, type Settings } from "@/store/progress";
 import { useAuth } from "@/store/auth";
 import { todayKey } from "@/lib/date";
@@ -56,6 +56,16 @@ export function SettingsPopover() {
           <Row label={`Mục tiêu mỗi ngày: ${settings.dailyGoal} XP`}>
             <Seg value={settings.dailyGoal} onChange={set("dailyGoal")} options={[[20, "Nhẹ"], [50, "Vừa"], [100, "Chăm"], [200, "Cày"]]} />
           </Row>
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              useProgress.setState({ onboarded: false });
+            }}
+            className="btn btn-ghost !px-2.5 !py-1.5 text-xs w-full justify-center"
+          >
+            <Compass size={13} /> Chọn lại trình độ & lộ trình học
+          </button>
           <BackupRow onOpenAccount={() => { setOpen(false); useAuth.getState().setModalOpen(true); }} />
           <p className="text-[11px] text-muted pt-1">Tiến độ lưu tức thì trên trình duyệt và có thể đồng bộ tự động đa thiết bị khi đăng nhập tài khoản.</p>
         </div>

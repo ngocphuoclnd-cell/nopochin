@@ -358,7 +358,7 @@ export function ChineseImeInput({
     onKeyUp: handleKeyUp,
   };
 
-  const padRight = showModeToggle ? "pr-12" : "";
+  const padRight = showModeToggle ? "!pr-14" : "";
 
   return (
     <div className={`space-y-2 min-w-0 ${wrapperClassName}`}>

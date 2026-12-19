@@ -25,10 +25,12 @@ export function Onboarding() {
   const [beginner, setBeginner] = useState<boolean | null>(null);
   const [goal, setGoal] = useState<LearnGoal | null>(null);
   const [daily, setDaily] = useState(50);
-  const [closed, setClosed] = useState(false);
-  if (!mounted || onboarded || closed) return null;
+  if (!mounted || onboarded) return null;
 
-  const finish = () => { complete(goal ?? "ca-hai", daily, beginner === true); setClosed(true); };
+  const finish = () => {
+    complete(goal ?? "ca-hai", daily, beginner === true);
+    setStep(0);
+  };
 
   return (
     <div className="fixed inset-0 z-[60] bg-black/50 flex items-center justify-center p-3">

@@ -80,7 +80,7 @@ export const STARTER_DAYS: StarterDay[] = [
       { py: "mǎ", syllableKey: "ma", tone: 3, hz: "马", vi: "Thanh 3 (214) · con ngựa" },
       { py: "mà", syllableKey: "ma", tone: 4, hz: "骂", vi: "Thanh 4 (51) · mắng" },
       { py: "hǎo", syllableKey: "hao", tone: 3, hz: "好", vi: "Tốt, khỏe (你好 → ní hǎo)" },
-      { py: "bù", syllableKey: "bu", tone: 4, hz: "不", vi: "Không (不是 → bú shì)" },
+      { py: "bù", syllableKey: "bu", tone: 4, hz: "不", vi: "Đứng lẻ đọc bù (ghép 不是 → bú shì)" },
       { py: "yī", syllableKey: "yi", tone: 1, hz: "一", vi: "Số 1 (一个 → yí gè)" },
       { py: "shì", syllableKey: "shi", tone: 4, hz: "是", vi: "Là, đúng (thanh 4 dứt khoát)" },
     ],
@@ -93,7 +93,7 @@ export const STARTER_DAYS: StarterDay[] = [
         explain: "Âm giữ cao và phẳng đều từ đầu tới cuối là Thanh 1: mā (妈 – mẹ).",
       },
       {
-        q: "Nghe âm mẫu và chọn đúng thanh điệu:",
+        q: "Nghe âm mẫu và chọn đúng thanh điệu của âm “ma”:",
         audio: { syllableKey: "ma", tone: 4, hz: "骂" },
         options: ["mā (Thanh 1)", "má (Thanh 2)", "mǎ (Thanh 3)", "mà (Thanh 4)"],
         answer: 3,

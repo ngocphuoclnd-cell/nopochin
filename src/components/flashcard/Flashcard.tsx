@@ -34,6 +34,7 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
   const [hint, setHint] = useState(0);
   const [stroke, setStroke] = useState(false);
   const [zoom, setZoom] = useState(false);
+  const [showExPy, setShowExPy] = useState(false);
   const settings = useProgress((s) => s.settings);
   const itemId = word.id.includes(":") ? word.id : `w:${word.id}`;
   const inReview = useProgress((s) => !!s.cards[itemId]);
@@ -121,7 +122,7 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
                   <span className="text-sm text-on-primary/70 mt-3">Nhớ lại chữ Hán & cách đọc</span>
                 </>
               )}
-              <span className="absolute bottom-4 text-xs text-on-primary/70 flex items-center gap-1"><RotateCw size={12} /> Lật thẻ (Space)</span>
+              <span className="absolute bottom-4 text-xs text-on-primary/70 flex items-center gap-1"><RotateCw size={12} /> Lật thẻ<span className="hidden md:inline"> (Space)</span></span>
             </button>
           ) : (
             <div className="w-full rounded-[28px] bg-surface border border-border min-h-[340px] md:min-h-[380px] p-5 md:p-7 text-left">
@@ -172,6 +173,31 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
                   )}
                   <button onClick={() => check()} className="btn btn-primary !py-2 !px-3 shrink-0"><Check size={16} /></button>
                 </div>
+                {zhFront && !revealed && (
+                  <div className="flex flex-wrap items-center gap-1 mt-2 text-[11px] text-muted">
+                    <span>Chèn số thanh:</span>
+                    {([
+                      ["1", "1 ˉ"],
+                      ["2", "2 ˊ"],
+                      ["3", "3 ˇ"],
+                      ["4", "4 ˋ"],
+                    ] as const).map(([num, label]) => (
+                      <button
+                        key={num}
+                        type="button"
+                        onClick={() => {
+                          setInput((v) => v + num);
+                          setResult(null);
+                          inputRef.current?.focus({ preventScroll: true });
+                        }}
+                        className="px-2 py-0.5 rounded-lg border border-border bg-surface hover:border-primary font-bold text-ink"
+                      >
+                        {label}
+                      </button>
+                    ))}
+                    <span className="text-[10px] opacity-80 ml-1">(thanh nhẹ không cần số)</span>
+                  </div>
+                )}
                 <div className="flex items-center gap-3 mt-2 text-xs">
                   <button onClick={() => setHint((h) => Math.min(h + 1, word.py.length))} className="text-muted hover:text-primary inline-flex items-center gap-1"><Lightbulb size={13} /> Gợi ý</button>
                   <button onClick={() => { setResult("revealed"); speak(word.hz); }} className="text-muted hover:text-primary inline-flex items-center gap-1"><Eye size={13} /> Xem đáp án</button>
@@ -187,7 +213,18 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
 
               {ex && (
                 <div className="mt-4">
-                  <div className="text-[11px] font-bold tracking-[0.18em] text-muted uppercase mb-1">Ví dụ</div>
+                  <div className="flex items-center justify-between mb-1">
+                    <div className="text-[11px] font-bold tracking-[0.18em] text-muted uppercase">Ví dụ</div>
+                    {!revealed && settings.showPinyin && (
+                      <button
+                        type="button"
+                        onClick={() => setShowExPy((v) => !v)}
+                        className="text-[11px] font-semibold text-primary hover:underline"
+                      >
+                        {showExPy ? "Ẩn Pinyin ví dụ" : "Hiện Pinyin ví dụ"}
+                      </button>
+                    )}
+                  </div>
                   <button onClick={() => speak(ex.zh)} className="text-left w-full rounded-xl hover:bg-bg-soft p-2 -m-2 transition">
                     <div className="han-sans text-lg flex items-center gap-2">
                       <Volume2 size={15} className="text-primary shrink-0" />
@@ -195,7 +232,11 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
                         <span key={i}>{part}{i < arr.length - 1 && <b className="text-primary">{word.hz}</b>}</span>
                       )) : maskExample(ex.zh, word.hz)}
                     </div>
-                    {revealed && settings.showPinyin && <div className="text-xs text-muted mt-0.5">{ex.py}</div>}
+                    {(revealed || showExPy) && settings.showPinyin && (
+                      <div className="text-xs text-muted mt-0.5">
+                        {revealed ? ex.py : maskExample(ex.py, word.py)}
+                      </div>
+                    )}
                     <div className="text-sm text-muted mt-0.5">{ex.vi ?? (ex.en ? `🇬🇧 ${ex.en}` : "")}</div>
                   </button>
                 </div>
@@ -207,13 +248,13 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
                   <CharBreakdown hz={word.hz} />
                 </div>
               )}
-              {grammarForWord(word.hz).length > 0 && (
+              {grammarForWord(word.hz, word.lv).length > 0 && (
                 <div className="mt-4 rounded-2xl bg-primary-soft/40 border border-primary/20 p-3 space-y-1.5" data-testid="word-grammar-links">
                   <div className="text-[11px] font-bold tracking-[0.15em] text-primary uppercase flex items-center gap-1.5">
                     <BookOpen size={13} /> Ngữ pháp gắn với từ này
                   </div>
                   <div className="flex flex-wrap gap-1.5">
-                    {grammarForWord(word.hz).map((g) => (
+                    {grammarForWord(word.hz, word.lv).map((g) => (
                       <Link
                         key={g.slug}
                         href={`/lo-trinh/ngu-phap/${g.slug}/`}

@@ -1,7 +1,17 @@
 "use client";
 import { useState } from "react";
+import { Volume2 } from "lucide-react";
+import { playPinyinSyllable } from "@/lib/pinyinAudio";
 
 export type MouthMode = "zcs" | "zhchsh" | "jqx" | "aspirated" | "round_u";
+
+interface SampleSound {
+  py: string;
+  key: string;
+  tone: 1 | 2 | 3 | 4;
+  hz: string;
+  vi: string;
+}
 
 interface DiagramSpec {
   id: MouthMode;
@@ -14,6 +24,7 @@ interface DiagramSpec {
   contactPoint?: [number, number];
   airStrong?: boolean;
   roundLips?: boolean;
+  samples: SampleSound[];
 }
 
 export const MOUTH_SPECS: Record<MouthMode, DiagramSpec> = {
@@ -26,6 +37,12 @@ export const MOUTH_SPECS: Record<MouthMode, DiagramSpec> = {
     vnCompare: "z ≈ “dz/ch” nhẹ không bật hơi · c = z + bật hơi mạnh · s ≈ “x” tiếng Việt (như “xa”).",
     tonguePath: "M 48 148 Q 92 122 135 118 Q 168 115 186 105 Q 176 135 138 146 Z",
     contactPoint: [186, 104],
+    samples: [
+      { py: "zī", key: "zi", tone: 1, hz: "资", vi: "lưỡi thẳng, không bật" },
+      { py: "cī", key: "ci", tone: 1, hz: "疵", vi: "lưỡi thẳng + bật hơi" },
+      { py: "sī", key: "si", tone: 1, hz: "思", vi: "xát nhẹ đầu lưỡi" },
+      { py: "zǎo", key: "zao", tone: 3, hz: "早", vi: "chào buổi sáng" },
+    ],
   },
   zhchsh: {
     id: "zhchsh",
@@ -36,6 +53,12 @@ export const MOUTH_SPECS: Record<MouthMode, DiagramSpec> = {
     vnCompare: "zh ≈ “tr” miền Trung/Nam (không bật hơi) · ch = zh + bật hơi mạnh · sh ≈ “s” nặng · r ≈ “r” mềm không rung.",
     tonguePath: "M 48 148 Q 95 126 134 112 Q 154 96 154 76 Q 166 98 152 136 Z",
     contactPoint: [154, 75],
+    samples: [
+      { py: "zhī", key: "zhi", tone: 1, hz: "知", vi: "cong lưỡi, không bật" },
+      { py: "chī", key: "chi", tone: 1, hz: "吃", vi: "cong lưỡi + bật hơi" },
+      { py: "shī", key: "shi", tone: 1, hz: "师", vi: "thầy cô (老师)" },
+      { py: "rì", key: "ri", tone: 4, hz: "日", vi: "ngày, mặt trời" },
+    ],
   },
   jqx: {
     id: "jqx",
@@ -46,6 +69,12 @@ export const MOUTH_SPECS: Record<MouthMode, DiagramSpec> = {
     vnCompare: "j ≈ “ch” Việt nhẹ · q = j + bật hơi thật mạnh · x ≈ “x” Việt nhưng mặt lưỡi nâng cao hơn, âm trong và sắc.",
     tonguePath: "M 48 148 Q 100 84 146 82 Q 174 84 185 124 Q 164 142 128 148 Z",
     contactPoint: [138, 79],
+    samples: [
+      { py: "jī", key: "ji", tone: 1, hz: "机", vi: "mặt lưỡi, không bật" },
+      { py: "qī", key: "qi", tone: 1, hz: "七", vi: "số 7 (bật hơi mạnh)" },
+      { py: "xī", key: "xi", tone: 1, hz: "西", vi: "phía tây" },
+      { py: "xiè", key: "xie", tone: 4, hz: "谢", vi: "cảm ơn (谢谢)" },
+    ],
   },
   aspirated: {
     id: "aspirated",
@@ -57,6 +86,12 @@ export const MOUTH_SPECS: Record<MouthMode, DiagramSpec> = {
     tonguePath: "M 48 148 Q 96 118 142 112 Q 168 108 176 92 Q 170 132 134 146 Z",
     contactPoint: [175, 91],
     airStrong: true,
+    samples: [
+      { py: "bā", key: "ba", tone: 1, hz: "八", vi: "không bật hơi" },
+      { py: "pā", key: "pa", tone: 1, hz: "趴", vi: "bật hơi mạnh" },
+      { py: "dā", key: "da", tone: 1, hz: "搭", vi: "≈ “ta” không bật" },
+      { py: "tā", key: "ta", tone: 1, hz: "他", vi: "≈ “tha” bật hơi" },
+    ],
   },
   round_u: {
     id: "round_u",
@@ -68,6 +103,12 @@ export const MOUTH_SPECS: Record<MouthMode, DiagramSpec> = {
     tonguePath: "M 48 148 Q 102 86 146 84 Q 174 88 184 124 Q 164 142 128 148 Z",
     contactPoint: [204, 108],
     roundLips: true,
+    samples: [
+      { py: "nǚ", key: "nv", tone: 3, hz: "女", vi: "nữ (gõ phím: nv)" },
+      { py: "lǜ", key: "lv", tone: 4, hz: "绿", vi: "xanh lá (gõ: lv)" },
+      { py: "qù", key: "qu", tone: 4, hz: "去", vi: "đi (q + ü viết qu)" },
+      { py: "xué", key: "xue", tone: 2, hz: "学", vi: "học (x + üe viết xue)" },
+    ],
   },
 };
 
@@ -195,6 +236,22 @@ export function MouthDiagram({
           <div className="rounded-xl bg-jade-soft/60 p-3 border border-jade/30">
             <span className="text-xs font-bold uppercase tracking-wider text-jade block">3. Đối chiếu tiếng Việt (tránh đọc sai)</span>
             <p className="mt-0.5">{active.vnCompare}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+            <span className="text-xs font-bold text-muted mr-1">Nghe thử ngay:</span>
+            {active.samples.map((s) => (
+              <button
+                key={s.py + s.hz}
+                type="button"
+                onClick={() => playPinyinSyllable(s.key, s.tone, s.hz, 0.88)}
+                className="rounded-xl border border-border bg-surface hover:border-primary px-2.5 py-1.5 text-xs inline-flex items-center gap-1.5 transition"
+                title={s.vi}
+              >
+                <Volume2 size={13} className="text-primary shrink-0" />
+                <b className="text-ink">{s.py}</b>
+                <span className="han text-sm text-muted">{s.hz}</span>
+              </button>
+            ))}
           </div>
         </div>
       </div>

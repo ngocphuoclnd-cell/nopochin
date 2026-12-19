@@ -66,8 +66,12 @@ export function ToneTrainer() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (["1", "2", "3", "4", "5"].includes(e.key)) pick(Number(e.key));
-      else if (e.key === "Enter" && checked) next();
+      if (e.isComposing || e.keyCode === 229) return;
+      if (["1", "2", "3", "4", "5"].includes(e.key)) {
+        const num = Number(e.key);
+        if (mode === 2 && num === 5) return;
+        pick(num);
+      } else if (e.key === "Enter" && checked) next();
       else if (e.key.toLowerCase() === "a" && word) speak(word.hz, { rate: 0.8 });
     };
     window.addEventListener("keydown", onKey);
@@ -104,6 +108,11 @@ export function ToneTrainer() {
           </button>
         </div>
         <button onClick={() => word && speak(word.hz, { rate: 0.55 })} className="mt-3 text-sm text-muted hover:text-primary inline-flex items-center gap-1"><Turtle size={15} /> Nghe chậm</button>
+        {!checked && (
+          <div className="text-xs text-muted mt-2">
+            {mode === 1 ? "Nghe và chọn 1 thanh điệu bên dưới" : "Nghe và bấm lần lượt thanh của âm thứ 1 → âm thứ 2"}
+          </div>
+        )}
 
         <div className="flex justify-center gap-2 mt-6 min-h-14">
           {truth.map((_, i) => {

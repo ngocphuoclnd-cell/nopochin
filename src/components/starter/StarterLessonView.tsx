@@ -68,7 +68,7 @@ export function StarterLessonView({ day }: { day: StarterDay }) {
       <section className="rounded-2xl bg-gold-soft border border-gold/40 p-4 flex gap-3">
         <Target className="text-primary shrink-0 mt-0.5" size={20} />
         <div>
-          <div className="text-xs font-bold uppercase tracking-wider text-primary">Mục tiêu sau 10 phút hôm nay</div>
+          <div className="text-xs font-bold uppercase tracking-wider text-primary">Mục tiêu sau {day.minutes} phút hôm nay</div>
           <p className="text-sm mt-1">{day.goal}</p>
         </div>
       </section>

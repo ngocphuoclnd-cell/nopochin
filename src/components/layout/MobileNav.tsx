@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Map, Layers, MessagesSquare, Menu, BookOpen, Wrench, Library, BarChart3, NotebookPen, X, Info, GraduationCap } from "lucide-react";
+import { Home, Map, Layers, MessagesSquare, Menu, BookOpen, Wrench, Library, BarChart3, NotebookPen, X, Info, GraduationCap, Sprout } from "lucide-react";
 import { isActive } from "./nav";
 import { useProgress } from "@/store/progress";
 
@@ -14,6 +14,7 @@ const ITEMS = [
 ];
 
 const MORE = [
+  { href: "/lo-trinh/nhap-mon", label: "Nhập môn", Icon: Sprout },
   { href: "/doc", label: "Đọc & Nghe", Icon: BookOpen },
   { href: "/thi-thu", label: "Thi thử HSK", Icon: GraduationCap },
   { href: "/cong-cu", label: "Công cụ", Icon: Wrench },
@@ -41,13 +42,13 @@ export function MobileNav() {
                 <textarea value={notebook} onChange={(e) => setNotebook(e.target.value)} placeholder="Ghi chú từ mới, mẹo nhớ…" className="w-full h-48 rounded-xl border border-border bg-bg p-3 text-sm han-sans outline-none focus:border-primary" />
               </div>
             ) : (
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-4 gap-2">
                 {MORE.map(({ href, label, Icon }) => (
-                  <Link key={href} href={href} onClick={() => setOpen(false)} className={`rounded-2xl p-3 flex flex-col items-center gap-1 text-xs font-semibold ${isActive(pathname, href) ? "bg-primary-soft text-primary" : "bg-bg-soft"}`}>
-                    <Icon size={20} /> {label}
+                  <Link key={href} href={href} onClick={() => setOpen(false)} className={`rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1 text-[11px] text-center font-semibold ${isActive(pathname, href) ? "bg-primary-soft text-primary" : "bg-bg-soft"}`}>
+                    <Icon size={19} /> {label}
                   </Link>
                 ))}
-                <button onClick={() => setNote(true)} className="rounded-2xl p-3 flex flex-col items-center gap-1 text-xs font-semibold bg-bg-soft"><NotebookPen size={20} /> Sổ tay</button>
+                <button onClick={() => setNote(true)} className="rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1 text-[11px] text-center font-semibold bg-bg-soft"><NotebookPen size={19} /> Sổ tay</button>
               </div>
             )}
           </div>

@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { CheckCircle2, Lock, Clock, ArrowRight, Sparkles, Volume2 } from "lucide-react";
+import { CheckCircle2, Clock, ArrowRight, Sparkles, Volume2 } from "lucide-react";
 import { STARTER_DAYS, countCompletedStarterDays } from "@/lib/starterCourse";
 import { useProgress } from "@/store/progress";
 import { useMounted } from "@/lib/useMounted";
@@ -86,9 +86,8 @@ export function StarterHub() {
                 </div>
               </div>
               <div className="flex items-center gap-2 sm:shrink-0 self-end sm:self-center">
-                {!unlocked && <Lock size={15} className="text-muted" />}
-                <span className={`btn !py-2 !px-4 text-xs ${passed ? "btn-ghost" : "btn-primary"}`}>
-                  {passed ? "Ôn lại" : "Học ngay"} <ArrowRight size={14} />
+                <span className={`btn !py-2 !px-4 text-xs ${passed ? "btn-ghost" : unlocked ? "btn-primary" : "btn-ghost"}`}>
+                  {passed ? "Ôn lại" : unlocked ? "Học ngay" : "Xem trước"} <ArrowRight size={14} />
                 </span>
               </div>
             </Link>

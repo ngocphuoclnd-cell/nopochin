@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Volume2, Mic, Plus, Check, Play, Pause, Languages, Target, Lightbulb, MessageSquareQuote, Users, ClipboardCheck, Eye, EyeOff } from "lucide-react";
+import { pinyin } from "pinyin-pro";
 import { speak, stopSpeaking } from "@/lib/tts";
 import { levelLabel } from "@/lib/levels";
 import { useProgress } from "@/store/progress";
@@ -159,10 +160,21 @@ export function DialogueLesson({ doc, total = 24, next }: { doc: DialogueDoc; to
   );
 }
 
+function extractHan(text: string): string {
+  return (text.match(/[\p{Script=Han}，。！？、]+/gu) ?? []).join(" ").trim();
+}
+
+function inlinePinyinLine(text: string): string {
+  const segs = text.match(/\p{Script=Han}+/gu);
+  if (!segs?.length) return "";
+  return segs.map((s) => pinyin(s)).join(" · ");
+}
+
 function Exercises({ doc, next }: { doc: DialogueDoc; next?: { slug: string; title: string } }) {
   const [answers, setAnswers] = useState<(number | null)[]>(doc.quiz.map(() => null));
   const [orderResult, setOrderResult] = useState<QuizResult | null>(null);
   const [round, setRound] = useState(0);
+  const showPinyin = useProgress((s) => s.settings.showPinyin);
   const recordQuiz = useProgress((s) => s.recordQuiz);
   const addXp = useProgress((s) => s.addXp);
   const logActivity = useProgress((s) => s.logActivity);
@@ -192,19 +204,76 @@ function Exercises({ doc, next }: { doc: DialogueDoc; next?: { slug: string; tit
       <div className="card p-5">
         <div className="text-xs font-bold uppercase tracking-wider text-muted">Phần 1 · Trắc nghiệm</div>
         <div className="mt-3 space-y-5">
-          {doc.quiz.map((q, qi) => (
-            <div key={qi}>
-              <div className="font-semibold han-sans">{qi + 1}. {q.q}</div>
-              <div className="grid gap-2 mt-2">
-                {q.options.map((o, oi) => {
-                  const a = answers[qi];
-                  const cls = a === null ? "border-border hover:border-primary" : oi === q.answer ? "border-jade bg-jade-soft" : oi === a ? "border-danger bg-danger-soft" : "border-border opacity-60";
-                  return <button key={oi} onClick={() => a === null && setAnswers((as) => as.map((x, k) => (k === qi ? oi : x)))} className={`text-left rounded-xl border-2 px-3 py-2 han-sans transition ${cls}`}>{o}</button>;
-                })}
+          {doc.quiz.map((q, qi) => {
+            const qHan = extractHan(q.q);
+            const qPy = showPinyin ? inlinePinyinLine(q.q) : "";
+            return (
+              <div key={qi}>
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <div className="font-semibold han-sans">{qi + 1}. {q.q}</div>
+                    {qPy && <div className="text-xs text-muted mt-0.5">{qPy}</div>}
+                  </div>
+                  {qHan && (
+                    <button
+                      type="button"
+                      onClick={() => speak(qHan)}
+                      aria-label="Nghe câu hỏi"
+                      className="p-1.5 rounded-lg text-primary hover:bg-primary-soft shrink-0"
+                    >
+                      <Volume2 size={15} />
+                    </button>
+                  )}
+                </div>
+                <div className="grid gap-2 mt-2">
+                  {q.options.map((o, oi) => {
+                    const a = answers[qi];
+                    const cls = a === null ? "border-border hover:border-primary" : oi === q.answer ? "border-jade bg-jade-soft" : oi === a ? "border-danger bg-danger-soft" : "border-border opacity-60";
+                    const oHan = extractHan(o);
+                    const oPy = showPinyin ? inlinePinyinLine(o) : "";
+                    return (
+                      <button
+                        key={oi}
+                        onClick={() => {
+                          if (a === null) {
+                            setAnswers((as) => as.map((x, k) => (k === qi ? oi : x)));
+                            if (oHan) speak(oHan);
+                          }
+                        }}
+                        className={`text-left rounded-xl border-2 px-3 py-2 han-sans transition flex items-center justify-between gap-2 ${cls}`}
+                      >
+                        <span className="min-w-0">
+                          <span className="block">{o}</span>
+                          {oPy && <span className="block text-xs text-muted font-normal mt-0.5">{oPy}</span>}
+                        </span>
+                        {oHan && (
+                          <span
+                            role="button"
+                            tabIndex={0}
+                            aria-label={`Nghe ${oHan}`}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              speak(oHan);
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" || e.key === " ") {
+                                e.stopPropagation();
+                                speak(oHan);
+                              }
+                            }}
+                            className="p-1 rounded-md text-muted hover:text-primary shrink-0"
+                          >
+                            <Volume2 size={14} />
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+                {answers[qi] !== null && <div className="text-sm text-muted mt-2">💡 {q.explain}</div>}
               </div>
-              {answers[qi] !== null && <div className="text-sm text-muted mt-2">💡 {q.explain}</div>}
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 

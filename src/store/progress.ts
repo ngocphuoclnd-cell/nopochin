@@ -296,7 +296,7 @@ export const useProgress = create<ProgressState>()(
           updatedAt: t,
         };
       }),
-      resetAll: () => set({ ...INITIAL_PROGRESS_DATA, onboarded: true, settings: get().settings, updatedAt: nowIso() }),
+      resetAll: () => set({ ...INITIAL_PROGRESS_DATA, onboarded: false, settings: { ...get().settings, beginnerMode: false }, updatedAt: nowIso() }),
       applyMergedState: (merged) => set({
         ...INITIAL_PROGRESS_DATA,
         ...merged,

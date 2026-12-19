@@ -7,6 +7,7 @@ import { loadChars, loadLevel } from "@/lib/data";
 import type { CharInfo } from "@/lib/types";
 import { StrokePractice } from "@/components/hanzi/StrokePractice";
 import { parts } from "@/components/flashcard/CharBreakdown";
+import { findRadicalVi } from "@/lib/radicals";
 import { commitTrailingPinyin } from "@/lib/ime";
 import { ChineseImeInput } from "@/components/common/ChineseImeInput";
 
@@ -79,15 +80,27 @@ export function WritingTool() {
         {list.length > 0 && (
           <div className="card p-4 space-y-2">
             <div className="font-bold">Chiết tự</div>
-            {list.slice(0, 6).map((c) => (
-              <div key={c} className="flex gap-3 items-start text-sm">
-                <span className="han text-2xl text-primary w-8">{c}</span>
-                <div className="min-w-0">
-                  <b className="uppercase">{info[c]?.hv ?? "—"}</b> <span className="text-muted">{info[c]?.nv}</span>
-                  <div className="text-xs text-muted">{info[c]?.rad && <>Bộ <span className="han-sans text-ink">{info[c].rad}</span></>}{parts(info[c]?.dec).length > 1 && <> · Gồm <span className="han-sans text-ink">{parts(info[c]?.dec).join(" + ")}</span></>}{info[c]?.ety && <> · <b>EN:</b> {info[c].ety}</>}</div>
+            {list.slice(0, 6).map((c) => {
+              const radVi = findRadicalVi(info[c]?.rad);
+              const comp = parts(info[c]?.dec);
+              return (
+                <div key={c} className="flex gap-3 items-start text-sm">
+                  <span className="han text-2xl text-primary w-8">{c}</span>
+                  <div className="min-w-0">
+                    <b className="uppercase">{info[c]?.hv ?? "—"}</b> <span className="text-muted">{info[c]?.nv}</span>
+                    <div className="text-xs text-muted">
+                      {info[c]?.rad && (
+                        <>
+                          Bộ <span className="han-sans text-ink">{info[c]?.rad}</span>
+                          {radVi && <> ({radVi.viName} – {radVi.meaning})</>}
+                        </>
+                      )}
+                      {comp.length > 1 && <> · Gồm <span className="han-sans text-ink">{comp.join(" + ")}</span></>}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>

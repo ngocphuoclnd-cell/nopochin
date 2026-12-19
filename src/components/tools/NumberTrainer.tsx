@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Volume2, Turtle, Flame, Check, X } from "lucide-react";
+import { pinyin } from "pinyin-pro";
 import { speak } from "@/lib/tts";
 import { useProgress } from "@/store/progress";
 import { acceptedReadings, dateToChinese, phoneToChinese, priceToChinese, timeToChinese, toChinese } from "@/lib/numbers";
@@ -20,7 +21,7 @@ function makeQ(mode: Mode, range: number): Q {
     const near = new Set<number>([n]);
     while (near.size < 4) near.add(Math.max(0, n + rnd(-Math.max(3, Math.round(n * 0.2)), Math.max(3, Math.round(n * 0.2)))));
     return {
-      zh: toChinese(n), display: n.toLocaleString("vi-VN"), hint: "Gõ số",
+      zh: toChinese(n), display: n.toLocaleString("vi-VN"), hint: "Gõ chữ số (vd: 42)",
       check: (v) => Number(v.replace(/[.,\s]/g, "")) === n || acceptedReadings(n).includes(v.trim()),
       options: shuffle([...near]).map((x) => ({ label: toChinese(x), zh: toChinese(x) })),
     };
@@ -30,7 +31,7 @@ function makeQ(mode: Mode, range: number): Q {
     const near = new Set<number>([amt]);
     while (near.size < 4) near.add(Math.max(0.1, Math.round((amt + rnd(-20, 20) / 2) * 10) / 10));
     return {
-      zh: priceToChinese(amt), display: `${amt.toLocaleString("vi-VN")} tệ`, hint: "Gõ giá (vd 12.5)",
+      zh: priceToChinese(amt), display: `${amt.toLocaleString("vi-VN")} tệ`, hint: "VD: 12,5 hoặc 12.5",
       check: (v) => Math.abs(Number(v.replace(",", ".")) - amt) < 0.01,
       options: shuffle([...near]).map((x) => ({ label: priceToChinese(x), zh: priceToChinese(x) })),
     };
@@ -62,7 +63,7 @@ function makeQ(mode: Mode, range: number): Q {
   const opts = new Set([d.getTime()]);
   while (opts.size < 4) opts.add(new Date(d.getFullYear(), rnd(0, 11), rnd(1, 28)).getTime());
   return {
-    zh: dateToChinese(d), display: `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`, hint: "Ngày/tháng/năm",
+    zh: dateToChinese(d), display: `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`, hint: "VD: 19/12/2026",
     check: (v) => { const [a, b, c] = v.split(/[\/\-. ]/).map(Number); return a === d.getDate() && b === d.getMonth() + 1 && (!c || c === d.getFullYear()); },
     options: shuffle([...opts]).map((t) => ({ label: dateToChinese(new Date(t)), zh: dateToChinese(new Date(t)) })),
   };
@@ -159,6 +160,7 @@ export function NumberTrainer() {
               <div className={`font-extrabold flex items-center justify-center gap-1 ${result ? "text-jade" : "text-danger"}`}>{result ? <><Check size={18} /> Chính xác!</> : <><X size={18} /> Chưa đúng</>}</div>
               <div className="text-2xl font-extrabold tabular-nums mt-1">{q.display}</div>
               <div className="han-sans text-xl mt-1">{q.zh}</div>
+              <div className="text-xs text-muted mt-0.5">{pinyin(q.zh)}</div>
               <button onClick={() => next()} className="btn btn-primary mt-3">Câu tiếp (Enter)</button>
             </div>
           )}
@@ -166,8 +168,8 @@ export function NumberTrainer() {
       )}
       <div className="card p-4 text-sm text-muted space-y-1">
         <div><b className="text-ink">Ghi nhớ nhanh:</b> 0 零 · 2 trước lượng từ/百/千/万 đọc 两 · 10 000 = 一万 (vạn), 1 000 000 = 一百万, 100 000 000 = 一亿.</div>
-        <div>Số điện thoại đọc từng chữ số, số 1 đọc <b>yāo (幺)</b> để khỏi nhầm với 7. Giá tiền nói <b>块</b> (đồng) và <b>毛</b> (hào): 12,5 tệ = 十二块五.</div>
-        <div>Giờ: 点 (giờ) · 半 (rưỡi) · 一刻 (15 phút) · 差五分三点 (3 giờ kém 5). Ngày: năm → tháng → ngày (号) → thứ (星期).</div>
+        <div>Số điện thoại đọc từng chữ số, số 1 đọc <b>yāo (幺)</b> để khỏi nhầm với 7. Giá tiền nói <b>块</b> (đồng) và <b>毛</b> (hào): 12,5 (hoặc 12.5) tệ = 十二块五.</div>
+        <div>Giờ: 点 (giờ) · 半 (rưỡi) · 一刻 (15 phút) · 差 (kém) · 凌晨 (rạng sáng 0–5h) · 上午 (sáng) · 下午 (chiều) · 晚上 (tối). Ngày: năm (年) → tháng (月) → ngày (号).</div>
       </div>
     </div>
   );

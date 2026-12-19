@@ -5,6 +5,7 @@ import { STARTER_DAYS, countCompletedStarterDays, getNextStarterDay } from "@/li
 import { computeTodayPlan } from "@/lib/todayPlan";
 import { normalizePinyinAudioKey, pinyinAudioUrl } from "@/lib/pinyinAudio";
 import { dialoguesForLevel, grammarForWord, keywordsForGrammar, readingsForLevel } from "@/lib/crossLinks";
+import { findRadicalVi } from "@/lib/radicals";
 import { buildImeCandidates, buildQuestion, plainImePinyin } from "@/lib/quiz";
 import { detectPitchHz, evaluateToneContour } from "@/lib/pitch";
 import { checkSentenceOffline, replyRoleplayOffline } from "@/lib/aiTutor";
@@ -329,5 +330,48 @@ describe("Bộ gõ Pinyin Chuẩn Bản Xứ Thống Nhất (Native Chinese IME 
     expect(mapChinesePunctuation(",", "你")).toBe("，");
     expect(mapChinesePunctuation("?", "吗")).toBe("？");
     expect(commitTrailingPinyin("我去beijing")).toBe("我去北京");
+  });
+});
+
+describe("Tối ưu Sư phạm & Trải nghiệm Người mới từ con số 0 (Plan v8)", () => {
+  it("HSK 1 Bài 1 mở đầu bằng từ chào hỏi thân thiện, bảo toàn 100% ID thẻ SRS (h1-0001..h1-0294), sạch nghĩa Việt và không lẫn từ HSK 5 trong ví dụ", () => {
+    const hsk1 = readJson<LevelData>("public/data/hsk/1.json");
+    const allWords = hsk1.lessons.flatMap((l) => l.words);
+    expect(hsk1.wordCount).toBe(294);
+    expect(allWords).toHaveLength(294);
+
+    // Bảo toàn tuyệt đối w.id gốc để không lệch thẻ SRS đã đồng bộ đám mây
+    const byId = new Map(allWords.map((w) => [w.id, w]));
+    expect(byId.size).toBe(294);
+    expect(byId.get("h1-0001")?.hz).toBe("的");
+    expect(byId.get("h1-0002")?.hz).toBe("了");
+
+    // Bài 1 phải là nhóm từ Chào hỏi & Lịch sự, không đẩy hư từ 的 / 了 lên thẻ đầu tiên
+    const lesson1Hz = hsk1.lessons[0].words.map((w) => w.hz);
+    expect(hsk1.lessons[0].title).toContain("Chào hỏi");
+    expect(lesson1Hz).toEqual(expect.arrayContaining(["我", "你", "好", "谢谢", "再见"]));
+    expect(lesson1Hz).not.toContain("的");
+    expect(lesson1Hz).not.toContain("了");
+
+    // Nghĩa Việt sư phạm rõ ràng cho các từ nền tảng
+    const byHz = new Map(allWords.map((w) => [w.hz, w]));
+    expect(byHz.get("在")?.vi[0]).toContain("ở");
+    expect(byHz.get("很")?.vi[0]).toContain("rất");
+    expect(byHz.get("米饭")?.vi[0]).toContain("cơm");
+    expect(byHz.get("他")?.vi[0]).not.toContain("…");
+
+    // Câu ví dụ của Bài 1..10 HSK 1 không còn chứa từ HSK 5 "不见得"
+    for (const l of hsk1.lessons.slice(0, 10)) {
+      for (const w of l.words) {
+        for (const ex of w.ex ?? []) {
+          expect(ex.zh, `Ví dụ của ${w.hz} còn chứa 不见得`).not.toContain("不见得");
+        }
+      }
+    }
+
+    // grammarForWord tôn trọng trần cấp độ HSK của từ đang học & findRadicalVi dịch đúng bộ thủ tiếng Việt
+    expect(grammarForWord("不", 1).every((g) => g.level <= 2)).toBe(true);
+    expect(grammarForWord("在", 1).every((g) => g.level <= 2)).toBe(true);
+    expect(findRadicalVi("亻")?.meaning).toContain("con người");
   });
 });

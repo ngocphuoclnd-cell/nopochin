@@ -27,7 +27,7 @@ const PRESET_TARGETS: { label: string; target: string; level: number; sample: st
 export function AiSentenceCoach({
   fixedTarget,
   grammarTitle,
-  defaultLevel = 2,
+  defaultLevel = 1,
   compact = false,
 }: {
   fixedTarget?: string;
@@ -36,7 +36,7 @@ export function AiSentenceCoach({
   compact?: boolean;
 }) {
   const mounted = useMounted();
-  const [target, setTarget] = useState(fixedTarget ?? PRESET_TARGETS[2].target);
+  const [target, setTarget] = useState(fixedTarget ?? PRESET_TARGETS[0].target);
   const [level, setLevel] = useState(defaultLevel);
   const [sentence, setSentence] = useState("");
   const [busy, setBusy] = useState(false);
@@ -178,7 +178,7 @@ export function AiSentenceCoach({
               </button>
             ))}
           </div>
-          <div className="grid sm:grid-cols-[1fr_140px] gap-2 items-start">
+          <div className="grid sm:grid-cols-[1fr_164px] gap-2 items-start">
             <ChineseImeInput
               value={target}
               onChange={setTarget}
@@ -187,14 +187,14 @@ export function AiSentenceCoach({
               candidatesTestId="ai-target-ime-candidates"
               candTestIdPrefix="ai-target-cand-"
               modeToggleTestId="ai-target-ime-mode"
-              placeholder="Từ vựng hoặc cấu trúc muốn luyện (gõ Pinyin vd: ba, suiran)…"
+              placeholder="Từ vựng hoặc cấu trúc muốn luyện (gõ Pinyin vd: shi, ba)…"
               className="w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm han-sans outline-none focus:border-primary"
             />
             <select
               value={level}
               onChange={(e) => setLevel(Number(e.target.value))}
               aria-label="Cấp độ HSK"
-              className="rounded-xl border border-border bg-bg px-3 py-2 text-sm font-semibold outline-none focus:border-primary"
+              className="rounded-xl border border-border bg-bg px-3 py-2 text-sm font-semibold whitespace-nowrap outline-none focus:border-primary"
             >
               {[1, 2, 3, 4, 5, 6].map((lv) => <option key={lv} value={lv}>Trình độ HSK {lv}</option>)}
             </select>

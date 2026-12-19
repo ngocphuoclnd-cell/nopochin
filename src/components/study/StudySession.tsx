@@ -68,7 +68,7 @@ export function StudySession({ level }: { level: number }) {
       <div className="flex items-center justify-between gap-3 mb-4">
         <div className="flex items-center gap-3 min-w-0">
           <Link href={`/lo-trinh/hsk/${level}`} className="btn btn-ghost !py-1.5 !px-3 text-xs"><X size={14} /> Thoát</Link>
-          <div className="text-sm font-semibold text-muted truncate">{levelLabel(level)} · Bài {lesson.index} · Học thẻ</div>
+          <div className="text-sm font-semibold text-muted truncate">{levelLabel(level)} · Bài {lesson.index}<span className="hidden sm:inline"> · Học thẻ</span></div>
         </div>
         <FrontToggle />
       </div>

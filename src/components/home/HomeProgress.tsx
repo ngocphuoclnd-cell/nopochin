@@ -5,11 +5,26 @@ import { useProgress, computeStreak } from "@/store/progress";
 import { useMounted } from "@/lib/useMounted";
 import { todayKey } from "@/lib/date";
 import { isDue } from "@/lib/srs";
+import { getNextStarterDay } from "@/lib/starterCourse";
 import { BambooArt, BAMBOO_STAGES, GoalRing, StreakWeek, stageOf } from "@/components/gamification/Gamification";
 
 export function ContinueButton() {
   const mounted = useMounted();
   const last = useProgress((s) => s.lastLesson);
+  const lessons = useProgress((s) => s.lessons);
+  const beginnerMode = useProgress((s) => s.settings.beginnerMode);
+
+  if (mounted && beginnerMode) {
+    const nextStarter = getNextStarterDay(lessons);
+    if (nextStarter) {
+      return (
+        <Link href={`/lo-trinh/nhap-mon/${nextStarter.day}/`} className="btn btn-gold">
+          Học tiếp Nhập môn · Ngày {nextStarter.day}/7 <ArrowRight size={16} />
+        </Link>
+      );
+    }
+  }
+
   if (mounted && last) {
     return (
       <Link href={`/lo-trinh/hsk/${last.level}/hoc/?bai=${last.lesson}`} className="btn btn-gold">

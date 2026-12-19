@@ -74,10 +74,11 @@ export function Shadowing() {
               <button key={lv} onClick={() => goTo(0, lv)} className={`pill !px-3 !py-1.5 ${level === lv ? "bg-primary text-on-primary" : "bg-bg-soft"}`}>HSK {lv}</button>
             ))}
           </div>
-          <div className="text-sm text-muted">Câu {list.length ? (i % list.length) + 1 : 0}/{list.length}</div>
+          <div className="text-sm text-muted">{list.length ? `Câu ${(i % list.length) + 1}/${list.length}` : "Đang tải câu mẫu…"}</div>
         </div>
       )}
 
+      {!s && <div className="card h-56 animate-pulse" />}
       {s && (
         <div className="card p-6 md:p-10 text-center">
           <div className="han text-3xl md:text-4xl leading-relaxed">

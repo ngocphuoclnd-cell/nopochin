@@ -1,7 +1,7 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Eye, EyeOff, Languages, Mic, Pause, Play, Plus, Check, Volume2, X, Search } from "lucide-react";
+import { ArrowLeft, ArrowRight, Eye, EyeOff, Languages, Mic, Pause, Play, Plus, Check, Volume2, X, Search, ClipboardCheck } from "lucide-react";
 import { speak, stopSpeaking } from "@/lib/tts";
 import { levelLabel } from "@/lib/levels";
 import { useProgress } from "@/store/progress";
@@ -40,6 +40,86 @@ export function groupTokens(tokens: Token[]) {
   return groups;
 }
 
+interface ReadingCheckQ {
+  prompt: string;
+  zhRef?: string;
+  options: string[];
+  answerIdx: number;
+}
+
+const FALLBACK_DISTRACTORS_VI = [
+  "Xin lỗi, hôm nay tàu điện ngầm đóng cửa sớm hơn thường lệ.",
+  "Thời tiết tuần sau chuyển lạnh và có mưa lớn cả ngày.",
+  "Thư viện trường chỉ mở cửa vào sáng thứ bảy hằng tuần.",
+  "chìa khóa; ổ khóa",
+  "sân bay quốc tế",
+  "thực đơn nhà hàng",
+];
+
+/** Tự động sinh 2 câu hỏi kiểm tra đọc hiểu bám sát câu văn & từ vựng xuất hiện thực tế trong bài */
+function buildReadingComprehension(doc: ReadingDoc): ReadingCheckQ[] {
+  const cleanSent = (s: string) => s.replace(/^[^：:]{1,8}[：:]\s*/, "").trim();
+  const validParas = doc.paragraphs.filter((p) => cleanSent(p.zh).length >= 4 && p.vi.trim().length >= 6);
+  const out: ReadingCheckQ[] = [];
+
+  if (validParas.length >= 2) {
+    const targetIdx = Math.min(1, validParas.length - 1);
+    const target = validParas[targetIdx];
+    const rightVi = cleanSent(target.vi);
+    const others = validParas
+      .filter((_, idx) => idx !== targetIdx)
+      .map((p) => cleanSent(p.vi))
+      .filter((v) => v && v !== rightVi);
+    for (const fb of FALLBACK_DISTRACTORS_VI.slice(0, 3)) {
+      if (others.length < 3 && !others.includes(fb)) others.push(fb);
+    }
+    const rawOpts = [rightVi, ...others.slice(0, 3)];
+    // Xoay vị trí đáp án ổn định theo độ dài slug để không nhảy mỗi lần render
+    const shift = doc.slug.length % rawOpts.length;
+    const rotated = rawOpts.map((_, idx) => rawOpts[(idx + shift) % rawOpts.length]);
+    out.push({
+      prompt: `Câu “${cleanSent(target.zh)}” trong bài có ý nghĩa là gì?`,
+      zhRef: cleanSent(target.zh),
+      options: rotated,
+      answerIdx: rotated.indexOf(rightVi),
+    });
+  }
+
+  // Câu 2: Từ vựng trọng tâm trong ngữ cảnh bài đọc
+  const contentTokens: Token[] = [];
+  const seenWord = new Set<string>();
+  for (const p of doc.paragraphs) {
+    for (const tk of p.tokens) {
+      if (tk.py && tk.vi && [...tk.t].length >= 1 && !/^(của|là|tôi|bạn|không|có)$/i.test(tk.vi.trim()) && !seenWord.has(tk.t)) {
+        seenWord.add(tk.t);
+        contentTokens.push(tk);
+      }
+    }
+  }
+  if (contentTokens.length >= 2) {
+    const pick = contentTokens[Math.min(2, contentTokens.length - 1)];
+    const rightMeaning = pick.vi!;
+    const dist = contentTokens
+      .filter((t) => t.t !== pick.t && t.vi !== rightMeaning)
+      .map((t) => t.vi!)
+      .slice(0, 3);
+    for (const fb of FALLBACK_DISTRACTORS_VI.slice(3)) {
+      if (dist.length < 3 && !dist.includes(fb)) dist.push(fb);
+    }
+    const rawOpts = [rightMeaning, ...dist.slice(0, 3)];
+    const shift = (doc.slug.length + 1) % rawOpts.length;
+    const rotated = rawOpts.map((_, idx) => rawOpts[(idx + shift) % rawOpts.length]);
+    out.push({
+      prompt: `Từ “${pick.t}” (${pick.py}) trong bài đọc mang nghĩa nào sau đây?`,
+      zhRef: pick.t,
+      options: rotated,
+      answerIdx: rotated.indexOf(rightMeaning),
+    });
+  }
+
+  return out;
+}
+
 export function Reader({ doc, next }: { doc: ReadingDoc; next?: { slug: string; title: string; titleVi: string } }) {
   const settings = useProgress((s) => s.settings);
   const setSettings = useProgress((s) => s.setSettings);
@@ -52,6 +132,9 @@ export function Reader({ doc, next }: { doc: ReadingDoc; next?: { slug: string; 
   const [showVi, setShowVi] = useState(false);
   const [sel, setSel] = useState<{ p: number; i: number } | null>(null);
   const [playing, setPlaying] = useState<number | null>(null);
+  const [compAns, setCompAns] = useState<Record<number, number>>({});
+  const [compBonusGiven, setCompBonusGiven] = useState(false);
+  const compQs = useMemo(() => buildReadingComprehension(doc), [doc]);
   const stopRef = useRef(false);
 
   useEffect(() => () => stopSpeaking(), []);
@@ -141,7 +224,69 @@ export function Reader({ doc, next }: { doc: ReadingDoc; next?: { slug: string; 
           ))}
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-3 justify-between items-center border-t border-border pt-5">
+        {compQs.length > 0 && (
+          <div className="mt-8 border-t border-border pt-6 space-y-4" data-testid="reading-comprehension">
+            <div className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
+              <ClipboardCheck size={15} /> Kiểm tra nhanh đọc hiểu ({compQs.length} câu)
+            </div>
+            {compQs.map((cq, qi) => {
+              const picked = compAns[qi];
+              return (
+                <div key={qi} className="rounded-2xl bg-bg border border-border p-4 space-y-2.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="font-semibold text-sm han-sans">{qi + 1}. {cq.prompt}</div>
+                    {cq.zhRef && (
+                      <button
+                        type="button"
+                        onClick={() => speak(cq.zhRef!)}
+                        aria-label="Nghe câu trích dẫn"
+                        className="p-1 text-primary hover:bg-primary-soft rounded-lg shrink-0"
+                      >
+                        <Volume2 size={14} />
+                      </button>
+                    )}
+                  </div>
+                  <div className="grid sm:grid-cols-2 gap-2">
+                    {cq.options.map((opt, oi) => {
+                      const cls =
+                        picked === undefined
+                          ? "border-border bg-surface hover:border-primary"
+                          : oi === cq.answerIdx
+                            ? "border-jade bg-jade-soft font-semibold"
+                            : oi === picked
+                              ? "border-danger bg-danger-soft"
+                              : "border-border bg-surface opacity-60";
+                      return (
+                        <button
+                          key={oi}
+                          type="button"
+                          onClick={() => {
+                            if (picked !== undefined) return;
+                            const nextAns = { ...compAns, [qi]: oi };
+                            setCompAns(nextAns);
+                            if (
+                              !compBonusGiven &&
+                              Object.keys(nextAns).length === compQs.length &&
+                              compQs.every((qItem, idx) => nextAns[idx] === qItem.answerIdx)
+                            ) {
+                              addXp(5);
+                              setCompBonusGiven(true);
+                            }
+                          }}
+                          className={`text-left rounded-xl border-2 px-3 py-2 text-xs sm:text-sm transition ${cls}`}
+                        >
+                          {opt}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        <div className="mt-6 flex flex-wrap gap-3 justify-between items-center border-t border-border pt-5">
           <button onClick={finish} disabled={isRead} className="btn btn-primary">{isRead ? <><Check size={16} /> Đã đọc xong</> : "Đánh dấu đã đọc (+15 XP)"}</button>
           {next && <Link href={`/doc/${next.slug}`} className="btn btn-ghost">Bài tiếp: <span className="han">{next.title}</span> <ArrowRight size={16} /></Link>}
         </div>

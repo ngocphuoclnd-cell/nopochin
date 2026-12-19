@@ -4,15 +4,16 @@ import { ArrowRight } from "lucide-react";
 import { PinyinChart } from "@/components/tools/PinyinChart";
 import { ToneContour } from "@/components/tools/ToneContour";
 import { MouthDiagram } from "@/components/starter/MouthDiagram";
+import { SpeakButton } from "@/components/common/SpeakButton";
 
 export const metadata: Metadata = { title: "Bảng pinyin & phát âm" };
 
 const TONES = [
-  { t: 1, mark: "mā", name: "Thanh 1 – cao bằng (55)", vn: "Giống thanh ngang của tiếng Việt nhưng cao hơn và giữ đều, như khi ngân nga “aaa” ở giọng cao.", ex: "妈 mā – mẹ" },
-  { t: 2, mark: "má", name: "Thanh 2 – lên (35)", vn: "Gần thanh sắc: từ trung bình đi lên cao, như khi hỏi lại “Hả?” đầy ngạc nhiên.", ex: "麻 má – tê, gai" },
-  { t: 3, mark: "mǎ", name: "Thanh 3 – xuống rồi lên (214)", vn: "Gần thanh hỏi nhưng trầm hơn. Trong câu, thường chỉ đọc nửa đầu (trầm xuống) — gọi là “nửa thanh 3”.", ex: "马 mǎ – con ngựa" },
-  { t: 4, mark: "mà", name: "Thanh 4 – xuống mạnh (51)", vn: "Từ cao rơi nhanh xuống thấp, dứt khoát, như khi ra lệnh “Đi!”. Đừng đọc thành thanh nặng của tiếng Việt (bị tắc họng).", ex: "骂 mà – mắng" },
-  { t: 5, mark: "ma", name: "Thanh nhẹ (khinh thanh)", vn: "Đọc ngắn, nhẹ, không nhấn. Thường gặp ở trợ từ (吗, 呢, 了) và âm tiết thứ hai của từ lặp (妈妈).", ex: "吗 ma – (trợ từ hỏi)" },
+  { t: 1, hz: "妈", mark: "mā", name: "Thanh 1 – cao bằng (55)", vn: "Giống thanh ngang của tiếng Việt nhưng cao hơn và giữ đều, như khi ngân nga “aaa” ở giọng cao.", ex: "妈 mā – mẹ" },
+  { t: 2, hz: "麻", mark: "má", name: "Thanh 2 – lên (35)", vn: "Gần thanh sắc: từ trung bình đi lên cao, như khi hỏi lại “Hả?” đầy ngạc nhiên.", ex: "麻 má – tê, gai" },
+  { t: 3, hz: "马", mark: "mǎ", name: "Thanh 3 – xuống rồi lên (214)", vn: "Gần thanh hỏi nhưng trầm hơn. Trong câu, thường chỉ đọc nửa đầu (trầm xuống) — gọi là “nửa thanh 3”.", ex: "马 mǎ – con ngựa" },
+  { t: 4, hz: "骂", mark: "mà", name: "Thanh 4 – xuống mạnh (51)", vn: "Từ cao rơi nhanh xuống thấp, dứt khoát, như khi ra lệnh “Đi!”. Đừng đọc thành thanh nặng của tiếng Việt (bị tắc họng).", ex: "骂 mà – mắng" },
+  { t: 5, hz: "吗", mark: "ma", name: "Thanh nhẹ (khinh thanh)", vn: "Đọc ngắn, nhẹ, không nhấn. Thường gặp ở trợ từ (吗, 呢, 了) và âm tiết thứ hai của từ lặp (妈妈).", ex: "吗 ma – (trợ từ hỏi)" },
 ];
 
 const TIPS = [
@@ -49,15 +50,18 @@ export default function PinyinPage() {
       </div>
 
       <section className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
-        {TONES.map((t) => (
-          <div key={t.t} className="card p-4">
-            <div className="flex items-center justify-between">
-              <span className={`text-3xl font-extrabold t${t.t}`}>{t.mark}</span>
-              <ToneContour tones={[t.t]} width={70} height={48} />
+        {TONES.map((t, idx) => (
+          <div key={t.t} className={`card p-4 ${idx === 4 ? "sm:col-span-2 lg:col-span-1" : ""}`}>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className={`text-3xl font-extrabold t${t.t}`}>{t.mark}</span>
+                <SpeakButton text={t.hz} />
+              </div>
+              <ToneContour tones={[t.t]} width={64} height={44} />
             </div>
             <div className="font-bold text-sm mt-2">{t.name}</div>
             <p className="text-xs text-muted mt-1">{t.vn}</p>
-            <div className="text-xs mt-2 han-sans">{t.ex}</div>
+            <div className="text-xs mt-2 han-sans font-medium">{t.ex}</div>
           </div>
         ))}
       </section>

@@ -59,13 +59,13 @@ export function WordDetail({ hit, compact = false }: { hit: DictHit; compact?: b
         </button>
         <button onClick={() => setStroke(true)} className="btn btn-ghost !py-1.5 !px-3 text-xs"><PenTool size={14} /> Viết</button>
       </div>
-      {grammarForWord(hit.simp).length > 0 && (
+      {grammarForWord(hit.simp, hit.lv).length > 0 && (
         <div className="rounded-xl bg-primary-soft/35 border border-primary/20 p-2.5 space-y-1.5" data-testid="dict-grammar-links">
           <div className="text-[11px] font-bold tracking-[0.14em] text-primary uppercase flex items-center gap-1">
             <BookOpen size={12} /> Chuyên đề ngữ pháp
           </div>
           <div className="flex flex-wrap gap-1.5">
-            {grammarForWord(hit.simp).map((g) => (
+            {grammarForWord(hit.simp, hit.lv).map((g) => (
               <Link
                 key={g.slug}
                 href={`/lo-trinh/ngu-phap/${g.slug}/`}

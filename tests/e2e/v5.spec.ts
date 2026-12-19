@@ -138,4 +138,32 @@ test.describe("NopoChin v3.0 — trọn bộ nâng cấp 3 lớp", () => {
     await writeInput.press("Backspace");
     await expect(writeInput).toHaveValue("");
   });
+
+  test("Hành trình người mới từ số 0: Hero CTA đồng bộ Nhập môn, Bài 1 HSK 1 theo chủ đề chào hỏi, Đọc hiểu có câu hỏi & AI mặc định HSK 1", async ({ page }) => {
+    // Giả lập người học chọn chế độ Người mới từ con số 0 (beginnerMode: true)
+    await page.goto("/");
+    await page.evaluate(() => {
+      localStorage.setItem(
+        "nopochin-progress",
+        JSON.stringify({
+          state: { onboarded: true, goal: "giao-tiep", settings: { beginnerMode: true, showPinyin: true, toneColors: true, traditional: false, frontSide: "zh", font: "md", theme: "light", dailyGoal: 50, rate: 0.9 } },
+          version: 3,
+        }),
+      );
+    });
+    await page.reload();
+    await expect(page.getByRole("link", { name: /Học tiếp Nhập môn · Ngày 1\/7/ })).toBeVisible();
+
+    // HSK 1 Bài 1 hiển thị chủ đề Chào hỏi & Lịch sự
+    await page.goto("/lo-trinh/hsk/1/");
+    await expect(page.getByText(/Chào hỏi & Lịch sự/)).toBeVisible();
+
+    // Bài đọc có phần Kiểm tra nhanh đọc hiểu
+    await page.goto("/doc/hsk1-01-ni-hao/");
+    await expect(page.getByTestId("reading-comprehension")).toBeVisible();
+
+    // Trợ lý AI mở ra khớp mặc định HSK 1
+    await page.goto("/cong-cu/tro-ly-ai/");
+    await expect(page.getByLabel("Cấp độ HSK")).toHaveValue("1");
+  });
 });

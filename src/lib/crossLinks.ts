@@ -74,21 +74,27 @@ const WORD_TO_GRAMMAR: Map<string, GrammarLink[]> = (() => {
   return map;
 })();
 
-/** Tìm tối đa `limit` chuyên đề ngữ pháp gắn trực tiếp với từ vựng `hz` */
-export function grammarForWord(hz: string, limit = 3): GrammarLink[] {
+/** Tìm tối đa `limit` chuyên đề ngữ pháp gắn trực tiếp với từ vựng `hz` (giới hạn theo cấp độ `wordLevel` để người mới HSK 1 không bị gợi ý ngữ pháp HSK 5–6) */
+export function grammarForWord(hz: string, wordLevel?: number, limit = 3): GrammarLink[] {
   const clean = hz.trim();
   if (!clean) return [];
-  const exact = WORD_TO_GRAMMAR.get(clean) ?? [];
+  const maxLv = wordLevel ? Math.min(6, wordLevel + 1) : 6;
+  const allow = (g: GrammarLink) => g.level <= maxLv;
+
+  const exact = (WORD_TO_GRAMMAR.get(clean) ?? []).filter(allow);
   if (exact.length >= limit) return exact.slice(0, limit);
 
   const out = [...exact];
-  // Với từ 2–4 chữ (vd: "不是", "正在", "虽然"), kiểm tra thành tố ngữ pháp chính
-  for (const [kw, list] of WORD_TO_GRAMMAR.entries()) {
-    if (out.length >= limit) break;
-    if (kw.length >= 2 && (clean.includes(kw) || kw.includes(clean))) {
-      for (const item of list) {
-        if (!out.some((x) => x.slug === item.slug)) out.push(item);
-        if (out.length >= limit) break;
+  // Chỉ so khớp thành tố khi bản thân từ đang tra có từ 2 chữ Hán trở lên (tránh chữ đơn "不" khớp nhầm vào "不免" HSK 5)
+  if ([...clean].length >= 2) {
+    for (const [kw, list] of WORD_TO_GRAMMAR.entries()) {
+      if (out.length >= limit) break;
+      if (kw.length >= 2 && (clean.includes(kw) || kw.includes(clean))) {
+        for (const item of list) {
+          if (!allow(item)) continue;
+          if (!out.some((x) => x.slug === item.slug)) out.push(item);
+          if (out.length >= limit) break;
+        }
       }
     }
   }
