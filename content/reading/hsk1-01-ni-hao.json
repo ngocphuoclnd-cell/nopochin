@@ -1,0 +1,17 @@
+{
+  "slug": "hsk1-01-ni-hao",
+  "title": "你好！",
+  "titleVi": "Xin chào!",
+  "level": 1,
+  "topic": "Chào hỏi",
+  "summary": "Lần đầu gặp mặt: chào hỏi, hỏi tên, quốc tịch.",
+  "paragraphs": [
+    { "zh": "A：你好！我叫王明。你叫什么名字？", "vi": "A: Xin chào! Tôi tên là Vương Minh. Bạn tên là gì?" },
+    { "zh": "B：你好！我叫阮兰。认识你很高兴。", "vi": "B: Xin chào! Tôi tên là Nguyễn Lan. Rất vui được làm quen với bạn." },
+    { "zh": "A：认识你，我也很高兴。你是中国人吗？", "vi": "A: Tôi cũng rất vui được làm quen với bạn. Bạn là người Trung Quốc à?" },
+    { "zh": "B：不是，我是越南人。我是学生，我在北京学习汉语。你呢？", "vi": "B: Không phải, tôi là người Việt Nam. Tôi là sinh viên, tôi học tiếng Hán ở Bắc Kinh. Còn bạn?" },
+    { "zh": "A：我是中国人，我是老师。", "vi": "A: Tôi là người Trung Quốc, tôi là giáo viên." },
+    { "zh": "B：太好了！王老师，再见！", "vi": "B: Tuyệt quá! Thầy Vương, tạm biệt!" },
+    { "zh": "A：再见！", "vi": "A: Tạm biệt!" }
+  ]
+}

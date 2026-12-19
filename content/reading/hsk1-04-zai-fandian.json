@@ -1,0 +1,19 @@
+{
+  "slug": "hsk1-04-zai-fandian",
+  "title": "在饭店",
+  "titleVi": "Ở nhà hàng",
+  "level": 1,
+  "topic": "Ăn uống",
+  "summary": "Gọi món, hỏi giá và thanh toán ở nhà hàng.",
+  "paragraphs": [
+    { "zh": "服务员：你好！请坐。你们想吃什么？", "vi": "Phục vụ: Xin chào! Mời ngồi. Các bạn muốn ăn gì?" },
+    { "zh": "大卫：我们要一个米饭、一个鸡蛋汤和两个菜。", "vi": "David: Chúng tôi lấy một cơm trắng, một canh trứng và hai món ăn." },
+    { "zh": "服务员：喝什么？茶还是水？", "vi": "Phục vụ: Uống gì ạ? Trà hay nước?" },
+    { "zh": "大卫：我喝茶。小月，你呢？", "vi": "David: Tôi uống trà. Tiểu Nguyệt, còn bạn?" },
+    { "zh": "小月：我不喝茶，我要一杯水，谢谢。", "vi": "Tiểu Nguyệt: Mình không uống trà, mình lấy một cốc nước, cảm ơn." },
+    { "zh": "（吃饭以后）", "vi": "(Sau khi ăn xong)" },
+    { "zh": "大卫：服务员，多少钱？", "vi": "David: Phục vụ ơi, bao nhiêu tiền?" },
+    { "zh": "服务员：一共八十五块。", "vi": "Phục vụ: Tổng cộng tám mươi lăm tệ." },
+    { "zh": "大卫：好的。这里的菜很好吃，我们明天还来！", "vi": "David: Được. Món ăn ở đây rất ngon, mai chúng tôi lại đến!" }
+  ]
+}

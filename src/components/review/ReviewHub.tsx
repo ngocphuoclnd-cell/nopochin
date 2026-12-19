@@ -1,0 +1,153 @@
+"use client";
+import { useMemo, useState } from "react";
+import { Brain, Clock, Layers, Plus, Play, Trash2, Pencil, Sprout, Trees, BookCopy } from "lucide-react";
+import { useProgress, type CustomDeck } from "@/store/progress";
+import { useMounted } from "@/lib/useMounted";
+import { isDue, State } from "@/lib/srs";
+import { todayKey } from "@/lib/date";
+import { ReviewSession } from "./ReviewSession";
+import { DeckEditor } from "./DeckEditor";
+import { useSearchParams } from "next/navigation";
+import { hardItems } from "@/lib/stats";
+
+export function ReviewHub() {
+  const params = useSearchParams();
+  const mounted = useMounted();
+  const cards = useProgress((s) => s.cards);
+  const decks = useProgress((s) => s.decks);
+  const reviewsByDay = useProgress((s) => s.reviewsByDay);
+  const deleteDeck = useProgress((s) => s.deleteDeck);
+  const addToReview = useProgress((s) => s.addToReview);
+  const [session, setSession] = useState<{ ids: string[]; title: string } | null>(() => {
+    // /on-tap?kho=1 -> ôn riêng từ khó (trang này render phía client vì dùng useSearchParams)
+    if (typeof window === "undefined" || params.get("kho") !== "1") return null;
+    const ids = hardItems(useProgress.getState().cards, 3);
+    return ids.length ? { ids, title: "Ôn từ khó" } : null;
+  });
+  const [editing, setEditing] = useState<CustomDeck | "new" | null>(null);
+
+  const stats = useMemo(() => {
+    const now = new Date();
+    const entries = Object.entries(cards);
+    const due = entries.filter(([, c]) => isDue(c, now)).sort((a, b) => +new Date(a[1].due) - +new Date(b[1].due));
+    const tomorrow = new Date(now.getTime() + 86400000);
+    return {
+      total: entries.length,
+      due: due.map(([k]) => k),
+      dueTomorrow: entries.filter(([, c]) => !isDue(c, now) && isDue(c, tomorrow)).length,
+      fresh: entries.filter(([, c]) => c.state === State.New).length,
+      learning: entries.filter(([, c]) => c.state === State.Learning || c.state === State.Relearning).length,
+      mature: entries.filter(([, c]) => c.state === State.Review && c.stability >= 21).length,
+      young: entries.filter(([, c]) => c.state === State.Review && c.stability < 21).length,
+    };
+  }, [cards]);
+
+  if (session) {
+    return <ReviewSession ids={session.ids} title={session.title} onExit={() => setSession(null)} />;
+  }
+
+  const startDeck = (d: CustomDeck) => {
+    const ids = d.cards.map((c) => `d:${d.id}:${c.id}`);
+    ids.forEach((id) => addToReview(id));
+    const now = new Date();
+    const st = useProgress.getState().cards;
+    const due = ids.filter((id) => !st[id] || isDue(st[id], now));
+    setSession({ ids: due.length ? due : ids, title: d.name });
+  };
+
+  return (
+    <div className="mx-auto max-w-5xl px-4 pt-8 space-y-8">
+      <div>
+        <div className="text-xs font-bold tracking-[0.2em] text-primary uppercase">● Ôn tập thông minh · FSRS</div>
+        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mt-2">Ôn tập</h1>
+        <p className="text-muted mt-2 max-w-2xl">Thuật toán FSRS tính thời điểm bạn sắp quên từng từ và nhắc ôn đúng lúc đó. Mỗi ngày dành 10 phút ôn thẻ đến hạn là cách nhớ lâu hiệu quả nhất.</p>
+      </div>
+
+      <section className="rounded-[28px] bg-primary text-on-primary pattern-cloud p-6 md:p-8 grid md:grid-cols-[1fr_auto] gap-6 items-center">
+        <div>
+          <div className="text-sm text-on-primary/70">Thẻ đến hạn hôm nay</div>
+          <div className="text-6xl font-extrabold text-gold tabular-nums">{mounted ? stats.due.length : "–"}</div>
+          <div className="text-sm text-on-primary/80 mt-1">
+            {mounted ? <>Đã ôn hôm nay: <b>{reviewsByDay[todayKey()] ?? 0}</b> thẻ · Ngày mai: <b>{stats.dueTomorrow}</b> thẻ</> : "\u00a0"}
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <button
+            disabled={!mounted || !stats.due.length}
+            onClick={() => setSession({ ids: stats.due.slice(0, 50), title: "Ôn thẻ đến hạn" })}
+            className="btn btn-gold !px-6 !py-3"
+          >
+            <Play size={18} /> Ôn ngay {mounted && stats.due.length > 50 ? "(50 thẻ)" : ""}
+          </button>
+        </div>
+      </section>
+
+      {mounted && stats.total === 0 && (
+        <div className="card p-6 text-center text-muted">
+          Chưa có thẻ nào. Hãy học một bài trong <a href="/lo-trinh" className="text-primary font-semibold">Lộ trình</a>, bấm <b>+ Ôn tập</b> trong từ điển/bài đọc, hoặc tạo bộ thẻ riêng bên dưới.
+        </div>
+      )}
+
+      <section className="grid grid-cols-2 md:grid-cols-5 gap-3">
+        {[
+          [Layers, "Tổng số thẻ", stats.total, "text-ink"],
+          [Sprout, "Thẻ mới", stats.fresh, "text-gold"],
+          [Clock, "Đang học", stats.learning, "text-danger"],
+          [Brain, "Đang nhớ", stats.young, "text-primary"],
+          [Trees, "Nhớ lâu (≥21 ngày)", stats.mature, "text-jade"],
+        ].map(([Icon, label, val, cls]) => {
+          const I = Icon as typeof Layers;
+          return (
+            <div key={label as string} className="card p-4">
+              <I size={18} className={cls as string} />
+              <div className="text-2xl font-extrabold mt-2 tabular-nums">{mounted ? (val as number) : "–"}</div>
+              <div className="text-xs text-muted">{label as string}</div>
+            </div>
+          );
+        })}
+      </section>
+
+      <section className="space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <h2 className="text-2xl font-extrabold">Bộ thẻ của bạn</h2>
+            <p className="text-sm text-muted">Tạo bộ thẻ từ giáo trình riêng: nhập tay, dán từ Word/Excel hoặc nhập file CSV.</p>
+          </div>
+          <button onClick={() => setEditing("new")} className="btn btn-primary shrink-0"><Plus size={16} /> Tạo bộ thẻ</button>
+        </div>
+        {mounted && decks.length === 0 && (
+          <div className="card p-6 border-dashed text-center text-sm text-muted">
+            <BookCopy className="mx-auto mb-2 text-muted" />
+            Chưa có bộ thẻ nào. Ví dụ: “Từ vựng giáo trình Hán ngữ 1”, “Từ mới phim Trung”, “Tiếng Trung công xưởng”…
+          </div>
+        )}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {mounted && decks.map((d) => {
+            const now = new Date();
+            const due = d.cards.filter((c) => { const s = cards[`d:${d.id}:${c.id}`]; return !s || isDue(s, now); }).length;
+            return (
+              <div key={d.id} className="card p-4 flex flex-col gap-3">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="font-bold truncate">{d.name}</div>
+                    <div className="text-xs text-muted">{d.cards.length} thẻ · {due} cần học</div>
+                  </div>
+                  <div className="flex gap-1">
+                    <button onClick={() => setEditing(d)} className="p-1.5 rounded-lg hover:bg-bg-soft" aria-label="Sửa"><Pencil size={15} /></button>
+                    <button onClick={() => { if (confirm(`Xóa bộ thẻ “${d.name}”?`)) deleteDeck(d.id); }} className="p-1.5 rounded-lg hover:bg-danger-soft text-danger" aria-label="Xóa"><Trash2 size={15} /></button>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-1">
+                  {d.cards.slice(0, 8).map((c) => <span key={c.id} className="han-sans text-xs px-1.5 py-0.5 rounded bg-bg border border-border">{c.front}</span>)}
+                </div>
+                <button disabled={!d.cards.length} onClick={() => startDeck(d)} className="btn btn-ghost mt-auto"><Play size={15} /> Học bộ thẻ</button>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {editing && <DeckEditor deck={editing === "new" ? null : editing} onClose={() => setEditing(null)} />}
+    </div>
+  );
+}

@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# next
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# raw downloaded data sources (rebuild with npm run data:fetch)
+data-raw/
+
+# Tài liệu tham khảo riêng tư - KHÔNG BAO GIỜ đẩy lên git / web
+tai-lieu-tham-khao/
+docs/knowledge/
+
+# test
+test-results/
+playwright-report/
+coverage/
+
+# misc
+.DS_Store
+*.log
+.env*
+.vercel

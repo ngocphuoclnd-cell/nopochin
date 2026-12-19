@@ -1,0 +1,69 @@
+"use client";
+import { useEffect, useState } from "react";
+import { Volume2, Plus, Check, PenTool } from "lucide-react";
+import type { DictHit } from "@/lib/dict";
+import { loadChars } from "@/lib/data";
+import { speak } from "@/lib/tts";
+import { levelLabel } from "@/lib/levels";
+import { useProgress } from "@/store/progress";
+import { ToneHanzi, TonePinyin } from "@/components/common/Tone";
+import { CharBreakdown } from "@/components/flashcard/CharBreakdown";
+import { StrokePractice } from "@/components/hanzi/StrokePractice";
+
+export function useHanViet(hz: string) {
+  const [hv, setHv] = useState<string | undefined>();
+  useEffect(() => {
+    loadChars().then((c) => {
+      const parts = [...hz].map((ch) => c[ch]?.hv);
+      setHv(parts.every(Boolean) ? parts.join(" ") : undefined);
+    }).catch(() => {});
+  }, [hz]);
+  return hv;
+}
+
+export function WordDetail({ hit, compact = false }: { hit: DictHit; compact?: boolean }) {
+  const hv = useHanViet(hit.simp);
+  const itemId = `s:${hit.simp}|${hit.pn}`;
+  const saved = useProgress((s) => !!s.cards[itemId]);
+  const addToReview = useProgress((s) => s.addToReview);
+  const trad = useProgress((s) => s.settings.traditional);
+  const [stroke, setStroke] = useState(false);
+  const shown = trad ? hit.trad : hit.simp;
+
+  return (
+    <div className="space-y-3">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <ToneHanzi hz={shown} py={hit.py} className={`han font-bold leading-tight ${compact ? "text-4xl" : "text-5xl"}`} />
+          <div className="text-lg"><TonePinyin py={hit.py} /></div>
+          {hit.trad !== hit.simp && <div className="text-xs text-muted">{trad ? "Giản thể" : "Phồn thể"}: <span className="han-sans">{trad ? hit.simp : hit.trad}</span></div>}
+        </div>
+        <div className="flex flex-col items-end gap-1 shrink-0">
+          {hit.lv && <span className="pill bg-primary text-on-primary">{levelLabel(hit.lv)}</span>}
+          {hv && <span className="pill bg-gold-soft uppercase">{hv}</span>}
+        </div>
+      </div>
+      <ol className="list-decimal list-inside text-sm space-y-0.5">
+        {hit.vi.slice(0, compact ? 4 : 10).map((m, i) => <li key={i}>{m}</li>)}
+      </ol>
+      <div className="flex flex-wrap gap-2">
+        <button onClick={() => speak(hit.simp)} className="btn btn-ghost !py-1.5 !px-3 text-xs"><Volume2 size={14} /> Nghe</button>
+        <button
+          disabled={saved}
+          onClick={() => addToReview(itemId, { id: itemId, hz: hit.simp, py: hit.py, vi: hit.vi.slice(0, 3).join("; "), hv })}
+          className="btn btn-ghost !py-1.5 !px-3 text-xs"
+        >
+          {saved ? <Check size={14} /> : <Plus size={14} />} {saved ? "Đã lưu" : "Ôn tập"}
+        </button>
+        <button onClick={() => setStroke(true)} className="btn btn-ghost !py-1.5 !px-3 text-xs"><PenTool size={14} /> Viết</button>
+      </div>
+      {!compact && (
+        <div>
+          <div className="text-[11px] font-bold tracking-[0.18em] text-muted uppercase mb-1">Chiết tự</div>
+          <CharBreakdown hz={hit.simp} />
+        </div>
+      )}
+      {stroke && <StrokePractice chars={hit.simp} onClose={() => setStroke(false)} />}
+    </div>
+  );
+}

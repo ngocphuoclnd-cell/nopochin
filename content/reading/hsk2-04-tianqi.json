@@ -1,0 +1,17 @@
+{
+  "slug": "hsk2-04-tianqi",
+  "title": "今天天气怎么样？",
+  "titleVi": "Thời tiết hôm nay thế nào?",
+  "level": 2,
+  "topic": "Thời tiết",
+  "summary": "Nói về thời tiết, mùa và quần áo phù hợp.",
+  "paragraphs": [
+    { "zh": "妈妈：外面下雨了，你出去的时候别忘了带伞。", "vi": "Mẹ: Bên ngoài mưa rồi, lúc ra ngoài đừng quên mang ô nhé." },
+    { "zh": "儿子：知道了。今天冷不冷？", "vi": "Con trai: Con biết rồi. Hôm nay có lạnh không ạ?" },
+    { "zh": "妈妈：比昨天冷一点儿，你多穿一件衣服吧。", "vi": "Mẹ: Lạnh hơn hôm qua một chút, con mặc thêm một chiếc áo đi." },
+    { "zh": "儿子：天气预报说明天是晴天，会热起来吗？", "vi": "Con trai: Dự báo thời tiết nói mai trời nắng, có nóng lên không ạ?" },
+    { "zh": "妈妈：会的。北京的秋天不长，天气变化很快。", "vi": "Mẹ: Có đấy. Mùa thu ở Bắc Kinh không dài, thời tiết thay đổi rất nhanh." },
+    { "zh": "儿子：我最喜欢秋天，不冷也不热。", "vi": "Con trai: Con thích nhất mùa thu, không lạnh cũng không nóng." },
+    { "zh": "妈妈：快走吧，要迟到了！", "vi": "Mẹ: Đi nhanh lên, sắp muộn rồi!" }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "slug": "ngay-thang-ke-hoach",
+  "order": 5,
+  "level": 1,
+  "title": "Ngày tháng, thứ & kế hoạch tuần",
+  "titleZh": "日期、星期和周计划",
+  "summary": "Hỏi hôm nay ngày mấy, thứ mấy và trao đổi kế hoạch trong tuần.",
+  "goals": [
+    "Hỏi và nói ngày, tháng, thứ trong tuần",
+    "Dùng 今天, 明天, 这个周末, 下个星期 để nói về thời gian",
+    "Kể và hỏi về kế hoạch sắp tới"
+  ],
+  "phrases": [
+    { "zh": "今天几号？", "vi": "Hôm nay ngày mấy?" },
+    { "zh": "今天星期几？", "vi": "Hôm nay thứ mấy?" },
+    { "zh": "今天是六月三号，星期二。", "vi": "Hôm nay là ngày 3 tháng 6, thứ Ba." },
+    { "zh": "这个周末你有什么打算？", "vi": "Cuối tuần này bạn có dự định gì?" },
+    { "zh": "我星期三要上课。", "vi": "Thứ Tư mình phải đi học." },
+    { "zh": "下个星期我去上海出差。", "vi": "Tuần sau mình đi công tác Thượng Hải." },
+    { "zh": "星期天我在家休息。", "vi": "Chủ nhật mình ở nhà nghỉ ngơi.", "note": "星期天 = 星期日 = Chủ nhật" },
+    { "zh": "那天我没空。", "vi": "Hôm đó mình không rảnh." },
+    { "zh": "那我们改天吧。", "vi": "Vậy để hôm khác nhé." }
+  ],
+  "dialogue": {
+    "context": "Hai bạn cùng phòng ký túc xá bàn về lịch học và kế hoạch cuối tuần.",
+    "roles": ["Tuấn", "Trương Lỗi"],
+    "lines": [
+      { "role": 0, "zh": "张磊，今天星期几？", "vi": "Trương Lỗi, hôm nay thứ mấy?" },
+      { "role": 1, "zh": "星期四。你忘了？", "vi": "Thứ Năm. Cậu quên à?" },
+      { "role": 0, "zh": "糟了，明天有考试！", "vi": "Chết rồi, ngày mai có bài thi!" },
+      { "role": 1, "zh": "别着急，今天晚上复习吧。", "vi": "Đừng lo, tối nay ôn bài đi." },
+      { "role": 0, "zh": "这个周末你有什么打算？", "vi": "Cuối tuần này cậu có dự định gì?" },
+      { "role": 1, "zh": "星期六我要去打工。", "vi": "Thứ Bảy mình phải đi làm thêm." },
+      { "role": 0, "zh": "星期天呢？我们去爬山吧。", "vi": "Còn Chủ nhật? Mình đi leo núi nhé." },
+      { "role": 1, "zh": "星期天几号？", "vi": "Chủ nhật là ngày mấy?" },
+      { "role": 0, "zh": "九号，十月九号。", "vi": "Ngày 9, ngày 9 tháng 10." },
+      { "role": 1, "zh": "那天我妈妈过生日，我没空。", "vi": "Hôm đó sinh nhật mẹ mình, mình không rảnh." },
+      { "role": 0, "zh": "没关系，那我们改天吧。", "vi": "Không sao, vậy để hôm khác nhé." },
+      { "role": 1, "zh": "好，下个星期六怎么样？", "vi": "Được, thứ Bảy tuần sau thì sao?" }
+    ]
+  },
+  "culture": "Trong khẩu ngữ, người Trung Quốc nói 号 thay cho 日 khi nói ngày (六月三号). Thứ trong tuần cũng hay gọi là 周一, 周二… (周末 = cuối tuần). Thứ tự ngày tháng tiếng Trung ngược với tiếng Việt: năm → tháng → ngày → thứ.",
+  "quiz": [
+    {
+      "q": "Muốn hỏi \"Hôm nay thứ mấy?\", bạn nói gì?",
+      "options": ["今天几号？", "今天星期几？", "今天几点？"],
+      "answer": 1,
+      "explain": "星期几 hỏi thứ; 几号 hỏi ngày; 几点 hỏi giờ."
+    },
+    {
+      "q": "\"Ngày 9 tháng 10\" nói thế nào cho đúng?",
+      "options": ["九号十月", "十月九号", "九月十号"],
+      "answer": 1,
+      "explain": "Tiếng Trung nói tháng trước, ngày sau: 十月九号."
+    },
+    {
+      "q": "那我们改天吧 có nghĩa là gì?",
+      "options": ["Vậy mình đổi chỗ nhé", "Vậy để hôm khác nhé", "Vậy mình đi hôm nay nhé"],
+      "answer": 1,
+      "explain": "改天 = hôm khác, dùng để dời lịch một cách lịch sự."
+    }
+  ],
+  "order_tasks": ["这个周末你有什么打算", "星期六我要去打工", "那天我没空"]
+}

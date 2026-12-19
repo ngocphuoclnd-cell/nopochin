@@ -1,0 +1,58 @@
+[
+  {
+    "level": 1,
+    "name": "HSK 1",
+    "short": "Nhập môn",
+    "desc": "Chào hỏi, số đếm, gia đình, thời gian — đặt nền phát âm và chữ Hán cơ bản.",
+    "wordCount": 294,
+    "lessonCount": 29
+  },
+  {
+    "level": 2,
+    "name": "HSK 2",
+    "short": "Sơ cấp",
+    "desc": "Mua sắm, ăn uống, đi lại — giao tiếp đơn giản hằng ngày.",
+    "wordCount": 197,
+    "lessonCount": 20
+  },
+  {
+    "level": 3,
+    "name": "HSK 3",
+    "short": "Sơ cấp nâng cao",
+    "desc": "Kể chuyện, mô tả, so sánh — đủ dùng khi du lịch Trung Quốc.",
+    "wordCount": 487,
+    "lessonCount": 49
+  },
+  {
+    "level": 4,
+    "name": "HSK 4",
+    "short": "Trung cấp",
+    "desc": "Thảo luận chủ đề quen thuộc, đọc văn bản ngắn, công việc.",
+    "wordCount": 972,
+    "lessonCount": 97
+  },
+  {
+    "level": 5,
+    "name": "HSK 5",
+    "short": "Trung cấp nâng cao",
+    "desc": "Đọc báo, xem phim, trình bày quan điểm mạch lạc.",
+    "wordCount": 1547,
+    "lessonCount": 155
+  },
+  {
+    "level": 6,
+    "name": "HSK 6",
+    "short": "Cao trung cấp",
+    "desc": "Văn viết, chuyên ngành, diễn đạt tinh tế.",
+    "wordCount": 1684,
+    "lessonCount": 168
+  },
+  {
+    "level": 7,
+    "name": "HSK 7–9",
+    "short": "Cao cấp",
+    "desc": "Học thuật, chuyên môn, thành ngữ — tiến tới trình độ gần bản ngữ.",
+    "wordCount": 4876,
+    "lessonCount": 488
+  }
+]

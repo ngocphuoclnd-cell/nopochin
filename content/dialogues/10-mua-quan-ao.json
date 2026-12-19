@@ -1,0 +1,49 @@
+{
+  "slug": "mua-quan-ao",
+  "order": 10,
+  "level": 2,
+  "title": "Mua quần áo, giày dép",
+  "titleZh": "买衣服和鞋",
+  "summary": "Hỏi cỡ, đổi màu, xin thử đồ và quyết định mua khi đi shopping quần áo, giày.",
+  "goals": [
+    "Hỏi và nói cỡ quần áo, giày",
+    "Xin thử đồ và nhận xét vừa hay không vừa",
+    "Hỏi màu khác, cỡ khác và quyết định mua"
+  ],
+  "phrases": [
+    { "zh": "这件衣服可以试一下吗？", "vi": "Cái áo này thử được không?", "note": "试一下 = thử một chút" },
+    { "zh": "试衣间在哪儿？", "vi": "Phòng thử đồ ở đâu?" },
+    { "zh": "你穿多大号的？", "vi": "Bạn mặc cỡ bao nhiêu?" },
+    { "zh": "有点儿小，有大一号的吗？", "vi": "Hơi chật, có cỡ lớn hơn một số không?", "note": "大一号 / 小一号 = lớn / nhỏ hơn một cỡ" },
+    { "zh": "有别的颜色吗？", "vi": "Có màu khác không?" },
+    { "zh": "这双鞋有三十九码的吗？", "vi": "Đôi giày này có size 39 không?", "note": "码 = số (cỡ giày, cỡ quần áo)" },
+    { "zh": "穿着挺合适的。", "vi": "Mặc vào khá vừa." },
+    { "zh": "我再看看。", "vi": "Tôi xem thêm đã.", "note": "Cách từ chối nhẹ nhàng khi chưa muốn mua" },
+    { "zh": "就要这件吧。", "vi": "Lấy cái này nhé." }
+  ],
+  "dialogue": {
+    "context": "Bạn vào một cửa hàng quần áo trong trung tâm thương mại và thấy một chiếc áo khoác ưng ý.",
+    "roles": ["Khách", "Nhân viên bán hàng"],
+    "lines": [
+      { "role": 1, "zh": "您好，随便看看。", "vi": "Chào anh/chị, cứ xem thoải mái ạ." },
+      { "role": 0, "zh": "这件外套可以试一下吗？", "vi": "Cái áo khoác này thử được không?" },
+      { "role": 1, "zh": "可以。您穿多大号的？", "vi": "Được ạ. Anh/chị mặc cỡ nào?" },
+      { "role": 0, "zh": "一般穿M号。", "vi": "Thường tôi mặc cỡ M." },
+      { "role": 1, "zh": "给您，试衣间在那边。", "vi": "Của anh/chị đây, phòng thử đồ ở bên kia." },
+      { "role": 0, "zh": "有点儿小，有大一号的吗？", "vi": "Hơi chật, có cỡ lớn hơn một số không?" },
+      { "role": 1, "zh": "有，这是L号的，您再试试。", "vi": "Có ạ, đây là cỡ L, anh/chị thử lại xem." },
+      { "role": 0, "zh": "这个正好。有别的颜色吗？", "vi": "Cái này vừa khít. Có màu khác không?" },
+      { "role": 1, "zh": "还有黑色和蓝色。", "vi": "Còn màu đen và màu xanh dương ạ." },
+      { "role": 0, "zh": "我觉得黑色更好看。", "vi": "Tôi thấy màu đen đẹp hơn." },
+      { "role": 1, "zh": "黑色很显瘦，很适合您。", "vi": "Màu đen nhìn thon gọn, rất hợp với anh/chị." },
+      { "role": 0, "zh": "好，就要这件黑色的吧。", "vi": "Được, lấy cái màu đen này nhé." }
+    ]
+  },
+  "culture": "Cỡ giày ở Trung Quốc thường dùng size châu Âu (36, 39, 42…) và gọi là 码. Nếu chưa muốn mua, nói \"我再看看\" là cách rời đi lịch sự mà không làm người bán phật lòng.",
+  "quiz": [
+    { "q": "Áo hơi chật, bạn hỏi xin cỡ lớn hơn thế nào?", "options": ["有小一号的吗？", "有大一号的吗？", "有别的颜色吗？"], "answer": 1, "explain": "大一号 = lớn hơn một cỡ; 小一号 = nhỏ hơn một cỡ." },
+    { "q": "\"我再看看\" thường dùng khi nào?", "options": ["Khi muốn mua ngay", "Khi muốn thử đồ", "Khi chưa muốn mua, muốn xem thêm"], "answer": 2, "explain": "Đây là cách từ chối nhẹ nhàng, ý là \"để tôi xem thêm đã\"." },
+    { "q": "Hỏi giày có size 39 không, câu nào đúng?", "options": ["这双鞋有三十九码的吗？", "这件鞋有三十九号吗？", "这个鞋三十九多少钱？"], "answer": 0, "explain": "Giày dùng lượng từ 双, cỡ giày nói là 码." }
+  ],
+  "order_tasks": ["这件衣服可以试一下吗", "有点儿小有大一号的吗", "我觉得黑色更好看"]
+}

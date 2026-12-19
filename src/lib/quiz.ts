@@ -1,0 +1,168 @@
+import type { Word } from "@/lib/types";
+import { stripTones, tonesOf } from "@/lib/pinyin";
+
+export type QType = "zh2vi" | "vi2zh" | "audio2zh" | "pinyin" | "tone" | "cloze" | "dictation" | "order";
+
+export interface Question {
+  id: string;
+  type: QType;
+  word: Word;
+  options?: string[];     // với dạng trắc nghiệm
+  answer: string;         // đáp án đúng (với trắc nghiệm = 1 phần tử options)
+  prompt?: string;        // câu ví dụ đã che (cloze) / pinyin không dấu (tone) / nghĩa tiếng Việt (order)
+  tokens?: string[];      // dạng sắp xếp câu: các từ đã xáo trộn
+}
+
+export const QTYPE_LABEL: Record<QType, string> = {
+  zh2vi: "Chọn nghĩa đúng",
+  vi2zh: "Chọn chữ Hán đúng",
+  audio2zh: "Nghe và chọn từ",
+  pinyin: "Gõ pinyin có thanh điệu",
+  tone: "Chọn thanh điệu đúng",
+  cloze: "Điền từ vào câu",
+  dictation: "Nghe và viết lại",
+  order: "Sắp xếp thành câu đúng",
+};
+
+function shuffle<T>(arr: T[], rnd = Math.random): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+export const meaningOf = (w: Word) => {
+  const raw = w.vi[0] ?? w.en[0] ?? "";
+  const cleaned = raw
+    .replace(/\s*\([^)]*\)\s*/g, " ")
+    .replace(/\s*\([^)]*$/, "")
+    .split(/;\s*/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .slice(0, 2)
+    .join("; ");
+  return cleaned || raw;
+};
+
+function pickDistractors(word: Word, pool: Word[], key: (w: Word) => string, n = 3): string[] {
+  const target = key(word);
+  const seen = new Set([target]);
+  const out: string[] = [];
+  // ưu tiên từ cùng số chữ để khó hơn
+  const sameLen = shuffle(pool.filter((w) => [...w.hz].length === [...word.hz].length));
+  const others = shuffle(pool);
+  for (const w of [...sameLen, ...others]) {
+    const k = key(w);
+    if (!k || seen.has(k) || w.hz === word.hz) continue;
+    seen.add(k);
+    out.push(k);
+    if (out.length >= n) break;
+  }
+  return out;
+}
+
+const toneKey = (py: string) => tonesOf(py).join("-");
+
+function toneOptions(word: Word): string[] {
+  const correct = toneKey(word.py);
+  const n = tonesOf(word.py).length;
+  const set = new Set([correct]);
+  let guard = 0;
+  while (set.size < 4 && guard++ < 50) {
+    const t = Array.from({ length: n }, () => 1 + Math.floor(Math.random() * 4));
+    set.add(t.join("-"));
+  }
+  return shuffle([...set]);
+}
+
+export function buildQuestion(word: Word, type: QType, pool: Word[], idx: number): Question {
+  const id = `${word.id}-${type}-${idx}`;
+  switch (type) {
+    case "zh2vi": {
+      const answer = meaningOf(word);
+      return { id, type, word, answer, options: shuffle([answer, ...pickDistractors(word, pool, meaningOf)]) };
+    }
+    case "vi2zh":
+    case "audio2zh": {
+      const answer = word.hz;
+      return { id, type, word, answer, options: shuffle([answer, ...pickDistractors(word, pool, (w) => w.hz)]) };
+    }
+    case "cloze": {
+      const ex = word.ex?.find((e) => e.zh.includes(word.hz));
+      const answer = word.hz;
+      return {
+        id, type, word, answer,
+        prompt: ex ? ex.zh.split(word.hz).join("＿＿") : undefined,
+        options: shuffle([answer, ...pickDistractors(word, pool, (w) => w.hz)]),
+      };
+    }
+    case "tone":
+      return { id, type, word, answer: toneKey(word.py), prompt: stripTones(word.py), options: toneOptions(word) };
+    case "pinyin":
+    case "dictation":
+      return { id, type, word, answer: word.py };
+    case "order": {
+      const ex = word.ex?.find((e) => e.tk && e.tk.length >= 3);
+      if (!ex?.tk) return buildQuestion(word, "zh2vi", pool, idx);
+      return orderQuestion(id, word, ex.tk, ex.vi ?? ex.en ?? "");
+    }
+  }
+}
+
+/** Câu sắp xếp: xáo trộn token, đảm bảo khác thứ tự gốc */
+export function orderQuestion(id: string, word: Word, tokens: string[], meaning: string): Question {
+  let shuffled = shuffle(tokens);
+  for (let i = 0; i < 5 && shuffled.join("") === tokens.join(""); i++) shuffled = shuffle(tokens);
+  return { id, type: "order", word, answer: tokens.join(""), tokens: shuffled, prompt: meaning };
+}
+
+/** kiểm tra câu sắp xếp (bỏ dấu câu, khoảng trắng) */
+export function checkOrder(built: string[], answer: string): boolean {
+  const norm = (s: string) => s.replace(/[\s，。！？,.!?]/g, "");
+  return norm(built.join("")) === norm(answer);
+}
+
+/** Tạo bài tập cho 1 bài học: mỗi từ 1–2 câu, đa dạng dạng câu hỏi */
+export function buildLessonQuiz(words: Word[], pool: Word[], count = 15): Question[] {
+  const fullPool = pool.length >= 8 ? pool : [...pool, ...words];
+  const plan: [Word, QType][] = [];
+  const mainTypes: QType[] = ["zh2vi", "vi2zh", "audio2zh", "pinyin"];
+  shuffle(words).forEach((w, i) => plan.push([w, mainTypes[i % mainTypes.length]]));
+  const extra: QType[] = ["cloze", "order", "tone", "zh2vi", "audio2zh", "pinyin", "vi2zh"];
+  let k = 0;
+  for (const w of shuffle(words)) {
+    if (plan.length >= count) break;
+    let t = extra[k++ % extra.length];
+    if (t === "cloze" && !w.ex?.some((e) => e.zh.includes(w.hz))) t = "tone";
+    if (t === "order" && !w.ex?.some((e) => e.tk)) t = "zh2vi";
+    if (t === "tone" && tonesOf(w.py).length > 3) t = "zh2vi";
+    plan.push([w, t]);
+  }
+  return shuffle(plan).map(([w, t], i) => buildQuestion(w, t, fullPool, i));
+}
+
+/** Nghe viết: nghe phát âm, gõ pinyin hoặc chữ Hán */
+export function buildDictation(words: Word[]): Question[] {
+  return shuffle(words).map((w, i) => buildQuestion(w, "dictation", [], i));
+}
+
+/** Kiểm tra định kỳ theo chặng: n câu tổng hợp nhiều dạng, ưu tiên phủ đều các bài */
+export function buildChapterTest(words: Word[], n = 20): Question[] {
+  const types: QType[] = ["zh2vi", "vi2zh", "audio2zh", "pinyin", "order", "cloze", "tone", "order"];
+  return shuffle(words).slice(0, n).map((w, i) => {
+    let t = types[i % types.length];
+    if (t === "order" && !w.ex?.some((e) => e.tk)) t = "audio2zh";
+    if (t === "cloze" && !w.ex?.some((e) => e.zh.includes(w.hz))) t = "vi2zh";
+    if (t === "tone" && tonesOf(w.py).length > 3) t = "zh2vi";
+    return buildQuestion(w, t, words, i);
+  });
+}
+
+/** Thi vượt cấp: n câu trắc nghiệm ngẫu nhiên trong cả cấp */
+export function buildPlacement(all: Word[], n = 30): Question[] {
+  const sample = shuffle(all).slice(0, n);
+  const types: QType[] = ["zh2vi", "vi2zh", "audio2zh", "zh2vi", "tone"];
+  return sample.map((w, i) => buildQuestion(w, tonesOf(w.py).length > 3 && types[i % 5] === "tone" ? "zh2vi" : types[i % types.length], all, i));
+}

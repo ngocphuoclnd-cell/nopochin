@@ -1,0 +1,49 @@
+{
+  "slug": "kham-benh",
+  "order": 14,
+  "level": 3,
+  "title": "Đi khám bệnh, mua thuốc",
+  "titleZh": "看病和买药",
+  "summary": "Mô tả triệu chứng với bác sĩ, hiểu lời dặn và cách uống thuốc ở hiệu thuốc.",
+  "goals": [
+    "Trả lời câu hỏi \"bạn khó chịu ở đâu\"",
+    "Mô tả triệu chứng: sốt, ho, đau đầu, đau họng",
+    "Hiểu cách dùng thuốc (一天三次, 饭后吃)"
+  ],
+  "phrases": [
+    { "zh": "你哪儿不舒服？", "vi": "Bạn thấy khó chịu ở đâu?" },
+    { "zh": "我头疼，还有点儿发烧。", "vi": "Tôi đau đầu, lại hơi sốt nữa." },
+    { "zh": "我咳嗽得很厉害。", "vi": "Tôi ho rất nhiều.", "note": "厉害 = nặng, dữ dội" },
+    { "zh": "嗓子疼，吃东西很难受。", "vi": "Đau họng, ăn uống rất khó chịu." },
+    { "zh": "这种情况多长时间了？", "vi": "Tình trạng này bao lâu rồi?" },
+    { "zh": "你对什么药过敏吗？", "vi": "Bạn có dị ứng với thuốc nào không?" },
+    { "zh": "这个药一天三次，一次两片。", "vi": "Thuốc này một ngày ba lần, mỗi lần hai viên.", "note": "片 = viên (thuốc dạng viên nén)" },
+    { "zh": "饭后吃，多喝水，多休息。", "vi": "Uống sau bữa ăn, uống nhiều nước, nghỉ ngơi nhiều." },
+    { "zh": "有治感冒的药吗？", "vi": "Có thuốc trị cảm không?" }
+  ],
+  "dialogue": {
+    "context": "Bạn bị cảm, đến phòng khám gần trường để gặp bác sĩ.",
+    "roles": ["Bệnh nhân", "Bác sĩ"],
+    "lines": [
+      { "role": 1, "zh": "请坐。你哪儿不舒服？", "vi": "Mời ngồi. Bạn thấy khó chịu ở đâu?" },
+      { "role": 0, "zh": "我头疼，还有点儿发烧。", "vi": "Tôi đau đầu, lại hơi sốt nữa." },
+      { "role": 1, "zh": "多长时间了？", "vi": "Bao lâu rồi?" },
+      { "role": 0, "zh": "从昨天晚上开始的。", "vi": "Bắt đầu từ tối hôm qua." },
+      { "role": 1, "zh": "咳嗽吗？嗓子疼不疼？", "vi": "Có ho không? Họng có đau không?" },
+      { "role": 0, "zh": "有点儿咳嗽，嗓子也疼。", "vi": "Hơi ho, họng cũng đau." },
+      { "role": 1, "zh": "我看看。三十八度，是感冒了。", "vi": "Để tôi xem. Ba mươi tám độ, bị cảm rồi." },
+      { "role": 0, "zh": "严重吗？要打针吗？", "vi": "Có nặng không? Có phải tiêm không?" },
+      { "role": 1, "zh": "不用，吃点儿药就好了。你对什么药过敏吗？", "vi": "Không cần, uống chút thuốc là khỏi. Bạn có dị ứng thuốc gì không?" },
+      { "role": 0, "zh": "没有。这个药怎么吃？", "vi": "Không có. Thuốc này uống thế nào?" },
+      { "role": 1, "zh": "一天三次，一次两片，饭后吃。", "vi": "Một ngày ba lần, mỗi lần hai viên, uống sau bữa ăn." },
+      { "role": 0, "zh": "好的，谢谢医生！", "vi": "Vâng, cảm ơn bác sĩ!" }
+    ]
+  },
+  "culture": "Ở bệnh viện lớn tại Trung Quốc, bạn phải lấy số (挂号) trước, thường qua ứng dụng hoặc máy tự động, rồi mới gặp bác sĩ. Người Trung Quốc khi ốm hay được khuyên \"多喝热水\" (uống nhiều nước ấm), câu này nổi tiếng đến mức thành câu đùa trên mạng.",
+  "quiz": [
+    { "q": "Bác sĩ hỏi \"你哪儿不舒服？\" nghĩa là gì?", "options": ["Bạn bị bệnh bao lâu rồi?", "Bạn thấy khó chịu ở đâu?", "Bạn có dị ứng thuốc không?"], "answer": 1, "explain": "哪儿 = ở đâu; 不舒服 = không khỏe, khó chịu." },
+    { "q": "\"一天三次，一次两片\" nghĩa là:", "options": ["Một ngày ba lần, mỗi lần hai viên", "Một ngày hai lần, mỗi lần ba viên", "Ba ngày một lần, mỗi lần hai viên"], "answer": 0, "explain": "一天三次 = ngày ba lần; 一次两片 = mỗi lần hai viên." },
+    { "q": "Muốn nói \"tôi bị sốt\", dùng từ nào?", "options": ["咳嗽", "过敏", "发烧"], "answer": 2, "explain": "发烧 = sốt; 咳嗽 = ho; 过敏 = dị ứng." }
+  ],
+  "order_tasks": ["我头疼还有点儿发烧", "你对什么药过敏吗", "这个药一天三次"]
+}

@@ -1,0 +1,48 @@
+{
+  "slug": "san-bay",
+  "order": 15,
+  "level": 3,
+  "title": "Sân bay: làm thủ tục và lên máy bay",
+  "titleZh": "机场：值机和登机",
+  "summary": "Làm thủ tục check-in, gửi hành lý, chọn chỗ ngồi, tìm cửa lên máy bay và xử lý khi chuyến bay bị trễ.",
+  "goals": [
+    "Làm thủ tục lấy thẻ lên máy bay và gửi hành lý",
+    "Chọn chỗ ngồi cạnh cửa sổ hoặc lối đi",
+    "Hỏi cửa lên máy bay và tình trạng chuyến bay trễ"
+  ],
+  "phrases": [
+    { "zh": "您好，我要办登机牌。", "vi": "Xin chào, tôi muốn làm thẻ lên máy bay.", "note": "登机牌 = thẻ lên máy bay (boarding pass)" },
+    { "zh": "有行李要托运吗？", "vi": "Có hành lý cần ký gửi không?", "note": "托运 = ký gửi hành lý" },
+    { "zh": "这个箱子要托运，这个包随身带。", "vi": "Cái vali này ký gửi, cái túi này mang theo người." },
+    { "zh": "我想要靠窗的座位。", "vi": "Tôi muốn ghế cạnh cửa sổ.", "note": "靠窗 = cạnh cửa sổ; 靠过道 = cạnh lối đi" },
+    { "zh": "登机口在哪儿？", "vi": "Cửa lên máy bay ở đâu?" },
+    { "zh": "几点开始登机？", "vi": "Mấy giờ bắt đầu lên máy bay?" },
+    { "zh": "飞机晚点了吗？", "vi": "Máy bay bị trễ à?" },
+    { "zh": "充电宝不能托运。", "vi": "Sạc dự phòng không được ký gửi." }
+  ],
+  "dialogue": {
+    "context": "Bạn đến quầy làm thủ tục của hãng hàng không để bay từ Bắc Kinh về Hà Nội.",
+    "roles": ["Hành khách", "Nhân viên"],
+    "lines": [
+      { "role": 0, "zh": "您好，我要办登机牌。", "vi": "Xin chào, tôi muốn làm thẻ lên máy bay." },
+      { "role": 1, "zh": "请给我您的护照。去河内，对吗？", "vi": "Vui lòng đưa tôi hộ chiếu. Đi Hà Nội, đúng không ạ?" },
+      { "role": 0, "zh": "对。我想要靠窗的座位。", "vi": "Đúng. Tôi muốn ghế cạnh cửa sổ." },
+      { "role": 1, "zh": "好的。有行李要托运吗？", "vi": "Vâng. Có hành lý cần ký gửi không ạ?" },
+      { "role": 0, "zh": "这个箱子要托运。", "vi": "Cái vali này cần ký gửi." },
+      { "role": 1, "zh": "箱子里有充电宝吗？", "vi": "Trong vali có sạc dự phòng không ạ?" },
+      { "role": 0, "zh": "没有，充电宝在我包里。", "vi": "Không có, sạc dự phòng ở trong túi tôi." },
+      { "role": 1, "zh": "好的。这是您的登机牌。", "vi": "Vâng. Đây là thẻ lên máy bay của anh/chị." },
+      { "role": 0, "zh": "登机口在哪儿？几点登机？", "vi": "Cửa lên máy bay ở đâu? Mấy giờ lên máy bay?" },
+      { "role": 1, "zh": "二十三号登机口，两点半开始登机。", "vi": "Cửa số hai mươi ba, hai giờ rưỡi bắt đầu lên máy bay." },
+      { "role": 0, "zh": "听说今天天气不好，会晚点吗？", "vi": "Nghe nói hôm nay thời tiết xấu, có bị trễ không?" },
+      { "role": 1, "zh": "现在还是准点，请注意广播。", "vi": "Hiện tại vẫn đúng giờ, xin chú ý loa thông báo." }
+    ]
+  },
+  "culture": "Ở sân bay Trung Quốc, sạc dự phòng (充电宝) bắt buộc phải mang theo người, không được ký gửi. Chuyến bay nội địa trễ giờ (晚点) khá thường gặp, nên hãy theo dõi màn hình và loa thông báo (广播) hoặc ứng dụng của hãng.",
+  "quiz": [
+    { "q": "\"托运\" có nghĩa là gì?", "options": ["Ký gửi hành lý", "Lên máy bay", "Đổi chỗ ngồi"], "answer": 0, "explain": "托运 = ký gửi hành lý vào khoang hàng." },
+    { "q": "Muốn ghế cạnh cửa sổ, bạn nói:", "options": ["我想要靠过道的座位。", "我想要靠窗的座位。", "我想要前面的座位。"], "answer": 1, "explain": "靠窗 = cạnh cửa sổ; 靠过道 = cạnh lối đi." },
+    { "q": "\"飞机晚点了\" nghĩa là:", "options": ["Máy bay đã cất cánh", "Máy bay đến sớm", "Máy bay bị trễ"], "answer": 2, "explain": "晚点 = trễ giờ; 准点 = đúng giờ." }
+  ],
+  "order_tasks": ["我想要靠窗的座位", "这个箱子要托运", "登机口在哪儿"]
+}

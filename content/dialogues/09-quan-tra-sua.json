@@ -1,0 +1,47 @@
+{
+  "slug": "quan-tra-sua",
+  "order": 9,
+  "level": 2,
+  "title": "Gọi đồ uống ở quán trà sữa",
+  "titleZh": "在奶茶店点饮料",
+  "summary": "Gọi trà sữa, cà phê theo ý mình: chọn cỡ, độ ngọt, đá và mang đi hay uống tại chỗ.",
+  "goals": [
+    "Gọi đồ uống và chọn cỡ ly (大杯, 中杯)",
+    "Điều chỉnh độ ngọt, lượng đá (少糖, 去冰)",
+    "Trả lời câu hỏi mang đi hay uống tại quán"
+  ],
+  "phrases": [
+    { "zh": "我要一杯珍珠奶茶。", "vi": "Cho tôi một ly trà sữa trân châu." },
+    { "zh": "要大杯还是中杯？", "vi": "Lấy ly lớn hay ly vừa?" },
+    { "zh": "大杯，少糖，谢谢。", "vi": "Ly lớn, ít đường, cảm ơn.", "note": "少糖 = ít đường; 半糖 = nửa đường; 无糖 = không đường" },
+    { "zh": "能去冰吗？", "vi": "Có thể bỏ đá không?", "note": "去冰 = không đá; 少冰 = ít đá" },
+    { "zh": "你们这儿有什么推荐的？", "vi": "Quán mình có món gì gợi ý không?" },
+    { "zh": "在这儿喝还是带走？", "vi": "Uống ở đây hay mang đi?" },
+    { "zh": "带走，帮我打包一下。", "vi": "Mang đi, gói giúp tôi nhé." },
+    { "zh": "一共多少钱？", "vi": "Tổng cộng bao nhiêu tiền?" }
+  ],
+  "dialogue": {
+    "context": "Bạn vào một quán trà sữa vào buổi chiều và gọi đồ uống với nhân viên.",
+    "roles": ["Khách", "Nhân viên"],
+    "lines": [
+      { "role": 1, "zh": "您好，想喝点儿什么？", "vi": "Chào anh/chị, muốn uống gì ạ?" },
+      { "role": 0, "zh": "你们这儿有什么推荐的？", "vi": "Quán mình có món gì gợi ý không?" },
+      { "role": 1, "zh": "我们的芒果绿茶卖得最好。", "vi": "Trà xanh xoài của bên em bán chạy nhất." },
+      { "role": 0, "zh": "那我要一杯芒果绿茶。", "vi": "Vậy cho tôi một ly trà xanh xoài." },
+      { "role": 1, "zh": "要大杯还是中杯？", "vi": "Lấy ly lớn hay ly vừa ạ?" },
+      { "role": 0, "zh": "大杯，少糖，去冰。", "vi": "Ly lớn, ít đường, không đá." },
+      { "role": 1, "zh": "好的。在这儿喝还是带走？", "vi": "Dạ vâng. Uống ở đây hay mang đi ạ?" },
+      { "role": 0, "zh": "带走。一共多少钱？", "vi": "Mang đi. Tổng cộng bao nhiêu tiền?" },
+      { "role": 1, "zh": "十八块。扫码还是现金？", "vi": "Mười tám tệ. Quét mã hay tiền mặt ạ?" },
+      { "role": 0, "zh": "扫码吧。", "vi": "Quét mã nhé." },
+      { "role": 1, "zh": "好了，请稍等五分钟。", "vi": "Xong rồi, xin đợi khoảng năm phút ạ." }
+    ]
+  },
+  "culture": "Ở Trung Quốc, khi gọi trà sữa nhân viên thường hỏi ngay độ ngọt (全糖, 半糖, 少糖, 无糖) và lượng đá (正常冰, 少冰, 去冰, 热的). Nhiều quán chỉ nhận đặt món bằng cách quét mã QR trên bàn hoặc qua mini-app WeChat.",
+  "quiz": [
+    { "q": "Muốn nói \"không đá\", bạn dùng cụm nào?", "options": ["去冰", "少糖", "带走"], "answer": 0, "explain": "去冰 nghĩa là bỏ đá; 少糖 là ít đường; 带走 là mang đi." },
+    { "q": "Nhân viên hỏi \"在这儿喝还是带走？\" nghĩa là gì?", "options": ["Bạn muốn ly lớn hay ly vừa?", "Uống ở đây hay mang đi?", "Bạn trả tiền mặt hay quét mã?"], "answer": 1, "explain": "在这儿喝 = uống tại đây, 带走 = mang đi." },
+    { "q": "Câu nào dùng để xin gợi ý món?", "options": ["一共多少钱？", "能去冰吗？", "你们这儿有什么推荐的？"], "answer": 2, "explain": "推荐 = gợi ý, giới thiệu; câu này hỏi quán có món gì đáng thử." }
+  ],
+  "order_tasks": ["我要一杯珍珠奶茶", "在这儿喝还是带走", "你们这儿有什么推荐的"]
+}

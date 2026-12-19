@@ -1,0 +1,96 @@
+"use client";
+import Link from "next/link";
+import { ArrowRight, Layers } from "lucide-react";
+import { useProgress, computeStreak } from "@/store/progress";
+import { useMounted } from "@/lib/useMounted";
+import { todayKey } from "@/lib/date";
+import { isDue } from "@/lib/srs";
+import { BambooArt, BAMBOO_STAGES, GoalRing, StreakWeek, stageOf } from "@/components/gamification/Gamification";
+
+export function ContinueButton() {
+  const mounted = useMounted();
+  const last = useProgress((s) => s.lastLesson);
+  if (mounted && last) {
+    return (
+      <Link href={`/lo-trinh/hsk/${last.level}/hoc/?bai=${last.lesson}`} className="btn btn-gold">
+        Học tiếp HSK {last.level === 7 ? "7–9" : last.level} · Bài {last.lesson} <ArrowRight size={16} />
+      </Link>
+    );
+  }
+  return (
+    <Link href="/lo-trinh/hsk/1" className="btn btn-gold">
+      Bắt đầu từ HSK 1 <ArrowRight size={16} />
+    </Link>
+  );
+}
+
+export function HomeProgress() {
+  const mounted = useMounted();
+  const xp = useProgress((s) => s.xp);
+  const xpByDay = useProgress((s) => s.xpByDay);
+  const cards = useProgress((s) => s.cards);
+  const goal = useProgress((s) => s.settings.dailyGoal);
+  if (!mounted) return <section className="card h-[300px] animate-pulse" />;
+
+  const { index, stage, next, pct } = stageOf(xp);
+  const streak = computeStreak(xpByDay);
+  const today = xpByDay[todayKey()] ?? 0;
+  const now = new Date();
+  const due = Object.values(cards).filter((c) => isDue(c, now)).length;
+  const total = Object.keys(cards).length;
+
+  return (
+    <section className="card p-5 md:p-7 grid lg:grid-cols-[1.4fr_1fr] gap-6">
+      <div className="space-y-5">
+        <div className="rounded-2xl bg-jade-soft/60 border border-jade/20 p-5">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <div className="text-xs font-bold tracking-[0.18em] text-jade uppercase">Cây trúc của bạn</div>
+              <div className="text-2xl font-extrabold mt-1">
+                <span className="han text-primary mr-2">{stage.han}</span>{stage.name}
+              </div>
+              <div className="text-sm text-muted">{next ? `Còn ${next.xp - xp} XP để tới “${next.name}”` : "Bạn đã đạt cấp cao nhất!"}</div>
+            </div>
+            <div className="text-right">
+              <div className="text-3xl font-extrabold text-primary">{xp}</div>
+              <div className="text-xs text-muted">XP</div>
+            </div>
+          </div>
+          <div className="h-2 rounded-full bg-white/70 mt-4 overflow-hidden">
+            <div className="h-full bg-jade rounded-full transition-all" style={{ width: `${pct * 100}%` }} />
+          </div>
+          <div className="grid grid-cols-6 gap-1 mt-3">
+            {BAMBOO_STAGES.map((s, i) => (
+              <div key={s.name} className={`text-center text-[10px] font-semibold ${i <= index ? "text-jade" : "text-muted/60"}`}>
+                <div className={`mx-auto mb-1 w-6 h-6 rounded-full grid place-items-center han text-xs ${i <= index ? "bg-jade text-white" : "bg-white/70"}`}>{s.han}</div>
+                {s.name}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="rounded-2xl bg-gold-soft/60 border border-gold/30 p-5">
+          <StreakWeek xpByDay={xpByDay} streak={streak} />
+        </div>
+      </div>
+      <div className="flex flex-col gap-4">
+        <div className="relative rounded-2xl bg-bg border border-border flex-1 min-h-[180px] overflow-hidden">
+          <div className="absolute inset-0 p-4"><BambooArt stage={index} /></div>
+          {index === 0 && <div className="absolute top-4 inset-x-0 text-center text-sm text-muted px-4">Học bài đầu tiên để gieo hạt — mỗi XP giúp cây trúc lớn thêm 🌱</div>}
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <div className="rounded-2xl border border-border p-3 flex items-center gap-3">
+            <GoalRing value={today} goal={goal} />
+            <div className="text-xs text-muted">Mục tiêu<br />hôm nay</div>
+          </div>
+          <Link href="/on-tap" className="rounded-2xl border border-border p-4 hover:bg-bg-soft transition flex flex-col justify-between">
+            <Layers className="text-primary" size={20} />
+            <div>
+              <div className="text-2xl font-extrabold">{due}</div>
+              <div className="text-xs text-muted">thẻ cần ôn · {total} thẻ</div>
+            </div>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}

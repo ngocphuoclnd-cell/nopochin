@@ -1,0 +1,49 @@
+{
+  "slug": "moi-xin-loi-chuc-mung",
+  "order": 16,
+  "level": 3,
+  "title": "Mời, từ chối khéo, xin lỗi, chúc mừng, tiễn biệt",
+  "titleZh": "邀请、婉拒、道歉、祝贺和送别",
+  "summary": "Những câu giao tiếp xã giao quan trọng: mời bạn bè, từ chối mà không mất lòng, xin lỗi, chúc mừng và chúc lên đường bình an.",
+  "goals": [
+    "Mời ai đó đi ăn, đi chơi và từ chối khéo léo",
+    "Xin lỗi và đáp lại lời xin lỗi",
+    "Chúc mừng và tiễn biệt bạn bè"
+  ],
+  "phrases": [
+    { "zh": "这个周末有空吗？一起吃饭吧。", "vi": "Cuối tuần này rảnh không? Cùng đi ăn nhé." },
+    { "zh": "不好意思，我那天有事。", "vi": "Ngại quá, hôm đó tôi có việc rồi.", "note": "不好意思 = ngại quá, xin lỗi (nhẹ)" },
+    { "zh": "改天吧，下次我请你。", "vi": "Để hôm khác nhé, lần sau tôi mời bạn.", "note": "改天 = hôm khác; cách từ chối lịch sự" },
+    { "zh": "对不起，我来晚了。", "vi": "Xin lỗi, tôi đến muộn." },
+    { "zh": "没关系，我也刚到。", "vi": "Không sao, tôi cũng vừa mới đến." },
+    { "zh": "恭喜你找到新工作！", "vi": "Chúc mừng bạn tìm được việc mới!" },
+    { "zh": "祝你生日快乐！", "vi": "Chúc bạn sinh nhật vui vẻ!" },
+    { "zh": "一路平安，到了给我发个消息。", "vi": "Thượng lộ bình an, đến nơi nhắn tin cho tôi nhé.", "note": "一路平安 = lên đường bình an" },
+    { "zh": "保持联系！", "vi": "Giữ liên lạc nhé!" }
+  ],
+  "dialogue": {
+    "context": "Tiểu Lý gọi điện mời bạn đi ăn mừng vì cô ấy vừa tìm được việc mới ở Thượng Hải và sắp chuyển đi.",
+    "roles": ["Tiểu Lý", "Bạn"],
+    "lines": [
+      { "role": 0, "zh": "这个周六有空吗？我请你吃饭。", "vi": "Thứ bảy này rảnh không? Mình mời cậu đi ăn." },
+      { "role": 1, "zh": "不好意思，周六我得加班。", "vi": "Ngại quá, thứ bảy mình phải tăng ca." },
+      { "role": 0, "zh": "那周日呢？", "vi": "Vậy chủ nhật thì sao?" },
+      { "role": 1, "zh": "周日可以！有什么好事吗？", "vi": "Chủ nhật được! Có chuyện gì vui à?" },
+      { "role": 0, "zh": "我找到新工作了，在上海。", "vi": "Mình tìm được việc mới rồi, ở Thượng Hải." },
+      { "role": 1, "zh": "真的吗？恭喜恭喜！", "vi": "Thật à? Chúc mừng, chúc mừng!" },
+      { "role": 0, "zh": "谢谢！下个月就要走了。", "vi": "Cảm ơn! Tháng sau là đi rồi." },
+      { "role": 1, "zh": "这么快啊，真舍不得你。", "vi": "Nhanh vậy à, thật không nỡ xa cậu." },
+      { "role": 0, "zh": "我会经常回来看你们的。", "vi": "Mình sẽ thường xuyên về thăm các cậu mà." },
+      { "role": 1, "zh": "那周日这顿饭我请，给你送行！", "vi": "Vậy bữa chủ nhật này để mình mời, coi như tiễn cậu!" },
+      { "role": 0, "zh": "那我就不客气了！", "vi": "Vậy mình không khách sáo nữa nhé!" },
+      { "role": 1, "zh": "到时候祝你一路平安！", "vi": "Đến lúc đó chúc cậu thượng lộ bình an!" }
+    ]
+  },
+  "culture": "Người Trung Quốc ít khi từ chối thẳng \"不去\"; họ thường nói \"不好意思，我有事\" hoặc \"改天吧\" để giữ thể diện cho cả hai bên. Khi được mời, việc giành trả tiền (我请, 我来) rất phổ biến, và lần sau người kia thường mời lại.",
+  "quiz": [
+    { "q": "Cách từ chối lời mời lịch sự nhất là:", "options": ["我不去。", "改天吧，下次我请你。", "我不想跟你吃饭。"], "answer": 1, "explain": "改天吧 (hôm khác nhé) kèm lời hứa mời lại là cách từ chối khéo." },
+    { "q": "Tiễn bạn đi xa, bạn nói:", "options": ["一路平安！", "恭喜恭喜！", "没关系！"], "answer": 0, "explain": "一路平安 = lên đường bình an, dùng khi tiễn ai đó đi xa." },
+    { "q": "Ai đó nói \"对不起，我来晚了\", bạn đáp:", "options": ["不客气。", "恭喜你！", "没关系，我也刚到。"], "answer": 2, "explain": "没关系 = không sao, dùng để đáp lại lời xin lỗi; 不客气 dùng để đáp lời cảm ơn." }
+  ],
+  "order_tasks": ["这个周末有空吗", "改天吧下次我请你", "恭喜你找到新工作"]
+}

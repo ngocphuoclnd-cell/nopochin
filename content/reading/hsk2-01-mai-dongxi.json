@@ -1,0 +1,17 @@
+{
+  "slug": "hsk2-01-mai-dongxi",
+  "title": "去商店买东西",
+  "titleVi": "Đi cửa hàng mua đồ",
+  "level": 2,
+  "topic": "Mua sắm",
+  "summary": "Mua quần áo, hỏi màu, cỡ và mặc cả giá.",
+  "paragraphs": [
+    { "zh": "星期天上午，我和朋友一起去商店买衣服。", "vi": "Sáng chủ nhật, tôi cùng bạn đi cửa hàng mua quần áo." },
+    { "zh": "我看到一件红色的衣服，觉得很漂亮，就问服务员：“这件衣服多少钱？”", "vi": "Tôi thấy một chiếc áo màu đỏ, cảm thấy rất đẹp, liền hỏi nhân viên: “Chiếc áo này bao nhiêu tiền?”" },
+    { "zh": "服务员说：“三百块。你可以试试。”", "vi": "Nhân viên nói: “Ba trăm tệ. Bạn có thể mặc thử.”" },
+    { "zh": "我穿了一下，有点儿大。服务员又给我拿了一件小的，这件正好。", "vi": "Tôi mặc thử một chút, hơi rộng. Nhân viên lại lấy cho tôi một chiếc nhỏ hơn, chiếc này vừa khít." },
+    { "zh": "我说：“太贵了，便宜一点儿吧。两百块，可以吗？”", "vi": "Tôi nói: “Đắt quá, rẻ một chút đi. Hai trăm tệ được không?”" },
+    { "zh": "服务员笑着说：“两百五，不能再便宜了。”", "vi": "Nhân viên cười nói: “Hai trăm rưỡi, không thể rẻ hơn được nữa.”" },
+    { "zh": "最后我买了这件衣服。朋友说，我穿红色的衣服很好看。", "vi": "Cuối cùng tôi mua chiếc áo này. Bạn tôi nói tôi mặc áo màu đỏ rất đẹp." }
+  ]
+}

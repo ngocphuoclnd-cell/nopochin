@@ -1,0 +1,18 @@
+{
+  "slug": "hsk1-03-jintian-xingqi-ji",
+  "title": "今天星期几？",
+  "titleVi": "Hôm nay thứ mấy?",
+  "level": 1,
+  "topic": "Thời gian",
+  "summary": "Hỏi ngày, thứ, giờ và hẹn đi xem phim.",
+  "paragraphs": [
+    { "zh": "小明：今天几月几号？", "vi": "Tiểu Minh: Hôm nay ngày mấy tháng mấy?" },
+    { "zh": "小丽：今天十月八号。", "vi": "Tiểu Lệ: Hôm nay ngày mùng tám tháng mười." },
+    { "zh": "小明：星期几？", "vi": "Tiểu Minh: Thứ mấy?" },
+    { "zh": "小丽：星期五。明天是星期六，我们不上课。", "vi": "Tiểu Lệ: Thứ sáu. Ngày mai là thứ bảy, chúng mình không phải lên lớp." },
+    { "zh": "小明：明天下午你想去看电影吗？", "vi": "Tiểu Minh: Chiều mai bạn có muốn đi xem phim không?" },
+    { "zh": "小丽：好啊！几点？", "vi": "Tiểu Lệ: Được đó! Mấy giờ?" },
+    { "zh": "小明：下午三点。我在学校前面等你。", "vi": "Tiểu Minh: Ba giờ chiều. Mình đợi bạn ở trước cổng trường." },
+    { "zh": "小丽：好的，明天见！", "vi": "Tiểu Lệ: Được, mai gặp nhé!" }
+  ]
+}

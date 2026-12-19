@@ -1,0 +1,191 @@
+// Sinh đề thi thử mô phỏng dạng bài HSK 3.0 từ dữ liệu NopoChin (không phải đề chính thức).
+import type { Word } from "@/lib/types";
+
+export type MockSection = "nghe" | "doc" | "viet";
+export type MockKind = "listen-meaning" | "listen-tf" | "listen-reply" | "read-fill" | "read-reply" | "read-passage" | "write-order" | "write-hanzi";
+
+export interface MockQ {
+  id: string;
+  section: MockSection;
+  kind: MockKind;
+  audio?: string;      // câu được đọc (phần nghe)
+  text?: string;       // câu/đoạn hiển thị
+  hint?: string;       // gợi ý (pinyin, nghĩa)
+  options?: string[];
+  answer: string;
+  tokens?: string[];   // sắp xếp câu
+  explain?: string;    // bản dịch / giải thích khi xem lại
+}
+
+export interface MockConfig { nghe: number; doc: number; viet: number; minutes: number }
+export const MOCK_CONFIG: Record<number, MockConfig> = {
+  1: { nghe: 10, doc: 10, viet: 5, minutes: 20 },
+  2: { nghe: 15, doc: 15, viet: 5, minutes: 30 },
+  3: { nghe: 20, doc: 20, viet: 10, minutes: 45 },
+  4: { nghe: 20, doc: 20, viet: 10, minutes: 55 },
+};
+
+export const SECTION_LABEL: Record<MockSection, string> = { nghe: "Nghe 听力", doc: "Đọc 阅读", viet: "Viết 书写" };
+export const KIND_LABEL: Record<MockKind, string> = {
+  "listen-meaning": "Nghe câu, chọn nghĩa đúng",
+  "listen-tf": "Nghe câu, nghĩa bên dưới đúng hay sai?",
+  "listen-reply": "Nghe câu nói, chọn câu đáp phù hợp",
+  "read-fill": "Chọn từ điền vào chỗ trống",
+  "read-reply": "Chọn câu đáp phù hợp",
+  "read-passage": "Đọc đoạn văn, chọn nội dung đúng",
+  "write-order": "Sắp xếp thành câu đúng",
+  "write-hanzi": "Nhìn pinyin, viết chữ Hán",
+};
+
+export interface MockSource {
+  dialogues: { level: number; lines: { role: number; zh: string; vi: string }[] }[];
+  passages: { level: number; zh: string; vi: string }[];
+}
+
+/** bộ sinh số ngẫu nhiên có seed (để test lặp lại được) */
+export function rng(seed: number) {
+  let s = seed >>> 0 || 1;
+  return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 1_000_000) / 1_000_000; };
+}
+
+function shuffle<T>(a: T[], r: () => number): T[] {
+  const x = [...a];
+  for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; }
+  return x;
+}
+
+function pickDistinct(pool: string[], exclude: string, n: number, r: () => number): string[] {
+  const out: string[] = [];
+  const seen = new Set([exclude]);
+  for (const s of shuffle(pool, r)) { if (!seen.has(s)) { seen.add(s); out.push(s); } if (out.length >= n) break; }
+  return out;
+}
+
+interface Sent { zh: string; vi: string; tk?: string[]; word: Word }
+
+export function buildMockTest(level: number, words: Word[], src: MockSource, seed = Date.now()): MockQ[] {
+  const r = rng(seed);
+  const cfg = MOCK_CONFIG[level] ?? MOCK_CONFIG[1];
+  const lvWords = words.filter((w) => w.lv <= level);
+  const sents: Sent[] = [];
+  for (const w of lvWords) for (const e of w.ex ?? []) if (e.vi && [...e.zh].length <= 22) sents.push({ zh: e.zh, vi: e.vi, tk: e.tk, word: w });
+  // ưu tiên câu của đúng cấp
+  const main = shuffle(sents.filter((s) => s.word.lv === level), r).concat(shuffle(sents.filter((s) => s.word.lv < level), r));
+  const viPool = sents.map((s) => s.vi);
+  const pairs = src.dialogues.filter((d) => d.level <= Math.max(level, 2)).flatMap((d) => d.lines.slice(0, -1).map((l, i) => ({ q: l, a: d.lines[i + 1] })).filter((p) => p.q.role !== p.a.role));
+  const replyPool = src.dialogues.flatMap((d) => d.lines.map((l) => l.zh));
+  const passages = src.passages.filter((p) => p.level <= level).length ? src.passages.filter((p) => p.level <= level) : src.passages;
+  const used = new Set<string>();
+  let n = 0;
+  const id = () => `m${n++}`;
+  const takeSent = (pred: (s: Sent) => boolean = () => true) => {
+    const s = main.find((x) => !used.has(x.zh) && pred(x));
+    if (s) used.add(s.zh);
+    return s;
+  };
+
+  const qs: MockQ[] = [];
+  const takePair = (pool: typeof pairs) => {
+    const idx = pool.findIndex((p) => !used.has(p.q.zh) && p.a.zh && p.a.zh !== p.q.zh);
+    if (idx < 0) return undefined;
+    const [p] = pool.splice(idx, 1);
+    used.add(p.q.zh);
+    return p;
+  };
+  // ---- NGHE ----
+  const shuffledPairs = shuffle(pairs, r);
+  for (let i = 0; i < cfg.nghe; i++) {
+    const kind = (["listen-meaning", "listen-tf", "listen-reply"] as const)[i % 3];
+    if (kind === "listen-reply") {
+      const p = takePair(shuffledPairs);
+      if (p) {
+        qs.push({ id: id(), section: "nghe", kind, audio: p.q.zh, answer: p.a.zh, options: shuffle([p.a.zh, ...pickDistinct(replyPool, p.a.zh, 3, r)], r), explain: `${p.q.zh} — ${p.q.vi} → ${p.a.zh} (${p.a.vi})` });
+        continue;
+      }
+    }
+    const s = takeSent();
+    if (!s) break;
+    if (kind === "listen-tf") {
+      const truth = r() < 0.5;
+      const shown = truth ? s.vi : pickDistinct(viPool, s.vi, 1, r)[0] ?? s.vi;
+      qs.push({ id: id(), section: "nghe", kind, audio: s.zh, text: shown, options: ["Đúng", "Sai"], answer: shown === s.vi ? "Đúng" : "Sai", explain: `${s.zh} — ${s.vi}` });
+    } else {
+      qs.push({ id: id(), section: "nghe", kind: "listen-meaning", audio: s.zh, answer: s.vi, options: shuffle([s.vi, ...pickDistinct(viPool, s.vi, 3, r)], r), explain: s.zh });
+    }
+  }
+  // ---- ĐỌC ----
+  const hzPool = lvWords.map((w) => w.hz);
+  const shuffledPassages = shuffle(passages, r);
+  const allPassageVi = passages.map((x) => x.vi);
+  for (let i = 0; i < cfg.doc; i++) {
+    const kind = level >= 3 ? (["read-fill", "read-reply", "read-passage", "read-fill"] as const)[i % 4] : (["read-fill", "read-reply"] as const)[i % 2];
+    if (kind === "read-reply") {
+      const p = takePair(shuffledPairs);
+      if (p) {
+        qs.push({ id: id(), section: "doc", kind, text: p.q.zh, answer: p.a.zh, options: shuffle([p.a.zh, ...pickDistinct(replyPool, p.a.zh, 3, r)], r), explain: `${p.q.vi} → ${p.a.vi}` });
+        continue;
+      }
+    }
+    if (kind === "read-passage") {
+      const pi = shuffledPassages.findIndex((p) => !used.has(p.zh));
+      if (pi >= 0) {
+        const [p] = shuffledPassages.splice(pi, 1);
+        const distractors = pickDistinct(allPassageVi, p.vi, 3, r);
+        if (distractors.length >= 3) {
+          used.add(p.zh);
+          qs.push({ id: id(), section: "doc", kind, text: p.zh, answer: p.vi, options: shuffle([p.vi, ...distractors], r) });
+          continue;
+        }
+      }
+    }
+    const s = takeSent((x) => x.zh.includes(x.word.hz));
+    if (!s) break;
+    const sameLen = hzPool.filter((h) => [...h].length === [...s.word.hz].length);
+    qs.push({ id: id(), section: "doc", kind: "read-fill", text: s.zh.split(s.word.hz).join("（　）"), answer: s.word.hz, options: shuffle([s.word.hz, ...pickDistinct(sameLen.length > 6 ? sameLen : hzPool, s.word.hz, 3, r)], r), explain: `${s.zh} — ${s.vi}` });
+  }
+  // ---- VIẾT ----
+  for (let i = 0; i < cfg.viet; i++) {
+    if (i % 2 === 0) {
+      const s = takeSent((x) => !!x.tk && x.tk.length >= 3);
+      if (s?.tk) {
+        let t = shuffle(s.tk, r);
+        for (let k = 0; k < 5 && t.join("") === s.tk.join(""); k++) t = shuffle(s.tk, r);
+        qs.push({ id: id(), section: "viet", kind: "write-order", text: s.vi, tokens: t, answer: s.tk.join(""), explain: s.zh });
+        continue;
+      }
+    }
+    const w = shuffle(lvWords.filter((x) => [...x.hz].length <= 2 && x.lv >= Math.max(1, level - 1)), r).find((x) => !used.has(x.hz));
+    if (!w) continue;
+    used.add(w.hz);
+    qs.push({ id: id(), section: "viet", kind: "write-hanzi", hint: w.py, text: w.vi[0] ?? w.en[0], answer: w.hz, explain: `${w.hz} (${w.py})` });
+  }
+  return qs;
+}
+
+/** chấm một câu */
+export function isCorrect(q: MockQ, given: string | undefined): boolean {
+  if (!given) return false;
+  const norm = (s: string) => s.replace(/[\s，。！？,.!?（）()　]/g, "");
+  return norm(given) === norm(q.answer);
+}
+
+export interface MockScore { sections: Record<MockSection, { correct: number; total: number; score: number }>; total: number; max: number; percent: number; passed: boolean }
+
+/** mỗi phần quy về thang 100; đạt khi tổng ≥ 60% */
+export function scoreMock(qs: MockQ[], answers: Record<string, string>): MockScore {
+  const sections = { nghe: { correct: 0, total: 0, score: 0 }, doc: { correct: 0, total: 0, score: 0 }, viet: { correct: 0, total: 0, score: 0 } };
+  for (const q of qs) {
+    const s = sections[q.section];
+    s.total++;
+    if (isCorrect(q, answers[q.id])) s.correct++;
+  }
+  let total = 0, max = 0;
+  for (const s of Object.values(sections)) {
+    if (!s.total) continue;
+    s.score = Math.round((s.correct / s.total) * 100);
+    total += s.score;
+    max += 100;
+  }
+  const percent = max ? total / max : 0;
+  return { sections, total, max, percent, passed: percent >= 0.6 };
+}

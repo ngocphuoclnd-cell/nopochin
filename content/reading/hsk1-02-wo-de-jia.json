@@ -1,0 +1,16 @@
+{
+  "slug": "hsk1-02-wo-de-jia",
+  "title": "我的家",
+  "titleVi": "Gia đình tôi",
+  "level": 1,
+  "topic": "Gia đình",
+  "summary": "Giới thiệu các thành viên trong gia đình, nghề nghiệp và sở thích.",
+  "paragraphs": [
+    { "zh": "我家有四口人：爸爸、妈妈、姐姐和我。", "vi": "Nhà tôi có bốn người: bố, mẹ, chị gái và tôi." },
+    { "zh": "我爸爸是医生，他在医院工作。他很忙，每天都很晚回家。", "vi": "Bố tôi là bác sĩ, ông làm việc ở bệnh viện. Ông rất bận, ngày nào cũng về nhà rất muộn." },
+    { "zh": "我妈妈是老师。她喜欢做饭，她做的菜很好吃。", "vi": "Mẹ tôi là giáo viên. Bà thích nấu ăn, món mẹ nấu rất ngon." },
+    { "zh": "我姐姐二十五岁，她在一家公司工作。她有一个小狗，很漂亮。", "vi": "Chị gái tôi hai mươi lăm tuổi, chị làm việc ở một công ty. Chị có một con chó nhỏ, rất đẹp." },
+    { "zh": "我今年十八岁，是大学生。我喜欢看书，也喜欢听音乐。", "vi": "Năm nay tôi mười tám tuổi, là sinh viên đại học. Tôi thích đọc sách, cũng thích nghe nhạc." },
+    { "zh": "我爱我的家！", "vi": "Tôi yêu gia đình của tôi!" }
+  ]
+}

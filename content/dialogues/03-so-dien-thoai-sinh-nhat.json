@@ -1,0 +1,64 @@
+{
+  "slug": "so-dien-thoai-sinh-nhat",
+  "order": 3,
+  "level": 1,
+  "title": "Số điện thoại, tuổi & sinh nhật",
+  "titleZh": "电话号码、年龄和生日",
+  "summary": "Hỏi và đọc số điện thoại, hỏi tuổi, hỏi ngày sinh nhật và chúc mừng sinh nhật.",
+  "goals": [
+    "Đọc số điện thoại đúng cách (số 1 đọc là yāo)",
+    "Hỏi tuổi phù hợp với từng đối tượng",
+    "Hỏi ngày sinh nhật và chúc mừng sinh nhật"
+  ],
+  "phrases": [
+    { "zh": "你的手机号是多少？", "vi": "Số điện thoại của bạn là bao nhiêu?" },
+    { "zh": "我的手机号是一三九八七六五四三二一。", "vi": "Số của mình là 139 8765 4321.", "note": "Khi đọc số điện thoại, số 1 đọc là yāo để khỏi nhầm với 7 (qī)" },
+    { "zh": "你再说一遍，好吗？", "vi": "Bạn nói lại lần nữa được không?" },
+    { "zh": "我们加个微信吧。", "vi": "Mình kết bạn WeChat nhé." },
+    { "zh": "你今年多大？", "vi": "Năm nay bạn bao nhiêu tuổi?", "note": "Hỏi người cùng trang lứa; hỏi trẻ em dùng 你几岁了？" },
+    { "zh": "我今年二十五岁。", "vi": "Năm nay mình 25 tuổi." },
+    { "zh": "你的生日是几月几号？", "vi": "Sinh nhật bạn là ngày mấy tháng mấy?" },
+    { "zh": "我的生日是十月八号。", "vi": "Sinh nhật mình là ngày 8 tháng 10." },
+    { "zh": "祝你生日快乐！", "vi": "Chúc bạn sinh nhật vui vẻ!" }
+  ],
+  "dialogue": {
+    "context": "Hai đồng nghiệp mới trao đổi số điện thoại sau giờ làm.",
+    "roles": ["Lý Na", "Minh"],
+    "lines": [
+      { "role": 0, "zh": "小明，你的手机号是多少？", "vi": "Minh ơi, số điện thoại của cậu là bao nhiêu?" },
+      { "role": 1, "zh": "一三八，五六七八，九零一二。", "vi": "138, 5678, 9012." },
+      { "role": 0, "zh": "不好意思，你再说一遍，好吗？", "vi": "Xin lỗi, cậu nói lại lần nữa được không?" },
+      { "role": 1, "zh": "一三八，五六七八，九零一二。", "vi": "138, 5678, 9012 nhé." },
+      { "role": 0, "zh": "好的。我们也加个微信吧。", "vi": "Được rồi. Mình kết bạn WeChat luôn nhé." },
+      { "role": 1, "zh": "行，我扫你吧。", "vi": "Được, để mình quét mã của cậu." },
+      { "role": 0, "zh": "对了，你今年多大？", "vi": "À đúng rồi, năm nay cậu bao nhiêu tuổi?" },
+      { "role": 1, "zh": "我二十四岁。你呢？", "vi": "Mình 24 tuổi. Còn cậu?" },
+      { "role": 0, "zh": "我也二十四！你生日是几月几号？", "vi": "Mình cũng 24! Sinh nhật cậu ngày mấy tháng mấy?" },
+      { "role": 1, "zh": "下个星期五，五月二十号。", "vi": "Thứ Sáu tuần sau, ngày 20 tháng 5." },
+      { "role": 0, "zh": "那么快！提前祝你生日快乐！", "vi": "Nhanh vậy! Chúc mừng sinh nhật cậu trước nhé!" },
+      { "role": 1, "zh": "谢谢！到时候一起吃饭吧。", "vi": "Cảm ơn! Đến hôm đó cùng đi ăn nhé." }
+    ]
+  },
+  "culture": "Người Trung Quốc đọc số điện thoại theo từng chữ số và hay ngắt nhóm 3-4-4; số 1 đọc là yāo. Ngày nay trao đổi WeChat (加微信) phổ biến hơn cả số điện thoại. Hỏi tuổi người lớn tuổi nên dùng 您多大年纪了？",
+  "quiz": [
+    {
+      "q": "Trong số điện thoại, chữ số 1 thường được đọc là gì?",
+      "options": ["yī", "yāo", "qī"],
+      "answer": 1,
+      "explain": "Đọc yāo để tránh nhầm với 七 (qī)."
+    },
+    {
+      "q": "Hỏi tuổi một bé khoảng 6 tuổi, câu nào tự nhiên nhất?",
+      "options": ["你几岁了？", "您多大年纪了？", "你的生日是几号？"],
+      "answer": 0,
+      "explain": "你几岁了 dùng cho trẻ em (dưới khoảng 10 tuổi)."
+    },
+    {
+      "q": "我们加个微信吧 nghĩa là gì?",
+      "options": ["Mình gọi điện nhé", "Mình kết bạn WeChat nhé", "Mình gửi thư nhé"],
+      "answer": 1,
+      "explain": "加微信 = thêm bạn trên WeChat."
+    }
+  ],
+  "order_tasks": ["你的手机号是多少", "你的生日是几月几号", "祝你生日快乐"]
+}

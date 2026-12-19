@@ -1,0 +1,63 @@
+{
+  "slug": "thoi-tiet",
+  "order": 6,
+  "level": 2,
+  "title": "Thời tiết",
+  "titleZh": "天气",
+  "summary": "Nói về thời tiết hôm nay, nhiệt độ, dự báo mưa và so sánh thời tiết giữa hai nơi bằng 比.",
+  "goals": [
+    "Hỏi và mô tả thời tiết (晴天, 阴天, 下雨, 刮风)",
+    "Nói nhiệt độ với 度",
+    "So sánh bằng cấu trúc A 比 B + tính từ"
+  ],
+  "phrases": [
+    { "zh": "今天天气怎么样？", "vi": "Hôm nay thời tiết thế nào?" },
+    { "zh": "今天是晴天，挺暖和的。", "vi": "Hôm nay trời nắng, khá ấm áp." },
+    { "zh": "听说明天要下雨。", "vi": "Nghe nói mai trời sẽ mưa." },
+    { "zh": "今天多少度？", "vi": "Hôm nay bao nhiêu độ?" },
+    { "zh": "最高三十二度，最低二十五度。", "vi": "Cao nhất 32 độ, thấp nhất 25 độ." },
+    { "zh": "北京比河内冷多了。", "vi": "Bắc Kinh lạnh hơn Hà Nội nhiều.", "note": "A 比 B + tính từ + 多了 = A hơn B nhiều" },
+    { "zh": "今天比昨天热一点儿。", "vi": "Hôm nay nóng hơn hôm qua một chút.", "note": "Không dùng 很 sau 比: không nói 比昨天很热" },
+    { "zh": "出门记得带伞。", "vi": "Ra ngoài nhớ mang ô." },
+    { "zh": "外面刮大风，多穿点儿衣服。", "vi": "Bên ngoài gió to, mặc thêm áo vào." }
+  ],
+  "dialogue": {
+    "context": "Mai đang du học ở Bắc Kinh, gọi video cho bạn Trung Quốc vừa đến Hà Nội.",
+    "roles": ["Mai", "Trần Tịnh"],
+    "lines": [
+      { "role": 0, "zh": "陈静，河内天气怎么样？", "vi": "Trần Tịnh, thời tiết Hà Nội thế nào?" },
+      { "role": 1, "zh": "挺热的，今天三十三度。", "vi": "Khá nóng, hôm nay 33 độ." },
+      { "role": 0, "zh": "北京今天才十五度。", "vi": "Bắc Kinh hôm nay chỉ có 15 độ." },
+      { "role": 1, "zh": "北京比河内冷多了！", "vi": "Bắc Kinh lạnh hơn Hà Nội nhiều quá!" },
+      { "role": 0, "zh": "是啊，而且这儿刮大风。", "vi": "Đúng vậy, mà ở đây còn gió to nữa." },
+      { "role": 1, "zh": "那你多穿点儿衣服。", "vi": "Vậy cậu mặc thêm áo vào nhé." },
+      { "role": 0, "zh": "放心吧。河内下雨了吗？", "vi": "Yên tâm đi. Hà Nội có mưa không?" },
+      { "role": 1, "zh": "下午下了一场大雨。", "vi": "Chiều nay có một trận mưa to." },
+      { "role": 0, "zh": "夏天河内经常下雨。", "vi": "Mùa hè Hà Nội hay mưa lắm." },
+      { "role": 1, "zh": "听说明天还要下。", "vi": "Nghe nói ngày mai vẫn còn mưa." },
+      { "role": 0, "zh": "那你出门记得带伞！", "vi": "Vậy ra ngoài nhớ mang ô nhé!" }
+    ]
+  },
+  "culture": "Người Trung Quốc rất hay xem dự báo thời tiết trên điện thoại và dặn nhau 多穿点儿 (mặc thêm áo) hay 记得带伞 (nhớ mang ô) như một cách thể hiện sự quan tâm. Miền Bắc Trung Quốc mùa đông lạnh khô, có thể xuống dưới 0 độ (零下).",
+  "quiz": [
+    {
+      "q": "Câu nào đúng ngữ pháp?",
+      "options": ["今天比昨天很热。", "今天比昨天热一点儿。", "今天热比昨天。"],
+      "answer": 1,
+      "explain": "Cấu trúc A 比 B + tính từ (+ 一点儿/多了); không dùng 很 sau 比."
+    },
+    {
+      "q": "北京比河内冷多了 nghĩa là gì?",
+      "options": ["Bắc Kinh lạnh hơn Hà Nội nhiều", "Hà Nội lạnh hơn Bắc Kinh nhiều", "Bắc Kinh và Hà Nội lạnh như nhau"],
+      "answer": 0,
+      "explain": "A 比 B 冷多了 = A lạnh hơn B nhiều."
+    },
+    {
+      "q": "Muốn hỏi nhiệt độ hôm nay, bạn nói gì?",
+      "options": ["今天几点？", "今天多少度？", "今天下雨吗？"],
+      "answer": 1,
+      "explain": "度 = độ; 多少度 = bao nhiêu độ."
+    }
+  ],
+  "order_tasks": ["今天天气怎么样", "北京比河内冷多了", "出门记得带伞"]
+}

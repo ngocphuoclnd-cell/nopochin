@@ -1,0 +1,63 @@
+{
+  "slug": "chao-hoi",
+  "order": 1,
+  "level": 1,
+  "title": "Chào hỏi & hỏi thăm sức khỏe",
+  "titleZh": "打招呼和问候",
+  "summary": "Học cách chào hỏi, hỏi thăm sức khỏe và tạm biệt như người Trung Quốc nói hằng ngày.",
+  "goals": [
+    "Chào hỏi đúng lúc, đúng người (你好, 早, 您好)",
+    "Hỏi thăm tình hình gần đây và trả lời tự nhiên",
+    "Nói tạm biệt và hẹn gặp lại"
+  ],
+  "phrases": [
+    { "zh": "你好！", "vi": "Xin chào!" },
+    { "zh": "早上好！", "vi": "Chào buổi sáng!", "note": "Thân mật có thể chỉ nói 早！" },
+    { "zh": "好久不见！", "vi": "Lâu rồi không gặp!" },
+    { "zh": "最近怎么样？", "vi": "Dạo này thế nào?" },
+    { "zh": "挺好的，你呢？", "vi": "Khá tốt, còn bạn?", "note": "挺……的 = khá…, rất tự nhiên trong khẩu ngữ" },
+    { "zh": "还行，就是有点儿忙。", "vi": "Cũng được, chỉ là hơi bận." },
+    { "zh": "你身体好吗？", "vi": "Bạn có khỏe không?", "note": "Thường dùng khi hỏi thăm người lớn tuổi" },
+    { "zh": "再见！", "vi": "Tạm biệt!" },
+    { "zh": "回头见！", "vi": "Gặp lại sau nhé!" }
+  ],
+  "dialogue": {
+    "context": "Hai người bạn cũ tình cờ gặp nhau ở cổng trường sau một thời gian dài.",
+    "roles": ["Tiểu Lan", "Tiểu Minh"],
+    "lines": [
+      { "role": 0, "zh": "小明！好久不见！", "vi": "Tiểu Minh! Lâu rồi không gặp!" },
+      { "role": 1, "zh": "小兰，是你啊！好久不见！", "vi": "Tiểu Lan, là cậu à! Lâu quá không gặp!" },
+      { "role": 0, "zh": "你最近怎么样？", "vi": "Dạo này cậu thế nào?" },
+      { "role": 1, "zh": "挺好的。你呢？", "vi": "Khá tốt. Còn cậu?" },
+      { "role": 0, "zh": "还行，就是工作有点儿忙。", "vi": "Cũng được, chỉ là công việc hơi bận." },
+      { "role": 1, "zh": "你爸爸妈妈身体好吗？", "vi": "Bố mẹ cậu có khỏe không?" },
+      { "role": 0, "zh": "他们都很好，谢谢！", "vi": "Bố mẹ mình đều khỏe, cảm ơn cậu!" },
+      { "role": 1, "zh": "不客气。你现在去哪儿？", "vi": "Không có gì. Giờ cậu đi đâu thế?" },
+      { "role": 0, "zh": "我去上班，要迟到了！", "vi": "Mình đi làm, sắp muộn rồi!" },
+      { "role": 1, "zh": "那你快去吧，回头见！", "vi": "Vậy cậu đi nhanh đi, gặp lại sau nhé!" },
+      { "role": 0, "zh": "好，再见！", "vi": "Ừ, tạm biệt!" }
+    ]
+  },
+  "culture": "Người Trung Quốc ít khi hỏi 你好吗 với người quen; họ hay chào bằng câu hỏi tình huống như 吃了吗？(Ăn chưa?) hay 去哪儿啊？(Đi đâu đấy?) — đây chỉ là lời chào, không cần trả lời chi tiết. Với người lớn tuổi hoặc cấp trên, nên dùng 您好.",
+  "quiz": [
+    {
+      "q": "Gặp lại người bạn lâu ngày không gặp, câu chào tự nhiên nhất là gì?",
+      "options": ["好久不见！", "早上好！", "回头见！"],
+      "answer": 0,
+      "explain": "好久不见 nghĩa là \"Lâu rồi không gặp\"."
+    },
+    {
+      "q": "Bạn hỏi 最近怎么样？, câu trả lời nào phù hợp?",
+      "options": ["不客气。", "挺好的，你呢？", "再见！"],
+      "answer": 1,
+      "explain": "最近怎么样 hỏi về tình hình dạo này; 挺好的，你呢 = Khá tốt, còn bạn?"
+    },
+    {
+      "q": "回头见 có nghĩa là gì?",
+      "options": ["Quay đầu lại nhìn", "Gặp lại sau nhé", "Lâu rồi không gặp"],
+      "answer": 1,
+      "explain": "回头见 là cách nói tạm biệt thân mật, nghĩa là \"lát nữa / sau này gặp lại\"."
+    }
+  ],
+  "order_tasks": ["你最近怎么样", "还行就是工作有点儿忙", "你爸爸妈妈身体好吗"]
+}

@@ -1,0 +1,63 @@
+{
+  "slug": "hoi-duong-taxi",
+  "order": 7,
+  "level": 2,
+  "title": "Hỏi đường & đi taxi",
+  "titleZh": "问路和打车",
+  "summary": "Hỏi đường đến một địa điểm, hiểu chỉ dẫn rẽ trái, rẽ phải và nói chuyện với tài xế taxi.",
+  "goals": [
+    "Hỏi đường bằng 怎么走 và hỏi khoảng cách",
+    "Hiểu chỉ dẫn: 一直往前走, 往左拐, 往右拐",
+    "Gọi taxi, nói điểm đến và xuống xe"
+  ],
+  "phrases": [
+    { "zh": "请问，地铁站怎么走？", "vi": "Xin hỏi, ga tàu điện ngầm đi thế nào?", "note": "怎么走 = đi đường nào" },
+    { "zh": "离这儿远吗？", "vi": "Có xa đây không?" },
+    { "zh": "一直往前走。", "vi": "Cứ đi thẳng về phía trước." },
+    { "zh": "到第二个路口往左拐。", "vi": "Đến ngã tư thứ hai thì rẽ trái.", "note": "往右拐 = rẽ phải" },
+    { "zh": "走路大概十分钟。", "vi": "Đi bộ khoảng mười phút." },
+    { "zh": "师傅，去火车站。", "vi": "Bác tài, cho tôi đến ga tàu hỏa.", "note": "师傅 = cách gọi tài xế, thợ một cách lịch sự" },
+    { "zh": "师傅，麻烦开快一点儿。", "vi": "Bác tài, phiền bác đi nhanh một chút." },
+    { "zh": "就在前面停吧。", "vi": "Dừng ở phía trước là được." },
+    { "zh": "到了，多少钱？", "vi": "Đến rồi, bao nhiêu tiền ạ?" }
+  ],
+  "dialogue": {
+    "context": "Nam hỏi đường ra bến taxi, sau đó bắt xe đến khách sạn ở Thượng Hải.",
+    "roles": ["Nam", "Người địa phương / Tài xế"],
+    "lines": [
+      { "role": 0, "zh": "请问，哪儿能打到出租车？", "vi": "Xin hỏi, chỗ nào bắt được taxi ạ?" },
+      { "role": 1, "zh": "一直往前走，到路口往右拐。", "vi": "Cứ đi thẳng, đến ngã tư thì rẽ phải." },
+      { "role": 0, "zh": "离这儿远吗？", "vi": "Có xa đây không ạ?" },
+      { "role": 1, "zh": "不远，走路五分钟就到。", "vi": "Không xa, đi bộ năm phút là tới." },
+      { "role": 0, "zh": "谢谢您！", "vi": "Cảm ơn bác!" },
+      { "role": 1, "zh": "您好，去哪儿？", "vi": "Chào anh, đi đâu ạ?" },
+      { "role": 0, "zh": "师傅，去和平饭店。大概要多久？", "vi": "Bác tài, cho tôi đến khách sạn Hòa Bình. Khoảng bao lâu ạ?" },
+      { "role": 1, "zh": "不堵车的话，二十分钟。", "vi": "Nếu không tắc đường thì hai mươi phút." },
+      { "role": 0, "zh": "师傅，就在前面停吧。", "vi": "Bác tài, dừng ở phía trước là được." },
+      { "role": 1, "zh": "好的。到了，一共四十五块。", "vi": "Được. Đến rồi, tổng cộng 45 tệ." },
+      { "role": 0, "zh": "我扫码付吧。谢谢师傅！", "vi": "Tôi quét mã trả nhé. Cảm ơn bác tài!" }
+    ]
+  },
+  "culture": "Người Trung Quốc gọi tài xế taxi là 师傅 (shīfu), không gọi 司机先生. Ngày nay phần lớn mọi người gọi xe qua app như 滴滴 (DiDi) và thanh toán bằng WeChat Pay hoặc Alipay (扫码). Trong khẩu ngữ, 块 dùng thay cho 元 khi nói giá tiền.",
+  "quiz": [
+    {
+      "q": "Lên taxi ở Trung Quốc, bạn gọi tài xế là gì?",
+      "options": ["老师", "师傅", "服务员"],
+      "answer": 1,
+      "explain": "师傅 là cách gọi lịch sự cho tài xế, thợ, người làm nghề."
+    },
+    {
+      "q": "往左拐 nghĩa là gì?",
+      "options": ["Rẽ trái", "Rẽ phải", "Đi thẳng"],
+      "answer": 0,
+      "explain": "左 = trái, 拐 = rẽ. Rẽ phải là 往右拐."
+    },
+    {
+      "q": "Muốn hỏi \"Ga tàu điện ngầm đi thế nào?\", bạn nói gì?",
+      "options": ["地铁站在哪儿买？", "地铁站怎么走？", "地铁站多少钱？"],
+      "answer": 1,
+      "explain": "Địa điểm + 怎么走 = đi đến đó bằng đường nào."
+    }
+  ],
+  "order_tasks": ["请问地铁站怎么走", "到第二个路口往左拐", "不远走路五分钟就到"]
+}

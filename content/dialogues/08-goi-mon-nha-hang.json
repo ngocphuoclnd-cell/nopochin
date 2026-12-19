@@ -1,0 +1,63 @@
+{
+  "slug": "goi-mon-nha-hang",
+  "order": 8,
+  "level": 2,
+  "title": "Gọi món ở nhà hàng",
+  "titleZh": "在饭馆点菜",
+  "summary": "Gọi phục vụ, xem thực đơn, gọi món theo khẩu vị, thanh toán và xin gói mang về.",
+  "goals": [
+    "Gọi phục vụ và xin thực đơn",
+    "Gọi món, nêu yêu cầu khẩu vị (不要辣, 少放盐)",
+    "Thanh toán (买单/结账) và xin gói đồ ăn thừa (打包)"
+  ],
+  "phrases": [
+    { "zh": "服务员，菜单给我看看。", "vi": "Phục vụ ơi, cho tôi xem thực đơn." },
+    { "zh": "你们这儿有什么招牌菜？", "vi": "Ở đây có món đặc trưng gì?", "note": "招牌菜 = món tủ, món nổi tiếng của quán" },
+    { "zh": "来一个宫保鸡丁。", "vi": "Cho một đĩa gà xào Cung Bảo.", "note": "来 + món = cho tôi…, cách gọi món rất khẩu ngữ" },
+    { "zh": "不要辣，少放点儿盐。", "vi": "Đừng cho cay, cho ít muối thôi." },
+    { "zh": "再要两碗米饭。", "vi": "Thêm hai bát cơm nữa." },
+    { "zh": "我们的菜怎么还没上？", "vi": "Món của chúng tôi sao vẫn chưa lên?" },
+    { "zh": "服务员，买单！", "vi": "Phục vụ ơi, tính tiền!", "note": "Cũng có thể nói 结账" },
+    { "zh": "可以扫码吗？", "vi": "Quét mã thanh toán được không?" },
+    { "zh": "这个帮我打包一下。", "vi": "Gói món này mang về giúp tôi nhé." }
+  ],
+  "dialogue": {
+    "context": "Linh và bạn vào một quán ăn Tứ Xuyên, gọi món với nhân viên phục vụ.",
+    "roles": ["Linh", "Phục vụ"],
+    "lines": [
+      { "role": 1, "zh": "欢迎光临！几位？", "vi": "Chào mừng quý khách! Mấy người ạ?" },
+      { "role": 0, "zh": "两位。服务员，菜单给我看看。", "vi": "Hai người. Phục vụ ơi, cho tôi xem thực đơn." },
+      { "role": 1, "zh": "好的，这是菜单，这边请。", "vi": "Vâng, thực đơn đây ạ, mời đi lối này." },
+      { "role": 0, "zh": "你们这儿有什么招牌菜？", "vi": "Ở đây có món gì đặc trưng không?" },
+      { "role": 1, "zh": "宫保鸡丁和水煮鱼都很好吃。", "vi": "Gà xào Cung Bảo và cá luộc cay đều rất ngon." },
+      { "role": 0, "zh": "来一个宫保鸡丁，不要辣。", "vi": "Cho một đĩa gà Cung Bảo, đừng cho cay." },
+      { "role": 1, "zh": "好的。还要别的吗？", "vi": "Vâng. Còn gọi gì nữa không ạ?" },
+      { "role": 0, "zh": "再要一个青菜、两碗米饭。", "vi": "Thêm một đĩa rau xanh và hai bát cơm." },
+      { "role": 1, "zh": "好的，菜马上就来。", "vi": "Vâng, món sẽ lên ngay ạ." },
+      { "role": 0, "zh": "服务员，买单！剩下的帮我打包。", "vi": "Phục vụ ơi, tính tiền! Phần còn lại gói giúp tôi nhé." },
+      { "role": 1, "zh": "好的，一共八十六，扫这个码就行。", "vi": "Vâng, tổng cộng 86 tệ, quét mã này là được ạ." }
+    ]
+  },
+  "culture": "Ở Trung Quốc, gọi 服务员 to tiếng trong quán là bình thường, không bị coi là bất lịch sự. Không có thói quen để tiền tip. Xin gói đồ ăn thừa (打包) rất phổ biến, và nhiều quán cho quét mã QR trên bàn để tự gọi món và thanh toán.",
+  "quiz": [
+    {
+      "q": "Muốn gọi tính tiền ở nhà hàng, bạn nói gì?",
+      "options": ["服务员，打包！", "服务员，买单！", "服务员，菜单！"],
+      "answer": 1,
+      "explain": "买单 hoặc 结账 = tính tiền."
+    },
+    {
+      "q": "打包 có nghĩa là gì?",
+      "options": ["Gói đồ ăn mang về", "Gọi thêm món", "Đổi món khác"],
+      "answer": 0,
+      "explain": "打包 = gói lại mang về (thường là đồ ăn thừa)."
+    },
+    {
+      "q": "Không ăn được cay, bạn dặn phục vụ thế nào?",
+      "options": ["多放辣。", "不要辣。", "很辣吗？"],
+      "answer": 1,
+      "explain": "不要辣 = đừng cho cay. Muốn ít cay có thể nói 微辣 hoặc 少放辣."
+    }
+  ],
+  "order_tasks": ["你们这儿有什么招牌菜", "来一个宫保鸡丁不要辣", "这个帮我打包一下"]
+}

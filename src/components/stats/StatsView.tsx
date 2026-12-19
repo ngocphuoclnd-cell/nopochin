@@ -1,0 +1,143 @@
+"use client";
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { Flame, Sparkles, BookCheck, Brain, Target, AlertTriangle, Play, Trophy } from "lucide-react";
+import { useProgress, computeStreak, shiftDay } from "@/store/progress";
+import { useMounted } from "@/lib/useMounted";
+import { State } from "@/lib/srs";
+import { hardItems, heatmapDays } from "@/lib/stats";
+import { todayKey } from "@/lib/date";
+import type { Word } from "@/lib/types";
+import { resolveItems } from "@/components/review/resolve";
+import { meaningOf } from "@/lib/quiz";
+
+function level(xp: number) {
+  if (!xp) return "bg-bg-soft";
+  if (xp < 20) return "bg-gold/30";
+  if (xp < 50) return "bg-gold/60";
+  if (xp < 100) return "bg-primary/60";
+  return "bg-primary";
+}
+
+export function StatsView() {
+  const mounted = useMounted();
+  const s = useProgress();
+  const [hardWords, setHardWords] = useState<Map<string, Word>>(new Map());
+  const hard = useMemo(() => hardItems(s.cards, 3), [s.cards]);
+
+  useEffect(() => {
+    if (!mounted || !hard.length) return;
+    const st = useProgress.getState();
+    resolveItems(hard, st.saved, st.decks).then(setHardWords);
+  }, [mounted, hard]);
+
+  if (!mounted) return <div className="card h-80 animate-pulse" />;
+
+  const cards = Object.values(s.cards);
+  const learnedWords = Object.keys(s.cards).filter((k) => k.startsWith("w:")).length;
+  const mature = cards.filter((c) => c.state === State.Review && c.stability >= 21).length;
+  let correct = 0, answered = 0;
+  for (let i = 0; i < 7; i++) { const d = s.activity[shiftDay(todayKey(), -i)]; correct += d?.correct ?? 0; answered += d?.answered ?? 0; }
+  const passedLessons = Object.entries(s.lessons).filter(([k, v]) => /^h\d-l/.test(k) && v.passed).length;
+  const chapters = Object.entries(s.lessons).filter(([k, v]) => k.startsWith("c:") && v.passed).length;
+  const reads = Object.entries(s.lessons).filter(([k, v]) => (k.startsWith("r:") || k.startsWith("d:")) && v.passed).length;
+  const grid = heatmapDays(15);
+  const studyDays = Object.values(s.xpByDay).filter((v) => v > 0).length;
+  const mockHistory = Object.entries(s.lessons)
+    .filter(([k]) => k.startsWith("m:"))
+    .map(([k, v]) => {
+      const [, lvRaw = "hsk1", atRaw = "0"] = k.split(":");
+      return { key: k, level: Number(lvRaw.replace("hsk", "")) || 1, at: Number(atRaw) || 0, best: v.best ?? 0, passed: !!v.passed };
+    })
+    .sort((a, b) => b.at - a.at)
+    .slice(0, 8);
+
+  return (
+    <div className="space-y-6">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        {[
+          [Flame, "Chuỗi ngày học", computeStreak(s.xpByDay), "text-primary"],
+          [Sparkles, "Tổng XP", s.xp, "text-gold"],
+          [BookCheck, "Từ đã học", learnedWords, "text-jade"],
+          [Brain, "Thẻ nhớ lâu", mature, "text-primary"],
+          [Target, "Chính xác 7 ngày", answered ? `${Math.round((correct / answered) * 100)}%` : "–", "text-jade"],
+          [BookCheck, "Bài HSK đã qua", passedLessons, "text-ink"],
+          [BookCheck, "Chặng đã đạt", chapters, "text-ink"],
+          [BookCheck, "Bài đọc / giao tiếp", reads, "text-ink"],
+        ].map(([Icon, label, val, cls]) => {
+          const I = Icon as typeof Flame;
+          return (
+            <div key={label as string} className="card p-4">
+              <I size={18} className={cls as string} />
+              <div className="text-2xl font-extrabold mt-2 tabular-nums">{val as string | number}</div>
+              <div className="text-xs text-muted">{label as string}</div>
+            </div>
+          );
+        })}
+      </div>
+
+      <section className="card p-5">
+        <div className="flex items-end justify-between mb-3">
+          <h2 className="text-xl font-extrabold">Hoạt động 15 tuần</h2>
+          <span className="text-xs text-muted">{studyDays} ngày có học</span>
+        </div>
+        <div className="flex gap-1 overflow-x-auto scrollbar-thin pb-1" data-testid="heatmap">
+          <div className="flex flex-col gap-1 text-[10px] text-muted pr-1">{["T2", "", "T4", "", "T6", "", "CN"].map((l, i) => <span key={i} className="h-4 leading-4">{l}</span>)}</div>
+          {grid.map((col, i) => (
+            <div key={i} className="flex flex-col gap-1">
+              {col.map((d) => (
+                <span key={d.key} title={`${d.key}: ${s.xpByDay[d.key] ?? 0} XP`} className={`w-4 h-4 rounded-[4px] ${d.future ? "opacity-0" : level(s.xpByDay[d.key] ?? 0)}`} />
+              ))}
+            </div>
+          ))}
+        </div>
+        <div className="flex items-center gap-1 text-[10px] text-muted mt-2">Ít {[0, 10, 30, 70, 150].map((x) => <span key={x} className={`w-3 h-3 rounded-[3px] ${level(x)}`} />)} Nhiều</div>
+      </section>
+
+      <section className="card p-5">
+        <div className="flex items-center justify-between gap-3 mb-3">
+          <h2 className="text-xl font-extrabold flex items-center gap-2"><Trophy size={18} className="text-gold" /> Lịch sử thi thử HSK ({mockHistory.length})</h2>
+          <Link href="/thi-thu" className="btn btn-ghost !py-2">Thi thử ngay</Link>
+        </div>
+        {mockHistory.length === 0 ? (
+          <p className="text-sm text-muted">Chưa có bài thi thử nào. Thử sức với đề mô phỏng HSK 1–4 có tính giờ để kiểm tra cả Nghe, Đọc và Viết.</p>
+        ) : (
+          <div className="divide-y divide-border text-sm">
+            {mockHistory.map((h) => (
+              <div key={h.key} className="flex items-center justify-between py-2 gap-2">
+                <span><b>HSK {h.level}</b> · <span className="text-muted">{h.at ? new Date(h.at).toLocaleString("vi-VN") : "—"}</span></span>
+                <span className={`pill ${h.passed ? "bg-jade-soft text-jade" : "bg-danger-soft text-danger"}`}>{Math.round(h.best * 100)}% · {h.passed ? "Đạt" : "Chưa đạt"}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="card p-5">
+        <div className="flex items-center justify-between gap-3 mb-3">
+          <h2 className="text-xl font-extrabold flex items-center gap-2"><AlertTriangle size={18} className="text-danger" /> Từ khó ({hard.length})</h2>
+          {hard.length > 0 && <Link href="/on-tap/?kho=1" className="btn btn-primary !py-2"><Play size={15} /> Ôn riêng từ khó</Link>}
+        </div>
+        {hard.length === 0 ? (
+          <p className="text-sm text-muted">Chưa có từ nào bị quên từ 3 lần trở lên. Tiếp tục ôn tập đều đặn nhé!</p>
+        ) : (
+          <div className="grid sm:grid-cols-2 gap-2">
+            {hard.map((id) => {
+              const w = hardWords.get(id);
+              return (
+                <div key={id} className="flex items-center gap-3 rounded-xl border border-border px-3 py-2">
+                  <span className="han text-2xl">{w?.hz ?? "…"}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold">{w?.py}</span>
+                    <span className="block text-xs text-muted truncate">{w ? meaningOf(w) : ""}</span>
+                  </span>
+                  <span className="pill bg-danger-soft text-danger">quên {s.cards[id]?.lapses}×</span>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}

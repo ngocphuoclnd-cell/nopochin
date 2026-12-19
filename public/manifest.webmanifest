@@ -1,0 +1,11 @@
+{
+  "name": "NopoChin — Học tiếng Trung HSK",
+  "short_name": "NopoChin",
+  "description": "Học tiếng Trung HSK 3.0 cho người Việt: flashcard Hán Việt, ôn tập FSRS, thanh điệu, viết chữ.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F1E5",
+  "theme_color": "#8E1F2B",
+  "lang": "vi",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

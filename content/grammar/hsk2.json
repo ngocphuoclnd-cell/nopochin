@@ -1,0 +1,356 @@
+[
+  {
+    "slug": "guo-kinh-nghiem",
+    "level": 2, "order": 1,
+    "title": "过: đã từng (kinh nghiệm)",
+    "titleZh": "动态助词“过”",
+    "focus": "Động từ + 过 diễn tả trải nghiệm đã từng có trong quá khứ. Phủ định: 没 + Động từ + 过 (giữ 过).",
+    "structures": ["Động từ + 过 + Tân ngữ", "没(有) + Động từ + 过", "Động từ + 过 + Tân ngữ + 吗？/ 没有？"],
+    "explain": [
+      "过 nhấn mạnh “đã từng trải qua”, khác 了 (hoàn thành một việc cụ thể).",
+      "Khác với 了: phủ định vẫn giữ 过 — 我没去过中国 (tôi chưa từng đến Trung Quốc).",
+      "Thường đi với 以前 (trước đây), 从来没 (chưa bao giờ)."
+    ],
+    "examples": [
+      { "zh": "我去过上海。", "vi": "Tôi đã từng đến Thượng Hải." },
+      { "zh": "你吃过北京烤鸭吗？", "vi": "Bạn đã từng ăn vịt quay Bắc Kinh chưa?" },
+      { "zh": "我从来没看过这个电影。", "vi": "Tôi chưa bao giờ xem bộ phim này." }
+    ],
+    "mistakes": [
+      { "wrong": "我没去中国过。", "right": "我没去过中国。", "note": "过 đứng ngay sau động từ, trước tân ngữ." },
+      { "wrong": "我不去过。", "right": "我没去过。", "note": "Phủ định của 过 dùng 没." }
+    ],
+    "quiz": [
+      { "q": "“Tôi chưa từng học tiếng Nhật.”", "options": ["我没学过日语。", "我不学过日语。", "我没学日语过。"], "answer": 0, "explain": "没 + V + 过 + O." },
+      { "q": "过 khác 了 ở điểm nào?", "options": ["过 chỉ tương lai", "过 nhấn mạnh trải nghiệm đã từng", "过 chỉ dùng với tính từ"], "answer": 1, "explain": "过 = kinh nghiệm; 了 = hoàn thành." }
+    ]
+  },
+  {
+    "slug": "zhengzai-tiep-dien",
+    "level": 2, "order": 2,
+    "title": "正在…呢: đang làm gì",
+    "titleZh": "“正在……呢”表示进行",
+    "focus": "正在/在/正 + Động từ (+呢) diễn tả hành động đang diễn ra.",
+    "structures": ["Chủ ngữ + 正在 + Động từ + (呢)", "Chủ ngữ + 在 + Động từ", "Chủ ngữ + 没在 + Động từ"],
+    "explain": [
+      "Tương đương “đang” trong tiếng Việt. Có thể dùng 正在, 在, 正 hoặc chỉ 呢 ở cuối câu.",
+      "Phủ định: 没在 + động từ (không dùng 不在 + động từ với nghĩa này).",
+      "Hay đi với thời điểm cụ thể: 昨天晚上八点我正在看电视."
+    ],
+    "examples": [
+      { "zh": "妈妈正在做饭呢。", "vi": "Mẹ đang nấu cơm." },
+      { "zh": "你在干什么？——我在听音乐。", "vi": "Bạn đang làm gì? — Mình đang nghe nhạc." },
+      { "zh": "他没在睡觉，他在看书。", "vi": "Cậu ấy không ngủ, cậu ấy đang đọc sách." }
+    ],
+    "mistakes": [
+      { "wrong": "我正在看电视了。", "right": "我正在看电视呢。", "note": "Câu tiếp diễn dùng 呢, không dùng 了." }
+    ],
+    "quiz": [
+      { "q": "“Họ đang họp.”", "options": ["他们正在开会呢。", "他们开会正在。", "他们开会了正在。"], "answer": 0, "explain": "正在 + động từ + 呢." },
+      { "q": "Phủ định của 他在打电话:", "options": ["他不在打电话。", "他没在打电话。", "他在不打电话。"], "answer": 1, "explain": "没在 + động từ." }
+    ]
+  },
+  {
+    "slug": "bi-so-sanh",
+    "level": 2, "order": 3,
+    "title": "So sánh hơn với 比",
+    "titleZh": "“比”字句",
+    "focus": "A 比 B + tính từ: A … hơn B. Không dùng 很/非常 trong câu 比.",
+    "structures": ["A + 比 + B + Tính từ", "A + 比 + B + Tính từ + 一点儿/多了/得多", "A + 没有 + B + Tính từ"],
+    "explain": [
+      "Tiếng Việt: “A cao HƠN B” → 你比我高 (比 đứng giữa A và B, tính từ ở cuối).",
+      "Muốn nói mức chênh: thêm sau tính từ — 一点儿 (hơn chút), 多了/得多 (hơn nhiều), số lượng cụ thể (大三岁).",
+      "Không dùng 很, 非常, 太 trong câu 比; muốn nhấn mạnh dùng 更 (càng) hoặc 还: 他比我还高.",
+      "Phủ định thường dùng A 没有 B + tính từ (A không bằng B)."
+    ],
+    "examples": [
+      { "zh": "今天比昨天冷。", "vi": "Hôm nay lạnh hơn hôm qua." },
+      { "zh": "哥哥比我大三岁。", "vi": "Anh trai lớn hơn tôi ba tuổi." },
+      { "zh": "坐飞机比坐火车快多了。", "vi": "Đi máy bay nhanh hơn đi tàu nhiều." },
+      { "zh": "我的汉语没有他好。", "vi": "Tiếng Trung của tôi không giỏi bằng anh ấy." }
+    ],
+    "mistakes": [
+      { "wrong": "他比我很高。", "right": "他比我高得多。", "note": "Không dùng 很 trong câu 比." },
+      { "wrong": "我比他不高。", "right": "我没有他高。", "note": "Phủ định dùng 没有." }
+    ],
+    "quiz": [
+      { "q": "“Cái này đắt hơn cái kia một chút.”", "options": ["这个比那个很贵。", "这个比那个贵一点儿。", "这个贵比那个一点儿。"], "answer": 1, "explain": "A 比 B + tính từ + 一点儿." },
+      { "q": "“Tôi không cao bằng em trai.”", "options": ["我比弟弟不高。", "我没有弟弟高。", "我不比弟弟高。"], "answer": 1, "explain": "A 没有 B + tính từ." }
+    ]
+  },
+  {
+    "slug": "shi-de-nhan-manh",
+    "level": 2, "order": 4,
+    "title": "Cấu trúc 是…的: nhấn mạnh thời gian, nơi chốn, cách thức",
+    "titleZh": "“是……的”句",
+    "focus": "Với việc ĐÃ xảy ra, dùng 是…的 để nhấn mạnh khi nào / ở đâu / bằng cách nào / với ai.",
+    "structures": ["Chủ ngữ + 是 + (thông tin nhấn mạnh) + Động từ + 的"],
+    "explain": [
+      "Người nghe đã biết sự việc xảy ra rồi; câu hỏi tập trung vào chi tiết: 你是什么时候来的？ (Bạn đến LÚC NÀO?).",
+      "是 có thể lược bỏ trong câu khẳng định, nhưng 的 thì không: 我(是)坐飞机来的.",
+      "Phủ định: 不是…的."
+    ],
+    "examples": [
+      { "zh": "你是什么时候来中国的？——我是去年来的。", "vi": "Bạn đến Trung Quốc khi nào? — Tôi đến năm ngoái." },
+      { "zh": "我们是坐地铁来的。", "vi": "Chúng tôi đến bằng tàu điện ngầm." },
+      { "zh": "这件衣服是在网上买的。", "vi": "Chiếc áo này mua trên mạng." },
+      { "zh": "我不是一个人去的，是跟朋友一起去的。", "vi": "Tôi không đi một mình, mà đi cùng bạn." }
+    ],
+    "mistakes": [
+      { "wrong": "我是昨天来了。", "right": "我是昨天来的。", "note": "Kết thúc bằng 的, không phải 了." }
+    ],
+    "quiz": [
+      { "q": "“Bạn đến bằng gì?”", "options": ["你是怎么来的？", "你怎么来了？", "你是怎么来了？"], "answer": 0, "explain": "Hỏi cách thức việc đã xảy ra: 是…的." },
+      { "q": "Trong 是…的, thành phần nào có thể lược bỏ?", "options": ["是", "的", "Không thể lược bỏ gì"], "answer": 0, "explain": "Có thể bỏ 是, không bỏ 的." }
+    ]
+  },
+  {
+    "slug": "bo-ngu-trang-thai-de",
+    "level": 2, "order": 5,
+    "title": "Bổ ngữ trạng thái với 得",
+    "titleZh": "状态补语“得”",
+    "focus": "Động từ + 得 + tính từ: đánh giá hành động diễn ra thế nào (nói giỏi, chạy nhanh…).",
+    "structures": ["Động từ + 得 + (很) + Tính từ", "(Động từ) + Tân ngữ + Động từ + 得 + Tính từ", "Động từ + 得 + 不 + Tính từ"],
+    "explain": [
+      "Tiếng Việt: “Anh ấy nói tiếng Trung RẤT GIỎI” → 他说汉语说得很好 hoặc 他汉语说得很好.",
+      "Có tân ngữ thì phải lặp lại động từ (hoặc đưa tân ngữ lên trước), vì sau 得 chỉ được là bổ ngữ.",
+      "Phủ định đặt 不 trước tính từ: 他跑得不快 (anh ấy chạy không nhanh)."
+    ],
+    "examples": [
+      { "zh": "你说得很对。", "vi": "Bạn nói rất đúng." },
+      { "zh": "她唱歌唱得非常好听。", "vi": "Cô ấy hát rất hay." },
+      { "zh": "我昨天睡得很晚。", "vi": "Hôm qua tôi ngủ rất muộn." },
+      { "zh": "他汉字写得不太好看。", "vi": "Chữ Hán anh ấy viết không đẹp lắm." }
+    ],
+    "mistakes": [
+      { "wrong": "他说汉语得很好。", "right": "他说汉语说得很好。", "note": "Có tân ngữ phải lặp động từ trước 得." },
+      { "wrong": "他很好地说汉语。", "right": "他汉语说得很好。", "note": "Đánh giá kết quả hành động dùng bổ ngữ 得." }
+    ],
+    "quiz": [
+      { "q": "“Cô ấy nấu ăn rất ngon.”", "options": ["她做饭做得很好吃。", "她做饭得很好吃。", "她很好吃做饭。"], "answer": 0, "explain": "V + O + V + 得 + tính từ." },
+      { "q": "“Tôi chạy không nhanh.”", "options": ["我不跑得快。", "我跑得不快。", "我跑不得快。"], "answer": 1, "explain": "Phủ định: V + 得 + 不 + tính từ." }
+    ]
+  },
+  {
+    "slug": "bo-ngu-ket-qua",
+    "level": 2, "order": 6,
+    "title": "Bổ ngữ kết quả: 完, 懂, 到, 好, 错, 见",
+    "titleZh": "结果补语",
+    "focus": "Động từ + kết quả: 看完 (xem xong), 听懂 (nghe hiểu), 买到 (mua được). Phủ định bằng 没.",
+    "structures": ["Động từ + Bổ ngữ kết quả (+了) + Tân ngữ", "没 + Động từ + Bổ ngữ kết quả"],
+    "explain": [
+      "Tiếng Việt cũng có cấu trúc tương tự: “nghe HIỂU”, “làm XONG”, “nhìn THẤY”.",
+      "Thông dụng: 完 (xong), 懂 (hiểu), 到 (được/tới), 见 (thấy), 好 (xong xuôi, tốt), 错 (sai), 对 (đúng), 清楚 (rõ).",
+      "Phủ định: 没 + V + kết quả (没听懂 = nghe chưa hiểu). Câu hỏi: …了吗？ hoặc …了没有？"
+    ],
+    "examples": [
+      { "zh": "我做完作业了。", "vi": "Tôi làm xong bài tập rồi." },
+      { "zh": "老师说的话，你听懂了吗？", "vi": "Lời cô giáo nói, bạn nghe hiểu chưa?" },
+      { "zh": "对不起，我写错了。", "vi": "Xin lỗi, tôi viết sai rồi." },
+      { "zh": "我没找到我的钥匙。", "vi": "Tôi không tìm thấy chìa khóa." }
+    ],
+    "mistakes": [
+      { "wrong": "我不听懂。", "right": "我没听懂。/ 我听不懂。", "note": "Phủ định kết quả dùng 没, hoặc bổ ngữ khả năng 听不懂." }
+    ],
+    "quiz": [
+      { "q": "“Tôi đã đọc xong quyển sách này.”", "options": ["我看完了这本书。", "我看了完这本书。", "我完看了这本书。"], "answer": 0, "explain": "V + 完 + 了 + O." },
+      { "q": "“Tôi không nhìn thấy anh ấy.”", "options": ["我不看见他。", "我没看见他。", "我看没见他。"], "answer": 1, "explain": "没 + V + 见." }
+    ]
+  },
+  {
+    "slug": "yao-le-sap",
+    "level": 2, "order": 7,
+    "title": "要…了 / 快要…了: sắp…",
+    "titleZh": "“要……了”表示将要",
+    "focus": "(快/就)要 + động từ/tính từ + 了: sự việc sắp xảy ra.",
+    "structures": ["要 + V + 了", "快要 + V + 了", "就要 + V + 了 (có thể kèm thời gian cụ thể)"],
+    "explain": [
+      "快要…了 nhấn mạnh rất gần; 就要…了 có thể đi kèm thời gian cụ thể: 明天就要考试了.",
+      "Không dùng 快要 với thời gian cụ thể: KHÔNG nói 明天快要考试了."
+    ],
+    "examples": [
+      { "zh": "火车要开了，快上车吧！", "vi": "Tàu sắp chạy rồi, lên tàu nhanh đi!" },
+      { "zh": "快要下雨了。", "vi": "Sắp mưa rồi." },
+      { "zh": "下个月我就要回国了。", "vi": "Tháng sau tôi sắp về nước rồi." }
+    ],
+    "mistakes": [
+      { "wrong": "明天快要放假了。", "right": "明天就要放假了。", "note": "Có thời gian cụ thể dùng 就要." }
+    ],
+    "quiz": [
+      { "q": "“Phim sắp bắt đầu rồi.”", "options": ["电影快要开始了。", "电影开始快要了。", "电影快开始要。"], "answer": 0, "explain": "快要 + V + 了." },
+      { "q": "Câu đúng:", "options": ["八点快要上课了。", "八点就要上课了。", "八点要上课快了。"], "answer": 1, "explain": "Có thời gian cụ thể → 就要…了." }
+    ]
+  },
+  {
+    "slug": "yinwei-suoyi",
+    "level": 2, "order": 8,
+    "title": "因为…所以…: vì… nên…",
+    "titleZh": "“因为……所以……”",
+    "focus": "Nêu nguyên nhân – kết quả. Có thể dùng cả cặp hoặc chỉ một vế.",
+    "structures": ["因为 + Nguyên nhân，所以 + Kết quả", "Kết quả，是因为 + Nguyên nhân"],
+    "explain": [
+      "Giống hệt “vì… nên…” trong tiếng Việt, kể cả thứ tự.",
+      "Có thể bỏ một trong hai từ nối: 因为下雨，我没去 / 下雨了，所以我没去.",
+      "Muốn nói kết quả trước: …，是因为… (…là vì…)."
+    ],
+    "examples": [
+      { "zh": "因为今天下雨，所以我们不去公园了。", "vi": "Vì hôm nay mưa nên chúng tôi không đi công viên nữa." },
+      { "zh": "因为他病了，所以没来上课。", "vi": "Vì cậu ấy ốm nên không đến lớp." },
+      { "zh": "我学汉语，是因为我喜欢中国文化。", "vi": "Tôi học tiếng Trung là vì tôi thích văn hóa Trung Quốc." }
+    ],
+    "mistakes": [],
+    "quiz": [
+      { "q": "Điền: ___ 太累了，___ 我想早点儿睡觉。", "options": ["虽然…但是", "因为…所以", "一边…一边"], "answer": 1, "explain": "Quan hệ nguyên nhân – kết quả." },
+      { "q": "“Tôi đến muộn là vì tắc đường.”", "options": ["我来晚了，所以堵车。", "我来晚了，是因为堵车。", "因为我来晚了，所以堵车。"], "answer": 1, "explain": "Kết quả trước, 是因为 + nguyên nhân." }
+    ]
+  },
+  {
+    "slug": "suiran-danshi",
+    "level": 2, "order": 9,
+    "title": "虽然…但是…: tuy… nhưng…",
+    "titleZh": "“虽然……但是……”",
+    "focus": "Diễn tả quan hệ nhượng bộ – tương phản, giống “tuy… nhưng…”.",
+    "structures": ["虽然 + A，但是/可是 + B", "Chủ ngữ + 虽然 + A，但是 + B"],
+    "explain": [
+      "虽然 có thể đứng trước hoặc sau chủ ngữ; 但是 luôn đứng đầu vế sau.",
+      "Có thể dùng 可是 thay 但是; vế sau hay có 还是, 也 để nhấn mạnh."
+    ],
+    "examples": [
+      { "zh": "虽然汉语很难，但是很有意思。", "vi": "Tuy tiếng Trung khó, nhưng rất thú vị." },
+      { "zh": "他虽然很忙，但是每天都运动。", "vi": "Anh ấy tuy rất bận nhưng ngày nào cũng tập thể dục." },
+      { "zh": "虽然下雨了，可是他还是来了。", "vi": "Tuy trời mưa, nhưng anh ấy vẫn đến." }
+    ],
+    "mistakes": [
+      { "wrong": "虽然很贵，所以我没买。", "right": "因为很贵，所以我没买。", "note": "虽然 đi với 但是 (tương phản), không đi với 所以." }
+    ],
+    "quiz": [
+      { "q": "“Tuy rất mệt nhưng tôi rất vui.”", "options": ["虽然很累，但是我很高兴。", "因为很累，所以我很高兴。", "虽然很累，所以我很高兴。"], "answer": 0, "explain": "Tương phản: 虽然…但是." },
+      { "q": "但是 có thể thay bằng:", "options": ["所以", "可是", "因为"], "answer": 1, "explain": "可是 cũng có nghĩa “nhưng”." }
+    ]
+  },
+  {
+    "slug": "haishi-huozhe",
+    "level": 2, "order": 10,
+    "title": "还是 và 或者: “hay”, “hoặc”",
+    "titleZh": "“还是”和“或者”",
+    "focus": "还是 dùng trong câu HỎI lựa chọn; 或者 dùng trong câu TRẦN THUẬT.",
+    "structures": ["A 还是 B？ (hỏi)", "A 或者 B (trần thuật)"],
+    "explain": [
+      "Tiếng Việt chỉ có “hay/hoặc” dùng chung, nhưng tiếng Trung phân biệt rõ.",
+      "Câu hỏi với 还是 không thêm 吗: 你喝茶还是咖啡？",
+      "或者 dùng khi nói về khả năng: 周末我看书或者看电影 (cuối tuần tôi đọc sách hoặc xem phim)."
+    ],
+    "examples": [
+      { "zh": "你想喝茶还是喝咖啡？", "vi": "Bạn muốn uống trà hay cà phê?" },
+      { "zh": "我们今天去还是明天去？", "vi": "Chúng ta đi hôm nay hay ngày mai?" },
+      { "zh": "你可以坐地铁或者打车来。", "vi": "Bạn có thể đi tàu điện ngầm hoặc gọi taxi đến." }
+    ],
+    "mistakes": [
+      { "wrong": "你要米饭或者面条？", "right": "你要米饭还是面条？", "note": "Câu hỏi lựa chọn dùng 还是." },
+      { "wrong": "你喝茶还是咖啡吗？", "right": "你喝茶还是咖啡？", "note": "Không thêm 吗." }
+    ],
+    "quiz": [
+      { "q": "“Bạn là người Việt hay người Trung?”", "options": ["你是越南人或者中国人？", "你是越南人还是中国人？", "你是越南人还是中国人吗？"], "answer": 1, "explain": "Câu hỏi lựa chọn → 还是, không 吗." },
+      { "q": "“Tối nay tôi gọi điện hoặc nhắn tin cho bạn.”", "options": ["今天晚上我给你打电话或者发短信。", "今天晚上我给你打电话还是发短信。", "今天晚上我给你打电话还是发短信吗。"], "answer": 0, "explain": "Câu trần thuật → 或者." }
+    ]
+  },
+  {
+    "slug": "jiu-va-cai",
+    "level": 2, "order": 11,
+    "title": "就 và 才: sớm/dễ hơn mong đợi vs. muộn/khó hơn mong đợi",
+    "titleZh": "副词“就”和“才”",
+    "focus": "就: sớm, nhanh, dễ (… là đã); 才: muộn, chậm, khó (mãi… mới).",
+    "structures": ["Thời gian/Điều kiện + 就 + V + 了", "Thời gian/Điều kiện + 才 + V (không có 了)"],
+    "explain": [
+      "我七点就起床了 — mới 7 giờ tôi ĐÃ dậy rồi (sớm hơn mong đợi).",
+      "我十点才起床 — 10 giờ tôi MỚI dậy (muộn hơn mong đợi). Câu có 才 thường không dùng 了.",
+      "就 còn nghĩa “ngay”: 我马上就来 (tôi đến ngay)."
+    ],
+    "examples": [
+      { "zh": "他五点就到了。", "vi": "Mới 5 giờ anh ấy đã đến rồi." },
+      { "zh": "电影八点开始，他八点半才来。", "vi": "Phim bắt đầu 8 giờ, 8 rưỡi anh ấy mới đến." },
+      { "zh": "我学了三年才会说汉语。", "vi": "Tôi học ba năm mới biết nói tiếng Trung." }
+    ],
+    "mistakes": [
+      { "wrong": "他十二点才睡觉了。", "right": "他十二点才睡觉。", "note": "Câu có 才 không dùng 了." }
+    ],
+    "quiz": [
+      { "q": "“Bài tập này, tôi làm 10 phút là xong rồi.”", "options": ["这个作业我十分钟就做完了。", "这个作业我十分钟才做完了。", "这个作业我才十分钟做完。"], "answer": 0, "explain": "Nhanh hơn mong đợi → 就…了." },
+      { "q": "“Mãi 11 giờ đêm anh ấy mới về nhà.”", "options": ["他晚上十一点就回家了。", "他晚上十一点才回家。", "他晚上十一点才回家了。"], "answer": 1, "explain": "Muộn → 才, bỏ 了." }
+    ]
+  },
+  {
+    "slug": "li-va-cong-dao",
+    "level": 2, "order": 12,
+    "title": "离 (cách) và 从…到… (từ… đến…)",
+    "titleZh": "“离”和“从……到……”",
+    "focus": "A 离 B + 远/近: A cách B xa/gần. 从 A 到 B: từ A đến B (thời gian, không gian).",
+    "structures": ["A + 离 + B + (很) 远/近", "A + 离 + B + 有 + Khoảng cách", "从 + A + 到 + B (+ V)"],
+    "explain": [
+      "离 diễn tả khoảng cách giữa hai điểm (không gian hoặc thời gian): 离考试还有三天 (còn ba ngày nữa là thi).",
+      "从…到… chỉ điểm xuất phát và điểm kết thúc: 从八点到十二点 (từ 8 giờ đến 12 giờ)."
+    ],
+    "examples": [
+      { "zh": "我家离学校很近。", "vi": "Nhà tôi cách trường rất gần." },
+      { "zh": "河内离胡志明市有一千六百多公里。", "vi": "Hà Nội cách TP. Hồ Chí Minh hơn 1.600 km." },
+      { "zh": "从我家到公司要坐四十分钟的车。", "vi": "Từ nhà tôi đến công ty phải đi xe 40 phút." },
+      { "zh": "我们从星期一到星期五上课。", "vi": "Chúng tôi học từ thứ hai đến thứ sáu." }
+    ],
+    "mistakes": [
+      { "wrong": "我家从学校很近。", "right": "我家离学校很近。", "note": "Khoảng cách xa/gần dùng 离." }
+    ],
+    "quiz": [
+      { "q": "“Sân bay cách đây xa không?”", "options": ["机场从这儿远吗？", "机场离这儿远吗？", "机场到这儿远离吗？"], "answer": 1, "explain": "A 离 B 远/近." },
+      { "q": "“Từ 9 giờ đến 11 giờ”", "options": ["离九点到十一点", "从九点到十一点", "从九点离十一点"], "answer": 1, "explain": "从…到…" }
+    ]
+  },
+  {
+    "slug": "yibian-yibian",
+    "level": 2, "order": 13,
+    "title": "一边…一边…: vừa… vừa…",
+    "titleZh": "“一边……一边……”",
+    "focus": "Hai hành động diễn ra đồng thời do cùng một người thực hiện.",
+    "structures": ["Chủ ngữ + 一边 + V1，一边 + V2"],
+    "explain": [
+      "Chỉ dùng với ĐỘNG TỪ (hành động). Với tính từ (vừa rẻ vừa ngon) dùng 又…又…: 又便宜又好吃.",
+      "Khẩu ngữ có thể bỏ 一: 边吃边聊."
+    ],
+    "examples": [
+      { "zh": "他一边吃饭，一边看手机。", "vi": "Anh ấy vừa ăn cơm vừa xem điện thoại." },
+      { "zh": "我们一边走一边聊天吧。", "vi": "Chúng ta vừa đi vừa trò chuyện nhé." },
+      { "zh": "这家店的菜又便宜又好吃。", "vi": "Món ăn ở quán này vừa rẻ vừa ngon." }
+    ],
+    "mistakes": [
+      { "wrong": "这个苹果一边大一边甜。", "right": "这个苹果又大又甜。", "note": "Tính từ dùng 又…又…" }
+    ],
+    "quiz": [
+      { "q": "“Cô ấy vừa hát vừa nhảy.”", "options": ["她一边唱歌，一边跳舞。", "她又唱歌又一边跳舞。", "她唱歌一边跳舞一边。"], "answer": 0, "explain": "一边 + V1, 一边 + V2." },
+      { "q": "“Phòng này vừa to vừa sáng.”", "options": ["这个房间一边大一边亮。", "这个房间又大又亮。", "这个房间大一边亮一边。"], "answer": 1, "explain": "Tính từ → 又…又…" }
+    ]
+  },
+  {
+    "slug": "bie-buyao",
+    "level": 2, "order": 14,
+    "title": "别 / 不要: đừng…",
+    "titleZh": "“别”“不要”表示禁止",
+    "focus": "别/不要 + động từ: khuyên can, cấm đoán (đừng…). Thêm 了 cuối câu để bảo dừng việc đang làm.",
+    "structures": ["别/不要 + V", "别/不要 + V + 了"],
+    "explain": [
+      "别 khẩu ngữ, ngắn gọn; 不要 trang trọng hơn một chút.",
+      "别…了 = đừng… nữa (dừng việc đang diễn ra): 别哭了 (đừng khóc nữa).",
+      "Lịch sự hơn: 请不要… (xin đừng…)."
+    ],
+    "examples": [
+      { "zh": "别担心，没问题。", "vi": "Đừng lo, không sao đâu." },
+      { "zh": "请不要在这里吸烟。", "vi": "Xin đừng hút thuốc ở đây." },
+      { "zh": "太晚了，别玩儿手机了。", "vi": "Muộn quá rồi, đừng chơi điện thoại nữa." }
+    ],
+    "mistakes": [
+      { "wrong": "你没去！(ý: đừng đi)", "right": "你别去！", "note": "Cấm đoán dùng 别/不要." }
+    ],
+    "quiz": [
+      { "q": "“Đừng quên mang ô.”", "options": ["没忘了带伞。", "别忘了带伞。", "不忘带伞了。"], "answer": 1, "explain": "别 + V (别忘了 là cụm cố định)." },
+      { "q": "“Đừng nói nữa!”", "options": ["别说了！", "没说了！", "不说！"], "answer": 0, "explain": "别 + V + 了: dừng việc đang làm." }
+    ]
+  }
+]

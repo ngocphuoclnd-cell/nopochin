@@ -1,0 +1,16 @@
+{
+  "slug": "hsk2-03-zuo-huoche",
+  "title": "坐火车去上海",
+  "titleVi": "Đi tàu hỏa đến Thượng Hải",
+  "level": 2,
+  "topic": "Đi lại",
+  "summary": "Mua vé tàu, hỏi đường đến ga và thời gian di chuyển.",
+  "paragraphs": [
+    { "zh": "下个星期我要去上海旅游。我的朋友住在上海，她让我去她家玩儿。", "vi": "Tuần sau tôi sẽ đi du lịch Thượng Hải. Bạn tôi sống ở Thượng Hải, cô ấy mời tôi đến nhà chơi." },
+    { "zh": "从北京到上海可以坐飞机，也可以坐火车。坐飞机比坐火车快，但是比坐火车贵。", "vi": "Từ Bắc Kinh đến Thượng Hải có thể đi máy bay, cũng có thể đi tàu hỏa. Đi máy bay nhanh hơn đi tàu, nhưng đắt hơn đi tàu." },
+    { "zh": "我觉得坐火车很好，可以看看外面的风景。", "vi": "Tôi thấy đi tàu hỏa rất hay, có thể ngắm phong cảnh bên ngoài." },
+    { "zh": "我已经在网上买了火车票，是星期六早上八点的。", "vi": "Tôi đã mua vé tàu trên mạng rồi, chuyến tám giờ sáng thứ bảy." },
+    { "zh": "火车站离我家不太远，坐出租车二十分钟就到了。", "vi": "Ga tàu cách nhà tôi không xa lắm, đi taxi hai mươi phút là tới." },
+    { "zh": "听说坐火车要五个小时，我准备带一本书和一些水果。", "vi": "Nghe nói đi tàu mất năm tiếng, tôi định mang theo một quyển sách và ít hoa quả." }
+  ]
+}

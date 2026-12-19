@@ -1,0 +1,98 @@
+"use client";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Printer } from "lucide-react";
+import { loadChars } from "@/lib/data";
+import type { CharInfo } from "@/lib/types";
+
+const CELLS = 10;      // ô mỗi hàng
+const TRACE = 3;       // số ô chữ mờ để tô
+
+/** Ô 米字格 */
+function Grid({ children, size }: { children?: React.ReactNode; size: number }) {
+  return (
+    <div className="relative border border-[#c9a54a]" style={{ width: size, height: size }}>
+      <svg className="absolute inset-0" width={size} height={size} aria-hidden>
+        <g stroke="#e2c98a" strokeWidth="0.7" strokeDasharray="3 3">
+          <line x1="0" y1="0" x2={size} y2={size} /><line x1={size} y1="0" x2="0" y2={size} />
+          <line x1={size / 2} y1="0" x2={size / 2} y2={size} /><line x1="0" y1={size / 2} x2={size} y2={size / 2} />
+        </g>
+      </svg>
+      <div className="absolute inset-0 grid place-items-center">{children}</div>
+    </div>
+  );
+}
+
+interface StrokeData { strokes: string[] }
+
+/** Thứ tự nét: hiển thị từng bước (dữ liệu hanzi-writer-data) */
+function StrokeSteps({ ch }: { ch: string }) {
+  const [data, setData] = useState<StrokeData | null>(null);
+  useEffect(() => {
+    fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/${encodeURIComponent(ch)}.json`).then((r) => (r.ok ? r.json() : null)).then(setData).catch(() => {});
+  }, [ch]);
+  if (!data) return null;
+  const steps = data.strokes.slice(0, 20);
+  return (
+    <div className="flex flex-wrap gap-0.5">
+      {steps.map((_, i) => (
+        <svg key={i} width="22" height="22" viewBox="0 0 1024 1024" className="border border-[#eee]">
+          <g transform="translate(0, 900) scale(1, -1)">
+            {data.strokes.slice(0, i + 1).map((d, j) => <path key={j} d={d} fill={j === i ? "#8e1f2b" : "#555"} />)}
+          </g>
+        </svg>
+      ))}
+    </div>
+  );
+}
+
+export function WritingSheet() {
+  const params = useSearchParams();
+  const raw = params.get("chu") ?? "你好我是学生";
+  const title = params.get("ten") ?? "Vở luyện viết";
+  const chars = [...new Set([...raw].filter((c) => /\p{Script=Han}/u.test(c)))].slice(0, 40);
+  const [info, setInfo] = useState<Record<string, CharInfo>>({});
+  const [py, setPy] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    loadChars().then(setInfo).catch(() => {});
+    import("pinyin-pro").then(({ pinyin }) => setPy(Object.fromEntries(chars.map((c) => [c, pinyin(c)]))));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [raw]);
+
+  return (
+    <div className="mx-auto max-w-[210mm] px-4 py-6 print:p-0 bg-white text-[#2a211c]">
+      <div className="no-print flex items-center justify-between gap-3 mb-4">
+        <div className="text-sm text-muted">Mẹo: chọn khổ A4, lề mặc định. Có thể lưu thành PDF.</div>
+        <button onClick={() => window.print()} className="btn btn-primary shrink-0 whitespace-nowrap"><Printer size={16} /> In / Lưu PDF</button>
+      </div>
+      <div className="flex items-end justify-between border-b-2 border-[#8e1f2b] pb-2 mb-3">
+        <div>
+          <div className="text-xl font-extrabold">{title}</div>
+          <div className="text-xs">Họ tên: ........................................ Ngày: ....../....../..........</div>
+        </div>
+        <div className="text-right text-xs"><b className="text-[#8e1f2b]">NopoChin</b><br />nopochin · luyện viết chữ Hán</div>
+      </div>
+      <div className="space-y-3 overflow-x-auto print:overflow-visible">
+        {chars.map((c) => (
+          <div key={c} className="break-inside-avoid">
+            <div className="flex items-center gap-3 text-xs mb-1 min-w-[680px] print:min-w-0">
+              <b className="text-sm">{py[c] ?? ""}</b>
+              {info[c]?.hv && <span className="uppercase">{info[c].hv}</span>}
+              {info[c]?.nv && <span className="text-[#7a6a5e] truncate">{info[c].nv}</span>}
+              <span className="ml-auto"><StrokeSteps ch={c} /></span>
+            </div>
+            <div className="flex">
+              {Array.from({ length: CELLS }).map((_, i) => (
+                <Grid key={i} size={68}>
+                  {i === 0 && <span className="han text-[52px] leading-none">{c}</span>}
+                  {i > 0 && i <= TRACE && <span className="han text-[52px] leading-none text-[#d9d2c5]">{c}</span>}
+                </Grid>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

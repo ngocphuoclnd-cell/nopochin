@@ -1,0 +1,47 @@
+{
+  "slug": "mac-ca-cho",
+  "order": 11,
+  "level": 2,
+  "title": "Mặc cả ở chợ",
+  "titleZh": "在市场讲价",
+  "summary": "Hỏi giá, chê đắt, trả giá và chốt mua (hoặc bỏ đi) ở chợ, quầy hàng lưu niệm.",
+  "goals": [
+    "Hỏi giá và phản ứng khi thấy đắt",
+    "Trả giá, hỏi giá thấp nhất",
+    "Chốt giá hoặc từ chối mua một cách tự nhiên"
+  ],
+  "phrases": [
+    { "zh": "这个多少钱？", "vi": "Cái này bao nhiêu tiền?" },
+    { "zh": "太贵了！", "vi": "Đắt quá!" },
+    { "zh": "便宜点儿吧。", "vi": "Bớt chút đi mà.", "note": "Câu trả giá phổ biến nhất" },
+    { "zh": "最低多少？", "vi": "Thấp nhất bao nhiêu?" },
+    { "zh": "五十块行不行？", "vi": "Năm mươi tệ được không?" },
+    { "zh": "我买两个，能不能便宜点儿？", "vi": "Tôi mua hai cái, có thể bớt chút không?" },
+    { "zh": "算了，不要了。", "vi": "Thôi, không lấy nữa." },
+    { "zh": "行，成交！", "vi": "Được, chốt!", "note": "成交 = đồng ý giao dịch, chốt giá" }
+  ],
+  "dialogue": {
+    "context": "Bạn đi dạo chợ đêm và muốn mua một chiếc túi vải thêu tay.",
+    "roles": ["Khách", "Người bán"],
+    "lines": [
+      { "role": 0, "zh": "老板，这个包多少钱？", "vi": "Ông chủ, cái túi này bao nhiêu tiền?" },
+      { "role": 1, "zh": "一百二，都是手工做的。", "vi": "Một trăm hai, toàn là làm thủ công đấy." },
+      { "role": 0, "zh": "太贵了，便宜点儿吧。", "vi": "Đắt quá, bớt chút đi." },
+      { "role": 1, "zh": "那给你一百吧。", "vi": "Vậy để cho cô một trăm nhé." },
+      { "role": 0, "zh": "还是贵。最低多少？", "vi": "Vẫn đắt. Thấp nhất bao nhiêu?" },
+      { "role": 1, "zh": "九十，不能再少了。", "vi": "Chín mươi, không bớt được nữa." },
+      { "role": 0, "zh": "六十块行不行？", "vi": "Sáu mươi tệ được không?" },
+      { "role": 1, "zh": "六十太少了，我会亏本的。", "vi": "Sáu mươi ít quá, tôi lỗ mất." },
+      { "role": 0, "zh": "那算了，不要了。", "vi": "Vậy thôi, không lấy nữa." },
+      { "role": 1, "zh": "哎，别走！七十，给你吧。", "vi": "Ấy, đừng đi! Bảy mươi, bán cho cô đấy." },
+      { "role": 0, "zh": "行，成交！", "vi": "Được, chốt!" }
+    ]
+  },
+  "culture": "Ở chợ, quầy lưu niệm hay chợ đêm, mặc cả là chuyện bình thường, nhưng ở siêu thị và trung tâm thương mại thì giá cố định. Người mua thường gọi người bán là \"老板\" (ông/bà chủ) cho thân thiện. Giả vờ bỏ đi (不要了) là chiêu trả giá rất hay gặp.",
+  "quiz": [
+    { "q": "Muốn hỏi \"giá thấp nhất là bao nhiêu\", bạn nói:", "options": ["最低多少？", "最贵多少？", "一共多少？"], "answer": 0, "explain": "最低 = thấp nhất; 最低多少 dùng khi trả giá." },
+    { "q": "\"成交\" có nghĩa là gì?", "options": ["Không mua nữa", "Chốt giá, đồng ý mua bán", "Đắt quá"], "answer": 1, "explain": "成交 = giao dịch thành công, hai bên đồng ý giá." },
+    { "q": "Ở chợ, người ta thường gọi người bán là gì cho thân thiện?", "options": ["服务员", "老师", "老板"], "answer": 2, "explain": "老板 (ông chủ, bà chủ) là cách gọi phổ biến với người bán hàng." }
+  ],
+  "order_tasks": ["这个包多少钱", "太贵了便宜点儿吧", "我买两个能不能便宜点儿"]
+}

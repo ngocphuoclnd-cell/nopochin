@@ -1,0 +1,143 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Play, Mic, Square, ChevronLeft, ChevronRight, Repeat2, Headphones } from "lucide-react";
+import { loadSyllables } from "@/lib/data";
+import type { Sentence } from "@/lib/types";
+import { speak } from "@/lib/tts";
+import { canRecognize, canRecord, compareHanzi, recordOnce, type Recording } from "@/lib/speech";
+import { useProgress } from "@/store/progress";
+import { useMounted } from "@/lib/useMounted";
+
+async function loadSentences(): Promise<Record<string, Sentence[]>> {
+  const r = await fetch("/data/sentences.json");
+  return r.json();
+}
+
+export function Shadowing() {
+  const params = useSearchParams();
+  const custom = params.get("text");
+  const mounted = useMounted();
+  const [level, setLevel] = useState(1);
+  const [all, setAll] = useState<Record<string, Sentence[]>>({});
+  const [i, setI] = useState(0);
+  const [rate, setRate] = useState(0.8);
+  const [recording, setRecording] = useState(false);
+  const [rec, setRec] = useState<Recording | null>(null);
+  const [error, setError] = useState("");
+  const stopRef = useRef<() => void>(() => {});
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const showPinyin = useProgress((s) => s.settings.showPinyin);
+  const addXp = useProgress((s) => s.addXp);
+  const logActivity = useProgress((s) => s.logActivity);
+
+  useEffect(() => { loadSentences().then(setAll); loadSyllables(); }, []);
+  const [customPy, setCustomPy] = useState("");
+  useEffect(() => {
+    if (custom) import("pinyin-pro").then(({ pinyin }) => setCustomPy(pinyin(custom)));
+  }, [custom]);
+
+  const list: Sentence[] = custom ? [{ zh: custom, py: customPy }] : all[level] ?? [];
+  const s = list[i % Math.max(1, list.length)];
+
+  const goTo = (nextI: number, nextLevel = level) => { setRec(null); setError(""); setI(nextI); setLevel(nextLevel); };
+
+  const playModel = () => s && speak(s.zh, { rate });
+  const startRec = async () => {
+    setError("");
+    try {
+      setRecording(true);
+      const { stop, result } = await recordOnce(Math.max(4000, [...(s?.zh ?? "")].length * 700), () => setRecording(false));
+      stopRef.current = stop;
+      const r = await result;
+      setRec(r);
+      addXp(2);
+      logActivity("speak");
+    } catch {
+      setRecording(false);
+      setError("Không truy cập được micro. Hãy cho phép quyền micro trong trình duyệt.");
+    }
+  };
+  const playMine = () => audioRef.current?.play();
+  const playBoth = async () => { if (!s) return; await speak(s.zh, { rate }); setTimeout(() => audioRef.current?.play(), 300); };
+
+  const cmp = rec?.transcript && s ? compareHanzi(s.zh, rec.transcript) : null;
+  const hanChars = s ? [...s.zh] : [];
+  let hanIdx = -1;
+
+  return (
+    <div className="space-y-4">
+      {!custom && (
+        <div className="card p-3 flex flex-wrap gap-2 items-center justify-between">
+          <div className="flex gap-1 flex-wrap">
+            {[1, 2, 3, 4, 5, 6].map((lv) => (
+              <button key={lv} onClick={() => goTo(0, lv)} className={`pill !px-3 !py-1.5 ${level === lv ? "bg-primary text-on-primary" : "bg-bg-soft"}`}>HSK {lv}</button>
+            ))}
+          </div>
+          <div className="text-sm text-muted">Câu {list.length ? (i % list.length) + 1 : 0}/{list.length}</div>
+        </div>
+      )}
+
+      {s && (
+        <div className="card p-6 md:p-10 text-center">
+          <div className="han text-3xl md:text-4xl leading-relaxed">
+            {hanChars.map((c, k) => {
+              const isHan = /\p{Script=Han}/u.test(c);
+              if (isHan) hanIdx++;
+              const cls = cmp && isHan ? (cmp.matched[hanIdx] ? "text-jade" : "text-danger underline decoration-dotted") : "";
+              return <span key={k} className={cls}>{c}</span>;
+            })}
+          </div>
+          {showPinyin && s.py && <div className="text-muted mt-2">{s.py}</div>}
+          {(s.vi || s.en) && <div className="text-sm mt-2">{s.vi ?? `🇬🇧 ${s.en}`}</div>}
+
+          <div className="flex items-center justify-center gap-2 mt-5 text-xs">
+            <span className="text-muted">Tốc độ:</span>
+            {[0.6, 0.8, 1].map((r) => (
+              <button key={r} onClick={() => setRate(r)} className={`pill ${rate === r ? "bg-gold text-ink" : "bg-bg-soft"}`}>{r}×</button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-3 mt-5">
+            <button onClick={playModel} className="btn btn-primary !py-3 !px-5"><Play size={18} /> 1. Nghe mẫu</button>
+            {mounted && canRecord() ? (
+              recording ? (
+                <button onClick={() => stopRef.current()} className="btn bg-danger text-white !py-3 !px-5 animate-pulse"><Square size={18} /> Dừng ghi</button>
+              ) : (
+                <button onClick={startRec} className="btn btn-gold !py-3 !px-5"><Mic size={18} /> 2. Nhại & ghi âm</button>
+              )
+            ) : mounted ? <span className="text-xs text-muted self-center">Trình duyệt không hỗ trợ ghi âm</span> : null}
+            <button disabled={!rec} onClick={playMine} className="btn btn-ghost !py-3"><Headphones size={18} /> 3. Nghe lại mình</button>
+            <button disabled={!rec} onClick={playBoth} className="btn btn-ghost !py-3"><Repeat2 size={18} /> Mẫu → mình</button>
+          </div>
+          {rec && <audio ref={audioRef} src={rec.url} className="hidden" />}
+          {error && <div className="text-danger text-sm mt-3">{error}</div>}
+
+          {rec && (
+            <div className="mt-5 rounded-2xl bg-bg p-4 text-sm animate-pop">
+              {cmp ? (
+                <>
+                  <div className="text-3xl font-extrabold" style={{ color: cmp.score >= 0.8 ? "var(--jade)" : cmp.score >= 0.5 ? "var(--gold)" : "var(--danger)" }}>{Math.round(cmp.score * 100)}%</div>
+                  <div className="text-muted">Máy nghe được: <span className="han-sans text-ink">{rec.transcript}</span></div>
+                  <div className="text-xs text-muted mt-1">Chữ màu đỏ là chỗ máy chưa nhận ra — luyện lại chỗ đó.</div>
+                </>
+              ) : (
+                <div className="text-muted">{mounted && canRecognize() ? "Máy chưa nhận ra câu nói — thử nói to, rõ hơn." : "Trình duyệt này không có nhận dạng giọng nói. Hãy tự so sánh bằng nút “Mẫu → mình” (Chrome/Edge có chấm điểm tự động)."}</div>
+              )}
+            </div>
+          )}
+
+          {!custom && (
+            <div className="flex justify-between mt-6">
+              <button onClick={() => goTo(Math.max(0, i - 1))} className="btn btn-ghost"><ChevronLeft size={16} /> Câu trước</button>
+              <button onClick={() => goTo(i + 1)} className="btn btn-ghost">Câu sau <ChevronRight size={16} /></button>
+            </div>
+          )}
+        </div>
+      )}
+      <div className="card p-4 text-sm text-muted">
+        <b className="text-ink">Cách luyện hiệu quả:</b> nghe mẫu 2–3 lần ở tốc độ 0.6×, nhại theo từng cụm; sau đó tăng lên 0.8× rồi 1×. Chú ý bắt chước <b>thanh điệu và chỗ ngắt hơi</b>, không chỉ từng chữ.
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,3834 @@
+[
+ {
+  "slug": "cau-chu-shi",
+  "level": 1,
+  "order": 1,
+  "title": "Câu chữ 是 (A là B)",
+  "titleZh": "“是”字句",
+  "focus": "Dùng 是 để nối hai danh từ: “A là B”. Không dùng 是 trước tính từ.",
+  "structures": [
+   "A + 是 + B",
+   "A + 不是 + B",
+   "A + 是 + B + 吗？"
+  ],
+  "explain": [
+   "是 (shì) tương đương “là” trong tiếng Việt, dùng để giới thiệu, xác định danh tính, nghề nghiệp, quốc tịch.",
+   "Phủ định luôn dùng 不是 (bú shì) — không bao giờ dùng 没是.",
+   "Khác tiếng Việt: khi miêu tả tính chất (cao, đẹp, bận…) KHÔNG dùng 是 mà dùng 很 + tính từ (xem bài Câu vị ngữ tính từ)."
+  ],
+  "examples": [
+   {
+    "zh": "我是越南人。",
+    "vi": "Tôi là người Việt Nam.",
+    "py": "wǒ shì yuè nán rén 。"
+   },
+   {
+    "zh": "她是我的老师。",
+    "vi": "Cô ấy là cô giáo của tôi.",
+    "py": "tā shì wǒ de lǎo shī 。"
+   },
+   {
+    "zh": "他不是医生，他是学生。",
+    "vi": "Anh ấy không phải bác sĩ, anh ấy là học sinh.",
+    "py": "tā bú shì yī shēng ， tā shì xué shēng 。"
+   },
+   {
+    "zh": "这是你的书吗？",
+    "vi": "Đây là sách của bạn à?",
+    "py": "zhè shì nǐ de shū ma ？"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "我是很忙。",
+    "right": "我很忙。",
+    "note": "Trước tính từ không dùng 是, thay bằng 很.",
+    "wrongPy": "wǒ shì hěn máng 。",
+    "rightPy": "wǒ hěn máng 。"
+   },
+   {
+    "wrong": "他没是老师。",
+    "right": "他不是老师。",
+    "note": "是 chỉ phủ định bằng 不.",
+    "wrongPy": "tā méi shì lǎo shī 。",
+    "rightPy": "tā bú shì lǎo shī 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Chọn câu đúng: “Tôi là sinh viên.”",
+    "options": [
+     "我是学生。",
+     "我很学生。",
+     "我学生是。"
+    ],
+    "answer": 0,
+    "explain": "Danh từ dùng 是: 我是学生。"
+   },
+   {
+    "q": "Phủ định của 他是中国人 là:",
+    "options": [
+     "他没是中国人。",
+     "他不是中国人。",
+     "他是不中国人。"
+    ],
+    "answer": 1,
+    "explain": "是 phủ định bằng 不 đặt trước: 不是."
+   }
+  ]
+ },
+ {
+  "slug": "cau-hoi-ma",
+  "level": 1,
+  "order": 2,
+  "title": "Câu hỏi với 吗",
+  "titleZh": "“吗”字疑问句",
+  "focus": "Thêm 吗 vào cuối câu trần thuật để biến thành câu hỏi có/không.",
+  "structures": [
+   "Câu trần thuật + 吗？"
+  ],
+  "explain": [
+   "吗 (ma, thanh nhẹ) giống “…không?”, “…à?” trong tiếng Việt. Trật tự từ giữ nguyên, chỉ thêm 吗 ở cuối.",
+   "Trả lời “có” bằng cách lặp lại động từ/tính từ: 是 / 去 / 好；trả lời “không” bằng 不 + động từ.",
+   "Đã có từ để hỏi (什么, 谁, 哪儿…) thì KHÔNG thêm 吗."
+  ],
+  "examples": [
+   {
+    "zh": "你是老师吗？",
+    "vi": "Bạn là giáo viên à?",
+    "py": "nǐ shì lǎo shī ma ？"
+   },
+   {
+    "zh": "你喜欢喝茶吗？——喜欢。",
+    "vi": "Bạn thích uống trà không? — Thích.",
+    "py": "nǐ xǐ huan hē chá ma ？—— xǐ huan 。"
+   },
+   {
+    "zh": "明天你去学校吗？——不去。",
+    "vi": "Mai bạn đến trường không? — Không đến.",
+    "py": "míng tiān nǐ qù xué xiào ma ？—— bú qù 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "你叫什么名字吗？",
+    "right": "你叫什么名字？",
+    "note": "Câu đã có từ để hỏi 什么 thì bỏ 吗.",
+    "wrongPy": "nǐ jiào shén me míng zì ma ？",
+    "rightPy": "nǐ jiào shén me míng zì ？"
+   },
+   {
+    "wrong": "你吗是学生？",
+    "right": "你是学生吗？",
+    "note": "吗 luôn đứng cuối câu.",
+    "wrongPy": "nǐ ma shì xué shēng ？",
+    "rightPy": "nǐ shì xué shēng ma ？"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Câu nào đúng?",
+    "options": [
+     "你去哪儿吗？",
+     "你去北京吗？",
+     "吗你去北京？"
+    ],
+    "answer": 1,
+    "explain": "Câu có/không mới dùng 吗; 哪儿 đã là từ hỏi."
+   },
+   {
+    "q": "Trả lời “có” cho câu 你忙吗？",
+    "options": [
+     "是。",
+     "忙。",
+     "有。"
+    ],
+    "answer": 1,
+    "explain": "Lặp lại tính từ/động từ chính: 忙 (hoặc 很忙)."
+   }
+  ]
+ },
+ {
+  "slug": "cau-vi-ngu-tinh-tu",
+  "level": 1,
+  "order": 3,
+  "title": "Câu vị ngữ tính từ (很 + tính từ)",
+  "titleZh": "形容词谓语句",
+  "focus": "Miêu tả chủ ngữ bằng tính từ: Chủ ngữ + 很 + tính từ. 很 ở đây gần như không mang nghĩa “rất”.",
+  "structures": [
+   "Chủ ngữ + 很 + Tính từ",
+   "Chủ ngữ + 不 + Tính từ",
+   "Chủ ngữ + Tính từ + 吗？"
+  ],
+  "explain": [
+   "Tiếng Trung không cần 是 trước tính từ. Nhưng tính từ đứng trơ một mình nghe như đang so sánh, nên người Trung thường thêm 很 cho câu tự nhiên.",
+   "Muốn nhấn mạnh “rất” thật sự, đọc nhấn 很 hoặc dùng 非常, 太…了.",
+   "Phủ định: 不 + tính từ (bỏ 很): 我不忙。"
+  ],
+  "examples": [
+   {
+    "zh": "今天很热。",
+    "vi": "Hôm nay nóng.",
+    "py": "jīn tiān hěn rè 。"
+   },
+   {
+    "zh": "汉语很有意思。",
+    "vi": "Tiếng Trung thú vị lắm.",
+    "py": "hàn yǔ hěn yǒu yì sī 。"
+   },
+   {
+    "zh": "我不累。",
+    "vi": "Tôi không mệt.",
+    "py": "wǒ bú lèi 。"
+   },
+   {
+    "zh": "这个菜太好吃了！",
+    "vi": "Món này ngon quá!",
+    "py": "zhè ge cài tài hǎo chī le ！"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "她是很漂亮。",
+    "right": "她很漂亮。",
+    "note": "Bỏ 是 trước tính từ.",
+    "wrongPy": "tā shì hěn piào liang 。",
+    "rightPy": "tā hěn piào liang 。"
+   },
+   {
+    "wrong": "我很不忙。",
+    "right": "我不忙。",
+    "note": "Phủ định thông thường chỉ dùng 不 + tính từ.",
+    "wrongPy": "wǒ hěn bù máng 。",
+    "rightPy": "wǒ bù máng 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Phòng này rất to.”",
+    "options": [
+     "这个房间是大。",
+     "这个房间很大。",
+     "这个房间大是。"
+    ],
+    "answer": 1,
+    "explain": "Chủ ngữ + 很 + tính từ."
+   },
+   {
+    "q": "Phủ định của 我很高兴:",
+    "options": [
+     "我没高兴。",
+     "我很不高兴。",
+     "我不高兴。"
+    ],
+    "answer": 2,
+    "explain": "不 + tính từ, bỏ 很."
+   }
+  ]
+ },
+ {
+  "slug": "tro-tu-de-so-huu",
+  "level": 1,
+  "order": 4,
+  "title": "Trợ từ 的 chỉ sở hữu",
+  "titleZh": "结构助词“的”",
+  "focus": "Người/vật sở hữu + 的 + vật bị sở hữu = “… của …” (thứ tự ngược tiếng Việt).",
+  "structures": [
+   "Người sở hữu + 的 + Danh từ",
+   "Đại từ + Người thân/Tổ chức (bỏ 的)"
+  ],
+  "explain": [
+   "Tiếng Việt: “sách CỦA tôi” (vật trước). Tiếng Trung: 我的书 (người sở hữu trước, 的 ở giữa).",
+   "Với người thân, bạn bè, tổ chức gắn bó (nhà, trường, công ty) thường bỏ 的: 我妈妈, 我们学校.",
+   "的 cũng nối tính từ hai âm tiết với danh từ: 漂亮的衣服 (áo đẹp)."
+  ],
+  "examples": [
+   {
+    "zh": "这是我的手机。",
+    "vi": "Đây là điện thoại của tôi.",
+    "py": "zhè shì wǒ de shǒu jī 。"
+   },
+   {
+    "zh": "老师的汉语很好。",
+    "vi": "Tiếng Trung của thầy rất giỏi.",
+    "py": "lǎo shī de hàn yǔ hěn hǎo 。"
+   },
+   {
+    "zh": "我妈妈是医生。",
+    "vi": "Mẹ tôi là bác sĩ.",
+    "py": "wǒ mā ma shì yī shēng 。"
+   },
+   {
+    "zh": "她有很多漂亮的衣服。",
+    "vi": "Cô ấy có rất nhiều quần áo đẹp.",
+    "py": "tā yǒu hěn duō piào liang de yī fu 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "书的我",
+    "right": "我的书",
+    "note": "Người sở hữu đứng trước.",
+    "wrongPy": "shū de wǒ",
+    "rightPy": "wǒ de shū"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Bạn của anh ấy”",
+    "options": [
+     "朋友的他",
+     "他的朋友",
+     "他朋友的"
+    ],
+    "answer": 1,
+    "explain": "Người sở hữu + 的 + danh từ."
+   },
+   {
+    "q": "Cách nói tự nhiên nhất của “bố tôi”:",
+    "options": [
+     "爸爸我",
+     "我爸爸",
+     "爸爸的我"
+    ],
+    "answer": 1,
+    "explain": "Người thân thường bỏ 的: 我爸爸."
+   }
+  ]
+ },
+ {
+  "slug": "so-dem-luong-tu",
+  "level": 1,
+  "order": 5,
+  "title": "Số đếm + Lượng từ + Danh từ",
+  "titleZh": "数量词",
+  "focus": "Giữa số và danh từ luôn phải có lượng từ: 一个人, 三本书.",
+  "structures": [
+   "Số + Lượng từ + Danh từ",
+   "这/那 + Lượng từ + Danh từ",
+   "几 + Lượng từ + Danh từ？"
+  ],
+  "explain": [
+   "Giống “một CON chó, ba QUYỂN sách” trong tiếng Việt. Lượng từ thông dụng nhất là 个 (ge) — dùng được cho người và nhiều đồ vật.",
+   "Lượng từ hay gặp ở HSK 1–2: 本 (quyển – sách), 杯 (cốc), 块 (tệ/miếng), 件 (chiếc – áo, việc), 口 (người trong nhà), 岁 (tuổi), 张 (tờ, cái bàn), 只 (con), 位 (vị – lịch sự).",
+   "Số 2 đi với lượng từ đọc là 两 (liǎng), không phải 二: 两个人.",
+   "这/那 (này/kia) cũng cần lượng từ: 这本书, 那个人."
+  ],
+  "examples": [
+   {
+    "zh": "我有两个哥哥。",
+    "vi": "Tôi có hai anh trai.",
+    "py": "wǒ yǒu liǎng gè gē ge 。"
+   },
+   {
+    "zh": "我要一杯咖啡。",
+    "vi": "Tôi lấy một cốc cà phê.",
+    "py": "wǒ yào yì bēi kā fēi 。"
+   },
+   {
+    "zh": "这本书很有意思。",
+    "vi": "Quyển sách này rất hay.",
+    "py": "zhè běn shū hěn yǒu yì sī 。"
+   },
+   {
+    "zh": "你家有几口人？",
+    "vi": "Nhà bạn có mấy người?",
+    "py": "nǐ jiā yǒu jǐ kǒu rén ？"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "我有三书。",
+    "right": "我有三本书。",
+    "note": "Thiếu lượng từ.",
+    "wrongPy": "wǒ yǒu sān shū 。",
+    "rightPy": "wǒ yǒu sān běn shū 。"
+   },
+   {
+    "wrong": "二个人",
+    "right": "两个人",
+    "note": "Trước lượng từ dùng 两.",
+    "wrongPy": "èr gè rén",
+    "rightPy": "liǎng gè rén"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Hai cốc trà”",
+    "options": [
+     "二杯茶",
+     "两杯茶",
+     "两茶杯"
+    ],
+    "answer": 1,
+    "explain": "两 + lượng từ 杯 + danh từ."
+   },
+   {
+    "q": "Điền lượng từ: 一 ___ 书",
+    "options": [
+     "个",
+     "本",
+     "杯"
+    ],
+    "answer": 1,
+    "explain": "Sách dùng 本."
+   }
+  ]
+ },
+ {
+  "slug": "bu-va-mei",
+  "level": 1,
+  "order": 6,
+  "title": "Phủ định: 不 và 没",
+  "titleZh": "否定副词“不”和“没”",
+  "focus": "不 phủ định hiện tại/tương lai/thói quen/ý muốn; 没 phủ định quá khứ (đã không…) và phủ định 有.",
+  "structures": [
+   "不 + Động từ/Tính từ",
+   "没(有) + Động từ (quá khứ)",
+   "没有 + Danh từ (không có)"
+  ],
+  "explain": [
+   "不: “không” — nói về ý muốn, thói quen, sự thật, tương lai: 我不喝酒 (tôi không uống rượu).",
+   "没: “chưa / đã không” — nói về việc đã không xảy ra: 我昨天没去 (hôm qua tôi đã không đi).",
+   "有 chỉ phủ định bằng 没: 没有钱 — tuyệt đối không nói 不有.",
+   "Câu có 没 thì bỏ 了: 我没吃饭 (không nói 我没吃饭了)."
+  ],
+  "examples": [
+   {
+    "zh": "我不喜欢喝咖啡。",
+    "vi": "Tôi không thích uống cà phê.",
+    "py": "wǒ bù xǐ huan hē kā fēi 。"
+   },
+   {
+    "zh": "明天我不去上班。",
+    "vi": "Mai tôi không đi làm.",
+    "py": "míng tiān wǒ bú qù shàng bān 。"
+   },
+   {
+    "zh": "昨天他没来学校。",
+    "vi": "Hôm qua cậu ấy đã không đến trường.",
+    "py": "zuó tiān tā méi lái xué xiào 。"
+   },
+   {
+    "zh": "我没有时间。",
+    "vi": "Tôi không có thời gian.",
+    "py": "wǒ méi yǒu shí jiān 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "我不有钱。",
+    "right": "我没有钱。",
+    "note": "有 phủ định bằng 没.",
+    "wrongPy": "wǒ bù yǒu qián 。",
+    "rightPy": "wǒ méi yǒu qián 。"
+   },
+   {
+    "wrong": "我昨天不去。",
+    "right": "我昨天没去。",
+    "note": "Việc trong quá khứ dùng 没.",
+    "wrongPy": "wǒ zuó tiān bú qù 。",
+    "rightPy": "wǒ zuó tiān méi qù 。"
+   },
+   {
+    "wrong": "我没吃饭了。",
+    "right": "我没吃饭。",
+    "note": "Có 没 thì bỏ 了.",
+    "wrongPy": "wǒ méi chī fàn le 。",
+    "rightPy": "wǒ méi chī fàn 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Hôm qua tôi không xem TV.”",
+    "options": [
+     "昨天我不看电视。",
+     "昨天我没看电视。",
+     "昨天我没看电视了。"
+    ],
+    "answer": 1,
+    "explain": "Quá khứ → 没, không có 了."
+   },
+   {
+    "q": "“Tôi không có xe.”",
+    "options": [
+     "我不有车。",
+     "我没有车。",
+     "我没车了。"
+    ],
+    "answer": 1,
+    "explain": "有 → 没有."
+   }
+  ]
+ },
+ {
+  "slug": "tu-de-hoi",
+  "level": 1,
+  "order": 7,
+  "title": "Đại từ nghi vấn: 什么, 谁, 哪儿, 几, 多少",
+  "titleZh": "疑问代词",
+  "focus": "Từ để hỏi đứng đúng vị trí của thông tin cần hỏi — không đảo lên đầu câu như tiếng Anh.",
+  "structures": [
+   "你叫什么名字？",
+   "他是谁？",
+   "你去哪儿？",
+   "你几岁？ / 多少钱？"
+  ],
+  "explain": [
+   "Rất giống tiếng Việt: “Bạn đi ĐÂU?” → 你去哪儿？ Câu trả lời chỉ cần thay từ để hỏi bằng thông tin.",
+   "几 (mấy) hỏi số nhỏ (thường dưới 10) và cần lượng từ: 几个人; 多少 (bao nhiêu) hỏi số lớn hoặc không biết trước, có thể bỏ lượng từ: 多少钱.",
+   "Các từ khác: 怎么 (thế nào, làm sao), 什么时候 (khi nào), 为什么 (tại sao), 哪 + lượng từ (cái nào)."
+  ],
+  "examples": [
+   {
+    "zh": "这是什么？——这是茶。",
+    "vi": "Đây là gì? — Đây là trà.",
+    "py": "zhè shì shén me ？—— zhè shì chá 。"
+   },
+   {
+    "zh": "谁是你的老师？",
+    "vi": "Ai là giáo viên của bạn?",
+    "py": "shuí shì nǐ de lǎo shī ？"
+   },
+   {
+    "zh": "你住在哪儿？",
+    "vi": "Bạn sống ở đâu?",
+    "py": "nǐ zhù zài nǎ ér ？"
+   },
+   {
+    "zh": "这个多少钱？",
+    "vi": "Cái này bao nhiêu tiền?",
+    "py": "zhè ge duō shǎo qián ？"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "哪儿你去？",
+    "right": "你去哪儿？",
+    "note": "Từ để hỏi giữ nguyên vị trí.",
+    "wrongPy": "nǎ ér nǐ qù ？",
+    "rightPy": "nǐ qù nǎ ér ？"
+   },
+   {
+    "wrong": "你有几钱？",
+    "right": "你有多少钱？",
+    "note": "Tiền thường hỏi bằng 多少.",
+    "wrongPy": "nǐ yǒu jǐ qián ？",
+    "rightPy": "nǐ yǒu duō shǎo qián ？"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Bạn mua gì?”",
+    "options": [
+     "什么你买？",
+     "你买什么？",
+     "你买什么吗？"
+    ],
+    "answer": 1,
+    "explain": "Từ hỏi ở vị trí tân ngữ, không thêm 吗."
+   },
+   {
+    "q": "Hỏi tuổi một bé 5 tuổi:",
+    "options": [
+     "你几岁？",
+     "你多少岁？",
+     "你什么岁？"
+    ],
+    "answer": 0,
+    "explain": "Trẻ nhỏ dùng 几岁; người lớn hỏi 多大."
+   }
+  ]
+ },
+ {
+  "slug": "zai-dia-diem",
+  "level": 1,
+  "order": 8,
+  "title": "在: ở (đâu) và làm gì ở đâu",
+  "titleZh": "“在”表示处所",
+  "focus": "在 + nơi chốn đứng TRƯỚC động từ: 我在家吃饭 (tôi ăn cơm ở nhà).",
+  "structures": [
+   "Chủ ngữ + 在 + Nơi chốn",
+   "Chủ ngữ + 在 + Nơi chốn + Động từ"
+  ],
+  "explain": [
+   "Khác tiếng Việt: “Tôi làm việc Ở CÔNG TY” → 我在公司工作 (nơi chốn đứng trước động từ).",
+   "在 cũng có thể làm động từ chính: 他在家 (anh ấy ở nhà).",
+   "Phương vị từ hay đi kèm: 上 (trên), 里 (trong), 前面 (phía trước), 后面 (phía sau): 书在桌子上."
+  ],
+  "examples": [
+   {
+    "zh": "我在北京学习汉语。",
+    "vi": "Tôi học tiếng Trung ở Bắc Kinh.",
+    "py": "wǒ zài běi jīng xué xí hàn yǔ 。"
+   },
+   {
+    "zh": "妈妈在厨房做饭。",
+    "vi": "Mẹ nấu ăn trong bếp.",
+    "py": "mā ma zài chú fáng zuò fàn 。"
+   },
+   {
+    "zh": "你的手机在桌子上。",
+    "vi": "Điện thoại của bạn ở trên bàn.",
+    "py": "nǐ de shǒu jī zài zhuō zi shàng 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "我工作在医院。",
+    "right": "我在医院工作。",
+    "note": "Cụm 在 + nơi chốn đặt trước động từ.",
+    "wrongPy": "wǒ gōng zuò zài yī yuàn 。",
+    "rightPy": "wǒ zài yī yuàn gōng zuò 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Tôi ăn sáng ở nhà.”",
+    "options": [
+     "我吃早饭在家。",
+     "我在家吃早饭。",
+     "在家我早饭吃。"
+    ],
+    "answer": 1,
+    "explain": "在 + nơi chốn + động từ."
+   },
+   {
+    "q": "“Con mèo ở dưới ghế.”",
+    "options": [
+     "猫在椅子下面。",
+     "猫下面在椅子。",
+     "在椅子猫下面。"
+    ],
+    "answer": 0,
+    "explain": "在 + danh từ + phương vị từ."
+   }
+  ]
+ },
+ {
+  "slug": "you-co",
+  "level": 1,
+  "order": 9,
+  "title": "有: có (sở hữu và tồn tại)",
+  "titleZh": "“有”字句",
+  "focus": "A 有 B: A có B. Nơi chốn + 有 + vật: ở đâu đó có cái gì.",
+  "structures": [
+   "Người + 有 + Vật",
+   "Nơi chốn + 有 + Người/Vật",
+   "没有 + Danh từ"
+  ],
+  "explain": [
+   "Sở hữu: 我有一个妹妹 (tôi có một em gái).",
+   "Tồn tại: 桌子上有一本书 (trên bàn có một quyển sách) — nơi chốn đứng đầu câu, giống tiếng Việt.",
+   "Phủ định chỉ dùng 没有, câu hỏi: 有…吗？ hoặc 有没有…？"
+  ],
+  "examples": [
+   {
+    "zh": "你有中国朋友吗？",
+    "vi": "Bạn có bạn người Trung Quốc không?",
+    "py": "nǐ yǒu zhōng guó péng yǒu ma ？"
+   },
+   {
+    "zh": "学校旁边有一个超市。",
+    "vi": "Bên cạnh trường có một siêu thị.",
+    "py": "xué xiào páng biān yǒu yí gè chāo shì 。"
+   },
+   {
+    "zh": "教室里没有人。",
+    "vi": "Trong lớp học không có ai.",
+    "py": "jiào shì lǐ méi yǒu rén 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "在桌子上有一个杯子。",
+    "right": "桌子上有一个杯子。",
+    "note": "Câu tồn tại thường bỏ 在 ở đầu.",
+    "wrongPy": "zài zhuō zi shàng yǒu yí gè bēi zi 。",
+    "rightPy": "zhuō zi shàng yǒu yí gè bēi zi 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Trong phòng có hai cái giường.”",
+    "options": [
+     "房间里有两张床。",
+     "两张床有房间里。",
+     "房间里是两张床有。"
+    ],
+    "answer": 0,
+    "explain": "Nơi chốn + 有 + số lượng + danh từ."
+   },
+   {
+    "q": "Phủ định: 我有电脑",
+    "options": [
+     "我不有电脑。",
+     "我没有电脑。",
+     "我有不电脑。"
+    ],
+    "answer": 1,
+    "explain": "有 → 没有."
+   }
+  ]
+ },
+ {
+  "slug": "trat-tu-thoi-gian",
+  "level": 1,
+  "order": 10,
+  "title": "Vị trí của từ chỉ thời gian",
+  "titleZh": "时间词的位置",
+  "focus": "Thời gian đứng TRƯỚC động từ (đầu câu hoặc sau chủ ngữ), không đứng cuối câu như tiếng Việt.",
+  "structures": [
+   "Thời gian + Chủ ngữ + Động từ",
+   "Chủ ngữ + Thời gian + Động từ",
+   "Năm → tháng → ngày → thứ → buổi → giờ"
+  ],
+  "explain": [
+   "Tiếng Việt: “Tôi đi học LÚC 8 GIỜ.” → 我八点去上课 / 八点我去上课.",
+   "Thời gian sắp từ lớn đến nhỏ: 2026年12月19号星期六上午十点.",
+   "Thứ tự chung của câu: Chủ ngữ + Thời gian + Nơi chốn + Động từ + Tân ngữ: 我明天在家看书."
+  ],
+  "examples": [
+   {
+    "zh": "我每天七点起床。",
+    "vi": "Hằng ngày tôi dậy lúc bảy giờ.",
+    "py": "wǒ měi tiān qī diǎn qǐ chuáng 。"
+   },
+   {
+    "zh": "明天下午我们去看电影。",
+    "vi": "Chiều mai chúng ta đi xem phim.",
+    "py": "míng tiān xià wǔ wǒ men qù kàn diàn yǐng 。"
+   },
+   {
+    "zh": "他二〇二五年九月来中国。",
+    "vi": "Anh ấy đến Trung Quốc vào tháng 9 năm 2025.",
+    "py": "tā èr líng èr wǔ nián jiǔ yuè lái zhōng guó 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "我吃午饭十二点。",
+    "right": "我十二点吃午饭。",
+    "note": "Thời gian đặt trước động từ.",
+    "wrongPy": "wǒ chī wǔ fàn shí èr diǎn 。",
+    "rightPy": "wǒ shí èr diǎn chī wǔ fàn 。"
+   },
+   {
+    "wrong": "星期一上午八点十号",
+    "right": "十号星期一上午八点",
+    "note": "Đi từ đơn vị lớn đến nhỏ.",
+    "wrongPy": "xīng qī yī shàng wǔ bā diǎn shí hào",
+    "rightPy": "shí hào xīng qī yī shàng wǔ bā diǎn"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Tối nay tôi học bài ở thư viện.”",
+    "options": [
+     "我在图书馆今天晚上学习。",
+     "我今天晚上在图书馆学习。",
+     "我学习在图书馆今天晚上。"
+    ],
+    "answer": 1,
+    "explain": "Chủ ngữ + thời gian + nơi chốn + động từ."
+   },
+   {
+    "q": "Câu đúng:",
+    "options": [
+     "我睡觉十一点。",
+     "十一点我睡觉。",
+     "我睡十一点觉。"
+    ],
+    "answer": 1,
+    "explain": "Thời gian đứng trước động từ."
+   }
+  ]
+ },
+ {
+  "slug": "ye-va-dou",
+  "level": 1,
+  "order": 11,
+  "title": "Phó từ 也 và 都",
+  "titleZh": "副词“也”“都”",
+  "focus": "也 (cũng), 都 (đều) luôn đứng sau chủ ngữ, trước động từ/tính từ. Có cả hai thì 也 trước 都.",
+  "structures": [
+   "Chủ ngữ + 也 + Động từ",
+   "Chủ ngữ (số nhiều) + 都 + Động từ",
+   "Chủ ngữ + 也都 + Động từ"
+  ],
+  "explain": [
+   "也/都 là phó từ nên không đứng đầu câu: KHÔNG nói 也我是学生.",
+   "都 tổng kết những gì đứng TRƯỚC nó: 我们都是越南人 (chúng tôi đều là người Việt).",
+   "Phủ định: 都不 = tất cả đều không; 不都 = không phải tất cả."
+  ],
+  "examples": [
+   {
+    "zh": "我是学生，他也是学生。",
+    "vi": "Tôi là học sinh, cậu ấy cũng là học sinh.",
+    "py": "wǒ shì xué shēng ， tā yě shì xué shēng 。"
+   },
+   {
+    "zh": "我们都喜欢吃越南菜。",
+    "vi": "Chúng tôi đều thích ăn món Việt.",
+    "py": "wǒ men dōu xǐ huan chī yuè nán cài 。"
+   },
+   {
+    "zh": "他们也都去。",
+    "vi": "Họ cũng đều đi.",
+    "py": "tā men yě dōu qù 。"
+   },
+   {
+    "zh": "他们不都是老师。",
+    "vi": "Họ không phải ai cũng là giáo viên.",
+    "py": "tā men bù dōu shì lǎo shī 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "也我喜欢喝茶。",
+    "right": "我也喜欢喝茶。",
+    "note": "也 đứng sau chủ ngữ.",
+    "wrongPy": "yě wǒ xǐ huan hē chá 。",
+    "rightPy": "wǒ yě xǐ huan hē chá 。"
+   },
+   {
+    "wrong": "我们都也去。",
+    "right": "我们也都去。",
+    "note": "Thứ tự là 也都.",
+    "wrongPy": "wǒ men dōu yě qù 。",
+    "rightPy": "wǒ men yě dōu qù 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Bố mẹ tôi đều là giáo viên.”",
+    "options": [
+     "我爸爸妈妈都是老师。",
+     "都我爸爸妈妈是老师。",
+     "我爸爸妈妈是都老师。"
+    ],
+    "answer": 0,
+    "explain": "都 đứng sau chủ ngữ, trước 是."
+   },
+   {
+    "q": "“Tất cả chúng tôi đều không đi.”",
+    "options": [
+     "我们不都去。",
+     "我们都不去。",
+     "我们都去不。"
+    ],
+    "answer": 1,
+    "explain": "都不 = tất cả đều không."
+   }
+  ]
+ },
+ {
+  "slug": "le-hoan-thanh",
+  "level": 1,
+  "order": 12,
+  "title": "了 chỉ hành động đã hoàn thành",
+  "titleZh": "动态助词“了”",
+  "focus": "Động từ + 了 cho biết hành động đã xảy ra/hoàn thành. Phủ định dùng 没 và bỏ 了.",
+  "structures": [
+   "Động từ + 了 + (Số lượng) + Tân ngữ",
+   "Câu + 了 (đã xảy ra / thay đổi)",
+   "没 + Động từ (không có 了)"
+  ],
+  "explain": [
+   "了 gần với “đã… rồi” nhưng không phải thì quá khứ: nó nhấn mạnh sự HOÀN THÀNH. Thói quen trong quá khứ không dùng 了.",
+   "Khi tân ngữ có số lượng/định ngữ, đặt 了 ngay sau động từ: 我买了三本书.",
+   "了 cuối câu còn diễn tả sự thay đổi trạng thái: 下雨了 (trời mưa rồi), 我二十岁了 (tôi hai mươi tuổi rồi)."
+  ],
+  "examples": [
+   {
+    "zh": "我买了一件衣服。",
+    "vi": "Tôi đã mua một chiếc áo.",
+    "py": "wǒ mǎi le yí jiàn yī fu 。"
+   },
+   {
+    "zh": "你吃饭了吗？——吃了。",
+    "vi": "Bạn ăn cơm chưa? — Ăn rồi.",
+    "py": "nǐ chī fàn le ma ？—— chī le 。"
+   },
+   {
+    "zh": "下雨了，我们回家吧。",
+    "vi": "Mưa rồi, chúng ta về nhà thôi.",
+    "py": "xià yǔ le ， wǒ men huí jiā ba 。"
+   },
+   {
+    "zh": "昨天我没去公司。",
+    "vi": "Hôm qua tôi không đến công ty.",
+    "py": "zuó tiān wǒ méi qù gōng sī 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "我昨天没去了。",
+    "right": "我昨天没去。",
+    "note": "没 và 了 không đi cùng nhau.",
+    "wrongPy": "wǒ zuó tiān méi qù le 。",
+    "rightPy": "wǒ zuó tiān méi qù 。"
+   },
+   {
+    "wrong": "以前我常常去了那儿。",
+    "right": "以前我常常去那儿。",
+    "note": "Thói quen trong quá khứ không dùng 了.",
+    "wrongPy": "yǐ qián wǒ cháng cháng qù le nà ér 。",
+    "rightPy": "yǐ qián wǒ cháng cháng qù nà ér 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Tôi đã uống hai cốc nước.”",
+    "options": [
+     "我喝两杯了水。",
+     "我喝了两杯水。",
+     "我了喝两杯水。"
+    ],
+    "answer": 1,
+    "explain": "Động từ + 了 + số lượng + tân ngữ."
+   },
+   {
+    "q": "Phủ định của 他来了:",
+    "options": [
+     "他不来了。",
+     "他没来。",
+     "他没来了。"
+    ],
+    "answer": 1,
+    "explain": "没 + động từ, bỏ 了."
+   }
+  ]
+ },
+ {
+  "slug": "dong-tu-nang-nguyen",
+  "level": 1,
+  "order": 13,
+  "title": "Động từ năng nguyện: 想, 要, 会, 能, 可以",
+  "titleZh": "能愿动词",
+  "focus": "Đứng trước động từ chính để diễn tả mong muốn, khả năng, sự cho phép.",
+  "structures": [
+   "Chủ ngữ + 想/要 + Động từ (muốn)",
+   "Chủ ngữ + 会 + Động từ (biết – học mà có)",
+   "Chủ ngữ + 能/可以 + Động từ (có thể)"
+  ],
+  "explain": [
+   "想: muốn (nhẹ nhàng, ý nghĩ); 要: muốn/cần/sẽ (mạnh, quyết tâm). Phủ định “không muốn” dùng 不想 (không dùng 不要 — 不要 nghĩa là “đừng”).",
+   "会: biết làm gì nhờ học (会说汉语, 会游泳); cũng có nghĩa “sẽ” (dự đoán): 明天会下雨.",
+   "能: có khả năng/điều kiện; 可以: được phép. Hỏi xin phép: 我可以…吗？"
+  ],
+  "examples": [
+   {
+    "zh": "我想去中国旅游。",
+    "vi": "Tôi muốn đi du lịch Trung Quốc.",
+    "py": "wǒ xiǎng qù zhōng guó lǚ yóu 。"
+   },
+   {
+    "zh": "你会说汉语吗？——会一点儿。",
+    "vi": "Bạn biết nói tiếng Trung không? — Biết một chút.",
+    "py": "nǐ huì shuō hàn yǔ ma ？—— huì yì diǎn ér 。"
+   },
+   {
+    "zh": "我明天有事，不能来。",
+    "vi": "Mai tôi có việc, không đến được.",
+    "py": "wǒ míng tiān yǒu shì ， bù néng lái 。"
+   },
+   {
+    "zh": "这里可以拍照吗？",
+    "vi": "Ở đây được chụp ảnh không?",
+    "py": "zhè lǐ kě yǐ pāi zhào ma ？"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "我不要去。(ý: không muốn)",
+    "right": "我不想去。",
+    "note": "“Không muốn” nói 不想; 不要 = đừng.",
+    "wrongPy": "wǒ bú yào qù 。(ý: không muốn)",
+    "rightPy": "wǒ bù xiǎng qù 。"
+   },
+   {
+    "wrong": "我能说汉语。(ý: biết nói)",
+    "right": "我会说汉语。",
+    "note": "Kỹ năng học được dùng 会.",
+    "wrongPy": "wǒ néng shuō hàn yǔ 。(ý: biết nói)",
+    "rightPy": "wǒ huì shuō hàn yǔ 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Tôi biết bơi.”",
+    "options": [
+     "我能游泳。",
+     "我会游泳。",
+     "我想游泳。"
+    ],
+    "answer": 1,
+    "explain": "Kỹ năng do học mà có → 会."
+   },
+   {
+    "q": "Xin phép: “Tôi ngồi đây được không?”",
+    "options": [
+     "我会坐这儿吗？",
+     "我可以坐这儿吗？",
+     "我想坐这儿吗？"
+    ],
+    "answer": 1,
+    "explain": "Xin phép dùng 可以."
+   }
+  ]
+ },
+ {
+  "slug": "ba-goi-y",
+  "level": 1,
+  "order": 14,
+  "title": "Trợ từ 吧: gợi ý, đề nghị, phỏng đoán",
+  "titleZh": "语气助词“吧”",
+  "focus": "Cuối câu thêm 吧 để rủ rê/đề nghị (“…nhé/đi”) hoặc hỏi phỏng đoán (“…phải không?”).",
+  "structures": [
+   "Câu đề nghị + 吧",
+   "Câu phỏng đoán + 吧？"
+  ],
+  "explain": [
+   "Đề nghị: 我们走吧 (chúng ta đi thôi). Mềm mại hơn câu mệnh lệnh.",
+   "Phỏng đoán: 你是越南人吧？ (Bạn là người Việt nhỉ?) — người hỏi đã đoán khá chắc, khác 吗 (hoàn toàn không biết)."
+  ],
+  "examples": [
+   {
+    "zh": "太晚了，我们回家吧。",
+    "vi": "Muộn quá rồi, chúng ta về nhà thôi.",
+    "py": "tài wǎn le ， wǒ men huí jiā ba 。"
+   },
+   {
+    "zh": "你累了吧？休息一下吧。",
+    "vi": "Bạn mệt rồi nhỉ? Nghỉ một chút đi.",
+    "py": "nǐ lèi le ba ？ xiū xi yí xià ba 。"
+   },
+   {
+    "zh": "他是你哥哥吧？",
+    "vi": "Anh ấy là anh trai bạn phải không?",
+    "py": "tā shì nǐ gē ge ba ？"
+   }
+  ],
+  "mistakes": [],
+  "quiz": [
+   {
+    "q": "“Chúng ta ăn cơm thôi!”",
+    "options": [
+     "我们吃饭吗！",
+     "我们吃饭吧！",
+     "我们吃饭呢！"
+    ],
+    "answer": 1,
+    "explain": "Đề nghị dùng 吧."
+   },
+   {
+    "q": "Câu nào là phỏng đoán?",
+    "options": [
+     "你是学生吗？",
+     "你是学生吧？",
+     "你是不是学生？"
+    ],
+    "answer": 1,
+    "explain": "吧 diễn tả người nói đã đoán trước."
+   }
+  ]
+ },
+ {
+  "slug": "ne-hoi-lai",
+  "level": 1,
+  "order": 15,
+  "title": "呢: “Còn … thì sao?” và hỏi vị trí",
+  "titleZh": "语气助词“呢”",
+  "focus": "Danh từ/Đại từ + 呢？ = “Còn … thì sao?” hoặc “… đâu rồi?”.",
+  "structures": [
+   "…, 你呢？",
+   "Danh từ + 呢？ (ở đâu)"
+  ],
+  "explain": [
+   "Hỏi lại cùng câu hỏi trước đó cho người khác: 我很好，你呢？ (Tôi khỏe, còn bạn?).",
+   "Không có ngữ cảnh trước, N + 呢 hỏi vị trí: 我的手机呢？ (Điện thoại của tôi đâu rồi?)."
+  ],
+  "examples": [
+   {
+    "zh": "我是越南人，你呢？",
+    "vi": "Tôi là người Việt, còn bạn?",
+    "py": "wǒ shì yuè nán rén ， nǐ ne ？"
+   },
+   {
+    "zh": "我喜欢喝咖啡，你呢？——我喜欢喝茶。",
+    "vi": "Tôi thích cà phê, còn bạn? — Tôi thích trà.",
+    "py": "wǒ xǐ huan hē kā fēi ， nǐ ne ？—— wǒ xǐ huan hē chá 。"
+   },
+   {
+    "zh": "妈妈呢？——她在厨房。",
+    "vi": "Mẹ đâu rồi? — Mẹ ở trong bếp.",
+    "py": "mā ma ne ？—— tā zài chú fáng 。"
+   }
+  ],
+  "mistakes": [],
+  "quiz": [
+   {
+    "q": "“Tôi 20 tuổi, còn bạn?”",
+    "options": [
+     "我二十岁，你吗？",
+     "我二十岁，你呢？",
+     "我二十岁，你吧？"
+    ],
+    "answer": 1,
+    "explain": "Hỏi lại người khác dùng 呢."
+   },
+   {
+    "q": "我的书呢？ nghĩa là:",
+    "options": [
+     "Sách của tôi à?",
+     "Sách của tôi đâu rồi?",
+     "Sách của tôi đẹp không?"
+    ],
+    "answer": 1,
+    "explain": "N + 呢 hỏi vị trí."
+   }
+  ]
+ },
+ {
+  "slug": "tai-le-va-yidianr",
+  "level": 1,
+  "order": 16,
+  "title": "太…了 và 有点儿 / 一点儿",
+  "titleZh": "“太……了”“有点儿”“一点儿”",
+  "focus": "太+tính từ+了: …quá! (cảm thán). 有点儿+tính từ: hơi… (thường không hài lòng). Tính từ+一点儿: …hơn một chút (so sánh/đề nghị).",
+  "structures": [
+   "太 + Tính từ + 了",
+   "有点儿 + Tính từ",
+   "Tính từ + 一点儿"
+  ],
+  "explain": [
+   "太好了！太贵了！— cảm thán mức độ cao, có thể tích cực hoặc tiêu cực.",
+   "有点儿 đứng TRƯỚC tính từ, mang sắc thái phàn nàn: 这件衣服有点儿贵 (áo này hơi đắt).",
+   "一点儿 đứng SAU tính từ, dùng khi so sánh hoặc yêu cầu: 便宜一点儿吧 (rẻ hơn chút đi)."
+  ],
+  "examples": [
+   {
+    "zh": "今天太热了！",
+    "vi": "Hôm nay nóng quá!",
+    "py": "jīn tiān tài rè le ！"
+   },
+   {
+    "zh": "我有点儿累。",
+    "vi": "Tôi hơi mệt.",
+    "py": "wǒ yǒu diǎn er lèi 。"
+   },
+   {
+    "zh": "请说慢一点儿。",
+    "vi": "Xin hãy nói chậm hơn một chút.",
+    "py": "qǐng shuō màn yì diǎn ér 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "这个一点儿贵。",
+    "right": "这个有点儿贵。",
+    "note": "“Hơi + tính từ” dùng 有点儿 đứng trước.",
+    "wrongPy": "zhè ge yì diǎn ér guì 。",
+    "rightPy": "zhè ge yǒu diǎn er guì 。"
+   },
+   {
+    "wrong": "请说一点儿慢。",
+    "right": "请说慢一点儿。",
+    "note": "一点儿 đứng sau tính từ.",
+    "wrongPy": "qǐng shuō yì diǎn ér màn 。",
+    "rightPy": "qǐng shuō màn yì diǎn ér 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Cái này hơi to.”",
+    "options": [
+     "这个有点儿大。",
+     "这个大有点儿。",
+     "这个一点儿大。"
+    ],
+    "answer": 0,
+    "explain": "有点儿 + tính từ."
+   },
+   {
+    "q": "“Rẻ hơn một chút được không?”",
+    "options": [
+     "有点儿便宜，可以吗？",
+     "便宜一点儿，可以吗？",
+     "一点儿便宜，可以吗？"
+    ],
+    "answer": 1,
+    "explain": "Yêu cầu: tính từ + 一点儿."
+   }
+  ]
+ },
+ {
+  "slug": "guo-kinh-nghiem",
+  "level": 2,
+  "order": 1,
+  "title": "过: đã từng (kinh nghiệm)",
+  "titleZh": "动态助词“过”",
+  "focus": "Động từ + 过 diễn tả trải nghiệm đã từng có trong quá khứ. Phủ định: 没 + Động từ + 过 (giữ 过).",
+  "structures": [
+   "Động từ + 过 + Tân ngữ",
+   "没(有) + Động từ + 过",
+   "Động từ + 过 + Tân ngữ + 吗？/ 没有？"
+  ],
+  "explain": [
+   "过 nhấn mạnh “đã từng trải qua”, khác 了 (hoàn thành một việc cụ thể).",
+   "Khác với 了: phủ định vẫn giữ 过 — 我没去过中国 (tôi chưa từng đến Trung Quốc).",
+   "Thường đi với 以前 (trước đây), 从来没 (chưa bao giờ)."
+  ],
+  "examples": [
+   {
+    "zh": "我去过上海。",
+    "vi": "Tôi đã từng đến Thượng Hải.",
+    "py": "wǒ qù guò shàng hǎi 。"
+   },
+   {
+    "zh": "你吃过北京烤鸭吗？",
+    "vi": "Bạn đã từng ăn vịt quay Bắc Kinh chưa?",
+    "py": "nǐ chī guò běi jīng kǎo yā ma ？"
+   },
+   {
+    "zh": "我从来没看过这个电影。",
+    "vi": "Tôi chưa bao giờ xem bộ phim này.",
+    "py": "wǒ cóng lái méi kàn guò zhè ge diàn yǐng 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "我没去中国过。",
+    "right": "我没去过中国。",
+    "note": "过 đứng ngay sau động từ, trước tân ngữ.",
+    "wrongPy": "wǒ méi qù zhōng guó guò 。",
+    "rightPy": "wǒ méi qù guò zhōng guó 。"
+   },
+   {
+    "wrong": "我不去过。",
+    "right": "我没去过。",
+    "note": "Phủ định của 过 dùng 没.",
+    "wrongPy": "wǒ bú qù guò 。",
+    "rightPy": "wǒ méi qù guò 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Tôi chưa từng học tiếng Nhật.”",
+    "options": [
+     "我没学过日语。",
+     "我不学过日语。",
+     "我没学日语过。"
+    ],
+    "answer": 0,
+    "explain": "没 + V + 过 + O."
+   },
+   {
+    "q": "过 khác 了 ở điểm nào?",
+    "options": [
+     "过 chỉ tương lai",
+     "过 nhấn mạnh trải nghiệm đã từng",
+     "过 chỉ dùng với tính từ"
+    ],
+    "answer": 1,
+    "explain": "过 = kinh nghiệm; 了 = hoàn thành."
+   }
+  ]
+ },
+ {
+  "slug": "zhengzai-tiep-dien",
+  "level": 2,
+  "order": 2,
+  "title": "正在…呢: đang làm gì",
+  "titleZh": "“正在……呢”表示进行",
+  "focus": "正在/在/正 + Động từ (+呢) diễn tả hành động đang diễn ra.",
+  "structures": [
+   "Chủ ngữ + 正在 + Động từ + (呢)",
+   "Chủ ngữ + 在 + Động từ",
+   "Chủ ngữ + 没在 + Động từ"
+  ],
+  "explain": [
+   "Tương đương “đang” trong tiếng Việt. Có thể dùng 正在, 在, 正 hoặc chỉ 呢 ở cuối câu.",
+   "Phủ định: 没在 + động từ (không dùng 不在 + động từ với nghĩa này).",
+   "Hay đi với thời điểm cụ thể: 昨天晚上八点我正在看电视."
+  ],
+  "examples": [
+   {
+    "zh": "妈妈正在做饭呢。",
+    "vi": "Mẹ đang nấu cơm.",
+    "py": "mā ma zhèng zài zuò fàn ne 。"
+   },
+   {
+    "zh": "你在干什么？——我在听音乐。",
+    "vi": "Bạn đang làm gì? — Mình đang nghe nhạc.",
+    "py": "nǐ zài gàn shén me ？—— wǒ zài tīng yīn yuè 。"
+   },
+   {
+    "zh": "他没在睡觉，他在看书。",
+    "vi": "Cậu ấy không ngủ, cậu ấy đang đọc sách.",
+    "py": "tā méi zài shuì jiào ， tā zài kàn shū 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "我正在看电视了。",
+    "right": "我正在看电视呢。",
+    "note": "Câu tiếp diễn dùng 呢, không dùng 了.",
+    "wrongPy": "wǒ zhèng zài kàn diàn shì le 。",
+    "rightPy": "wǒ zhèng zài kàn diàn shì ne 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Họ đang họp.”",
+    "options": [
+     "他们正在开会呢。",
+     "他们开会正在。",
+     "他们开会了正在。"
+    ],
+    "answer": 0,
+    "explain": "正在 + động từ + 呢."
+   },
+   {
+    "q": "Phủ định của 他在打电话:",
+    "options": [
+     "他不在打电话。",
+     "他没在打电话。",
+     "他在不打电话。"
+    ],
+    "answer": 1,
+    "explain": "没在 + động từ."
+   }
+  ]
+ },
+ {
+  "slug": "bi-so-sanh",
+  "level": 2,
+  "order": 3,
+  "title": "So sánh hơn với 比",
+  "titleZh": "“比”字句",
+  "focus": "A 比 B + tính từ: A … hơn B. Không dùng 很/非常 trong câu 比.",
+  "structures": [
+   "A + 比 + B + Tính từ",
+   "A + 比 + B + Tính từ + 一点儿/多了/得多",
+   "A + 没有 + B + Tính từ"
+  ],
+  "explain": [
+   "Tiếng Việt: “A cao HƠN B” → 你比我高 (比 đứng giữa A và B, tính từ ở cuối).",
+   "Muốn nói mức chênh: thêm sau tính từ — 一点儿 (hơn chút), 多了/得多 (hơn nhiều), số lượng cụ thể (大三岁).",
+   "Không dùng 很, 非常, 太 trong câu 比; muốn nhấn mạnh dùng 更 (càng) hoặc 还: 他比我还高.",
+   "Phủ định thường dùng A 没有 B + tính từ (A không bằng B)."
+  ],
+  "examples": [
+   {
+    "zh": "今天比昨天冷。",
+    "vi": "Hôm nay lạnh hơn hôm qua.",
+    "py": "jīn tiān bǐ zuó tiān lěng 。"
+   },
+   {
+    "zh": "哥哥比我大三岁。",
+    "vi": "Anh trai lớn hơn tôi ba tuổi.",
+    "py": "gē ge bǐ wǒ dà sān suì 。"
+   },
+   {
+    "zh": "坐飞机比坐火车快多了。",
+    "vi": "Đi máy bay nhanh hơn đi tàu nhiều.",
+    "py": "zuò fēi jī bǐ zuò huǒ chē kuài duō le 。"
+   },
+   {
+    "zh": "我的汉语没有他好。",
+    "vi": "Tiếng Trung của tôi không giỏi bằng anh ấy.",
+    "py": "wǒ de hàn yǔ méi yǒu tā hǎo 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "他比我很高。",
+    "right": "他比我高得多。",
+    "note": "Không dùng 很 trong câu 比.",
+    "wrongPy": "tā bǐ wǒ hěn gāo 。",
+    "rightPy": "tā bǐ wǒ gāo dé duō 。"
+   },
+   {
+    "wrong": "我比他不高。",
+    "right": "我没有他高。",
+    "note": "Phủ định dùng 没有.",
+    "wrongPy": "wǒ bǐ tā bù gāo 。",
+    "rightPy": "wǒ méi yǒu tā gāo 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Cái này đắt hơn cái kia một chút.”",
+    "options": [
+     "这个比那个很贵。",
+     "这个比那个贵一点儿。",
+     "这个贵比那个一点儿。"
+    ],
+    "answer": 1,
+    "explain": "A 比 B + tính từ + 一点儿."
+   },
+   {
+    "q": "“Tôi không cao bằng em trai.”",
+    "options": [
+     "我比弟弟不高。",
+     "我没有弟弟高。",
+     "我不比弟弟高。"
+    ],
+    "answer": 1,
+    "explain": "A 没有 B + tính từ."
+   }
+  ]
+ },
+ {
+  "slug": "shi-de-nhan-manh",
+  "level": 2,
+  "order": 4,
+  "title": "Cấu trúc 是…的: nhấn mạnh thời gian, nơi chốn, cách thức",
+  "titleZh": "“是……的”句",
+  "focus": "Với việc ĐÃ xảy ra, dùng 是…的 để nhấn mạnh khi nào / ở đâu / bằng cách nào / với ai.",
+  "structures": [
+   "Chủ ngữ + 是 + (thông tin nhấn mạnh) + Động từ + 的"
+  ],
+  "explain": [
+   "Người nghe đã biết sự việc xảy ra rồi; câu hỏi tập trung vào chi tiết: 你是什么时候来的？ (Bạn đến LÚC NÀO?).",
+   "是 có thể lược bỏ trong câu khẳng định, nhưng 的 thì không: 我(是)坐飞机来的.",
+   "Phủ định: 不是…的."
+  ],
+  "examples": [
+   {
+    "zh": "你是什么时候来中国的？——我是去年来的。",
+    "vi": "Bạn đến Trung Quốc khi nào? — Tôi đến năm ngoái.",
+    "py": "nǐ shì shén me shí hòu lái zhōng guó de ？—— wǒ shì qù nián lái de 。"
+   },
+   {
+    "zh": "我们是坐地铁来的。",
+    "vi": "Chúng tôi đến bằng tàu điện ngầm.",
+    "py": "wǒ men shì zuò dì tiě lái de 。"
+   },
+   {
+    "zh": "这件衣服是在网上买的。",
+    "vi": "Chiếc áo này mua trên mạng.",
+    "py": "zhè jiàn yī fu shì zài wǎng shàng mǎi de 。"
+   },
+   {
+    "zh": "我不是一个人去的，是跟朋友一起去的。",
+    "vi": "Tôi không đi một mình, mà đi cùng bạn.",
+    "py": "wǒ bú shì yí gè rén qù de ， shì gēn péng yǒu yì qǐ qù de 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "我是昨天来了。",
+    "right": "我是昨天来的。",
+    "note": "Kết thúc bằng 的, không phải 了.",
+    "wrongPy": "wǒ shì zuó tiān lái le 。",
+    "rightPy": "wǒ shì zuó tiān lái de 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Bạn đến bằng gì?”",
+    "options": [
+     "你是怎么来的？",
+     "你怎么来了？",
+     "你是怎么来了？"
+    ],
+    "answer": 0,
+    "explain": "Hỏi cách thức việc đã xảy ra: 是…的."
+   },
+   {
+    "q": "Trong 是…的, thành phần nào có thể lược bỏ?",
+    "options": [
+     "是",
+     "的",
+     "Không thể lược bỏ gì"
+    ],
+    "answer": 0,
+    "explain": "Có thể bỏ 是, không bỏ 的."
+   }
+  ]
+ },
+ {
+  "slug": "bo-ngu-trang-thai-de",
+  "level": 2,
+  "order": 5,
+  "title": "Bổ ngữ trạng thái với 得",
+  "titleZh": "状态补语“得”",
+  "focus": "Động từ + 得 + tính từ: đánh giá hành động diễn ra thế nào (nói giỏi, chạy nhanh…).",
+  "structures": [
+   "Động từ + 得 + (很) + Tính từ",
+   "(Động từ) + Tân ngữ + Động từ + 得 + Tính từ",
+   "Động từ + 得 + 不 + Tính từ"
+  ],
+  "explain": [
+   "Tiếng Việt: “Anh ấy nói tiếng Trung RẤT GIỎI” → 他说汉语说得很好 hoặc 他汉语说得很好.",
+   "Có tân ngữ thì phải lặp lại động từ (hoặc đưa tân ngữ lên trước), vì sau 得 chỉ được là bổ ngữ.",
+   "Phủ định đặt 不 trước tính từ: 他跑得不快 (anh ấy chạy không nhanh)."
+  ],
+  "examples": [
+   {
+    "zh": "你说得很对。",
+    "vi": "Bạn nói rất đúng.",
+    "py": "nǐ shuō dé hěn duì 。"
+   },
+   {
+    "zh": "她唱歌唱得非常好听。",
+    "vi": "Cô ấy hát rất hay.",
+    "py": "tā chàng gē chàng dé fēi cháng hǎo tīng 。"
+   },
+   {
+    "zh": "我昨天睡得很晚。",
+    "vi": "Hôm qua tôi ngủ rất muộn.",
+    "py": "wǒ zuó tiān shuì dé hěn wǎn 。"
+   },
+   {
+    "zh": "他汉字写得不太好看。",
+    "vi": "Chữ Hán anh ấy viết không đẹp lắm.",
+    "py": "tā hàn zì xiě dé bú tài hǎo kàn 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "他说汉语得很好。",
+    "right": "他说汉语说得很好。",
+    "note": "Có tân ngữ phải lặp động từ trước 得.",
+    "wrongPy": "tā shuō hàn yǔ dé hěn hǎo 。",
+    "rightPy": "tā shuō hàn yǔ shuō dé hěn hǎo 。"
+   },
+   {
+    "wrong": "他很好地说汉语。",
+    "right": "他汉语说得很好。",
+    "note": "Đánh giá kết quả hành động dùng bổ ngữ 得.",
+    "wrongPy": "tā hěn hǎo dì shuō hàn yǔ 。",
+    "rightPy": "tā hàn yǔ shuō dé hěn hǎo 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Cô ấy nấu ăn rất ngon.”",
+    "options": [
+     "她做饭做得很好吃。",
+     "她做饭得很好吃。",
+     "她很好吃做饭。"
+    ],
+    "answer": 0,
+    "explain": "V + O + V + 得 + tính từ."
+   },
+   {
+    "q": "“Tôi chạy không nhanh.”",
+    "options": [
+     "我不跑得快。",
+     "我跑得不快。",
+     "我跑不得快。"
+    ],
+    "answer": 1,
+    "explain": "Phủ định: V + 得 + 不 + tính từ."
+   }
+  ]
+ },
+ {
+  "slug": "bo-ngu-ket-qua",
+  "level": 2,
+  "order": 6,
+  "title": "Bổ ngữ kết quả: 完, 懂, 到, 好, 错, 见",
+  "titleZh": "结果补语",
+  "focus": "Động từ + kết quả: 看完 (xem xong), 听懂 (nghe hiểu), 买到 (mua được). Phủ định bằng 没.",
+  "structures": [
+   "Động từ + Bổ ngữ kết quả (+了) + Tân ngữ",
+   "没 + Động từ + Bổ ngữ kết quả"
+  ],
+  "explain": [
+   "Tiếng Việt cũng có cấu trúc tương tự: “nghe HIỂU”, “làm XONG”, “nhìn THẤY”.",
+   "Thông dụng: 完 (xong), 懂 (hiểu), 到 (được/tới), 见 (thấy), 好 (xong xuôi, tốt), 错 (sai), 对 (đúng), 清楚 (rõ).",
+   "Phủ định: 没 + V + kết quả (没听懂 = nghe chưa hiểu). Câu hỏi: …了吗？ hoặc …了没有？"
+  ],
+  "examples": [
+   {
+    "zh": "我做完作业了。",
+    "vi": "Tôi làm xong bài tập rồi.",
+    "py": "wǒ zuò wán zuò yè le 。"
+   },
+   {
+    "zh": "老师说的话，你听懂了吗？",
+    "vi": "Lời cô giáo nói, bạn nghe hiểu chưa?",
+    "py": "lǎo shī shuō de huà ， nǐ tīng dǒng le ma ？"
+   },
+   {
+    "zh": "对不起，我写错了。",
+    "vi": "Xin lỗi, tôi viết sai rồi.",
+    "py": "duì bù qǐ ， wǒ xiě cuò le 。"
+   },
+   {
+    "zh": "我没找到我的钥匙。",
+    "vi": "Tôi không tìm thấy chìa khóa.",
+    "py": "wǒ méi zhǎo dào wǒ de yào shi 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "我不听懂。",
+    "right": "我没听懂。/ 我听不懂。",
+    "note": "Phủ định kết quả dùng 没, hoặc bổ ngữ khả năng 听不懂.",
+    "wrongPy": "wǒ bù tīng dǒng 。",
+    "rightPy": "wǒ méi tīng dǒng 。/  wǒ tīng bù dǒng 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Tôi đã đọc xong quyển sách này.”",
+    "options": [
+     "我看完了这本书。",
+     "我看了完这本书。",
+     "我完看了这本书。"
+    ],
+    "answer": 0,
+    "explain": "V + 完 + 了 + O."
+   },
+   {
+    "q": "“Tôi không nhìn thấy anh ấy.”",
+    "options": [
+     "我不看见他。",
+     "我没看见他。",
+     "我看没见他。"
+    ],
+    "answer": 1,
+    "explain": "没 + V + 见."
+   }
+  ]
+ },
+ {
+  "slug": "yao-le-sap",
+  "level": 2,
+  "order": 7,
+  "title": "要…了 / 快要…了: sắp…",
+  "titleZh": "“要……了”表示将要",
+  "focus": "(快/就)要 + động từ/tính từ + 了: sự việc sắp xảy ra.",
+  "structures": [
+   "要 + V + 了",
+   "快要 + V + 了",
+   "就要 + V + 了 (có thể kèm thời gian cụ thể)"
+  ],
+  "explain": [
+   "快要…了 nhấn mạnh rất gần; 就要…了 có thể đi kèm thời gian cụ thể: 明天就要考试了.",
+   "Không dùng 快要 với thời gian cụ thể: KHÔNG nói 明天快要考试了."
+  ],
+  "examples": [
+   {
+    "zh": "火车要开了，快上车吧！",
+    "vi": "Tàu sắp chạy rồi, lên tàu nhanh đi!",
+    "py": "huǒ chē yào kāi le ， kuài shàng chē ba ！"
+   },
+   {
+    "zh": "快要下雨了。",
+    "vi": "Sắp mưa rồi.",
+    "py": "kuài yào xià yǔ le 。"
+   },
+   {
+    "zh": "下个月我就要回国了。",
+    "vi": "Tháng sau tôi sắp về nước rồi.",
+    "py": "xià gè yuè wǒ jiù yào huí guó le 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "明天快要放假了。",
+    "right": "明天就要放假了。",
+    "note": "Có thời gian cụ thể dùng 就要.",
+    "wrongPy": "míng tiān kuài yào fàng jià le 。",
+    "rightPy": "míng tiān jiù yào fàng jià le 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Phim sắp bắt đầu rồi.”",
+    "options": [
+     "电影快要开始了。",
+     "电影开始快要了。",
+     "电影快开始要。"
+    ],
+    "answer": 0,
+    "explain": "快要 + V + 了."
+   },
+   {
+    "q": "Câu đúng:",
+    "options": [
+     "八点快要上课了。",
+     "八点就要上课了。",
+     "八点要上课快了。"
+    ],
+    "answer": 1,
+    "explain": "Có thời gian cụ thể → 就要…了."
+   }
+  ]
+ },
+ {
+  "slug": "yinwei-suoyi",
+  "level": 2,
+  "order": 8,
+  "title": "因为…所以…: vì… nên…",
+  "titleZh": "“因为……所以……”",
+  "focus": "Nêu nguyên nhân – kết quả. Có thể dùng cả cặp hoặc chỉ một vế.",
+  "structures": [
+   "因为 + Nguyên nhân，所以 + Kết quả",
+   "Kết quả，是因为 + Nguyên nhân"
+  ],
+  "explain": [
+   "Giống hệt “vì… nên…” trong tiếng Việt, kể cả thứ tự.",
+   "Có thể bỏ một trong hai từ nối: 因为下雨，我没去 / 下雨了，所以我没去.",
+   "Muốn nói kết quả trước: …，是因为… (…là vì…)."
+  ],
+  "examples": [
+   {
+    "zh": "因为今天下雨，所以我们不去公园了。",
+    "vi": "Vì hôm nay mưa nên chúng tôi không đi công viên nữa.",
+    "py": "yīn wèi jīn tiān xià yǔ ， suǒ yǐ wǒ men bú qù gōng yuán le 。"
+   },
+   {
+    "zh": "因为他病了，所以没来上课。",
+    "vi": "Vì cậu ấy ốm nên không đến lớp.",
+    "py": "yīn wèi tā bìng le ， suǒ yǐ méi lái shàng kè 。"
+   },
+   {
+    "zh": "我学汉语，是因为我喜欢中国文化。",
+    "vi": "Tôi học tiếng Trung là vì tôi thích văn hóa Trung Quốc.",
+    "py": "wǒ xué hàn yǔ ， shì yīn wèi wǒ xǐ huan zhōng guó wén huà 。"
+   }
+  ],
+  "mistakes": [],
+  "quiz": [
+   {
+    "q": "Điền: ___ 太累了，___ 我想早点儿睡觉。",
+    "options": [
+     "虽然…但是",
+     "因为…所以",
+     "一边…一边"
+    ],
+    "answer": 1,
+    "explain": "Quan hệ nguyên nhân – kết quả."
+   },
+   {
+    "q": "“Tôi đến muộn là vì tắc đường.”",
+    "options": [
+     "我来晚了，所以堵车。",
+     "我来晚了，是因为堵车。",
+     "因为我来晚了，所以堵车。"
+    ],
+    "answer": 1,
+    "explain": "Kết quả trước, 是因为 + nguyên nhân."
+   }
+  ]
+ },
+ {
+  "slug": "suiran-danshi",
+  "level": 2,
+  "order": 9,
+  "title": "虽然…但是…: tuy… nhưng…",
+  "titleZh": "“虽然……但是……”",
+  "focus": "Diễn tả quan hệ nhượng bộ – tương phản, giống “tuy… nhưng…”.",
+  "structures": [
+   "虽然 + A，但是/可是 + B",
+   "Chủ ngữ + 虽然 + A，但是 + B"
+  ],
+  "explain": [
+   "虽然 có thể đứng trước hoặc sau chủ ngữ; 但是 luôn đứng đầu vế sau.",
+   "Có thể dùng 可是 thay 但是; vế sau hay có 还是, 也 để nhấn mạnh."
+  ],
+  "examples": [
+   {
+    "zh": "虽然汉语很难，但是很有意思。",
+    "vi": "Tuy tiếng Trung khó, nhưng rất thú vị.",
+    "py": "suī rán hàn yǔ hěn nán ， dàn shì hěn yǒu yì sī 。"
+   },
+   {
+    "zh": "他虽然很忙，但是每天都运动。",
+    "vi": "Anh ấy tuy rất bận nhưng ngày nào cũng tập thể dục.",
+    "py": "tā suī rán hěn máng ， dàn shì měi tiān dōu yùn dòng 。"
+   },
+   {
+    "zh": "虽然下雨了，可是他还是来了。",
+    "vi": "Tuy trời mưa, nhưng anh ấy vẫn đến.",
+    "py": "suī rán xià yǔ le ， kě shì tā hái shì lái le 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "虽然很贵，所以我没买。",
+    "right": "因为很贵，所以我没买。",
+    "note": "虽然 đi với 但是 (tương phản), không đi với 所以.",
+    "wrongPy": "suī rán hěn guì ， suǒ yǐ wǒ méi mǎi 。",
+    "rightPy": "yīn wèi hěn guì ， suǒ yǐ wǒ méi mǎi 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Tuy rất mệt nhưng tôi rất vui.”",
+    "options": [
+     "虽然很累，但是我很高兴。",
+     "因为很累，所以我很高兴。",
+     "虽然很累，所以我很高兴。"
+    ],
+    "answer": 0,
+    "explain": "Tương phản: 虽然…但是."
+   },
+   {
+    "q": "但是 có thể thay bằng:",
+    "options": [
+     "所以",
+     "可是",
+     "因为"
+    ],
+    "answer": 1,
+    "explain": "可是 cũng có nghĩa “nhưng”."
+   }
+  ]
+ },
+ {
+  "slug": "haishi-huozhe",
+  "level": 2,
+  "order": 10,
+  "title": "还是 và 或者: “hay”, “hoặc”",
+  "titleZh": "“还是”和“或者”",
+  "focus": "还是 dùng trong câu HỎI lựa chọn; 或者 dùng trong câu TRẦN THUẬT.",
+  "structures": [
+   "A 还是 B？ (hỏi)",
+   "A 或者 B (trần thuật)"
+  ],
+  "explain": [
+   "Tiếng Việt chỉ có “hay/hoặc” dùng chung, nhưng tiếng Trung phân biệt rõ.",
+   "Câu hỏi với 还是 không thêm 吗: 你喝茶还是咖啡？",
+   "或者 dùng khi nói về khả năng: 周末我看书或者看电影 (cuối tuần tôi đọc sách hoặc xem phim)."
+  ],
+  "examples": [
+   {
+    "zh": "你想喝茶还是喝咖啡？",
+    "vi": "Bạn muốn uống trà hay cà phê?",
+    "py": "nǐ xiǎng hē chá hái shì hē kā fēi ？"
+   },
+   {
+    "zh": "我们今天去还是明天去？",
+    "vi": "Chúng ta đi hôm nay hay ngày mai?",
+    "py": "wǒ men jīn tiān qù hái shì míng tiān qù ？"
+   },
+   {
+    "zh": "你可以坐地铁或者打车来。",
+    "vi": "Bạn có thể đi tàu điện ngầm hoặc gọi taxi đến.",
+    "py": "nǐ kě yǐ zuò dì tiě huò zhě dǎ chē lái 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "你要米饭或者面条？",
+    "right": "你要米饭还是面条？",
+    "note": "Câu hỏi lựa chọn dùng 还是.",
+    "wrongPy": "nǐ yào mǐ fàn huò zhě miàn tiáo ？",
+    "rightPy": "nǐ yào mǐ fàn hái shì miàn tiáo ？"
+   },
+   {
+    "wrong": "你喝茶还是咖啡吗？",
+    "right": "你喝茶还是咖啡？",
+    "note": "Không thêm 吗.",
+    "wrongPy": "nǐ hē chá hái shì kā fēi ma ？",
+    "rightPy": "nǐ hē chá hái shì kā fēi ？"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Bạn là người Việt hay người Trung?”",
+    "options": [
+     "你是越南人或者中国人？",
+     "你是越南人还是中国人？",
+     "你是越南人还是中国人吗？"
+    ],
+    "answer": 1,
+    "explain": "Câu hỏi lựa chọn → 还是, không 吗."
+   },
+   {
+    "q": "“Tối nay tôi gọi điện hoặc nhắn tin cho bạn.”",
+    "options": [
+     "今天晚上我给你打电话或者发短信。",
+     "今天晚上我给你打电话还是发短信。",
+     "今天晚上我给你打电话还是发短信吗。"
+    ],
+    "answer": 0,
+    "explain": "Câu trần thuật → 或者."
+   }
+  ]
+ },
+ {
+  "slug": "jiu-va-cai",
+  "level": 2,
+  "order": 11,
+  "title": "就 và 才: sớm/dễ hơn mong đợi vs. muộn/khó hơn mong đợi",
+  "titleZh": "副词“就”和“才”",
+  "focus": "就: sớm, nhanh, dễ (… là đã); 才: muộn, chậm, khó (mãi… mới).",
+  "structures": [
+   "Thời gian/Điều kiện + 就 + V + 了",
+   "Thời gian/Điều kiện + 才 + V (không có 了)"
+  ],
+  "explain": [
+   "我七点就起床了 — mới 7 giờ tôi ĐÃ dậy rồi (sớm hơn mong đợi).",
+   "我十点才起床 — 10 giờ tôi MỚI dậy (muộn hơn mong đợi). Câu có 才 thường không dùng 了.",
+   "就 còn nghĩa “ngay”: 我马上就来 (tôi đến ngay)."
+  ],
+  "examples": [
+   {
+    "zh": "他五点就到了。",
+    "vi": "Mới 5 giờ anh ấy đã đến rồi.",
+    "py": "tā wǔ diǎn jiù dào le 。"
+   },
+   {
+    "zh": "电影八点开始，他八点半才来。",
+    "vi": "Phim bắt đầu 8 giờ, 8 rưỡi anh ấy mới đến.",
+    "py": "diàn yǐng bā diǎn kāi shǐ ， tā bā diǎn bàn cái lái 。"
+   },
+   {
+    "zh": "我学了三年才会说汉语。",
+    "vi": "Tôi học ba năm mới biết nói tiếng Trung.",
+    "py": "wǒ xué le sān nián cái huì shuō hàn yǔ 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "他十二点才睡觉了。",
+    "right": "他十二点才睡觉。",
+    "note": "Câu có 才 không dùng 了.",
+    "wrongPy": "tā shí èr diǎn cái shuì jiào le 。",
+    "rightPy": "tā shí èr diǎn cái shuì jiào 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Bài tập này, tôi làm 10 phút là xong rồi.”",
+    "options": [
+     "这个作业我十分钟就做完了。",
+     "这个作业我十分钟才做完了。",
+     "这个作业我才十分钟做完。"
+    ],
+    "answer": 0,
+    "explain": "Nhanh hơn mong đợi → 就…了."
+   },
+   {
+    "q": "“Mãi 11 giờ đêm anh ấy mới về nhà.”",
+    "options": [
+     "他晚上十一点就回家了。",
+     "他晚上十一点才回家。",
+     "他晚上十一点才回家了。"
+    ],
+    "answer": 1,
+    "explain": "Muộn → 才, bỏ 了."
+   }
+  ]
+ },
+ {
+  "slug": "li-va-cong-dao",
+  "level": 2,
+  "order": 12,
+  "title": "离 (cách) và 从…到… (từ… đến…)",
+  "titleZh": "“离”和“从……到……”",
+  "focus": "A 离 B + 远/近: A cách B xa/gần. 从 A 到 B: từ A đến B (thời gian, không gian).",
+  "structures": [
+   "A + 离 + B + (很) 远/近",
+   "A + 离 + B + 有 + Khoảng cách",
+   "从 + A + 到 + B (+ V)"
+  ],
+  "explain": [
+   "离 diễn tả khoảng cách giữa hai điểm (không gian hoặc thời gian): 离考试还有三天 (còn ba ngày nữa là thi).",
+   "从…到… chỉ điểm xuất phát và điểm kết thúc: 从八点到十二点 (từ 8 giờ đến 12 giờ)."
+  ],
+  "examples": [
+   {
+    "zh": "我家离学校很近。",
+    "vi": "Nhà tôi cách trường rất gần.",
+    "py": "wǒ jiā lí xué xiào hěn jìn 。"
+   },
+   {
+    "zh": "河内离胡志明市有一千六百多公里。",
+    "vi": "Hà Nội cách TP. Hồ Chí Minh hơn 1.600 km.",
+    "py": "hé nèi lí hú zhì míng shì yǒu yì qiān liù bǎi duō gōng lǐ 。"
+   },
+   {
+    "zh": "从我家到公司要坐四十分钟的车。",
+    "vi": "Từ nhà tôi đến công ty phải đi xe 40 phút.",
+    "py": "cóng wǒ jiā dào gōng sī yào zuò sì shí fēn zhōng de chē 。"
+   },
+   {
+    "zh": "我们从星期一到星期五上课。",
+    "vi": "Chúng tôi học từ thứ hai đến thứ sáu.",
+    "py": "wǒ men cóng xīng qī yī dào xīng qī wǔ shàng kè 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "我家从学校很近。",
+    "right": "我家离学校很近。",
+    "note": "Khoảng cách xa/gần dùng 离.",
+    "wrongPy": "wǒ jiā cóng xué xiào hěn jìn 。",
+    "rightPy": "wǒ jiā lí xué xiào hěn jìn 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Sân bay cách đây xa không?”",
+    "options": [
+     "机场从这儿远吗？",
+     "机场离这儿远吗？",
+     "机场到这儿远离吗？"
+    ],
+    "answer": 1,
+    "explain": "A 离 B 远/近."
+   },
+   {
+    "q": "“Từ 9 giờ đến 11 giờ”",
+    "options": [
+     "离九点到十一点",
+     "从九点到十一点",
+     "从九点离十一点"
+    ],
+    "answer": 1,
+    "explain": "从…到…"
+   }
+  ]
+ },
+ {
+  "slug": "yibian-yibian",
+  "level": 2,
+  "order": 13,
+  "title": "一边…一边…: vừa… vừa…",
+  "titleZh": "“一边……一边……”",
+  "focus": "Hai hành động diễn ra đồng thời do cùng một người thực hiện.",
+  "structures": [
+   "Chủ ngữ + 一边 + V1，一边 + V2"
+  ],
+  "explain": [
+   "Chỉ dùng với ĐỘNG TỪ (hành động). Với tính từ (vừa rẻ vừa ngon) dùng 又…又…: 又便宜又好吃.",
+   "Khẩu ngữ có thể bỏ 一: 边吃边聊."
+  ],
+  "examples": [
+   {
+    "zh": "他一边吃饭，一边看手机。",
+    "vi": "Anh ấy vừa ăn cơm vừa xem điện thoại.",
+    "py": "tā yì biān chī fàn ， yì biān kàn shǒu jī 。"
+   },
+   {
+    "zh": "我们一边走一边聊天吧。",
+    "vi": "Chúng ta vừa đi vừa trò chuyện nhé.",
+    "py": "wǒ men yì biān zǒu yì biān liáo tiān ba 。"
+   },
+   {
+    "zh": "这家店的菜又便宜又好吃。",
+    "vi": "Món ăn ở quán này vừa rẻ vừa ngon.",
+    "py": "zhè jiā diàn de cài yòu pián yi yòu hǎo chī 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "这个苹果一边大一边甜。",
+    "right": "这个苹果又大又甜。",
+    "note": "Tính từ dùng 又…又…",
+    "wrongPy": "zhè ge píng guǒ yì biān dà yì biān tián 。",
+    "rightPy": "zhè ge píng guǒ yòu dà yòu tián 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Cô ấy vừa hát vừa nhảy.”",
+    "options": [
+     "她一边唱歌，一边跳舞。",
+     "她又唱歌又一边跳舞。",
+     "她唱歌一边跳舞一边。"
+    ],
+    "answer": 0,
+    "explain": "一边 + V1, 一边 + V2."
+   },
+   {
+    "q": "“Phòng này vừa to vừa sáng.”",
+    "options": [
+     "这个房间一边大一边亮。",
+     "这个房间又大又亮。",
+     "这个房间大一边亮一边。"
+    ],
+    "answer": 1,
+    "explain": "Tính từ → 又…又…"
+   }
+  ]
+ },
+ {
+  "slug": "bie-buyao",
+  "level": 2,
+  "order": 14,
+  "title": "别 / 不要: đừng…",
+  "titleZh": "“别”“不要”表示禁止",
+  "focus": "别/不要 + động từ: khuyên can, cấm đoán (đừng…). Thêm 了 cuối câu để bảo dừng việc đang làm.",
+  "structures": [
+   "别/不要 + V",
+   "别/不要 + V + 了"
+  ],
+  "explain": [
+   "别 khẩu ngữ, ngắn gọn; 不要 trang trọng hơn một chút.",
+   "别…了 = đừng… nữa (dừng việc đang diễn ra): 别哭了 (đừng khóc nữa).",
+   "Lịch sự hơn: 请不要… (xin đừng…)."
+  ],
+  "examples": [
+   {
+    "zh": "别担心，没问题。",
+    "vi": "Đừng lo, không sao đâu.",
+    "py": "bié dān xīn ， méi wèn tí 。"
+   },
+   {
+    "zh": "请不要在这里吸烟。",
+    "vi": "Xin đừng hút thuốc ở đây.",
+    "py": "qǐng bú yào zài zhè lǐ xī yān 。"
+   },
+   {
+    "zh": "太晚了，别玩儿手机了。",
+    "vi": "Muộn quá rồi, đừng chơi điện thoại nữa.",
+    "py": "tài wǎn le ， bié wán ér shǒu jī le 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "你没去！(ý: đừng đi)",
+    "right": "你别去！",
+    "note": "Cấm đoán dùng 别/不要.",
+    "wrongPy": "nǐ méi qù ！(ý: đừng đi)",
+    "rightPy": "nǐ bié qù ！"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Đừng quên mang ô.”",
+    "options": [
+     "没忘了带伞。",
+     "别忘了带伞。",
+     "不忘带伞了。"
+    ],
+    "answer": 1,
+    "explain": "别 + V (别忘了 là cụm cố định)."
+   },
+   {
+    "q": "“Đừng nói nữa!”",
+    "options": [
+     "别说了！",
+     "没说了！",
+     "不说！"
+    ],
+    "answer": 0,
+    "explain": "别 + V + 了: dừng việc đang làm."
+   }
+  ]
+ },
+ {
+  "slug": "ba-xu-tri",
+  "level": 3,
+  "order": 1,
+  "title": "Câu chữ 把: tác động, xử lý đối tượng",
+  "titleZh": "“把”字句",
+  "focus": "Chủ ngữ + 把 + Tân ngữ + Động từ + thành phần khác: nhấn mạnh việc chủ ngữ tác động lên một đối tượng cụ thể và làm nó thay đổi (vị trí, trạng thái, kết quả).",
+  "structures": [
+   "Chủ ngữ + 把 + Tân ngữ + Động từ + Bổ ngữ/了",
+   "Chủ ngữ + 把 + Tân ngữ + Động từ + 在/到/给 + …",
+   "Chủ ngữ + 没/不 + 把 + Tân ngữ + Động từ + …"
+  ],
+  "explain": [
+   "Tiếng Việt nói “Tôi làm xong bài tập rồi”; tiếng Trung khi muốn nhấn mạnh “xử lý cái bài tập ấy” sẽ đưa tân ngữ lên trước động từ bằng 把: 我把作业做完了.",
+   "Tân ngữ sau 把 phải là thứ đã xác định, người nói và người nghe đều biết (cái cửa này, quyển sách đó…), không dùng cho thứ chung chung như “một quyển sách nào đó”.",
+   "Động từ không được đứng trơ trọi ở cuối câu: phải có kèm 了, bổ ngữ kết quả/xu hướng, 在/到/给 + nơi chốn/người nhận, hoặc động từ lặp lại. Có thể hiểu là câu phải cho biết đối tượng “bị làm thành ra sao”.",
+   "Từ phủ định (没, 不) và động từ năng nguyện (要, 想, 能, 应该) đặt TRƯỚC 把, không đặt trước động từ chính.",
+   "Các động từ không có tác động lên đối tượng như 是, 有, 在, 喜欢, 知道, 觉得 không dùng trong câu 把."
+  ],
+  "examples": [
+   {
+    "zh": "请把门关上。",
+    "vi": "Làm ơn đóng cửa lại.",
+    "py": "qǐng bǎ mén guān shàng 。"
+   },
+   {
+    "zh": "我把手机忘在出租车上了。",
+    "vi": "Tôi để quên điện thoại trên taxi rồi.",
+    "py": "wǒ bǎ shǒu jī wàng zài chū zū chē shàng le 。"
+   },
+   {
+    "zh": "你把这本书还给图书馆吧。",
+    "vi": "Bạn đem quyển sách này trả cho thư viện đi.",
+    "py": "nǐ bǎ zhè běn shū hái gěi tú shū guǎn ba 。"
+   },
+   {
+    "zh": "他还没把房间打扫干净。",
+    "vi": "Cậu ấy vẫn chưa dọn phòng sạch sẽ.",
+    "py": "tā hái méi bǎ fáng jiān dǎ sǎo gān jìng 。"
+   },
+   {
+    "zh": "我想把这些照片发给妈妈。",
+    "vi": "Tôi muốn gửi những bức ảnh này cho mẹ.",
+    "py": "wǒ xiǎng bǎ zhè xiē zhào piàn fā gěi mā ma 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "我把作业做。",
+    "right": "我把作业做完了。",
+    "note": "Sau động từ trong câu 把 phải có thành phần khác (bổ ngữ, 了…), không để động từ trơ trọi.",
+    "wrongPy": "wǒ bǎ zuò yè zuò 。",
+    "rightPy": "wǒ bǎ zuò yè zuò wán le 。"
+   },
+   {
+    "wrong": "我把作业没做完。",
+    "right": "我没把作业做完。",
+    "note": "Từ phủ định 没/不 đứng trước 把.",
+    "wrongPy": "wǒ bǎ zuò yè méi zuò wán 。",
+    "rightPy": "wǒ méi bǎ zuò yè zuò wán 。"
+   },
+   {
+    "wrong": "我把一本书放在桌子上了。",
+    "right": "我把那本书放在桌子上了。",
+    "note": "Tân ngữ của 把 phải là đối tượng xác định.",
+    "wrongPy": "wǒ bǎ yì běn shū fàng zài zhuō zi shàng le 。",
+    "rightPy": "wǒ bǎ nà běn shū fàng zài zhuō zi shàng le 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Tôi chưa giặt sạch quần áo.”",
+    "options": [
+     "我把衣服没洗干净。",
+     "我没把衣服洗干净。",
+     "我没洗把衣服干净。"
+    ],
+    "answer": 1,
+    "explain": "没 đặt trước 把: 没 + 把 + O + V + bổ ngữ."
+   },
+   {
+    "q": "Câu nào ĐÚNG?",
+    "options": [
+     "我把这个字写错了。",
+     "我把他喜欢。",
+     "我把这个字写。"
+    ],
+    "answer": 0,
+    "explain": "喜欢 không dùng với 把; động từ phải có bổ ngữ đi kèm (写错了)."
+   }
+  ]
+ },
+ {
+  "slug": "bei-bi-dong",
+  "level": 3,
+  "order": 2,
+  "title": "Câu bị động với 被",
+  "titleZh": "“被”字句",
+  "focus": "Đối tượng + 被 + (Người thực hiện) + Động từ + thành phần khác: diễn tả đối tượng chịu tác động, thường mang sắc thái không như ý.",
+  "structures": [
+   "Chủ ngữ (bị tác động) + 被 + Người thực hiện + Động từ + 了/Bổ ngữ",
+   "Chủ ngữ + 被 + Động từ + 了/Bổ ngữ (lược người thực hiện)",
+   "Chủ ngữ + 没/不 + 被 + … + Động từ + …"
+  ],
+  "explain": [
+   "被 gần với “bị” trong tiếng Việt: 我的钱包被偷了 = Ví của tôi bị trộm rồi. Thứ tự cũng giống: người/vật chịu tác động đứng đầu câu.",
+   "Truyền thống 被 dùng cho việc không may (bị mắng, bị mất, bị phát hiện…). Tiếng Việt phân biệt “bị/được”, còn tiếng Trung khi nói việc tốt thường không dùng 被 mà dùng câu chủ động hoặc từ khác: “Tôi được khen” → 老师表扬了我 hoặc 我受到了表扬.",
+   "Giống câu 把, động từ phải có thành phần đi kèm (了, bổ ngữ kết quả…); từ phủ định và động từ năng nguyện đứng trước 被.",
+   "Có thể lược người thực hiện nếu không biết hoặc không cần nói: 自行车被骑走了."
+  ],
+  "examples": [
+   {
+    "zh": "我的自行车被人骑走了。",
+    "vi": "Xe đạp của tôi bị người ta đạp đi mất rồi.",
+    "py": "wǒ de zì xíng chē bèi rén qí zǒu le 。"
+   },
+   {
+    "zh": "蛋糕被弟弟吃完了。",
+    "vi": "Bánh kem bị em trai ăn hết rồi.",
+    "py": "dàn gāo bèi dì di chī wán le 。"
+   },
+   {
+    "zh": "他被老师批评了一顿。",
+    "vi": "Cậu ấy bị thầy giáo phê bình một trận.",
+    "py": "tā bèi lǎo shī pī píng le yí dùn 。"
+   },
+   {
+    "zh": "衣服被雨淋湿了。",
+    "vi": "Quần áo bị mưa làm ướt rồi.",
+    "py": "yī fu bèi yǔ lín shī le 。"
+   },
+   {
+    "zh": "这件事还没被他发现。",
+    "vi": "Chuyện này vẫn chưa bị anh ta phát hiện.",
+    "py": "zhè jiàn shì hái méi bèi tā fā xiàn 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "我的手机被偷。",
+    "right": "我的手机被偷了。",
+    "note": "Động từ trong câu 被 cần có 了 hoặc bổ ngữ đi kèm.",
+    "wrongPy": "wǒ de shǒu jī bèi tōu 。",
+    "rightPy": "wǒ de shǒu jī bèi tōu le 。"
+   },
+   {
+    "wrong": "我的护照被没找到。",
+    "right": "我的护照没被找到。",
+    "note": "没 đặt trước 被, không đặt sau.",
+    "wrongPy": "wǒ de hù zhào bèi méi zhǎo dào 。",
+    "rightPy": "wǒ de hù zhào méi bèi zhǎo dào 。"
+   },
+   {
+    "wrong": "我被老师很喜欢。",
+    "right": "老师很喜欢我。",
+    "note": "Không dịch máy móc chữ “được” bằng 被; việc tích cực nên dùng câu chủ động.",
+    "wrongPy": "wǒ bèi lǎo shī hěn xǐ huan 。",
+    "rightPy": "lǎo shī hěn xǐ huan wǒ 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Cửa sổ bị gió thổi mở ra rồi.”",
+    "options": [
+     "窗户被风吹开了。",
+     "窗户被吹开风了。",
+     "风被窗户吹开了。"
+    ],
+    "answer": 0,
+    "explain": "Đối tượng + 被 + người/vật thực hiện + V + bổ ngữ + 了."
+   },
+   {
+    "q": "Vị trí của 没 trong câu bị động:",
+    "options": [
+     "Sau động từ",
+     "Ngay sau 被",
+     "Trước 被"
+    ],
+    "answer": 2,
+    "explain": "没/不 + 被 + … + V."
+   }
+  ]
+ },
+ {
+  "slug": "bo-ngu-xu-huong",
+  "level": 3,
+  "order": 3,
+  "title": "Bổ ngữ xu hướng đơn và kép",
+  "titleZh": "趋向补语（简单、复合）",
+  "focus": "Đặt 来/去 (đơn) hoặc 上来, 下去, 出来, 回去, 进来… (kép) sau động từ để chỉ hướng chuyển động so với vị trí người nói.",
+  "structures": [
+   "Động từ + 来/去",
+   "Động từ + 上/下/进/出/回/过/起 + 来/去",
+   "Động từ + Tân ngữ nơi chốn + 来/去 (我回家去)",
+   "Động từ + 上/下/进/出/回 + Nơi chốn + 来/去 (他走进教室来)"
+  ],
+  "explain": [
+   "Tiếng Việt cũng có “đi lên, chạy ra, mang về”. Điểm khác: tiếng Trung luôn tính theo vị trí người nói — đến gần người nói dùng 来, rời xa người nói dùng 去. Ví dụ người nói ở trên lầu: 你上来吧 (Bạn lên đây đi); người nói ở dưới: 你上去吧 (Bạn lên đó đi).",
+   "Bổ ngữ kép = từ chỉ hướng (上 lên, 下 xuống, 进 vào, 出 ra, 回 về, 过 qua, 起 lên/dậy) + 来/去: 跑出来 (chạy ra đây), 走回去 (đi bộ về đó).",
+   "Tân ngữ chỉ nơi chốn bắt buộc đứng TRƯỚC 来/去: 他走进教室来了, không nói 他走进来教室了.",
+   "Tân ngữ chỉ vật có thể đứng trước hoặc sau 来/去: 带一本书来 / 带来一本书."
+  ],
+  "examples": [
+   {
+    "zh": "外面下雨了，快进来吧！",
+    "vi": "Ngoài trời mưa rồi, mau vào đây đi!",
+    "py": "wài miàn xià yǔ le ， kuài jìn lái ba ！"
+   },
+   {
+    "zh": "他从楼上跑下来了。",
+    "vi": "Anh ấy từ trên lầu chạy xuống.",
+    "py": "tā cóng lóu shàng pǎo xià lái le 。"
+   },
+   {
+    "zh": "她从包里拿出来一本词典。",
+    "vi": "Cô ấy lấy từ trong túi ra một cuốn từ điển.",
+    "py": "tā cóng bāo lǐ ná chū lái yì běn cí diǎn 。"
+   },
+   {
+    "zh": "这本书你明天带回去吧。",
+    "vi": "Cuốn sách này mai bạn mang về đi.",
+    "py": "zhè běn shū nǐ míng tiān dài huí qù ba 。"
+   },
+   {
+    "zh": "老师走进教室来了。",
+    "vi": "Thầy giáo đi vào lớp rồi.",
+    "py": "lǎo shī zǒu jìn jiào shì lái le 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "他回去家了。",
+    "right": "他回家去了。",
+    "note": "Tân ngữ nơi chốn đứng trước 来/去.",
+    "wrongPy": "tā huí qù jiā le 。",
+    "rightPy": "tā huí jiā qù le 。"
+   },
+   {
+    "wrong": "（Đứng trong phòng gọi bạn ngoài cửa）你进去吧。",
+    "right": "你进来吧。",
+    "note": "Người nói ở trong phòng, bạn đi về phía người nói nên dùng 来.",
+    "wrongPy": "（Đứng trong phòng gọi bạn ngoài cửa） nǐ jìn qù ba 。",
+    "rightPy": "nǐ jìn lái ba 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Bạn đang ở tầng 1, gọi bạn ở tầng 3: “Xuống đây đi!”",
+    "options": [
+     "你下去吧！",
+     "你下来吧！",
+     "你上来吧！"
+    ],
+    "answer": 1,
+    "explain": "Hướng xuống và về phía người nói: 下来."
+   },
+   {
+    "q": "“Anh ấy chạy về ký túc xá rồi.” (người nói không ở ký túc xá)",
+    "options": [
+     "他跑回去宿舍了。",
+     "他跑回宿舍去了。",
+     "他跑宿舍回去了。"
+    ],
+    "answer": 1,
+    "explain": "V + 回 + nơi chốn + 去."
+   }
+  ]
+ },
+ {
+  "slug": "bo-ngu-kha-nang",
+  "level": 3,
+  "order": 4,
+  "title": "Bổ ngữ khả năng: V得/不 + kết quả/xu hướng",
+  "titleZh": "可能补语",
+  "focus": "Chèn 得 (được) hoặc 不 (không) giữa động từ và bổ ngữ kết quả/xu hướng để nói có thể hay không thể đạt kết quả đó: 听得懂, 看不见, 回不来.",
+  "structures": [
+   "Động từ + 得 + Bổ ngữ (có thể)",
+   "Động từ + 不 + Bổ ngữ (không thể)",
+   "Động từ + 得 + Bổ ngữ + Động từ + 不 + Bổ ngữ？ (hỏi chính phản)"
+  ],
+  "explain": [
+   "Tiếng Việt nói “nghe hiểu được / nghe không hiểu”, đặt “được/không” ở vị trí khá linh hoạt. Tiếng Trung cố định: 听得懂 (nghe hiểu được), 听不懂 (nghe không hiểu).",
+   "Dạng phủ định 听不懂 được dùng nhiều hơn hẳn dạng khẳng định. Nói “không hiểu được” KHÔNG dùng 不能听懂 mà dùng 听不懂.",
+   "不能 + V thường mang nghĩa “không được phép”; còn V不 + bổ ngữ là “không làm nổi, không đạt được kết quả” do điều kiện khách quan: 这里不能停车 (cấm đỗ) ≠ 车太多，停不下 (đông quá, không đỗ được).",
+   "Một số dạng cố định hay gặp: 吃不了 (ăn không hết), 买不到 (mua không được), 来不及 (không kịp), 睡不着 (không ngủ được)."
+  ],
+  "examples": [
+   {
+    "zh": "老师说得太快，我听不懂。",
+    "vi": "Thầy nói nhanh quá, tôi nghe không hiểu.",
+    "py": "lǎo shī shuō dé tài kuài ， wǒ tīng bù dǒng 。"
+   },
+   {
+    "zh": "字太小了，我看不清楚。",
+    "vi": "Chữ nhỏ quá, tôi nhìn không rõ.",
+    "py": "zì tài xiǎo le ， wǒ kàn bù qīng chǔ 。"
+   },
+   {
+    "zh": "雨太大了，他今天回不来了。",
+    "vi": "Mưa to quá, hôm nay anh ấy không về được rồi.",
+    "py": "yǔ tài dà le ， tā jīn tiān huí bù lái le 。"
+   },
+   {
+    "zh": "这么多菜，我们吃得完吗？",
+    "vi": "Nhiều món thế này, chúng ta ăn hết nổi không?",
+    "py": "zhè me duō cài ， wǒ men chī dé wán ma ？"
+   },
+   {
+    "zh": "黑板上的字你看得见看不见？",
+    "vi": "Chữ trên bảng bạn có nhìn thấy không?",
+    "py": "hēi bǎn shàng de zì nǐ kàn dé jiàn kàn bú jiàn ？"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "我不能听懂。",
+    "right": "我听不懂。",
+    "note": "Không thể đạt kết quả dùng V + 不 + bổ ngữ, không dùng 不能.",
+    "wrongPy": "wǒ bù néng tīng dǒng 。",
+    "rightPy": "wǒ tīng bù dǒng 。"
+   },
+   {
+    "wrong": "我不听得懂。",
+    "right": "我听不懂。",
+    "note": "Phủ định thay 得 bằng 不, không thêm 不 phía trước.",
+    "wrongPy": "wǒ bù tīng dé dǒng 。",
+    "rightPy": "wǒ tīng bù dǒng 。"
+   },
+   {
+    "wrong": "这个箱子太重，我拿不起来它。",
+    "right": "这个箱子太重，我拿不起来。",
+    "note": "Đối tượng đã nói ở đầu câu thì không lặp lại bằng 它 sau bổ ngữ.",
+    "wrongPy": "zhè ge xiāng zǐ tài zhòng ， wǒ ná bù qǐ lái tā 。",
+    "rightPy": "zhè ge xiāng zǐ tài zhòng ， wǒ ná bù qǐ lái 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Vé hết rồi, mua không được.”",
+    "options": [
+     "票卖完了，不能买到。",
+     "票卖完了，买不到。",
+     "票卖完了，不买到。"
+    ],
+    "answer": 1,
+    "explain": "V + 不 + 到 = không đạt được kết quả."
+   },
+   {
+    "q": "听得懂 nghĩa là:",
+    "options": [
+     "nghe hiểu được",
+     "phải nghe hiểu",
+     "không nghe hiểu"
+    ],
+    "answer": 0,
+    "explain": "V + 得 + bổ ngữ = có thể đạt kết quả."
+   }
+  ]
+ },
+ {
+  "slug": "yuelaiyue-yue-yue",
+  "level": 3,
+  "order": 5,
+  "title": "越来越 / 越…越…: càng ngày càng, càng… càng…",
+  "titleZh": "“越来越……”和“越……越……”",
+  "focus": "越来越 + Tính từ/Động từ tâm lý: ngày càng…; A 越 V1，越 V2: mức độ thứ hai thay đổi theo thứ nhất.",
+  "structures": [
+   "Chủ ngữ + 越来越 + Tính từ/Động từ tâm lý",
+   "Chủ ngữ + 越 + V/Tính từ 1 + 越 + V/Tính từ 2",
+   "Chủ ngữ 1 + 越 + …，Chủ ngữ 2 + 越 + …"
+  ],
+  "explain": [
+   "越来越 ≈ “ngày càng / càng lúc càng”: 天气越来越冷 = Trời ngày càng lạnh.",
+   "越…越… giống hệt “càng… càng…” trong tiếng Việt: 越看越喜欢 = càng xem càng thích. Hai vế có thể khác chủ ngữ: 你越说，他越生气.",
+   "Sau 越来越 KHÔNG dùng 很, 非常, 太 vì bản thân nó đã thể hiện mức độ tăng dần. Đây là lỗi rất hay gặp do tiếng Việt quen nói “ngày càng rất…”.",
+   "Có thể đi với động từ tâm lý (喜欢, 想) hoặc 会/能: 他越来越会说话了."
+  ],
+  "examples": [
+   {
+    "zh": "你的汉语越来越好了。",
+    "vi": "Tiếng Trung của bạn ngày càng giỏi rồi.",
+    "py": "nǐ de hàn yǔ yuè lái yuè hǎo le 。"
+   },
+   {
+    "zh": "现在用手机付钱的人越来越多。",
+    "vi": "Bây giờ người trả tiền bằng điện thoại ngày càng nhiều.",
+    "py": "xiàn zài yòng shǒu jī fù qián de rén yuè lái yuè duō 。"
+   },
+   {
+    "zh": "这首歌我越听越喜欢。",
+    "vi": "Bài hát này tôi càng nghe càng thích.",
+    "py": "zhè shǒu gē wǒ yuè tīng yuè xǐ huan 。"
+   },
+   {
+    "zh": "雨越下越大。",
+    "vi": "Mưa càng lúc càng to.",
+    "py": "yǔ yuè xià yuè dà 。"
+   },
+   {
+    "zh": "你越着急，越容易出错。",
+    "vi": "Bạn càng sốt ruột thì càng dễ mắc lỗi.",
+    "py": "nǐ yuè zháo jí ， yuè róng yì chū cuò 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "天气越来越很热。",
+    "right": "天气越来越热。",
+    "note": "Sau 越来越 không dùng phó từ mức độ 很/非常.",
+    "wrongPy": "tiān qì yuè lái yuè hěn rè 。",
+    "rightPy": "tiān qì yuè lái yuè rè 。"
+   },
+   {
+    "wrong": "他越来越跑快。",
+    "right": "他跑得越来越快。",
+    "note": "Với động từ hành động, dùng bổ ngữ trạng thái: V得 + 越来越 + tính từ.",
+    "wrongPy": "tā yuè lái yuè pǎo kuài 。",
+    "rightPy": "tā pǎo dé yuè lái yuè kuài 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Càng ăn càng muốn ăn.”",
+    "options": [
+     "越吃越想吃。",
+     "越来越吃想吃。",
+     "吃越想越吃。"
+    ],
+    "answer": 0,
+    "explain": "越 + V1 + 越 + V2."
+   },
+   {
+    "q": "Câu nào ĐÚNG?",
+    "options": [
+     "她越来越非常漂亮。",
+     "她越来越漂亮了。",
+     "她漂亮越来越。"
+    ],
+    "answer": 1,
+    "explain": "越来越 + tính từ, không thêm 非常."
+   }
+  ]
+ },
+ {
+  "slug": "chule-yiwai",
+  "level": 3,
+  "order": 6,
+  "title": "除了…以外: ngoài… ra (都 / 还 / 也)",
+  "titleZh": "“除了……以外，都/还/也……”",
+  "focus": "除了 A 以外，都…: trừ A ra (loại trừ); 除了 A 以外，还/也…: ngoài A ra còn… (bổ sung).",
+  "structures": [
+   "除了 + A + (以外)，(其他) + Chủ ngữ + 都 + …",
+   "除了 + A + (以外)，Chủ ngữ + 还/也 + …",
+   "Chủ ngữ + 除了 + A + (以外)，还 + …"
+  ],
+  "explain": [
+   "Tiếng Việt “ngoài… ra” có hai nghĩa, và tiếng Trung phân biệt bằng phó từ ở vế sau.",
+   "Nghĩa LOẠI TRỪ (trừ A, những cái khác đều…): dùng 都. 除了小王以外，大家都来了 = Trừ Tiểu Vương, mọi người đều đến (Tiểu Vương không đến).",
+   "Nghĩa BỔ SUNG (có A, thêm cả B): dùng 还 hoặc 也. 除了英语以外，他还会说法语 = Ngoài tiếng Anh, anh ấy còn biết nói tiếng Pháp.",
+   "以外 có thể lược bỏ; cũng có thể nói 除了…之外. 还 đứng trước động từ, 也 thường dùng khi chủ ngữ ở vế sau thay đổi."
+  ],
+  "examples": [
+   {
+    "zh": "除了星期天以外，他每天都上班。",
+    "vi": "Trừ Chủ nhật ra, ngày nào anh ấy cũng đi làm.",
+    "py": "chú le xīng qī tiān yǐ wài ， tā měi tiān dōu shàng bān 。"
+   },
+   {
+    "zh": "除了咖啡，我还喜欢喝茶。",
+    "vi": "Ngoài cà phê ra, tôi còn thích uống trà.",
+    "py": "chú le kā fēi ， wǒ hái xǐ huan hē chá 。"
+   },
+   {
+    "zh": "除了我以外，我弟弟也想去中国留学。",
+    "vi": "Ngoài tôi ra, em trai tôi cũng muốn đi du học Trung Quốc.",
+    "py": "chú le wǒ yǐ wài ， wǒ dì di yě xiǎng qù zhōng guó liú xué 。"
+   },
+   {
+    "zh": "这个问题除了老师以外，谁都不知道。",
+    "vi": "Câu hỏi này ngoài thầy giáo ra thì không ai biết.",
+    "py": "zhè ge wèn tí chú le lǎo shī yǐ wài ， shuí dōu bù zhī dào 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "除了汉语以外，他都会说日语。",
+    "right": "除了汉语以外，他还会说日语。",
+    "note": "Nghĩa bổ sung (biết cả hai thứ) dùng 还, không dùng 都.",
+    "wrongPy": "chú le hàn yǔ yǐ wài ， tā dōu huì shuō rì yǔ 。",
+    "rightPy": "chú le hàn yǔ yǐ wài ， tā hái huì shuō rì yǔ 。"
+   },
+   {
+    "wrong": "除了他以外，我们还同意。",
+    "right": "除了他以外，我们都同意。",
+    "note": "Nghĩa loại trừ (anh ấy không đồng ý) dùng 都.",
+    "wrongPy": "chú le tā yǐ wài ， wǒ men hái tóng yì 。",
+    "rightPy": "chú le tā yǐ wài ， wǒ men dōu tóng yì 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Ngoài bóng đá ra, tôi còn thích bơi.”",
+    "options": [
+     "除了足球以外，我都喜欢游泳。",
+     "除了足球以外，我还喜欢游泳。",
+     "除了足球以外，我喜欢还游泳。"
+    ],
+    "answer": 1,
+    "explain": "Nghĩa bổ sung: 除了…以外，还 + V."
+   },
+   {
+    "q": "除了小李，大家都去了。Tiểu Lý có đi không?",
+    "options": [
+     "Có đi",
+     "Không đi",
+     "Không rõ"
+    ],
+    "answer": 1,
+    "explain": "除了…都… mang nghĩa loại trừ: Tiểu Lý là ngoại lệ."
+   }
+  ]
+ },
+ {
+  "slug": "zhiyao-jiu-zhiyou-cai",
+  "level": 3,
+  "order": 7,
+  "title": "只要…就 / 只有…才: chỉ cần… là / chỉ có… mới",
+  "titleZh": "“只要……就……”和“只有……才……”",
+  "focus": "只要 A 就 B: chỉ cần có A là đủ để có B (điều kiện đủ). 只有 A 才 B: phải có A thì mới có B (điều kiện duy nhất, bắt buộc).",
+  "structures": [
+   "只要 + Điều kiện，(Chủ ngữ) + 就 + Kết quả",
+   "只有 + Điều kiện，(Chủ ngữ) + 才 + Kết quả"
+  ],
+  "explain": [
+   "Hai cấu trúc trùng khớp với tiếng Việt: 只要…就 = “chỉ cần… là/thì…”, 只有…才 = “chỉ có… mới…”.",
+   "只要…就 nhấn mạnh điều kiện dễ, thấp: 只要你努力，就能学好 (chỉ cần cố gắng là học tốt được).",
+   "只有…才 nhấn mạnh điều kiện duy nhất, khó, không có không được: 只有多练习，才能说得流利 (chỉ có luyện nhiều mới nói lưu loát được).",
+   "Cặp đôi phải đi đúng: 只要 với 就, 只有 với 才. 就 và 才 đứng sau chủ ngữ của vế sau, trước động từ."
+  ],
+  "examples": [
+   {
+    "zh": "只要明天不下雨，我们就去爬山。",
+    "vi": "Chỉ cần mai trời không mưa là chúng ta đi leo núi.",
+    "py": "zhǐ yào míng tiān bú xià yǔ ， wǒ men jiù qù pá shān 。"
+   },
+   {
+    "zh": "只要有时间，他就去图书馆看书。",
+    "vi": "Hễ có thời gian là anh ấy đến thư viện đọc sách.",
+    "py": "zhǐ yào yǒu shí jiān ， tā jiù qù tú shū guǎn kàn shū 。"
+   },
+   {
+    "zh": "只有多听多说，你的口语才能提高。",
+    "vi": "Chỉ có nghe nhiều nói nhiều thì khẩu ngữ của bạn mới tiến bộ được.",
+    "py": "zhǐ yǒu duō tīng duō shuō ， nǐ de kǒu yǔ cái néng tí gāo 。"
+   },
+   {
+    "zh": "只有经理同意，我们才能放假。",
+    "vi": "Chỉ khi giám đốc đồng ý thì chúng tôi mới được nghỉ.",
+    "py": "zhǐ yǒu jīng lǐ tóng yì ， wǒ men cái néng fàng jià 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "只要你来，我才高兴。",
+    "right": "只要你来，我就高兴。",
+    "note": "只要 đi với 就.",
+    "wrongPy": "zhǐ yào nǐ lái ， wǒ cái gāo xìng 。",
+    "rightPy": "zhǐ yào nǐ lái ， wǒ jiù gāo xìng 。"
+   },
+   {
+    "wrong": "只有努力学习，就能考上大学。",
+    "right": "只有努力学习，才能考上大学。",
+    "note": "只有 đi với 才.",
+    "wrongPy": "zhǐ yǒu nǔ lì xué xí ， jiù néng kǎo shàng dà xué 。",
+    "rightPy": "zhǐ yǒu nǔ lì xué xí ， cái néng kǎo shàng dà xué 。"
+   },
+   {
+    "wrong": "只要你喜欢，就我买。",
+    "right": "只要你喜欢，我就买。",
+    "note": "就 đứng sau chủ ngữ, trước động từ.",
+    "wrongPy": "zhǐ yào nǐ xǐ huan ， jiù wǒ mǎi 。",
+    "rightPy": "zhǐ yào nǐ xǐ huan ， wǒ jiù mǎi 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Chỉ có anh ấy mới biết mật khẩu.”",
+    "options": [
+     "只要他就知道密码。",
+     "只有他才知道密码。",
+     "只有他就知道密码。"
+    ],
+    "answer": 1,
+    "explain": "Điều kiện duy nhất: 只有…才…"
+   },
+   {
+    "q": "只要你给我打电话，我___来接你。",
+    "options": [
+     "才",
+     "都",
+     "就"
+    ],
+    "answer": 2,
+    "explain": "只要…就…"
+   }
+  ]
+ },
+ {
+  "slug": "budan-erqie",
+  "level": 3,
+  "order": 8,
+  "title": "不但…而且…: không những… mà còn…",
+  "titleZh": "“不但……而且……”",
+  "focus": "不但 A，而且 B: nêu A rồi tăng tiến thêm B, ý sau thường mạnh hơn hoặc bổ sung cho ý trước.",
+  "structures": [
+   "Chủ ngữ + 不但 + A，而且 + (还/也) + B (cùng chủ ngữ)",
+   "不但 + Chủ ngữ 1 + A，而且 + Chủ ngữ 2 + 也 + B (khác chủ ngữ)"
+  ],
+  "explain": [
+   "Tương đương “không những… mà còn…” / “không chỉ… mà còn…”. Vế sau thường thêm 还 hoặc 也: 他不但会唱歌，而且还会跳舞.",
+   "Vị trí của 不但 phụ thuộc chủ ngữ: hai vế cùng chủ ngữ → 不但 đứng SAU chủ ngữ; hai vế khác chủ ngữ → 不但 đứng TRƯỚC chủ ngữ thứ nhất.",
+   "Văn nói có thể dùng 不仅 thay cho 不但, và 而且 có thể lược nếu đã có 还/也."
+  ],
+  "examples": [
+   {
+    "zh": "这家饭馆的菜不但便宜，而且很好吃。",
+    "vi": "Món ăn ở quán này không những rẻ mà còn rất ngon.",
+    "py": "zhè jiā fàn guǎn de cài bú dàn pián yi ， ér qiě hěn hǎo chī 。"
+   },
+   {
+    "zh": "她不但会说汉语，而且还会写汉字。",
+    "vi": "Cô ấy không những biết nói tiếng Trung mà còn biết viết chữ Hán.",
+    "py": "tā bú dàn huì shuō hàn yǔ ， ér qiě hái huì xiě hàn zì 。"
+   },
+   {
+    "zh": "不但我喜欢这部电影，而且我的朋友们也喜欢。",
+    "vi": "Không chỉ tôi thích bộ phim này, mà các bạn tôi cũng thích.",
+    "py": "bú dàn wǒ xǐ huan zhè bù diàn yǐng ， ér qiě wǒ de péng yǒu men yě xǐ huan 。"
+   },
+   {
+    "zh": "骑自行车不但能锻炼身体，而且很环保。",
+    "vi": "Đạp xe không những rèn luyện sức khỏe mà còn rất bảo vệ môi trường.",
+    "py": "qí zì xíng chē bú dàn néng duàn liàn shēn tǐ ， ér qiě hěn huán bǎo 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "不但他聪明，而且很努力。",
+    "right": "他不但聪明，而且很努力。",
+    "note": "Hai vế cùng chủ ngữ thì 不但 đặt sau chủ ngữ.",
+    "wrongPy": "bú dàn tā cōng ming ， ér qiě hěn nǔ lì 。",
+    "rightPy": "tā bú dàn cōng ming ， ér qiě hěn nǔ lì 。"
+   },
+   {
+    "wrong": "他不但我会游泳，而且也会。",
+    "right": "不但我会游泳，而且他也会。",
+    "note": "Hai vế khác chủ ngữ: 不但 đặt trước chủ ngữ thứ nhất, vế sau dùng 也.",
+    "wrongPy": "tā bú dàn wǒ huì yóu yǒng ， ér qiě yě huì 。",
+    "rightPy": "bú dàn wǒ huì yóu yǒng ， ér qiě tā yě huì 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Căn phòng này không những to mà còn sáng sủa.”",
+    "options": [
+     "这个房间不但大，而且很明亮。",
+     "不但这个房间大，而且很明亮。",
+     "这个房间不但大，但是很明亮。"
+    ],
+    "answer": 0,
+    "explain": "Cùng chủ ngữ: Chủ ngữ + 不但 + A，而且 + B."
+   },
+   {
+    "q": "不但老师知道，而且学生___知道。",
+    "options": [
+     "都",
+     "才",
+     "也"
+    ],
+    "answer": 2,
+    "explain": "Khác chủ ngữ, vế sau dùng 也."
+   }
+  ]
+ },
+ {
+  "slug": "yi-jiu-vua-la",
+  "level": 3,
+  "order": 9,
+  "title": "一…就…: vừa… là…, hễ… là…",
+  "titleZh": "“一……就……”",
+  "focus": "A 一 V1 就 V2: hành động thứ hai xảy ra ngay sau hành động thứ nhất, hoặc hễ có điều kiện thứ nhất là có kết quả thứ hai.",
+  "structures": [
+   "Chủ ngữ + 一 + V1，就 + V2",
+   "Chủ ngữ 1 + 一 + V1，Chủ ngữ 2 + 就 + V2"
+  ],
+  "explain": [
+   "Nghĩa 1 – nối tiếp ngay: “vừa… là…”, “vừa… đã…”: 我一到家就给你打电话 = Tôi vừa về đến nhà là gọi cho bạn ngay.",
+   "Nghĩa 2 – thói quen/quy luật: “hễ… là…”: 他一喝酒就脸红 = Hễ uống rượu là anh ấy đỏ mặt.",
+   "一 và 就 đều đặt TRƯỚC động từ, sau chủ ngữ của vế mình. Khi hai vế khác chủ ngữ: 老师一进来，学生们就安静了.",
+   "Lưu ý thanh điệu: 一 trước thanh 4 đọc thanh 2 (yí kàn), trước thanh 1, 2, 3 đọc thanh 4 (yì tīng)."
+  ],
+  "examples": [
+   {
+    "zh": "我一下课就去食堂吃饭。",
+    "vi": "Tôi vừa tan học là đi nhà ăn ăn cơm.",
+    "py": "wǒ yí xià kè jiù qù shí táng chī fàn 。"
+   },
+   {
+    "zh": "她一看见小狗就笑了。",
+    "vi": "Cô bé vừa nhìn thấy chú cún là cười ngay.",
+    "py": "tā yí kàn jiàn xiǎo gǒu jiù xiào le 。"
+   },
+   {
+    "zh": "我一紧张就说不出话来。",
+    "vi": "Hễ hồi hộp là tôi không nói ra lời.",
+    "py": "wǒ yì jǐn zhāng jiù shuō bù chū huà lái 。"
+   },
+   {
+    "zh": "妈妈一回来，孩子就跑过去了。",
+    "vi": "Mẹ vừa về, đứa bé đã chạy lại ngay.",
+    "py": "mā ma yì huí lái ， hái zi jiù pǎo guò qù le 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "一我到北京，就给你打电话。",
+    "right": "我一到北京，就给你打电话。",
+    "note": "一 đứng sau chủ ngữ, trước động từ.",
+    "wrongPy": "yì wǒ dào běi jīng ， jiù gěi nǐ dǎ diàn huà 。",
+    "rightPy": "wǒ yí dào běi jīng ， jiù gěi nǐ dǎ diàn huà 。"
+   },
+   {
+    "wrong": "老师一进来，就学生们安静了。",
+    "right": "老师一进来，学生们就安静了。",
+    "note": "Khác chủ ngữ thì 就 đứng sau chủ ngữ của vế sau.",
+    "wrongPy": "lǎo shī yí jìn lái ， jiù xué shēng men ān jìng le 。",
+    "rightPy": "lǎo shī yí jìn lái ， xué shēng men jiù ān jìng le 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Hễ trời lạnh là tôi bị cảm.”",
+    "options": [
+     "天一冷，我就感冒。",
+     "一天冷，就我感冒。",
+     "天冷一，我感冒就。"
+    ],
+    "answer": 0,
+    "explain": "CN1 + 一 + V1，CN2 + 就 + V2."
+   },
+   {
+    "q": "他一起床___去跑步。",
+    "options": [
+     "才",
+     "就",
+     "都"
+    ],
+    "answer": 1,
+    "explain": "Cặp cố định 一…就…"
+   }
+  ]
+ },
+ {
+  "slug": "lian-ye-dou",
+  "level": 3,
+  "order": 10,
+  "title": "连…也/都…: ngay cả… cũng…",
+  "titleZh": "“连……也/都……”",
+  "focus": "连 + thành phần được nhấn mạnh + 也/都 + Vị ngữ: đưa ra một trường hợp cực đoan để nhấn mạnh mức độ (ngay cả điều đó cũng…).",
+  "structures": [
+   "Chủ ngữ + 连 + Tân ngữ + 也/都 + (不/没) + Động từ",
+   "连 + Chủ ngữ + 也/都 + Vị ngữ",
+   "连 + 一 + Lượng từ + Danh từ + 也/都 + 不/没 + Động từ"
+  ],
+  "explain": [
+   "Giống “ngay cả… cũng…”, “đến… cũng…” trong tiếng Việt: 连孩子都知道 = Ngay cả trẻ con cũng biết.",
+   "Thành phần sau 连 thường là trường hợp dễ nhất hoặc khó nhất, nên suy ra các trường hợp khác càng như vậy: 他连自己的名字都不会写 (đến tên mình cũng không biết viết, huống gì chữ khác).",
+   "Khi nhấn mạnh tân ngữ, tân ngữ phải đưa lên trước động từ cùng với 连: Tiếng Việt nói “Tôi không có cả thời gian ăn cơm”, tiếng Trung nói 我连吃饭的时间都没有.",
+   "Mẫu 连一 + lượng từ + danh từ + 也/都 + 不/没 nghĩa là “một… cũng không”: 他连一句话也没说."
+  ],
+  "examples": [
+   {
+    "zh": "这个问题太简单了，连小孩子都会。",
+    "vi": "Câu này dễ quá, ngay cả trẻ con cũng biết làm.",
+    "py": "zhè ge wèn tí tài jiǎn dān le ， lián xiǎo hái zi dōu huì 。"
+   },
+   {
+    "zh": "他忙得连饭都没时间吃。",
+    "vi": "Anh ấy bận đến mức ngay cả cơm cũng không có thời gian ăn.",
+    "py": "tā máng dé lián fàn dōu méi shí jiān chī 。"
+   },
+   {
+    "zh": "我连一分钱也没有了。",
+    "vi": "Tôi chẳng còn lấy một xu.",
+    "py": "wǒ lián yì fēn qián yě méi yǒu le 。"
+   },
+   {
+    "zh": "这件事连他最好的朋友都不知道。",
+    "vi": "Chuyện này ngay cả người bạn thân nhất của anh ấy cũng không biết.",
+    "py": "zhè jiàn shì lián tā zuì hǎo de péng yǒu dōu bù zhī dào 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "他连不吃早饭。",
+    "right": "他连早饭都不吃。",
+    "note": "Sau 连 là thành phần được nhấn mạnh, phải có 都/也 đi kèm; 不 đứng sau 都/也.",
+    "wrongPy": "tā lián bù chī zǎo fàn 。",
+    "rightPy": "tā lián zǎo fàn dōu bù chī 。"
+   },
+   {
+    "wrong": "我都没有连一分钱。",
+    "right": "我连一分钱都没有。",
+    "note": "Thứ tự: 连 + đối tượng + 都/也 + 没/不 + động từ.",
+    "wrongPy": "wǒ dōu méi yǒu lián yì fēn qián 。",
+    "rightPy": "wǒ lián yì fēn qián dōu méi yǒu 。"
+   },
+   {
+    "wrong": "连他知道这件事。",
+    "right": "连他都知道这件事。",
+    "note": "Không được thiếu 都/也 ở vế sau.",
+    "wrongPy": "lián tā zhī dào zhè jiàn shì 。",
+    "rightPy": "lián tā dōu zhī dào zhè jiàn shì 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Ngay cả thầy giáo cũng không trả lời được.”",
+    "options": [
+     "连老师也回答不了。",
+     "老师连回答不了。",
+     "连老师回答也不了。"
+    ],
+    "answer": 0,
+    "explain": "连 + chủ ngữ + 也/都 + vị ngữ."
+   },
+   {
+    "q": "“Cô ấy một câu cũng không nói.”",
+    "options": [
+     "她连说一句话都不。",
+     "她连一句话都没说。",
+     "她都没说连一句话。"
+    ],
+    "answer": 1,
+    "explain": "连 + 一 + lượng từ + danh từ + 都 + 没 + V."
+   }
+  ]
+ },
+ {
+  "slug": "bo-ngu-dong-luong",
+  "level": 3,
+  "order": 11,
+  "title": "Bổ ngữ động lượng: 次, 遍, 下, 趟",
+  "titleZh": "动量补语",
+  "focus": "Động từ + Số + 次/遍/下/趟 cho biết hành động xảy ra bao nhiêu lần, bao nhiêu lượt hay bao nhiêu chuyến.",
+  "structures": [
+   "Động từ + (了/过) + Số + 次/遍/趟 + Tân ngữ",
+   "Động từ + (了/过) + Đại từ nhân xưng + Số + 次",
+   "Động từ + 一下 (làm thử, làm một chút)"
+  ],
+  "explain": [
+   "Tiếng Việt nói “đi Bắc Kinh hai lần” — số lần đứng sau tân ngữ. Tiếng Trung thường đặt số lần ngay sau động từ (và sau 了/过), trước tân ngữ: 我去过两次北京.",
+   "次 = lần (dùng chung); 遍 = một lượt trọn vẹn từ đầu đến cuối (đọc, nghe, viết, nói lại); 趟 = một chuyến đi về (去, 来, 跑); 下 = động tác ngắn, nhanh (敲了三下门). 一下 còn làm câu nhẹ nhàng, như “… chút, … thử”.",
+   "Nếu tân ngữ là đại từ nhân xưng (我, 你, 他…), nó đứng TRƯỚC số lần: 我找了他两次. Với địa danh thì đứng trước hay sau đều được: 去过北京两次 / 去过两次北京."
+  ],
+  "examples": [
+   {
+    "zh": "我去过两次北京。",
+    "vi": "Tôi đã đến Bắc Kinh hai lần.",
+    "py": "wǒ qù guò liǎng cì běi jīng 。"
+   },
+   {
+    "zh": "这本书我看了两遍。",
+    "vi": "Cuốn sách này tôi đã đọc hai lượt.",
+    "py": "zhè běn shū wǒ kàn le liǎng biàn 。"
+   },
+   {
+    "zh": "请你再说一遍。",
+    "vi": "Bạn làm ơn nói lại một lần nữa.",
+    "py": "qǐng nǐ zài shuō yí biàn 。"
+   },
+   {
+    "zh": "我昨天去了一趟超市。",
+    "vi": "Hôm qua tôi đi siêu thị một chuyến.",
+    "py": "wǒ zuó tiān qù le yí tàng chāo shì 。"
+   },
+   {
+    "zh": "你等一下，我马上来。",
+    "vi": "Bạn đợi một chút, tôi đến ngay.",
+    "py": "nǐ děng yí xià ， wǒ mǎ shàng lái 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "我去北京过两次。",
+    "right": "我去过两次北京。",
+    "note": "过 phải đứng ngay sau động từ; số lần đặt sau 过, không chen tân ngữ vào giữa động từ và 过.",
+    "wrongPy": "wǒ qù běi jīng guò liǎng cì 。",
+    "rightPy": "wǒ qù guò liǎng cì běi jīng 。"
+   },
+   {
+    "wrong": "我找了两次他。",
+    "right": "我找了他两次。",
+    "note": "Tân ngữ là đại từ nhân xưng thì đứng trước số lần.",
+    "wrongPy": "wǒ zhǎo le liǎng cì tā 。",
+    "rightPy": "wǒ zhǎo le tā liǎng cì 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Tôi đã gặp anh ấy ba lần.”",
+    "options": [
+     "我见过他三次。",
+     "我见过三次他。",
+     "我三次见过他。"
+    ],
+    "answer": 0,
+    "explain": "Đại từ nhân xưng 他 đứng trước số lần: V + 过 + 他 + 三次."
+   },
+   {
+    "q": "“Thầy giáo đọc lại bài khóa một lượt (từ đầu đến cuối).” 老师又读了一___课文。",
+    "options": [
+     "趟",
+     "遍",
+     "下"
+    ],
+    "answer": 1,
+    "explain": "遍 nhấn mạnh một lượt trọn vẹn từ đầu đến cuối; 趟 dùng cho chuyến đi."
+   }
+  ]
+ },
+ {
+  "slug": "bo-ngu-thoi-luong",
+  "level": 3,
+  "order": 12,
+  "title": "Bổ ngữ thời lượng: làm gì trong bao lâu",
+  "titleZh": "时量补语",
+  "focus": "Khoảng thời gian (两年, 三个小时, 半天…) đặt SAU động từ để nói hành động kéo dài bao lâu: 学了两年汉语 / 学汉语学了两年.",
+  "structures": [
+   "Động từ + 了 + Thời lượng + (的) + Tân ngữ",
+   "Động từ + Tân ngữ + Động từ (lặp lại) + 了 + Thời lượng",
+   "… + Thời lượng + 了 (việc vẫn đang tiếp diễn đến nay)"
+  ],
+  "explain": [
+   "Tiếng Việt nói “Tôi học tiếng Trung hai năm”, nhưng tiếng Trung không nói 我学汉语两年. Có tân ngữ thì phải đặt thời lượng giữa động từ và tân ngữ (我学了两年汉语) hoặc lặp lại động từ (我学汉语学了两年).",
+   "Phân biệt thời điểm và thời lượng: thời điểm (八点, 昨天) đứng TRƯỚC động từ; thời lượng (两个小时, 一个星期) đứng SAU động từ.",
+   "Thêm 了 ở cuối câu nghĩa là việc vẫn còn tiếp tục: 我学了两年汉语了 = đến nay đã học được hai năm (và vẫn đang học).",
+   "Với động từ không kéo dài (来, 到, 毕业, 结婚), thời lượng chỉ khoảng thời gian trôi qua kể từ khi sự việc xảy ra: 他来中国三年了."
+  ],
+  "examples": [
+   {
+    "zh": "我学了两年汉语。",
+    "vi": "Tôi đã học tiếng Trung hai năm.",
+    "py": "wǒ xué le liǎng nián hàn yǔ 。"
+   },
+   {
+    "zh": "她每天跑步跑半个小时。",
+    "vi": "Mỗi ngày cô ấy chạy bộ nửa tiếng.",
+    "py": "tā měi tiān pǎo bù pǎo bàn gè xiǎo shí 。"
+   },
+   {
+    "zh": "我们等了你一个小时了！",
+    "vi": "Bọn mình đợi bạn một tiếng rồi đấy!",
+    "py": "wǒ men děng le nǐ yí gè xiǎo shí le ！"
+   },
+   {
+    "zh": "他来北京三年了。",
+    "vi": "Anh ấy đến Bắc Kinh được ba năm rồi.",
+    "py": "tā lái běi jīng sān nián le 。"
+   },
+   {
+    "zh": "昨天晚上我看电视看了两个小时。",
+    "vi": "Tối qua tôi xem tivi hai tiếng.",
+    "py": "zuó tiān wǎn shàng wǒ kàn diàn shì kàn le liǎng gè xiǎo shí 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "我学汉语两年了。",
+    "right": "我学了两年汉语了。/ 我学汉语学了两年了。",
+    "note": "Có tân ngữ thì phải đưa thời lượng lên trước tân ngữ hoặc lặp lại động từ.",
+    "wrongPy": "wǒ xué hàn yǔ liǎng nián le 。",
+    "rightPy": "wǒ xué le liǎng nián hàn yǔ le 。/  wǒ xué hàn yǔ xué le liǎng nián le 。"
+   },
+   {
+    "wrong": "我两个小时看书。",
+    "right": "我看了两个小时书。",
+    "note": "Thời lượng đứng sau động từ, không đứng trước như thời điểm.",
+    "wrongPy": "wǒ liǎng gè xiǎo shí kàn shū 。",
+    "rightPy": "wǒ kàn le liǎng gè xiǎo shí shū 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Tối qua tôi ngủ tám tiếng.”",
+    "options": [
+     "我昨天晚上八个小时睡觉。",
+     "我昨天晚上睡了八个小时。",
+     "我昨天晚上睡觉了八个小时。"
+    ],
+    "answer": 1,
+    "explain": "睡觉 là động từ + tân ngữ, nên thời lượng đặt sau 睡: 睡了八个小时(的觉)."
+   },
+   {
+    "q": "Câu nào có nghĩa “đến nay đã học được ba năm và vẫn đang học”?",
+    "options": [
+     "我学了三年汉语。",
+     "我学了三年汉语了。",
+     "我三年学汉语。"
+    ],
+    "answer": 1,
+    "explain": "了 ở cuối câu cho biết việc học vẫn tiếp diễn đến hiện tại."
+   }
+  ]
+ },
+ {
+  "slug": "zhe-trang-thai",
+  "level": 3,
+  "order": 13,
+  "title": "着: trạng thái kéo dài",
+  "titleZh": "动态助词“着”",
+  "focus": "Động từ + 着 diễn tả một trạng thái đang được duy trì (门开着: cửa đang mở) hoặc cách thức đi kèm hành động khác (坐着看书: ngồi đọc sách).",
+  "structures": [
+   "Động từ + 着 (+ Tân ngữ)",
+   "没(有) + Động từ + 着",
+   "V1 + 着 + V2 (làm V2 trong tư thế/cách thức V1)"
+  ],
+  "explain": [
+   "着 gần với “đang (để nguyên như thế)” trong tiếng Việt, nhấn mạnh TRẠNG THÁI chứ không phải hành động: 门开着 = cửa đang mở sẵn; còn 他正在开门 = anh ấy đang (thực hiện việc) mở cửa.",
+   "Mẫu V1着V2: V1 là tư thế, cách thức của V2: 坐着看书 (ngồi đọc sách), 笑着说 (cười nói). Tiếng Việt chỉ cần ghép hai động từ, tiếng Trung phải có 着 sau động từ thứ nhất.",
+   "Phủ định dùng 没: 门没开着. Câu hỏi: 门开着没有？/ 门开着吗？"
+  ],
+  "examples": [
+   {
+    "zh": "门开着，你进来吧。",
+    "vi": "Cửa đang mở, bạn vào đi.",
+    "py": "mén kāi zhe ， nǐ jìn lái ba 。"
+   },
+   {
+    "zh": "他穿着一件红色的衣服。",
+    "vi": "Anh ấy đang mặc một chiếc áo màu đỏ.",
+    "py": "tā chuān zhe yí jiàn hóng sè de yī fu 。"
+   },
+   {
+    "zh": "奶奶喜欢坐着看电视。",
+    "vi": "Bà thích ngồi xem tivi.",
+    "py": "nǎi nai xǐ huan zuò zhe kàn diàn shì 。"
+   },
+   {
+    "zh": "她笑着说：“没关系。”",
+    "vi": "Cô ấy cười nói: “Không sao đâu.”",
+    "py": "tā xiào zhe shuō ：“ méi guān xì 。”"
+   },
+   {
+    "zh": "外面下着雨，别出去了。",
+    "vi": "Bên ngoài đang mưa, đừng ra ngoài nữa.",
+    "py": "wài miàn xià zhe yǔ ， bié chū qù le 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "门不开着。",
+    "right": "门没开着。",
+    "note": "Phủ định của V着 dùng 没, không dùng 不.",
+    "wrongPy": "mén bù kāi zhe 。",
+    "rightPy": "mén méi kāi zhe 。"
+   },
+   {
+    "wrong": "我喜欢坐看书。",
+    "right": "我喜欢坐着看书。",
+    "note": "Động từ chỉ cách thức đứng trước cần có 着.",
+    "wrongPy": "wǒ xǐ huan zuò kàn shū 。",
+    "rightPy": "wǒ xǐ huan zuò zhe kàn shū 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Cửa sổ đang mở (để nguyên trạng thái mở).”",
+    "options": [
+     "窗户开着。",
+     "窗户着开。",
+     "窗户正在开。"
+    ],
+    "answer": 0,
+    "explain": "着 đứng sau động từ để chỉ trạng thái kéo dài; 正在开 là đang diễn ra hành động mở."
+   },
+   {
+    "q": "“Cô ấy đứng đợi xe buýt.”",
+    "options": [
+     "她站等公共汽车。",
+     "她站着等公共汽车。",
+     "她等着站公共汽车。"
+    ],
+    "answer": 1,
+    "explain": "V1着 + V2: 站着 (tư thế) + 等 (hành động chính)."
+   }
+  ]
+ },
+ {
+  "slug": "bi-so-sanh-nang-cao",
+  "level": 3,
+  "order": 14,
+  "title": "So sánh nâng cao với 比 và 没有…那么",
+  "titleZh": "“比”字句（扩展）与“没有……那么”",
+  "focus": "Thêm mức độ vào câu 比: Tính từ + 多了/得多/一点儿/số lượng, hoặc 更/还 + Tính từ. So sánh kém: A 没有 B (那么) + Tính từ.",
+  "structures": [
+   "A + 比 + B + Tính từ + 多了 / 得多 / 一点儿",
+   "A + 比 + B + 更 / 还 + Tính từ",
+   "A + 比 + B + Tính từ + Số lượng (大两岁)",
+   "A + 没有 + B + (那么/这么) + Tính từ"
+  ],
+  "explain": [
+   "Tiếng Việt nói “cao hơn nhiều”, “đắt hơn một chút” — tiếng Trung cũng đặt mức độ SAU tính từ: 高得多 / 高多了, 贵一点儿.",
+   "Trong câu 比 không dùng 很, 非常, 太: ✗ 他比我很高. Muốn nhấn mạnh thì dùng 更 (càng… hơn) hoặc 还 (còn… hơn cả) TRƯỚC tính từ: 他比我还高.",
+   "Chênh lệch cụ thể đặt sau tính từ, giống trật tự tiếng Việt “lớn hơn ba tuổi”: 哥哥比我大三岁.",
+   "A 没有 B 那么 + Tính từ = A không… bằng B: 我没有他那么高 (tôi không cao bằng anh ấy). Câu 没有 không thêm 多了, 一点儿 hay số lượng phía sau."
+  ],
+  "examples": [
+   {
+    "zh": "今天比昨天冷多了。",
+    "vi": "Hôm nay lạnh hơn hôm qua nhiều.",
+    "py": "jīn tiān bǐ zuó tiān lěng duō le 。"
+   },
+   {
+    "zh": "这件衣服比那件贵一点儿。",
+    "vi": "Chiếc áo này đắt hơn chiếc kia một chút.",
+    "py": "zhè jiàn yī fu bǐ nà jiàn guì yì diǎn ér 。"
+   },
+   {
+    "zh": "哥哥比我大三岁。",
+    "vi": "Anh trai lớn hơn tôi ba tuổi.",
+    "py": "gē ge bǐ wǒ dà sān suì 。"
+   },
+   {
+    "zh": "他的汉语比我还好。",
+    "vi": "Tiếng Trung của anh ấy còn giỏi hơn cả tôi.",
+    "py": "tā de hàn yǔ bǐ wǒ hái hǎo 。"
+   },
+   {
+    "zh": "河内没有胡志明市那么热。",
+    "vi": "Hà Nội không nóng bằng Thành phố Hồ Chí Minh.",
+    "py": "hé nèi méi yǒu hú zhì míng shì nà me rè 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "他比我很高。",
+    "right": "他比我高得多。",
+    "note": "Không dùng 很 trong câu 比; mức độ đặt sau tính từ (得多/多了).",
+    "wrongPy": "tā bǐ wǒ hěn gāo 。",
+    "rightPy": "tā bǐ wǒ gāo dé duō 。"
+   },
+   {
+    "wrong": "这个比那个一点儿贵。",
+    "right": "这个比那个贵一点儿。",
+    "note": "一点儿 đứng sau tính từ, không đứng trước.",
+    "wrongPy": "zhè ge bǐ nà ge yì diǎn ér guì 。",
+    "rightPy": "zhè ge bǐ nà ge guì yì diǎn ér 。"
+   },
+   {
+    "wrong": "我没有他高多了。",
+    "right": "我没有他那么高。",
+    "note": "Câu so sánh kém với 没有 không mang bổ ngữ mức độ.",
+    "wrongPy": "wǒ méi yǒu tā gāo duō le 。",
+    "rightPy": "wǒ méi yǒu tā nà me gāo 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Em gái thấp hơn tôi một chút.”",
+    "options": [
+     "妹妹比我矮一点儿。",
+     "妹妹比我一点儿矮。",
+     "妹妹比我很矮。"
+    ],
+    "answer": 0,
+    "explain": "A 比 B + Tính từ + 一点儿."
+   },
+   {
+    "q": "“Phòng này không rộng bằng phòng kia.”",
+    "options": [
+     "这个房间比那个房间不大。",
+     "这个房间没有那个房间那么大。",
+     "这个房间没有那个房间大多了。"
+    ],
+    "answer": 1,
+    "explain": "So sánh kém dùng A 没有 B 那么 + Tính từ."
+   }
+  ]
+ },
+ {
+  "slug": "gen-yiyang",
+  "level": 3,
+  "order": 15,
+  "title": "跟…一样 / 跟…不一样: giống / khác",
+  "titleZh": "“跟……一样”",
+  "focus": "A 跟 B 一样 (+ Tính từ) = A giống B / A … bằng B. Phủ định: A 跟 B 不一样.",
+  "structures": [
+   "A + 跟 + B + 一样",
+   "A + 跟 + B + 一样 + Tính từ / Động từ tâm lý",
+   "A + 跟 + B + 不一样",
+   "A + 跟 + B + 一样 + 吗？/ A + 跟 + B + 一样不一样？"
+  ],
+  "explain": [
+   "Tiếng Việt nói “A cao bằng B” — tính từ đứng trước “bằng”. Tiếng Trung ngược lại: tính từ đứng SAU 一样: 弟弟跟爸爸一样高.",
+   "Phủ định thường đặt 不 trước 一样: 跟…不一样 (khác với…).",
+   "跟 có thể thay bằng 和: 我和你一样. 一样 + 的 + Danh từ nghĩa là “… giống nhau”: 一样的书包.",
+   "Đối tượng so sánh có thể rút gọn: 我的手机跟你的一样 (的 thay cho 手机)."
+  ],
+  "examples": [
+   {
+    "zh": "我的手机跟你的一样。",
+    "vi": "Điện thoại của tôi giống của bạn.",
+    "py": "wǒ de shǒu jī gēn nǐ de yí yàng 。"
+   },
+   {
+    "zh": "弟弟跟爸爸一样高。",
+    "vi": "Em trai cao bằng bố.",
+    "py": "dì di gēn bà ba yí yàng gāo 。"
+   },
+   {
+    "zh": "这里的天气跟河内不一样。",
+    "vi": "Thời tiết ở đây khác Hà Nội.",
+    "py": "zhè lǐ de tiān qì gēn hé nèi bù yí yàng 。"
+   },
+   {
+    "zh": "她跟她妈妈一样喜欢唱歌。",
+    "vi": "Cô ấy thích hát giống như mẹ mình.",
+    "py": "tā gēn tā mā ma yí yàng xǐ huan chàng gē 。"
+   },
+   {
+    "zh": "我们买了一样的书包。",
+    "vi": "Chúng tôi mua cặp sách giống nhau.",
+    "py": "wǒ men mǎi le yí yàng de shū bāo 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "我跟他高一样。",
+    "right": "我跟他一样高。",
+    "note": "Tính từ đứng sau 一样, khác trật tự “cao bằng” của tiếng Việt.",
+    "wrongPy": "wǒ gēn tā gāo yí yàng 。",
+    "rightPy": "wǒ gēn tā yí yàng gāo 。"
+   },
+   {
+    "wrong": "我的爱好不一样你。",
+    "right": "我的爱好跟你不一样。",
+    "note": "Phải có 跟/和 + B đứng trước 一样.",
+    "wrongPy": "wǒ de ài hào bù yí yàng nǐ 。",
+    "rightPy": "wǒ de ài hào gēn nǐ bù yí yàng 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Hôm nay nóng như hôm qua.”",
+    "options": [
+     "今天跟昨天热一样。",
+     "今天跟昨天一样热。",
+     "今天一样昨天热。"
+    ],
+    "answer": 1,
+    "explain": "A 跟 B 一样 + Tính từ."
+   },
+   {
+    "q": "“Sở thích của tôi khác của anh ấy.”",
+    "options": [
+     "我的爱好跟他的不一样。",
+     "我的爱好不跟他的一样多。",
+     "我的爱好跟他的一样不。"
+    ],
+    "answer": 0,
+    "explain": "Phủ định: A 跟 B 不一样."
+   }
+  ]
+ },
+ {
+  "slug": "dui-laishuo-ganxingqu",
+  "level": 3,
+  "order": 16,
+  "title": "对…来说 và 对…感兴趣",
+  "titleZh": "“对……来说”与“对……感兴趣”",
+  "focus": "对 + Người + 来说 = đối với… mà nói (nêu góc nhìn); Chủ ngữ + 对 + Sự vật + 感兴趣 = có hứng thú với….",
+  "structures": [
+   "对 + Người + 来说，+ Nhận định",
+   "Chủ ngữ + 对 + Sự vật + (很/非常) + 感兴趣",
+   "Chủ ngữ + 对 + Sự vật + 不感兴趣"
+  ],
+  "explain": [
+   "对…来说 giống “đối với… thì”: 对我来说，汉字很难. Cụm này thường đứng đầu câu và có dấu phẩy ngăn cách; đừng quên chữ 来.",
+   "感兴趣 không mang tân ngữ trực tiếp. Tiếng Việt có thể nói “tôi thích thú âm nhạc”, nhưng tiếng Trung phải đưa đối tượng lên trước bằng 对: 我对音乐感兴趣, không nói ✗ 我感兴趣音乐.",
+   "Phó từ mức độ và phủ định đặt TRƯỚC 感兴趣: 很感兴趣, 不感兴趣, 一点儿也不感兴趣. Hỏi: 你对什么感兴趣？"
+  ],
+  "examples": [
+   {
+    "zh": "对我来说，学汉字比学语法难。",
+    "vi": "Đối với tôi, học chữ Hán khó hơn học ngữ pháp.",
+    "py": "duì wǒ lái shuō ， xué hàn zì bǐ xué yǔ fǎ nán 。"
+   },
+   {
+    "zh": "对老人来说，身体健康最重要。",
+    "vi": "Đối với người già, sức khỏe là quan trọng nhất.",
+    "py": "duì lǎo rén lái shuō ， shēn tǐ jiàn kāng zuì zhòng yào 。"
+   },
+   {
+    "zh": "我对中国文化很感兴趣。",
+    "vi": "Tôi rất hứng thú với văn hóa Trung Quốc.",
+    "py": "wǒ duì zhōng guó wén huà hěn gǎn xìng qù 。"
+   },
+   {
+    "zh": "他对足球一点儿也不感兴趣。",
+    "vi": "Anh ấy chẳng hứng thú chút nào với bóng đá.",
+    "py": "tā duì zú qiú yì diǎn ér yě bù gǎn xìng qù 。"
+   },
+   {
+    "zh": "你对什么感兴趣？",
+    "vi": "Bạn hứng thú với điều gì?",
+    "py": "nǐ duì shén me gǎn xìng qù ？"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "我感兴趣中国菜。",
+    "right": "我对中国菜感兴趣。",
+    "note": "感兴趣 không mang tân ngữ phía sau; đối tượng đặt sau 对, trước 感兴趣.",
+    "wrongPy": "wǒ gǎn xìng qù zhōng guó cài 。",
+    "rightPy": "wǒ duì zhōng guó cài gǎn xìng qù 。"
+   },
+   {
+    "wrong": "我对音乐感兴趣很。",
+    "right": "我对音乐很感兴趣。",
+    "note": "很 đứng trước 感兴趣.",
+    "wrongPy": "wǒ duì yīn yuè gǎn xìng qù hěn 。",
+    "rightPy": "wǒ duì yīn yuè hěn gǎn xìng qù 。"
+   },
+   {
+    "wrong": "对我说，这个问题很简单。",
+    "right": "对我来说，这个问题很简单。",
+    "note": "“Đối với tôi” là 对我来说; 对我说 nghĩa là “nói với tôi”.",
+    "wrongPy": "duì wǒ shuō ， zhè ge wèn tí hěn jiǎn dān 。",
+    "rightPy": "duì wǒ lái shuō ， zhè ge wèn tí hěn jiǎn dān 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Tôi không hứng thú với thể thao.”",
+    "options": [
+     "我不感兴趣运动。",
+     "我对运动不感兴趣。",
+     "我对运动感兴趣不。"
+    ],
+    "answer": 1,
+    "explain": "Chủ ngữ + 对 + Sự vật + 不感兴趣."
+   },
+   {
+    "q": "Điền vào chỗ trống: ___学生来说，考试很重要。",
+    "options": [
+     "对",
+     "给",
+     "跟"
+    ],
+    "answer": 0,
+    "explain": "Cấu trúc cố định 对…来说 = đối với… mà nói."
+   }
+  ]
+ },
+ {
+  "slug": "weile-muc-dich",
+  "level": 3,
+  "order": 17,
+  "title": "为了: để, vì (mục đích)",
+  "titleZh": "介词“为了”",
+  "focus": "为了 + Mục đích nêu lý do hướng tới tương lai: để…, nhằm…, vì…. Thường đứng đầu câu; nếu mục đích đứng sau thì dùng 是为了.",
+  "structures": [
+   "为了 + Mục đích，+ Chủ ngữ + Hành động",
+   "Chủ ngữ + 为了 + Mục đích + Hành động",
+   "Chủ ngữ + Hành động + 是为了 + Mục đích"
+  ],
+  "explain": [
+   "为了 giống “để / nhằm” trong tiếng Việt. Nhưng tiếng Việt hay đặt “để…” ở cuối câu (Tôi học tiếng Trung để đi du học), còn tiếng Trung thường đặt 为了 ở đầu: 为了去中国留学，我学汉语.",
+   "Muốn đặt mục đích ở cuối câu, dùng 是为了: 我学汉语是为了去中国留学.",
+   "Phân biệt 为了 (mục đích, điều muốn đạt được) với 因为 (nguyên nhân có sẵn). “Vì trời mưa nên không đi” là 因为下雨, không dùng 为了.",
+   "为了 + Người = vì ai đó: 妈妈做这些都是为了你."
+  ],
+  "examples": [
+   {
+    "zh": "为了身体健康，他每天早上跑步。",
+    "vi": "Để có sức khỏe tốt, sáng nào anh ấy cũng chạy bộ.",
+    "py": "wèi le shēn tǐ jiàn kāng ， tā měi tiān zǎo shàng pǎo bù 。"
+   },
+   {
+    "zh": "为了考上大学，他每天学习到很晚。",
+    "vi": "Để thi đỗ đại học, ngày nào cậu ấy cũng học đến khuya.",
+    "py": "wèi le kǎo shàng dà xué ， tā měi tiān xué xí dào hěn wǎn 。"
+   },
+   {
+    "zh": "我来中国是为了学习汉语。",
+    "vi": "Tôi đến Trung Quốc là để học tiếng Trung.",
+    "py": "wǒ lái zhōng guó shì wèi le xué xí hàn yǔ 。"
+   },
+   {
+    "zh": "为了不迟到，我六点就起床了。",
+    "vi": "Để không bị muộn, tôi đã dậy từ sáu giờ.",
+    "py": "wèi le bù chí dào ， wǒ liù diǎn jiù qǐ chuáng le 。"
+   },
+   {
+    "zh": "妈妈做这些都是为了你。",
+    "vi": "Mẹ làm tất cả những điều này đều là vì con.",
+    "py": "mā ma zuò zhè xiē dōu shì wèi le nǐ 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "为了下雨，我们没去公园。",
+    "right": "因为下雨，我们没去公园。",
+    "note": "Trời mưa là nguyên nhân, không phải mục đích, nên dùng 因为.",
+    "wrongPy": "wèi le xià yǔ ， wǒ men méi qù gōng yuán 。",
+    "rightPy": "yīn wèi xià yǔ ， wǒ men méi qù gōng yuán 。"
+   },
+   {
+    "wrong": "我学汉语为了找工作。",
+    "right": "我学汉语是为了找工作。",
+    "note": "Khi mục đích đứng cuối câu, cần dùng 是为了.",
+    "wrongPy": "wǒ xué hàn yǔ wèi le zhǎo gōng zuò 。",
+    "rightPy": "wǒ xué hàn yǔ shì wèi le zhǎo gōng zuò 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Để học tốt tiếng Trung, ngày nào tôi cũng xem phim Trung Quốc.”",
+    "options": [
+     "为了学好汉语，我每天看中国电影。",
+     "因为学好汉语，我每天看中国电影。",
+     "我每天看中国电影，为学好汉语了。"
+    ],
+    "answer": 0,
+    "explain": "Nêu mục đích ở đầu câu dùng 为了."
+   },
+   {
+    "q": "Câu nào đúng?",
+    "options": [
+     "为了生病，他没来上课。",
+     "他早起是为了锻炼身体。",
+     "他早起为了锻炼身体是。"
+    ],
+    "answer": 1,
+    "explain": "Mục đích đứng sau dùng 是为了 + Mục đích; ốm là nguyên nhân nên không dùng 为了."
+   }
+  ]
+ },
+ {
+  "slug": "xian-ranhou-zai",
+  "level": 3,
+  "order": 18,
+  "title": "先…然后/再…: trước… sau đó…",
+  "titleZh": "“先……然后/再……”",
+  "focus": "Chủ ngữ + 先 + V1，然后/再 + V2: làm V1 trước, sau đó làm V2. 先 và 再 đứng sau chủ ngữ, trước động từ.",
+  "structures": [
+   "Chủ ngữ + 先 + V1，然后 + V2",
+   "Chủ ngữ + 先 + V1，(Chủ ngữ) + 再 + V2",
+   "先 + V1，然后 + V2，最后 + V3"
+  ],
+  "explain": [
+   "Tiếng Việt nói “tôi ăn cơm trước” — chữ “trước” đứng cuối. Tiếng Trung đặt 先 TRƯỚC động từ: 我先吃饭.",
+   "然后 là liên từ, đứng đầu vế sau và có thể đứng trước chủ ngữ: 我们先吃饭，然后(我们)去看电影. 再 là phó từ, phải đứng sau chủ ngữ, ngay trước động từ: 你先做作业，你再玩 / 再玩.",
+   "再 thường dùng cho việc chưa làm (kế hoạch, lời khuyên, yêu cầu: “rồi hãy…”). Khi kể việc đã xảy ra, dùng 然后 tự nhiên hơn: 昨天我先去了银行，然后去了超市.",
+   "Có thể thêm 最后 (cuối cùng) cho bước sau cùng."
+  ],
+  "examples": [
+   {
+    "zh": "我们先吃饭，然后去看电影吧。",
+    "vi": "Chúng ta ăn cơm trước, sau đó đi xem phim nhé.",
+    "py": "wǒ men xiān chī fàn ， rán hòu qù kàn diàn yǐng ba 。"
+   },
+   {
+    "zh": "你先洗手，再吃水果。",
+    "vi": "Con rửa tay trước rồi hãy ăn trái cây.",
+    "py": "nǐ xiān xǐ shǒu ， zài chī shuǐ guǒ 。"
+   },
+   {
+    "zh": "昨天我先去了银行，然后去了超市。",
+    "vi": "Hôm qua tôi đi ngân hàng trước, sau đó đi siêu thị.",
+    "py": "zuó tiān wǒ xiān qù le yín háng ， rán hòu qù le chāo shì 。"
+   },
+   {
+    "zh": "先想好，再回答。",
+    "vi": "Nghĩ kỹ trước rồi hãy trả lời.",
+    "py": "xiān xiǎng hǎo ， zài huí dá 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "我吃饭先，然后学习。",
+    "right": "我先吃饭，然后学习。",
+    "note": "先 đứng trước động từ, không đứng cuối như “trước” trong tiếng Việt.",
+    "wrongPy": "wǒ chī fàn xiān ， rán hòu xué xí 。",
+    "rightPy": "wǒ xiān chī fàn ， rán hòu xué xí 。"
+   },
+   {
+    "wrong": "你先做作业，再你玩游戏。",
+    "right": "你先做作业，再玩游戏。",
+    "note": "再 là phó từ, phải đứng sau chủ ngữ và ngay trước động từ.",
+    "wrongPy": "nǐ xiān zuò zuò yè ， zài nǐ wán yóu xì 。",
+    "rightPy": "nǐ xiān zuò zuò yè ， zài wán yóu xì 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Tôi làm bài tập trước, sau đó xem tivi.”",
+    "options": [
+     "我做作业先，然后看电视。",
+     "我先做作业，然后看电视。",
+     "先我做作业，再看电视我。"
+    ],
+    "answer": 1,
+    "explain": "Chủ ngữ + 先 + V1，然后 + V2."
+   },
+   {
+    "q": "Câu nào đúng?",
+    "options": [
+     "你先吃药，再睡觉。",
+     "你先吃药，睡觉再。",
+     "你吃药先，再睡觉。"
+    ],
+    "answer": 0,
+    "explain": "先 và 再 đều đứng ngay trước động từ."
+   }
+  ]
+ },
+ {
+  "slug": "cau-ton-hien",
+  "level": 3,
+  "order": 19,
+  "title": "Câu tồn hiện: Nơi chốn + V着/有 + N",
+  "titleZh": "存现句",
+  "focus": "Nơi chốn + Động từ + 着 / 有 + (Số lượng) + Danh từ: miêu tả ở đâu có cái gì, tồn tại theo cách nào (treo, đặt, ngồi, đứng…).",
+  "structures": [
+   "Nơi chốn + Động từ + 着 + Số + Lượng từ + Danh từ",
+   "Nơi chốn + 有 + Số + Lượng từ + Danh từ",
+   "Nơi chốn + 没有 + Danh từ"
+  ],
+  "explain": [
+   "Trật tự rất giống tiếng Việt: “Trên tường treo một bức tranh” = 墙上挂着一张画. Khác biệt: tiếng Trung cần 着 sau động từ, và nơi chốn thường có từ phương vị 上/里/前/后 phía sau (桌子上, 房间里).",
+   "Nơi chốn đứng đầu câu làm chủ ngữ, thường không thêm 在 phía trước.",
+   "Danh từ phía sau là thông tin mới, chưa xác định, thường đi với số lượng (一张, 几本, 很多). Không dùng 这/那 ở đây; muốn nói vật đã xác định thì dùng 那本书放在桌子上.",
+   "有 chỉ nói “có”, còn V着 miêu tả thêm cách tồn tại: 放着 (đặt), 挂着 (treo), 坐着 (ngồi), 站着 (đứng), 写着 (viết)."
+  ],
+  "examples": [
+   {
+    "zh": "墙上挂着一张画。",
+    "vi": "Trên tường treo một bức tranh.",
+    "py": "qiáng shàng guà zhe yì zhāng huà 。"
+   },
+   {
+    "zh": "桌子上放着几本书。",
+    "vi": "Trên bàn có đặt mấy quyển sách.",
+    "py": "zhuō zi shàng fàng zhe jǐ běn shū 。"
+   },
+   {
+    "zh": "教室里坐着很多学生。",
+    "vi": "Trong lớp học có rất nhiều học sinh đang ngồi.",
+    "py": "jiào shì lǐ zuò zhe hěn duō xué shēng 。"
+   },
+   {
+    "zh": "门口站着一个人。",
+    "vi": "Ở cửa có một người đang đứng.",
+    "py": "mén kǒu zhàn zhe yí gè rén 。"
+   },
+   {
+    "zh": "黑板上写着两个汉字。",
+    "vi": "Trên bảng có viết hai chữ Hán.",
+    "py": "hēi bǎn shàng xiě zhe liǎng gè hàn zì 。"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "墙挂着一张画。",
+    "right": "墙上挂着一张画。",
+    "note": "Danh từ chỉ vật cần thêm từ phương vị (上/里…) để thành nơi chốn.",
+    "wrongPy": "qiáng guà zhe yì zhāng huà 。",
+    "rightPy": "qiáng shàng guà zhe yì zhāng huà 。"
+   },
+   {
+    "wrong": "桌子上放着那本书。",
+    "right": "那本书放在桌子上。",
+    "note": "Câu tồn hiện giới thiệu vật chưa xác định; vật đã xác định thì dùng 放在.",
+    "wrongPy": "zhuō zi shàng fàng zhe nà běn shū 。",
+    "rightPy": "nà běn shū fàng zài zhuō zi shàng 。"
+   },
+   {
+    "wrong": "一张画挂着墙上。",
+    "right": "墙上挂着一张画。",
+    "note": "Nơi chốn đứng đầu câu, danh từ tồn tại đứng cuối.",
+    "wrongPy": "yì zhāng huà guà zhe qiáng shàng 。",
+    "rightPy": "qiáng shàng guà zhe yì zhāng huà 。"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Trong phòng có hai người đang ngồi.”",
+    "options": [
+     "房间里坐着两个人。",
+     "两个人坐着房间里。",
+     "房间坐两个人着。"
+    ],
+    "answer": 0,
+    "explain": "Nơi chốn + V着 + Số lượng + Danh từ."
+   },
+   {
+    "q": "Câu nào đúng?",
+    "options": [
+     "床上放着这件衣服。",
+     "床上放着一件衣服。",
+     "床放着一件衣服。"
+    ],
+    "answer": 1,
+    "explain": "Cần từ phương vị 上 và danh từ chưa xác định (一件衣服)."
+   }
+  ]
+ },
+ {
+  "slug": "cau-hoi-chinh-phan",
+  "level": 3,
+  "order": 20,
+  "title": "Câu hỏi chính phản: V不V, A不A, 有没有, 是不是",
+  "titleZh": "正反疑问句",
+  "focus": "Ghép dạng khẳng định và phủ định (去不去, 好不好, 有没有, 是不是) để đặt câu hỏi, giống “có… không?” trong tiếng Việt. Đã dùng dạng này thì KHÔNG thêm 吗.",
+  "structures": [
+   "Chủ ngữ + V + 不 + V + (Tân ngữ)？",
+   "Chủ ngữ + A + 不 + A？",
+   "Chủ ngữ + 有没有 + Danh từ？",
+   "Chủ ngữ + 是不是 + Vị ngữ？/ …，是不是？"
+  ],
+  "explain": [
+   "Giống “có… không?” của tiếng Việt: 你去不去？= Bạn có đi không? Bản thân cấu trúc đã là câu hỏi nên không thêm 吗.",
+   "Từ hai âm tiết AB thường rút gọn thành A不AB: 喜欢不喜欢 → 喜不喜欢, 漂亮不漂亮 → 漂不漂亮.",
+   "有 phủ định bằng 没, nên chỉ có 有没有, không có ✗ 有不有. Hỏi việc đã xảy ra: 你吃没吃饭？/ 你吃饭了没有？",
+   "是不是 dùng để xác nhận một phỏng đoán, như “có phải… không / … phải không?”: 你是不是感冒了？",
+   "Không thêm phó từ mức độ (很, 非常) vào câu A不A: ✗ 很好不好."
+  ],
+  "examples": [
+   {
+    "zh": "你明天来不来？",
+    "vi": "Ngày mai bạn có đến không?",
+    "py": "nǐ míng tiān lái bu lái ？"
+   },
+   {
+    "zh": "这个菜辣不辣？",
+    "vi": "Món này có cay không?",
+    "py": "zhè ge cài là bu là ？"
+   },
+   {
+    "zh": "你有没有中文名字？",
+    "vi": "Bạn có tên tiếng Trung không?",
+    "py": "nǐ yǒu méi yǒu zhōng wén míng zì ？"
+   },
+   {
+    "zh": "你是不是不舒服？",
+    "vi": "Có phải bạn không khỏe không?",
+    "py": "nǐ shì bu shì bù shū fú ？"
+   },
+   {
+    "zh": "你喜不喜欢这本书？",
+    "vi": "Bạn có thích cuốn sách này không?",
+    "py": "nǐ xǐ bu xǐ huan zhè běn shū ？"
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "你去不去吗？",
+    "right": "你去不去？",
+    "note": "Câu hỏi chính phản không dùng thêm 吗.",
+    "wrongPy": "nǐ qù bu qù ma ？",
+    "rightPy": "nǐ qù bu qù ？"
+   },
+   {
+    "wrong": "你有不有时间？",
+    "right": "你有没有时间？",
+    "note": "有 luôn phủ định bằng 没.",
+    "wrongPy": "nǐ yǒu bu yǒu shí jiān ？",
+    "rightPy": "nǐ yǒu méi yǒu shí jiān ？"
+   },
+   {
+    "wrong": "这个菜很辣不辣？",
+    "right": "这个菜辣不辣？",
+    "note": "Không dùng 很 trong câu hỏi A不A.",
+    "wrongPy": "zhè ge cài hěn là bu là ？",
+    "rightPy": "zhè ge cài là bu là ？"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "“Bạn có anh chị em không?”",
+    "options": [
+     "你有不有兄弟姐妹？",
+     "你有没有兄弟姐妹？",
+     "你有没有兄弟姐妹吗？"
+    ],
+    "answer": 1,
+    "explain": "有没有 + Danh từ, không thêm 吗."
+   },
+   {
+    "q": "Câu hỏi nào đúng?",
+    "options": [
+     "你喜不喜欢喝茶？",
+     "你喜欢不喜欢喝茶吗？",
+     "你很喜欢不喜欢喝茶？"
+    ],
+    "answer": 0,
+    "explain": "喜不喜欢 là dạng rút gọn của 喜欢不喜欢; không thêm 吗 hay 很."
+   }
+  ]
+ }
+]

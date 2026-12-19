@@ -1,0 +1,17 @@
+{
+  "slug": "hsk2-02-wo-de-yitian",
+  "title": "我的一天",
+  "titleVi": "Một ngày của tôi",
+  "level": 2,
+  "topic": "Sinh hoạt hằng ngày",
+  "summary": "Thời gian biểu một ngày của sinh viên: ăn sáng, lên lớp, chơi thể thao.",
+  "paragraphs": [
+    { "zh": "我每天早上六点半起床。起床以后，我先跑步，然后吃早饭。", "vi": "Mỗi sáng tôi dậy lúc sáu rưỡi. Sau khi dậy, tôi chạy bộ trước, sau đó ăn sáng." },
+    { "zh": "我的早饭很简单，一个鸡蛋、一杯牛奶和一些面包。", "vi": "Bữa sáng của tôi rất đơn giản: một quả trứng, một cốc sữa và một ít bánh mì." },
+    { "zh": "八点我去学校上课。我们上午有四节课，汉语课是我最喜欢的。", "vi": "Tám giờ tôi đến trường học. Buổi sáng chúng tôi có bốn tiết, tiết tiếng Hán là tiết tôi thích nhất." },
+    { "zh": "中午我在学校吃午饭，吃完饭睡一会儿觉。", "vi": "Buổi trưa tôi ăn trưa ở trường, ăn xong ngủ một lát." },
+    { "zh": "下午没有课的时候，我常常和同学去踢足球或者去图书馆看书。", "vi": "Buổi chiều khi không có tiết, tôi thường cùng bạn học đi đá bóng hoặc đến thư viện đọc sách." },
+    { "zh": "晚上我一边听音乐，一边做作业。十一点我就睡觉了。", "vi": "Buổi tối tôi vừa nghe nhạc vừa làm bài tập. Mười một giờ là tôi đi ngủ rồi." },
+    { "zh": "虽然每天都很忙，但是我觉得很快乐。", "vi": "Tuy ngày nào cũng rất bận, nhưng tôi cảm thấy rất vui." }
+  ]
+}

@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ===== NopoChin design tokens — bảng màu ① Đỏ táo tàu + Vàng kim ===== */
+:root {
+  --bg: #f7f1e5;          /* giấy Tuyên */
+  --bg-soft: #efe6d4;
+  --surface: #fffdf8;
+  --border: #e6dccb;
+  --ink: #2a211c;          /* mực */
+  --muted: #7a6a5e;
+  --primary: #8e1f2b;      /* đỏ táo tàu 枣红 */
+  --primary-strong: #6f1520;
+  --primary-soft: #f5e3e1;
+  --on-primary: #fff8ef;
+  --gold: #c9a54a;         /* vàng kim 金 */
+  --gold-soft: #f4ead0;
+  --jade: #3e8e7e;         /* đúng / đã nhớ */
+  --jade-soft: #dcefe9;
+  --danger: #c2410c;
+  --danger-soft: #fbe6da;
+  --tone1: #c0392b;
+  --tone2: #d68910;
+  --tone3: #1e8449;
+  --tone4: #2471a3;
+  --tone5: #8a8a8a;
+  --radius: 20px;
+  --font-scale: 1;
+}
+
+[data-theme="dark"] {
+  --bg: #1a1614;
+  --bg-soft: #241e1b;
+  --surface: #221c19;
+  --border: #3a302b;
+  --ink: #f3ebe0;
+  --muted: #b4a597;
+  --primary: #c2414f;
+  --primary-strong: #a32f3c;
+  --primary-soft: #3a1f22;
+  --on-primary: #fff8ef;
+  --gold: #d9b862;
+  --gold-soft: #3a321f;
+  --jade: #5fb3a1;
+  --jade-soft: #1f3330;
+  --danger: #f08a5d;
+  --danger-soft: #3b241b;
+  --tone1: #ff6b5b;
+  --tone2: #f5b041;
+  --tone3: #52be80;
+  --tone4: #5dade2;
+}
+
+[data-font="sm"] { --font-scale: 0.92; }
+[data-font="lg"] { --font-scale: 1.1; }
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-jade: var(--jade);
+  --color-jade-soft: var(--jade-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: var(--font-vn), system-ui, sans-serif;
+  --font-han: var(--font-han-serif), "Noto Serif SC", "SimSun", serif;
+  --font-han-sans: var(--font-han-sans), "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.han { font-family: var(--font-han); }
+.han-sans { font-family: var(--font-han-sans); }
+
+.t1 { color: var(--tone1); }
+.t2 { color: var(--tone2); }
+.t3 { color: var(--tone3); }
+.t4 { color: var(--tone4); }
+.t5 { color: var(--tone5); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border-radius: 999px; padding: .6rem 1.2rem; font-weight: 600; font-size: .9rem;
+  transition: transform .08s ease, background .15s ease, opacity .15s;
+  cursor: pointer; user-select: none;
+}
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-primary { background: var(--primary); color: var(--on-primary); }
+.btn-primary:hover:not(:disabled) { background: var(--primary-strong); }
+.btn-ghost { border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+.btn-ghost:hover:not(:disabled) { background: var(--bg-soft); }
+.btn-gold { background: var(--gold); color: #2a211c; }
+
+.pill {
+  display: inline-flex; align-items: center; gap: .35rem;
+  border-radius: 999px; padding: .2rem .7rem; font-size: .75rem; font-weight: 600;
+}
+
+.kbd {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 1.6rem;
+  padding: 0 .4rem; height: 1.6rem; border: 1px solid var(--border); border-bottom-width: 2px;
+  border-radius: 6px; font-size: .75rem; font-weight: 600; background: var(--surface);
+}
+
+/* hoa văn mây cát tường mờ cho khối màu chính */
+.pattern-cloud {
+  background-image:
+    radial-gradient(circle at 20% 120%, rgba(255,255,255,.08) 0 60px, transparent 61px),
+    radial-gradient(circle at 85% -20%, rgba(201,165,74,.18) 0 90px, transparent 91px),
+    radial-gradient(circle at 100% 100%, rgba(255,255,255,.05) 0 120px, transparent 121px);
+}
+
+/* lật thẻ 3D */
+.flip-scene { perspective: 1600px; }
+.flip-card { position: relative; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.flip-card.flipped { transform: rotateY(180deg); }
+.flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); position: absolute; inset: 0; }
+
+ruby rt { font-size: .5em; color: var(--muted); font-family: var(--font-sans); }
+
+@keyframes pop { 0% { transform: scale(.9); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
+.animate-pop { animation: pop .25s ease-out; }
+
+@keyframes shake { 0%,100% { transform: translateX(0) } 25% { transform: translateX(-6px) } 75% { transform: translateX(6px) } }
+.animate-shake { animation: shake .3s ease; }
+
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: var(--border); border-radius: 6px; }
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+
+.zen header, .zen footer, .zen .hide-in-zen { display: none !important; }
+
+@media print {
+  header, footer, nav, .no-print, .hide-in-zen { display: none !important; }
+  html, body { background: #fff !important; }
+  main { padding: 0 !important; }
+  @page { size: A4; margin: 10mm; }
+}

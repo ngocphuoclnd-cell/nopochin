@@ -1,0 +1,162 @@
+[
+  {
+    "slug": "chao-hoi",
+    "order": 1,
+    "level": 1,
+    "title": "Chào hỏi & hỏi thăm sức khỏe",
+    "titleZh": "打招呼和问候",
+    "summary": "Học cách chào hỏi, hỏi thăm sức khỏe và tạm biệt như người Trung Quốc nói hằng ngày.",
+    "phraseCount": 9,
+    "lineCount": 11
+  },
+  {
+    "slug": "gioi-thieu",
+    "order": 2,
+    "level": 1,
+    "title": "Giới thiệu bản thân",
+    "titleZh": "自我介绍",
+    "summary": "Tự giới thiệu tên, quốc tịch, nghề nghiệp và hỏi lại thông tin của người khác.",
+    "phraseCount": 9,
+    "lineCount": 11
+  },
+  {
+    "slug": "so-dien-thoai-sinh-nhat",
+    "order": 3,
+    "level": 1,
+    "title": "Số điện thoại, tuổi & sinh nhật",
+    "titleZh": "电话号码、年龄和生日",
+    "summary": "Hỏi và đọc số điện thoại, hỏi tuổi, hỏi ngày sinh nhật và chúc mừng sinh nhật.",
+    "phraseCount": 9,
+    "lineCount": 12
+  },
+  {
+    "slug": "hoi-gio-hen-gap",
+    "order": 4,
+    "level": 1,
+    "title": "Hỏi giờ & hẹn gặp",
+    "titleZh": "问时间和约见面",
+    "summary": "Hỏi giờ, nói giờ với 半, 刻, 差 và hẹn thời gian, địa điểm gặp nhau.",
+    "phraseCount": 9,
+    "lineCount": 12
+  },
+  {
+    "slug": "ngay-thang-ke-hoach",
+    "order": 5,
+    "level": 1,
+    "title": "Ngày tháng, thứ & kế hoạch tuần",
+    "titleZh": "日期、星期和周计划",
+    "summary": "Hỏi hôm nay ngày mấy, thứ mấy và trao đổi kế hoạch trong tuần.",
+    "phraseCount": 9,
+    "lineCount": 12
+  },
+  {
+    "slug": "thoi-tiet",
+    "order": 6,
+    "level": 2,
+    "title": "Thời tiết",
+    "titleZh": "天气",
+    "summary": "Nói về thời tiết hôm nay, nhiệt độ, dự báo mưa và so sánh thời tiết giữa hai nơi bằng 比.",
+    "phraseCount": 9,
+    "lineCount": 11
+  },
+  {
+    "slug": "hoi-duong-taxi",
+    "order": 7,
+    "level": 2,
+    "title": "Hỏi đường & đi taxi",
+    "titleZh": "问路和打车",
+    "summary": "Hỏi đường đến một địa điểm, hiểu chỉ dẫn rẽ trái, rẽ phải và nói chuyện với tài xế taxi.",
+    "phraseCount": 9,
+    "lineCount": 11
+  },
+  {
+    "slug": "goi-mon-nha-hang",
+    "order": 8,
+    "level": 2,
+    "title": "Gọi món ở nhà hàng",
+    "titleZh": "在饭馆点菜",
+    "summary": "Gọi phục vụ, xem thực đơn, gọi món theo khẩu vị, thanh toán và xin gói mang về.",
+    "phraseCount": 9,
+    "lineCount": 11
+  },
+  {
+    "slug": "quan-tra-sua",
+    "order": 9,
+    "level": 2,
+    "title": "Gọi đồ uống ở quán trà sữa",
+    "titleZh": "在奶茶店点饮料",
+    "summary": "Gọi trà sữa, cà phê theo ý mình: chọn cỡ, độ ngọt, đá và mang đi hay uống tại chỗ.",
+    "phraseCount": 8,
+    "lineCount": 11
+  },
+  {
+    "slug": "mua-quan-ao",
+    "order": 10,
+    "level": 2,
+    "title": "Mua quần áo, giày dép",
+    "titleZh": "买衣服和鞋",
+    "summary": "Hỏi cỡ, đổi màu, xin thử đồ và quyết định mua khi đi shopping quần áo, giày.",
+    "phraseCount": 9,
+    "lineCount": 12
+  },
+  {
+    "slug": "mac-ca-cho",
+    "order": 11,
+    "level": 2,
+    "title": "Mặc cả ở chợ",
+    "titleZh": "在市场讲价",
+    "summary": "Hỏi giá, chê đắt, trả giá và chốt mua (hoặc bỏ đi) ở chợ, quầy hàng lưu niệm.",
+    "phraseCount": 8,
+    "lineCount": 11
+  },
+  {
+    "slug": "doi-tien-thanh-toan",
+    "order": 12,
+    "level": 3,
+    "title": "Đổi tiền & thanh toán bằng điện thoại",
+    "titleZh": "换钱和手机支付",
+    "summary": "Đổi ngoại tệ ở ngân hàng, hỏi tỷ giá và thanh toán bằng WeChat, Alipay hoặc tiền mặt.",
+    "phraseCount": 9,
+    "lineCount": 11
+  },
+  {
+    "slug": "khach-san",
+    "order": 13,
+    "level": 3,
+    "title": "Khách sạn: đặt, nhận và trả phòng",
+    "titleZh": "酒店：预订、入住和退房",
+    "summary": "Nhận phòng đã đặt, đóng tiền cọc, báo sự cố trong phòng và làm thủ tục trả phòng.",
+    "phraseCount": 9,
+    "lineCount": 12
+  },
+  {
+    "slug": "kham-benh",
+    "order": 14,
+    "level": 3,
+    "title": "Đi khám bệnh, mua thuốc",
+    "titleZh": "看病和买药",
+    "summary": "Mô tả triệu chứng với bác sĩ, hiểu lời dặn và cách uống thuốc ở hiệu thuốc.",
+    "phraseCount": 9,
+    "lineCount": 12
+  },
+  {
+    "slug": "san-bay",
+    "order": 15,
+    "level": 3,
+    "title": "Sân bay: làm thủ tục và lên máy bay",
+    "titleZh": "机场：值机和登机",
+    "summary": "Làm thủ tục check-in, gửi hành lý, chọn chỗ ngồi, tìm cửa lên máy bay và xử lý khi chuyến bay bị trễ.",
+    "phraseCount": 8,
+    "lineCount": 12
+  },
+  {
+    "slug": "moi-xin-loi-chuc-mung",
+    "order": 16,
+    "level": 3,
+    "title": "Mời, từ chối khéo, xin lỗi, chúc mừng, tiễn biệt",
+    "titleZh": "邀请、婉拒、道歉、祝贺和送别",
+    "summary": "Những câu giao tiếp xã giao quan trọng: mời bạn bè, từ chối mà không mất lòng, xin lỗi, chúc mừng và chúc lên đường bình an.",
+    "phraseCount": 9,
+    "lineCount": 12
+  }
+]

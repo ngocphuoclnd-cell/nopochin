@@ -1,0 +1,218 @@
+"use client";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Volume2, Plus, Check, PenTool, Maximize2, RotateCw, Lightbulb, Eye } from "lucide-react";
+import type { Word } from "@/lib/types";
+import { speak } from "@/lib/tts";
+import { checkPinyin } from "@/lib/pinyin";
+import { posLabel, levelLabel } from "@/lib/levels";
+import { useProgress } from "@/store/progress";
+import { ToneHanzi, TonePinyin, useHz } from "@/components/common/Tone";
+import { CharBreakdown } from "./CharBreakdown";
+import { StrokePractice } from "@/components/hanzi/StrokePractice";
+
+export interface RateButton { key: string; label: string; sub?: string; className: string; onClick: () => void }
+
+interface Props {
+  word: Word;
+  rateButtons: RateButton[];
+  badge?: string;
+  autoSpeak?: boolean;
+}
+
+function maskExample(zh: string, target: string) {
+  return zh.split(target).join("＿".repeat([...target].length));
+}
+
+export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props) {
+  const [flipped, setFlipped] = useState(false);
+  const [input, setInput] = useState("");
+  const [result, setResult] = useState<null | "exact" | "tone-wrong" | "wrong" | "revealed">(null);
+  const [hint, setHint] = useState(0);
+  const [stroke, setStroke] = useState(false);
+  const [zoom, setZoom] = useState(false);
+  const settings = useProgress((s) => s.settings);
+  const itemId = word.id.includes(":") ? word.id : `w:${word.id}`;
+  const inReview = useProgress((s) => !!s.cards[itemId]);
+  const addToReview = useProgress((s) => s.addToReview);
+  const hz = useHz();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const zhFront = settings.frontSide === "zh";
+  const text = hz(word);
+
+  // phát âm khi hiện thẻ (component được remount bằng key mỗi khi đổi thẻ)
+  useEffect(() => {
+    if (autoSpeak && zhFront) speak(word.hz);
+  }, [word.id, autoSpeak, zhFront, word.hz]);
+
+  const flip = useCallback(() => {
+    setFlipped((f) => {
+      if (!f) {
+        if (!zhFront) speak(word.hz);
+        setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 350);
+      }
+      return !f;
+    });
+  }, [zhFront, word.hz]);
+
+  const check = () => {
+    if (!input.trim()) return;
+    const isHan = /\p{Script=Han}/u.test(input);
+    const r = isHan ? (input.trim() === word.hz || input.trim() === word.tr ? "exact" : "wrong") : checkPinyin(input, word.py);
+    setResult(r);
+    speak(word.hz);
+  };
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const typing = (e.target as HTMLElement)?.tagName === "INPUT" || (e.target as HTMLElement)?.tagName === "TEXTAREA";
+      if (e.key === "Enter" && typing) { e.preventDefault(); if (result) rateButtons[rateButtons.length - 1]?.onClick(); else check(); return; }
+      if (typing) return;
+      if (e.code === "Space") { e.preventDefault(); flip(); }
+      else if (e.key.toLowerCase() === "a") speak(word.hz);
+      else if (flipped) {
+        const b = rateButtons.find((x) => x.key === e.key);
+        if (b) { e.preventDefault(); b.onClick(); }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  const meaning = word.vi.length ? word.vi : word.en;
+  const ex = word.ex?.[0];
+  const revealed = result !== null;
+
+  return (
+    <div className={zoom ? "fixed inset-0 z-50 bg-bg p-4 md:p-10 overflow-auto" : ""}>
+      <div className="flip-scene">
+        <div key={flipped ? "b" : "f"} className="animate-pop">
+          {!flipped ? (
+            <button
+              onClick={flip}
+              className="w-full rounded-[28px] bg-primary text-on-primary pattern-cloud min-h-[340px] md:min-h-[380px] p-6 flex flex-col items-center justify-center relative text-center"
+            >
+              <span className="absolute left-5 top-5 text-[11px] font-bold tracking-[0.18em] text-gold uppercase">
+                {badge ?? `${levelLabel(word.lv)}${word.old ? ` · HSK2.0 cấp ${word.old}` : ""}`}
+              </span>
+              {zhFront ? (
+                <>
+                  <span className="han text-7xl md:text-8xl font-bold leading-tight">{text}</span>
+                  {settings.showPinyin && <span className="text-2xl mt-2 text-on-primary/90">{word.py}</span>}
+                  {posLabel(word.pos) && <span className="pill border border-white/25 text-gold mt-4">{posLabel(word.pos)}</span>}
+                </>
+              ) : (
+                <>
+                  <span className="text-3xl md:text-4xl font-extrabold leading-snug max-w-xl">{meaning.slice(0, 2).join("; ")}</span>
+                  {word.hv && <span className="mt-3 text-gold font-semibold">Hán Việt: {word.hv}</span>}
+                  <span className="text-sm text-on-primary/70 mt-3">Nhớ lại chữ Hán & cách đọc</span>
+                </>
+              )}
+              <span className="absolute bottom-4 text-xs text-on-primary/70 flex items-center gap-1"><RotateCw size={12} /> Lật thẻ (Space)</span>
+            </button>
+          ) : (
+            <div className="w-full rounded-[28px] bg-surface border border-border min-h-[340px] md:min-h-[380px] p-5 md:p-7 text-left">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <ToneHanzi hz={text} py={word.py} className="han text-6xl font-bold leading-tight" />
+                  <div className="text-xl mt-1"><TonePinyin py={word.py} /></div>
+                </div>
+                <div className="flex flex-col items-end gap-1.5">
+                  {word.hv && <span className="pill bg-gold-soft text-ink uppercase">Hán Việt · {word.hv}</span>}
+                  {posLabel(word.pos) && <span className="pill bg-bg-soft text-muted">{posLabel(word.pos)}</span>}
+                  {word.cl?.length ? <span className="pill bg-jade-soft text-jade">Lượng từ: <span className="han-sans">{word.cl.join("、")}</span></span> : null}
+                </div>
+              </div>
+
+              <div className="mt-4">
+                <div className="text-[11px] font-bold tracking-[0.18em] text-muted uppercase mb-1">Nghĩa</div>
+                <ol className="list-decimal list-inside space-y-0.5 text-[15px]">
+                  {meaning.slice(0, 4).map((m, i) => <li key={i}>{m}</li>)}
+                </ol>
+              </div>
+
+              {/* Gõ lại để nhớ chủ động */}
+              <div className="mt-4 rounded-2xl bg-bg border border-border p-3">
+                <div className="flex gap-2">
+                  <input
+                    ref={inputRef}
+                    value={input}
+                    onChange={(e) => { setInput(e.target.value); setResult(null); }}
+                    placeholder={zhFront ? "Gõ pinyin để nhớ chủ động (vd: xue2xi2)" : "Gõ chữ Hán hoặc pinyin rồi Enter"}
+                    className={`flex-1 min-w-0 rounded-xl border px-3 py-2 bg-surface outline-none ${result === "exact" ? "border-jade" : result === "wrong" ? "border-danger animate-shake" : result === "tone-wrong" ? "border-gold" : "border-border focus:border-primary"}`}
+                    autoComplete="off" autoCapitalize="off" spellCheck={false}
+                  />
+                  <button onClick={check} className="btn btn-primary !py-2 !px-3"><Check size={16} /></button>
+                </div>
+                <div className="flex items-center gap-3 mt-2 text-xs">
+                  <button onClick={() => setHint((h) => Math.min(h + 1, word.py.length))} className="text-muted hover:text-primary inline-flex items-center gap-1"><Lightbulb size={13} /> Gợi ý</button>
+                  <button onClick={() => { setResult("revealed"); speak(word.hz); }} className="text-muted hover:text-primary inline-flex items-center gap-1"><Eye size={13} /> Xem đáp án</button>
+                  <span className="ml-auto font-semibold">
+                    {result === "exact" && <span className="text-jade">✓ Chính xác!</span>}
+                    {result === "tone-wrong" && <span className="text-gold">Đúng chữ, sai thanh: {word.py}</span>}
+                    {result === "wrong" && <span className="text-danger">Chưa đúng — đáp án: {word.py}</span>}
+                    {result === "revealed" && <span>Đáp án: {word.py}</span>}
+                    {!result && hint > 0 && <span className="text-muted">{word.py.slice(0, hint)}…</span>}
+                  </span>
+                </div>
+              </div>
+
+              {ex && (
+                <div className="mt-4">
+                  <div className="text-[11px] font-bold tracking-[0.18em] text-muted uppercase mb-1">Ví dụ</div>
+                  <button onClick={() => speak(ex.zh)} className="text-left w-full rounded-xl hover:bg-bg-soft p-2 -m-2 transition">
+                    <div className="han-sans text-lg flex items-center gap-2">
+                      <Volume2 size={15} className="text-primary shrink-0" />
+                      {revealed ? ex.zh.split(word.hz).map((part, i, arr) => (
+                        <span key={i}>{part}{i < arr.length - 1 && <b className="text-primary">{word.hz}</b>}</span>
+                      )) : maskExample(ex.zh, word.hz)}
+                    </div>
+                    {revealed && settings.showPinyin && <div className="text-xs text-muted mt-0.5">{ex.py}</div>}
+                    <div className="text-sm text-muted mt-0.5">{ex.vi ?? (ex.en ? `🇬🇧 ${ex.en}` : "")}</div>
+                  </button>
+                </div>
+              )}
+
+              {revealed && (
+                <div className="mt-4">
+                  <div className="text-[11px] font-bold tracking-[0.18em] text-muted uppercase mb-1">Chiết tự</div>
+                  <CharBreakdown hz={word.hz} />
+                </div>
+              )}
+              <button onClick={flip} className="mt-4 text-xs text-muted inline-flex items-center gap-1 hover:text-primary"><RotateCw size={12} /> Xem lại mặt trước</button>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* thanh công cụ */}
+      <div className="flex flex-wrap justify-center gap-2 mt-4">
+        <button onClick={() => speak(word.hz)} className="btn btn-ghost !py-2 text-xs"><Volume2 size={15} /> NGHE</button>
+        <button onClick={() => addToReview(itemId)} disabled={inReview} className="btn btn-ghost !py-2 text-xs">
+          {inReview ? <Check size={15} /> : <Plus size={15} />} {inReview ? "ĐÃ CÓ TRONG ÔN TẬP" : "ÔN TẬP"}
+        </button>
+        <button onClick={() => setStroke(true)} className="btn btn-ghost !py-2 text-xs"><PenTool size={15} /> VIẾT CHỮ</button>
+        <button onClick={() => setZoom((z) => !z)} className="btn btn-ghost !py-2 text-xs"><Maximize2 size={15} /> {zoom ? "THU NHỎ" : "PHÓNG TO"}</button>
+      </div>
+
+      {/* nút chấm */}
+      <div className="grid gap-3 mt-5" style={{ gridTemplateColumns: `repeat(${rateButtons.length}, minmax(0,1fr))` }}>
+        {rateButtons.map((b) => (
+          <button key={b.key} disabled={!flipped} onClick={b.onClick} className={`rounded-2xl py-3 font-bold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed ${b.className}`}>
+            {b.label}
+            {b.sub && <span className="block text-[11px] font-medium opacity-80">{b.sub}</span>}
+          </button>
+        ))}
+      </div>
+      <div className="text-center text-xs text-muted mt-3">
+        {!flipped ? "Lật thẻ trước khi đánh dấu mức độ ghi nhớ." : "Chấm mức độ nhớ để chuyển thẻ."}
+      </div>
+      <div className="hidden md:flex justify-center gap-4 mt-2 text-xs text-muted">
+        <span><span className="kbd">Space</span> Lật</span>
+        <span><span className="kbd">A</span> Nghe</span>
+        <span><span className="kbd">Enter</span> Kiểm tra</span>
+        {rateButtons.map((b) => <span key={b.key}><span className="kbd">{b.key}</span> {b.label}</span>)}
+      </div>
+      {stroke && <StrokePractice chars={word.hz} onClose={() => setStroke(false)} />}
+    </div>
+  );
+}

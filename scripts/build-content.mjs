@@ -1,0 +1,224 @@
+// Xử lý nội dung tự soạn (bài đọc, ngữ pháp, giao tiếp): tách từ, thêm pinyin & nghĩa.
+// Chạy: npm run content:build  (cần data-raw/CVDICT.u8 từ data:fetch)
+import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
+import path from "node:path";
+import { pinyin } from "pinyin-pro";
+
+const RAW = path.resolve("data-raw");
+const CONTENT = path.resolve("content");
+const OUT = path.resolve("src/data");
+
+const MARKS = { a: ["ā", "á", "ǎ", "à", "a"], e: ["ē", "é", "ě", "è", "e"], i: ["ī", "í", "ǐ", "ì", "i"], o: ["ō", "ó", "ǒ", "ò", "o"], u: ["ū", "ú", "ǔ", "ù", "u"], ü: ["ǖ", "ǘ", "ǚ", "ǜ", "ü"] };
+const TONE_STRIP = { ā: "a", á: "a", ǎ: "a", à: "a", ē: "e", é: "e", ě: "e", è: "e", ī: "i", í: "i", ǐ: "i", ì: "i", ō: "o", ó: "o", ǒ: "o", ò: "o", ū: "u", ú: "u", ǔ: "u", ù: "u", ǖ: "ü", ǘ: "ü", ǚ: "ü", ǜ: "ü" };
+const stripTone = (s) => [...s].map((c) => TONE_STRIP[c] ?? c).join("");
+function numToMark(syl) {
+  const m = syl.match(/^([a-zA-Züv:]+?)([1-5])?$/);
+  if (!m) return syl;
+  let s = m[1].replace(/u:|v/g, "ü").replace(/U:|V/g, "Ü");
+  const tone = Number(m[2] ?? 5);
+  if (tone === 5 || tone === 0) return s;
+  const low = s.toLowerCase();
+  let idx = low.includes("a") ? low.indexOf("a") : low.includes("e") ? low.indexOf("e") : low.includes("ou") ? low.indexOf("o") : -1;
+  if (idx < 0) for (let i = low.length - 1; i >= 0; i--) if ("iouü".includes(low[i])) { idx = i; break; }
+  if (idx < 0) return s;
+  const ch = low[idx];
+  const rep = MARKS[ch]?.[tone - 1] ?? ch;
+  return s.slice(0, idx) + (s[idx] === ch ? rep : rep.toUpperCase()) + s.slice(idx + 1);
+}
+const numStrToMarks = (pn) => pn.trim().split(/\s+/).map(numToMark).join(" ");
+
+const AA_KEEP_TONE = new Set([
+  "天天", "年年", "日日", "月月", "夜夜", "人人", "家家", "户户", "处处", "事事",
+  "时时", "刻刻", "步步", "次次", "层层", "代代", "句句", "字字", "声声", "点点",
+  "常常", "往往", "渐渐", "慢慢", "好好", "大大", "小小", "高高", "远远", "早早",
+  "明明", "偏偏", "恰恰", "仅仅", "纷纷", "默默", "悄悄", "暗暗", "深深", "紧紧",
+]);
+
+// ---- từ điển cho tách từ ----
+const cv = new Map();
+const aaNeutralSet = new Set();
+for (const line of (await readFile(path.join(RAW, "CVDICT.u8"), "utf8")).split(/\r?\n/)) {
+  const m = line.match(/^(\S+) (\S+) \[([^\]]*)\] \/(.*)\/\s*$/);
+  if (!m) continue;
+  const [, , simp, pn, defs] = m;
+  if (/[A-Za-z0-9]/.test(simp)) continue;
+  if ([...simp].length === 2 && simp[0] === simp[1] && /5$/.test(pn.trim())) aaNeutralSet.add(simp);
+  const first = defs.split("/").map((d) => d.trim()).find((d) => d && !/^(CL|LT):|^(biến thể|xem |họ )/i.test(d));
+  if (!cv.has(simp) && first) {
+    cv.set(simp, {
+      vi: first.replace(/(\S+?)\|(\S+?)\[[^\]]*\]/g, "$2").replace(/\[[^\]]+\]/g, "").trim(),
+      py: /^[a-z]/.test(pn.trim()) ? numStrToMarks(pn) : undefined,
+    });
+  }
+}
+
+const hsk = new Map();
+const verbChars = new Set();
+for (let lv = 1; lv <= 7; lv++) {
+  const d = JSON.parse(await readFile(path.resolve(`public/data/hsk/${lv}.json`), "utf8"));
+  for (const l of d.lessons) {
+    for (const w of l.words) {
+      if ([...w.hz].length === 1 && w.pos?.some((p) => p.startsWith("v"))) verbChars.add(w.hz);
+      if ([...w.hz].length === 2 && w.hz[0] === w.hz[1] && /5$/.test((w.pn || "").trim())) aaNeutralSet.add(w.hz);
+      if (!hsk.has(w.hz)) hsk.set(w.hz, { lv, vi: w.vi[0], hv: w.hv, py: w.py });
+    }
+  }
+}
+
+const MAXLEN = 6;
+const isHan = (c) => /\p{Script=Han}/u.test(c);
+const isNeutralAA = (w) => [...w].length === 2 && w[0] === w[1] && !AA_KEEP_TONE.has(w) && (aaNeutralSet.has(w) || verbChars.has(w[0]));
+
+function pinyinZh(text) {
+  const chars = [...text];
+  const pys = pinyin(text, { type: "array", nonZh: "consecutive" });
+  const hanPi = [];
+  let pi = 0;
+  for (let i = 0; i < chars.length; i++) {
+    if (isHan(chars[i])) hanPi[i] = pi++;
+    else {
+      hanPi[i] = -1;
+      if (i === 0 || isHan(chars[i - 1])) pi++;
+    }
+  }
+  for (let i = 1; i < chars.length; i++) {
+    if (hanPi[i] >= 0 && chars[i] === chars[i - 1] && chars[i - 2] !== chars[i] && chars[i + 1] !== chars[i]) {
+      if (isNeutralAA(chars[i - 1] + chars[i])) pys[hanPi[i]] = stripTone(pys[hanPi[i]]);
+    }
+  }
+  return pys.join(" ");
+}
+
+/** tách từ bằng quy hoạch động (ít từ nhất, ưu tiên từ HSK) + pinyin theo ngữ cảnh câu */
+const wordCost = (w) => ([...w].length === 1 ? 1 : hsk.has(w) ? 1 : isNeutralAA(w) ? 1.4 : cv.has(w) ? 1.6 : Infinity);
+function bestSplit(chars) {
+  const n = chars.length;
+  const cost = new Array(n + 1).fill(Infinity);
+  const back = new Array(n + 1).fill(0);
+  cost[0] = 0;
+  for (let j = 1; j <= n; j++) {
+    for (let len = 1; len <= Math.min(MAXLEN, j); len++) {
+      const c = cost[j - len] + wordCost(chars.slice(j - len, j).join(""));
+      if (c < cost[j]) { cost[j] = c; back[j] = len; }
+    }
+  }
+  const lens = [];
+  for (let j = n; j > 0; j -= back[j]) lens.unshift(back[j]);
+  return lens;
+}
+
+function segment(text) {
+  const chars = [...text];
+  const pys = pinyin(text, { type: "array", nonZh: "consecutive" });
+  const charPy = [];
+  let pi = 0;
+  for (let i = 0; i < chars.length; i++) {
+    if (isHan(chars[i])) charPy[i] = pys[pi++];
+    else {
+      charPy[i] = "";
+      if (i === 0 || isHan(chars[i - 1])) pi++;
+    }
+  }
+  const tokens = [];
+  let i = 0;
+  while (i < chars.length) {
+    if (!isHan(chars[i])) {
+      let j = i;
+      while (j < chars.length && !isHan(chars[j])) j++;
+      tokens.push({ t: chars.slice(i, j).join("") });
+      i = j;
+      continue;
+    }
+    let end = i;
+    while (end < chars.length && isHan(chars[end])) end++;
+    for (const len of bestSplit(chars.slice(i, end))) {
+      const w = chars.slice(i, i + len).join("");
+      const info = hsk.get(w);
+      const cvInfo = cv.get(w);
+      let ctxPy = charPy.slice(i, i + len).join(" ");
+      if (w === "觉" && /睡[^，。！？]{0,4}$/.test(chars.slice(0, i).join(""))) ctxPy = "jiào";
+      let py = info?.py && info.py.split(" ").length === len && len > 1 ? info.py : ctxPy;
+      if (isNeutralAA(w)) {
+        py = info?.py && info.py.split(" ").length === 2
+          ? info.py
+          : cvInfo?.py && cvInfo.py.split(" ").length === 2 && !/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(cvInfo.py.split(" ")[1])
+            ? cvInfo.py
+            : `${charPy[i]} ${stripTone(charPy[i + 1])}`;
+      }
+      const baseInfo = len === 2 && w[0] === w[1] ? hsk.get(w[0]) : null;
+      const vi = info?.vi ?? cvInfo?.vi ?? (baseInfo?.vi ? `${baseInfo.vi} (một chút)` : undefined);
+      tokens.push({ t: w, py, vi, lv: info?.lv ?? baseInfo?.lv, hv: info?.hv ?? (baseInfo?.hv ? `${baseInfo.hv} ${baseInfo.hv}` : undefined) });
+      i += len;
+    }
+  }
+  return tokens;
+}
+
+await mkdir(path.join(OUT, "reading"), { recursive: true });
+
+// ---- bài đọc ----
+const readingDir = path.join(CONTENT, "reading");
+const files = (await readdir(readingDir)).filter((f) => f.endsWith(".json")).sort();
+const index = [];
+for (const f of files) {
+  const doc = JSON.parse(await readFile(path.join(readingDir, f), "utf8"));
+  const paragraphs = doc.paragraphs.map((p) => ({ vi: p.vi, tokens: segment(p.zh), zh: p.zh }));
+  const charCount = doc.paragraphs.reduce((a, p) => a + [...p.zh].filter(isHan).length, 0);
+  const out = { ...doc, paragraphs, charCount };
+  await writeFile(path.join(OUT, "reading", `${doc.slug}.json`), JSON.stringify(out, (k, v) => (v === undefined ? undefined : v)));
+  index.push({ slug: doc.slug, title: doc.title, titleVi: doc.titleVi, level: doc.level, topic: doc.topic, charCount, summary: doc.summary });
+}
+index.sort((a, b) => a.level - b.level || a.slug.localeCompare(b.slug));
+await writeFile(path.join(OUT, "reading-index.json"), JSON.stringify(index, null, 2));
+console.log(`Bài đọc: ${index.length}`);
+
+// ---- ngữ pháp ----
+const gDir = path.join(CONTENT, "grammar");
+const points = [];
+for (const f of (await readdir(gDir)).filter((f) => f.endsWith(".json")).sort()) {
+  const arr = JSON.parse(await readFile(path.join(gDir, f), "utf8"));
+  for (const p of arr) {
+    points.push({
+      ...p,
+      examples: p.examples.map((e) => ({ ...e, py: pinyinZh(e.zh) })),
+      mistakes: (p.mistakes ?? []).map((m) => ({ ...m, wrongPy: pinyinZh(m.wrong), rightPy: pinyinZh(m.right) })),
+    });
+  }
+}
+await writeFile(path.join(OUT, "grammar.json"), JSON.stringify(points, null, 1));
+console.log(`Điểm ngữ pháp: ${points.length}`);
+
+// ---- giao tiếp theo tình huống ----
+const dDir = path.join(CONTENT, "dialogues");
+await mkdir(path.join(OUT, "dialogues"), { recursive: true });
+const dIndex = [];
+const strip = (o) => JSON.stringify(o, (k, v) => (v === undefined ? undefined : v));
+for (const f of (await readdir(dDir)).filter((f) => f.endsWith(".json")).sort()) {
+  const d = JSON.parse(await readFile(path.join(dDir, f), "utf8"));
+  const withTokens = (x) => ({ ...x, py: pinyinZh(x.zh), tokens: segment(x.zh) });
+  const out = {
+    ...d,
+    phrases: d.phrases.map(withTokens),
+    dialogue: { ...d.dialogue, lines: d.dialogue.lines.map(withTokens) },
+    order_tasks: (d.order_tasks ?? []).map((zh) => ({ zh, tokens: segment(zh).filter((t) => t.py).map((t) => t.t) })),
+  };
+  await writeFile(path.join(OUT, "dialogues", `${d.slug}.json`), strip(out));
+  dIndex.push({ slug: d.slug, order: d.order, level: d.level, title: d.title, titleZh: d.titleZh, summary: d.summary, phraseCount: d.phrases.length, lineCount: d.dialogue.lines.length });
+}
+dIndex.sort((a, b) => a.order - b.order);
+await writeFile(path.join(OUT, "dialogues-index.json"), JSON.stringify(dIndex, null, 2));
+console.log(`Bài giao tiếp: ${dIndex.length}`);
+
+// ---- dữ liệu gọn cho Thi thử (tải phía client) ----
+const mock = { dialogues: [], passages: [] };
+for (const d of dIndex) {
+  const full = JSON.parse(await readFile(path.join(OUT, "dialogues", `${d.slug}.json`), "utf8"));
+  mock.dialogues.push({ level: d.level, lines: full.dialogue.lines.map((l) => ({ role: l.role, zh: l.zh, vi: l.vi })) });
+}
+for (const r of index) {
+  const full = JSON.parse(await readFile(path.join(OUT, "reading", `${r.slug}.json`), "utf8"));
+  for (const p of full.paragraphs) if ([...p.zh].filter(isHan).length >= 12) mock.passages.push({ level: r.level, zh: p.zh, vi: p.vi });
+}
+await mkdir(path.resolve("public/data"), { recursive: true });
+await writeFile(path.resolve("public/data/mock-src.json"), JSON.stringify(mock));
+console.log(`Thi thử: ${mock.dialogues.length} hội thoại, ${mock.passages.length} đoạn văn`);

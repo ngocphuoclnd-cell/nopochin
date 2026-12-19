@@ -1,0 +1,182 @@
+[
+  {
+    "slug": "hsk1-01-ni-hao",
+    "title": "你好！",
+    "titleVi": "Xin chào!",
+    "level": 1,
+    "topic": "Chào hỏi",
+    "charCount": 78,
+    "summary": "Lần đầu gặp mặt: chào hỏi, hỏi tên, quốc tịch."
+  },
+  {
+    "slug": "hsk1-02-wo-de-jia",
+    "title": "我的家",
+    "titleVi": "Gia đình tôi",
+    "level": 1,
+    "topic": "Gia đình",
+    "charCount": 104,
+    "summary": "Giới thiệu các thành viên trong gia đình, nghề nghiệp và sở thích."
+  },
+  {
+    "slug": "hsk1-03-jintian-xingqi-ji",
+    "title": "今天星期几？",
+    "titleVi": "Hôm nay thứ mấy?",
+    "level": 1,
+    "topic": "Thời gian",
+    "charCount": 77,
+    "summary": "Hỏi ngày, thứ, giờ và hẹn đi xem phim."
+  },
+  {
+    "slug": "hsk1-04-zai-fandian",
+    "title": "在饭店",
+    "titleVi": "Ở nhà hàng",
+    "level": 1,
+    "topic": "Ăn uống",
+    "charCount": 101,
+    "summary": "Gọi món, hỏi giá và thanh toán ở nhà hàng."
+  },
+  {
+    "slug": "hsk2-01-mai-dongxi",
+    "title": "去商店买东西",
+    "titleVi": "Đi cửa hàng mua đồ",
+    "level": 2,
+    "topic": "Mua sắm",
+    "charCount": 135,
+    "summary": "Mua quần áo, hỏi màu, cỡ và mặc cả giá."
+  },
+  {
+    "slug": "hsk2-02-wo-de-yitian",
+    "title": "我的一天",
+    "titleVi": "Một ngày của tôi",
+    "level": 2,
+    "topic": "Sinh hoạt hằng ngày",
+    "charCount": 147,
+    "summary": "Thời gian biểu một ngày của sinh viên: ăn sáng, lên lớp, chơi thể thao."
+  },
+  {
+    "slug": "hsk2-03-zuo-huoche",
+    "title": "坐火车去上海",
+    "titleVi": "Đi tàu hỏa đến Thượng Hải",
+    "level": 2,
+    "topic": "Đi lại",
+    "charCount": 138,
+    "summary": "Mua vé tàu, hỏi đường đến ga và thời gian di chuyển."
+  },
+  {
+    "slug": "hsk2-04-tianqi",
+    "title": "今天天气怎么样？",
+    "titleVi": "Thời tiết hôm nay thế nào?",
+    "level": 2,
+    "topic": "Thời tiết",
+    "charCount": 101,
+    "summary": "Nói về thời tiết, mùa và quần áo phù hợp."
+  },
+  {
+    "slug": "hsk3-01-xuexi-fangfa",
+    "title": "学习汉语的好方法",
+    "titleVi": "Phương pháp học tiếng Trung hiệu quả",
+    "level": 3,
+    "topic": "Học tập",
+    "charCount": 195,
+    "summary": "Một sinh viên Việt Nam chia sẻ kinh nghiệm học tiếng Trung: Hán Việt, nghe nhiều và ôn tập đều đặn."
+  },
+  {
+    "slug": "hsk3-02-yuenan-chunjie",
+    "title": "越南的春节",
+    "titleVi": "Tết Nguyên Đán ở Việt Nam",
+    "level": 3,
+    "topic": "Văn hóa",
+    "charCount": 166,
+    "summary": "So sánh phong tục đón Tết của Việt Nam và Trung Quốc."
+  },
+  {
+    "slug": "hsk3-03-pa-shan",
+    "title": "周末去爬山",
+    "titleVi": "Cuối tuần đi leo núi",
+    "level": 3,
+    "topic": "Thể thao & giải trí",
+    "charCount": 176,
+    "summary": "Một chuyến leo núi cuối tuần cùng đồng nghiệp và bài học về sự kiên trì."
+  },
+  {
+    "slug": "hsk3-04-diyici-qu-zhongguo",
+    "title": "第一次去中国",
+    "titleVi": "Lần đầu đến Trung Quốc",
+    "level": 3,
+    "topic": "Du lịch",
+    "charCount": 181,
+    "summary": "Những bất ngờ khi lần đầu sang Trung Quốc: thanh toán bằng điện thoại, tàu cao tốc và đồ ăn."
+  },
+  {
+    "slug": "hsk4-01-zai-zhongguo-gongsi-gongzuo",
+    "title": "在中国公司工作",
+    "titleVi": "Làm việc ở công ty Trung Quốc",
+    "level": 4,
+    "topic": "Công việc",
+    "charCount": 444,
+    "summary": "Một bạn trẻ Việt Nam kể về năm đầu tiên làm việc ở Thượng Hải: đồng nghiệp, các buổi họp, thói quen dùng WeChat và giấc ngủ trưa nơi công sở."
+  },
+  {
+    "slug": "hsk4-02-wangshang-gouwu",
+    "title": "网上购物",
+    "titleVi": "Mua sắm online và giao hàng nhanh",
+    "level": 4,
+    "topic": "Đời sống",
+    "charCount": 440,
+    "summary": "Một du học sinh Việt Nam nói về mua sắm online ở Trung Quốc: giao hàng siêu nhanh, ưu và nhược điểm, cùng vài kinh nghiệm mua hàng thông minh."
+  },
+  {
+    "slug": "hsk4-03-yuenan-he-zhongguo-de-meishi",
+    "title": "越南和中国的美食",
+    "titleVi": "Ẩm thực Việt Nam và Trung Quốc: giống và khác",
+    "level": 4,
+    "topic": "Ẩm thực",
+    "charCount": 450,
+    "summary": "So sánh ẩm thực hai nước láng giềng: cùng ăn cơm, ăn bánh chưng, nhưng khác nhau về khẩu vị, cách nấu và gia vị như nước mắm, xì dầu."
+  },
+  {
+    "slug": "hsk5-01-liuxue-shenghuo",
+    "title": "我的留学生活",
+    "titleVi": "Cuộc sống du học sinh Việt Nam ở Trung Quốc",
+    "level": 5,
+    "topic": "Du học",
+    "charCount": 647,
+    "summary": "Một nghiên cứu sinh Việt Nam kể về hai năm du học ở Bắc Kinh: rào cản ngôn ngữ, thời tiết lạnh khô, bạn cùng phòng, áp lực học tập, những chuyến đi và nỗi nhớ nhà."
+  },
+  {
+    "slug": "hsk5-02-huanjing-baohu",
+    "title": "让城市更绿一点",
+    "titleVi": "Để thành phố xanh hơn một chút",
+    "level": 5,
+    "topic": "Môi trường",
+    "charCount": 639,
+    "summary": "Một người dân Hà Nội kể về những vấn đề môi trường trong thành phố và những thay đổi nhỏ: phân loại rác, xe điện, tàu điện và cây xanh."
+  },
+  {
+    "slug": "hsk5-03-shouji-yu-shenghuo",
+    "title": "智能手机改变了我们的生活",
+    "titleVi": "Điện thoại thông minh đã thay đổi cuộc sống của chúng ta",
+    "level": 5,
+    "topic": "Công nghệ",
+    "charCount": 674,
+    "summary": "Điện thoại thông minh mang lại sự tiện lợi trong mua sắm, liên lạc và học tập, nhưng cũng gây ra nhiều vấn đề. Bài viết bàn về cách làm chủ chiếc điện thoại."
+  },
+  {
+    "slug": "hsk6-01-cha-wenhua",
+    "title": "一杯茶里的两种文化",
+    "titleVi": "Hai nền văn hóa trong một chén trà",
+    "level": 6,
+    "topic": "Văn hóa",
+    "charCount": 934,
+    "summary": "So sánh văn hóa trà Trung Hoa với trà Việt: từ lịch sử, các loại trà và nghệ thuật pha trà của Trung Quốc đến trà đá vỉa hè và trà sen Hà Nội."
+  },
+  {
+    "slug": "hsk6-02-yuyan-yu-sikao",
+    "title": "学一门外语，换一种眼光",
+    "titleVi": "Học một ngoại ngữ, đổi một góc nhìn",
+    "level": 6,
+    "topic": "Ngôn ngữ",
+    "charCount": 965,
+    "summary": "Học tiếng Trung giúp người Việt hiểu sâu hơn tiếng mẹ đẻ qua từ Hán Việt, nhận ra khác biệt văn hóa trong cách xưng hô, thành ngữ và hình thành tư duy cởi mở, bao dung."
+  }
+]

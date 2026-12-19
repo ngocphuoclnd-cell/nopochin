@@ -1,0 +1,49 @@
+{
+  "slug": "khach-san",
+  "order": 13,
+  "level": 3,
+  "title": "Khách sạn: đặt, nhận và trả phòng",
+  "titleZh": "酒店：预订、入住和退房",
+  "summary": "Nhận phòng đã đặt, đóng tiền cọc, báo sự cố trong phòng và làm thủ tục trả phòng.",
+  "goals": [
+    "Làm thủ tục nhận phòng đã đặt trước",
+    "Hỏi về tiền cọc, bữa sáng, giờ trả phòng",
+    "Báo sự cố trong phòng và trả phòng"
+  ],
+  "phrases": [
+    { "zh": "我在网上预订了一间房。", "vi": "Tôi đã đặt một phòng trên mạng.", "note": "预订 = đặt trước" },
+    { "zh": "请出示一下您的护照。", "vi": "Vui lòng cho xem hộ chiếu của anh/chị." },
+    { "zh": "押金是多少？", "vi": "Tiền cọc là bao nhiêu?", "note": "押金 = tiền đặt cọc, trả lại khi trả phòng" },
+    { "zh": "早餐几点到几点？", "vi": "Bữa sáng từ mấy giờ đến mấy giờ?" },
+    { "zh": "几点以前要退房？", "vi": "Phải trả phòng trước mấy giờ?" },
+    { "zh": "我房间的空调坏了。", "vi": "Điều hòa phòng tôi bị hỏng rồi." },
+    { "zh": "能帮我换个房间吗？", "vi": "Có thể đổi phòng giúp tôi không?" },
+    { "zh": "我要退房，这是房卡。", "vi": "Tôi muốn trả phòng, đây là thẻ phòng." },
+    { "zh": "可以帮我存一下行李吗？", "vi": "Có thể giữ hành lý giúp tôi không?" }
+  ],
+  "dialogue": {
+    "context": "Bạn đến quầy lễ tân khách sạn để nhận phòng đã đặt qua ứng dụng.",
+    "roles": ["Khách", "Lễ tân"],
+    "lines": [
+      { "role": 1, "zh": "您好，欢迎光临！请问有预订吗？", "vi": "Xin chào, chào mừng quý khách! Xin hỏi đã đặt phòng chưa ạ?" },
+      { "role": 0, "zh": "有，我在网上订了一间大床房。", "vi": "Có, tôi đã đặt một phòng giường đôi trên mạng." },
+      { "role": 1, "zh": "请出示一下您的护照。", "vi": "Vui lòng cho xem hộ chiếu của anh/chị." },
+      { "role": 0, "zh": "给您。押金是多少？", "vi": "Gửi chị. Tiền cọc là bao nhiêu?" },
+      { "role": 1, "zh": "押金三百，退房的时候退给您。", "vi": "Cọc ba trăm, khi trả phòng sẽ hoàn lại ạ." },
+      { "role": 0, "zh": "好的。早餐几点到几点？", "vi": "Được. Bữa sáng từ mấy giờ đến mấy giờ?" },
+      { "role": 1, "zh": "七点到十点，在二楼餐厅。", "vi": "Từ bảy đến mười giờ, ở nhà hàng tầng hai." },
+      { "role": 0, "zh": "几点以前要退房？", "vi": "Phải trả phòng trước mấy giờ?" },
+      { "role": 1, "zh": "中午十二点以前。这是您的房卡。", "vi": "Trước mười hai giờ trưa. Đây là thẻ phòng của anh/chị." },
+      { "role": 0, "zh": "不好意思，房间的空调好像坏了。", "vi": "Xin lỗi, điều hòa trong phòng hình như bị hỏng." },
+      { "role": 1, "zh": "抱歉，我马上叫人上去修。", "vi": "Xin lỗi, tôi gọi người lên sửa ngay." },
+      { "role": 0, "zh": "谢谢，麻烦你们了。", "vi": "Cảm ơn, làm phiền các bạn rồi." }
+    ]
+  },
+  "culture": "Khách sạn ở Trung Quốc luôn yêu cầu hộ chiếu khi nhận phòng và hay thu tiền cọc (押金), có thể trả bằng quét mã. Không phải khách sạn nào cũng nhận khách nước ngoài, nên khi đặt phòng hãy kiểm tra mục \"可接待外宾\" (có tiếp khách nước ngoài).",
+  "quiz": [
+    { "q": "\"押金\" là gì?", "options": ["Tiền phòng mỗi đêm", "Tiền đặt cọc", "Tiền bữa sáng"], "answer": 1, "explain": "押金 là tiền cọc, sẽ được hoàn lại khi trả phòng." },
+    { "q": "Muốn hỏi giờ trả phòng, bạn nói:", "options": ["几点以前要退房？", "早餐几点到几点？", "押金是多少？"], "answer": 0, "explain": "退房 = trả phòng; 几点以前 = trước mấy giờ." },
+    { "q": "Điều hòa hỏng, câu nào phù hợp?", "options": ["我要退房，这是房卡。", "我房间的空调坏了。", "可以帮我存一下行李吗？"], "answer": 1, "explain": "坏了 = bị hỏng; 空调 = điều hòa." }
+  ],
+  "order_tasks": ["我在网上预订了一间房", "我房间的空调坏了", "我要退房这是房卡"]
+}
