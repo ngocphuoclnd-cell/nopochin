@@ -55,7 +55,7 @@ function consumeQuota(actorKey: string, limit: number): { allowed: boolean; rema
 }
 
 const sentenceSchema = z.object({
-  score: z.number().min(0).max(100),
+  score: z.number().min(0).max(100).describe("Điểm số nguyên trên thang 0 đến 100 (ví dụ: 65, 92; không chấm thang 10)"),
   isNatural: z.boolean(),
   correctedZh: z.string(),
   meaningVi: z.string(),
@@ -71,7 +71,7 @@ const roleplaySchema = z.object({
   correctionVi: z.string().optional(),
 });
 
-const CANDIDATE_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite"] as const;
+const CANDIDATE_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash"] as const;
 
 export async function POST(request: Request) {
   const startedAt = performance.now();
@@ -142,7 +142,7 @@ export async function POST(request: Request) {
             model: google(modelId),
             output: Output.object({ schema: sentenceSchema }),
             prompt,
-            maxOutputTokens: 450,
+            maxOutputTokens: 1024,
             temperature: 0.25,
           });
           metric("ai_tutor.requests", 1, { mode, outcome: "gemini_ok" });
@@ -227,7 +227,7 @@ export async function POST(request: Request) {
           model: google(modelId),
           output: Output.object({ schema: roleplaySchema }),
           prompt,
-          maxOutputTokens: 400,
+          maxOutputTokens: 900,
           temperature: 0.45,
         });
         metric("ai_tutor.requests", 1, { mode, outcome: "gemini_ok" });

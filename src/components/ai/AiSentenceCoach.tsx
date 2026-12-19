@@ -149,7 +149,7 @@ export function AiSentenceCoach({
               type="password"
               value={byokInput}
               onChange={(e) => setByokInput(e.target.value)}
-              placeholder="AIzaSy..."
+              placeholder="AQ... hoặc AIzaSy..."
               className="flex-1 rounded-xl border border-border bg-surface px-3 py-1.5 outline-none focus:border-primary"
             />
             <button type="button" onClick={saveByok} className="btn btn-primary !py-1.5 !px-3 text-xs">Lưu khóa</button>
