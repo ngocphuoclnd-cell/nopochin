@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Languages, Music4, PenTool, Search, Mic, Repeat, Calculator, AudioLines, Printer, GraduationCap } from "lucide-react";
+import { Languages, Music4, PenTool, Search, Mic, Repeat, Calculator, AudioLines, Printer, GraduationCap, Puzzle } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Công cụ luyện tập tiếng Trung",
@@ -8,7 +8,8 @@ export const metadata: Metadata = {
 };
 
 const TOOLS = [
-  { href: "/thi-thu", Icon: GraduationCap, title: "Thi thử HSK 1–4", desc: "Đề tự sinh mô phỏng dạng bài HSK 3.0: Nghe – Đọc – Viết, có đồng hồ đếm ngược, chấm điểm từng phần và xem lại đáp án.", tag: "Thi" },
+  { href: "/thi-thu", Icon: GraduationCap, title: "Thi thử HSK 1–6", desc: "Đề tự sinh mô phỏng dạng bài HSK 3.0 từ cấp 1 đến cấp 6: Nghe – Đọc – Viết, có đồng hồ đếm ngược, chấm điểm từng phần và xem lại đáp án.", tag: "Thi" },
+  { href: "/cong-cu/bo-thu", Icon: Puzzle, title: "Bộ thủ & Chiết tự", desc: "60 bộ thủ cốt lõi (chiếm >90% chữ HSK), biến thể ghép chữ, tên gọi tiếng Việt, mẹo nhớ nhanh và trắc nghiệm nhận diện bộ thủ.", tag: "Chữ Hán" },
   { href: "/cong-cu/bang-pinyin", Icon: Languages, title: "Bảng pinyin & phát âm", desc: "Toàn bộ 400+ âm tiết, bấm để nghe 4 thanh. Mẹo phát âm zh/ch/sh, j/q/x, ü cho người Việt và quy tắc biến điệu.", tag: "Nền tảng" },
   { href: "/cong-cu/cap-am", Icon: AudioLines, title: "Luyện cặp âm dễ nhầm", desc: "z/zh, c/ch, s/sh, j/q/x, n/l, an/ang, in/ing, u/ü — nghe và chọn đúng âm, kèm mẹo phát âm cho người Việt.", tag: "Nghe" },
   { href: "/cong-cu/so-dem", Icon: Calculator, title: "Luyện số – giờ – ngày", desc: "Số đếm, giá tiền, số điện thoại, giờ giấc, ngày tháng — câu hỏi ngẫu nhiên không giới hạn, nghe hoặc đọc.", tag: "Giao tiếp" },

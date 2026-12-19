@@ -1,0 +1,52 @@
+{
+  "slug": "mua-hang-taobao-1688",
+  "order": 21,
+  "level": 4,
+  "title": "Taobao & 1688: hỏi hàng, giá sỉ và đổi trả",
+  "titleZh": "淘宝与1688：问库存、批发价和售后",
+  "summary": "Nhắn tin hỏi tồn kho, thương lượng giá sỉ trên 1688/Taobao, giục shop phát hàng và xử lý đổi trả.",
+  "goals": [
+    "Hỏi tình trạng hàng có sẵn và thời gian phát hàng",
+    "Thương lượng giá sỉ theo số lượng và phí vận chuyển nội địa",
+    "Giục giao hàng và yêu cầu đổi trả khi hàng lỗi hoặc thiếu"
+  ],
+  "phrases": [
+    { "zh": "你好，请问这款有现货吗？", "vi": "Chào bạn, mẫu này có hàng sẵn không?", "note": "现货 = hàng có sẵn trong kho" },
+    { "zh": "拿货一百件的话，最低多少钱？", "vi": "Nếu lấy sỉ 100 chiếc thì giá thấp nhất bao nhiêu?", "note": "拿货 = nhập hàng / lấy hàng sỉ" },
+    { "zh": "支持混批吗？可以发样品吗？", "vi": "Có hỗ trợ lấy trộn mẫu không? Có gửi hàng mẫu được không?", "note": "混批 = lấy sỉ nhiều mẫu/màu trộn nhau" },
+    { "zh": "拍下后大概几天能发货？", "vi": "Sau khi đặt đơn thì khoảng mấy ngày phát hàng?" },
+    { "zh": "麻烦帮我催一下，客户急着要。", "vi": "Phiền bạn giục giúp mình nhé, khách đang cần gấp." },
+    { "zh": "这批货发到广州集运仓包邮吗？", "vi": "Lô hàng này gửi tới kho gom hàng ở Quảng Châu có miễn phí ship không?", "note": "包邮 = miễn phí vận chuyển" },
+    { "zh": "我收到货了，但少发了两件。", "vi": "Mình nhận được hàng rồi, nhưng bị phát thiếu 2 chiếc." },
+    { "zh": "有质量问题可以申请退换货吗？", "vi": "Có lỗi chất lượng thì xin đổi trả hàng được không?", "note": "退换货 = trả hàng hoặc đổi hàng" },
+    { "zh": "我已经把照片和单号发给你了。", "vi": "Mình đã gửi ảnh và mã vận đơn cho bạn rồi." }
+  ],
+  "dialogue": {
+    "context": "Bạn nhắn tin trên AliWangWang (1688) với chăm sóc khách hàng của xưởng để nhập lô túi xách về Việt Nam.",
+    "roles": ["Người mua", "CSKH shop"],
+    "lines": [
+      { "role": 0, "zh": "你好，请问这款帆布包现在有现货吗？", "vi": "Chào bạn, mẫu túi vải bố này hiện có hàng sẵn không?" },
+      { "role": 1, "zh": "亲，这款目前都有现货，您大概需要多少个？", "vi": "Chào bạn, mẫu này hiện đều có sẵn, bạn cần khoảng bao nhiêu chiếc ạ?" },
+      { "role": 0, "zh": "我先拿两百个，能按批发价算吗？", "vi": "Mình lấy trước 200 chiếc, có tính theo giá sỉ được không?" },
+      { "role": 1, "zh": "两百个可以给您出厂价，每个便宜三块钱。", "vi": "200 chiếc có thể tính cho bạn giá xuất xưởng, rẻ hơn 3 tệ mỗi chiếc." },
+      { "role": 0, "zh": "支持混批吗？我想每个颜色各拿五十个。", "vi": "Có hỗ trợ lấy trộn mẫu không? Mình muốn lấy mỗi màu 50 chiếc." },
+      { "role": 1, "zh": "没问题，四个颜色加起来满两百个就行。", "vi": "Không vấn đề gì, bốn màu cộng lại đủ 200 chiếc là được." },
+      { "role": 0, "zh": "发到我广州的集运仓包邮吗？今天能发货吗？", "vi": "Gửi tới kho gom hàng ở Quảng Châu của mình có miễn ship không? Hôm nay phát hàng được không?" },
+      { "role": 1, "zh": "满两百个给您包邮。下午五点前付款，明天一早发出。", "vi": "Đủ 200 chiếc bên mình miễn ship cho bạn. Thanh toán trước 5 giờ chiều thì sáng mai phát đi." },
+      { "role": 0, "zh": "好的，万一收到货发现有破损或者少发怎么办？", "vi": "Được rồi, lỡ nhận hàng thấy bị rách hỏng hoặc thiếu hàng thì xử lý sao?" },
+      { "role": 1, "zh": "麻烦您开箱拍个视频，有质量问题我们包退换，少发直接补发或退款。", "vi": "Phiền bạn quay video lúc mở thùng nhé, có lỗi chất lượng bên mình bao đổi trả, thiếu hàng sẽ gửi bù hoặc hoàn tiền ngay." },
+      { "role": 0, "zh": "太好了，那我现在拍下，请帮我备注检查好再发。", "vi": "Tốt quá, vậy giờ mình đặt đơn, nhờ bạn ghi chú kiểm tra kỹ rồi hãy gửi nhé." }
+    ]
+  },
+  "culture": "Trên Taobao và 1688, nhân viên CSKH (客服) thường gọi khách là \"亲\" (viết tắt của 亲爱的, thân thiện như \"bạn ơi/khách yêu\"). Khi nhập sỉ về Việt Nam, bạn nên gửi qua kho trung gian ở Quảng Châu hoặc Bằng Tường (集运仓) và luôn quay video mở kiện (开箱视频) làm bằng chứng khi cần khiếu nại thiếu hàng hoặc hàng lỗi.",
+  "quiz": [
+    { "q": "\"现货\" trên Taobao/1688 có nghĩa là gì?", "options": ["Hàng đặt trước phải chờ sản xuất", "Hàng có sẵn trong kho", "Hàng đã hết mẫu"], "answer": 1, "explain": "现货 là hàng có sẵn, có thể phát đi ngay sau khi đặt đơn." },
+    { "q": "Muốn hỏi shop có hỗ trợ lấy sỉ trộn nhiều màu/mẫu không, bạn nói:", "options": ["支持混批吗？", "现在包邮吗？", "能补发吗？"], "answer": 0, "explain": "混批 nghĩa là lấy sỉ trộn nhiều mẫu hoặc nhiều màu trong cùng đơn." },
+    { "q": "Khi bị thiếu hàng, shop thường yêu cầu bằng chứng gì trước khi xử lý?", "options": ["Ảnh chụp màn hình đánh giá 5 sao", "Video quay lúc mở kiện hàng (开箱视频)", "Hợp đồng giấy có đóng dấu"], "answer": 1, "explain": "开箱视频 (video mở thùng) là bằng chứng chuẩn để shop xác nhận thiếu hàng hoặc hư hỏng." }
+  ],
+  "order_tasks": [
+    "请问这款现在有现货吗",
+    "两百个可以按批发价吗",
+    "有问题可以退换货吗"
+  ]
+}

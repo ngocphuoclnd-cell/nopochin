@@ -158,5 +158,85 @@
     "summary": "Những câu giao tiếp xã giao quan trọng: mời bạn bè, từ chối mà không mất lòng, xin lỗi, chúc mừng và chúc lên đường bình an.",
     "phraseCount": 9,
     "lineCount": 12
+  },
+  {
+    "slug": "thue-nha",
+    "order": 17,
+    "level": 3,
+    "title": "Thuê nhà: xem phòng và ký hợp đồng",
+    "titleZh": "租房：看房与签合同",
+    "summary": "Hỏi giá thuê phòng, điều khoản đặt cọc 押一付三, chi phí điện nước và nội thất trước khi ký hợp đồng.",
+    "phraseCount": 9,
+    "lineCount": 12
+  },
+  {
+    "slug": "ngan-hang-wechat",
+    "order": 18,
+    "level": 3,
+    "title": "Ngân hàng: mở thẻ và liên kết ví điện tử",
+    "titleZh": "银行：开卡与绑定移动支付",
+    "summary": "Làm thủ tục mở thẻ ngân hàng bằng hộ chiếu, cài đặt mật khẩu và liên kết thẻ với WeChat Pay, Alipay.",
+    "phraseCount": 9,
+    "lineCount": 12
+  },
+  {
+    "slug": "lam-khach-tang-qua",
+    "order": 19,
+    "level": 3,
+    "title": "Làm khách: tặng quà và chúc rượu trên bàn ăn",
+    "titleZh": "做客：送礼与餐桌敬酒",
+    "summary": "Chào hỏi gia chủ, tặng quà khi đến chơi nhà bạn Trung Quốc, khen món ăn và nói lời chúc rượu lịch sự.",
+    "phraseCount": 9,
+    "lineCount": 12
+  },
+  {
+    "slug": "xin-nghi-phep",
+    "order": 20,
+    "level": 3,
+    "title": "Công sở: xin nghỉ phép và bàn giao công việc",
+    "titleZh": "职场：请假与工作交接",
+    "summary": "Trao đổi với quản lý người Trung để xin nghỉ phép năm, báo cáo tiến độ và bàn giao đầu việc cho đồng nghiệp.",
+    "phraseCount": 9,
+    "lineCount": 12
+  },
+  {
+    "slug": "mua-hang-taobao-1688",
+    "order": 21,
+    "level": 4,
+    "title": "Taobao & 1688: hỏi hàng, giá sỉ và đổi trả",
+    "titleZh": "淘宝与1688：问库存、批发价和售后",
+    "summary": "Nhắn tin hỏi tồn kho, thương lượng giá sỉ trên 1688/Taobao, giục shop phát hàng và xử lý đổi trả.",
+    "phraseCount": 9,
+    "lineCount": 11
+  },
+  {
+    "slug": "phong-van-xin-viec",
+    "order": 22,
+    "level": 4,
+    "title": "Phỏng vấn xin việc tại công ty Trung Quốc",
+    "titleZh": "求职面试：经验、薪资与福利",
+    "summary": "Giới thiệu bản thân, trình bày kinh nghiệm làm việc và trao đổi về lương thưởng, thời gian thử việc.",
+    "phraseCount": 9,
+    "lineCount": 12
+  },
+  {
+    "slug": "hop-cong-viec-nha-may",
+    "order": 23,
+    "level": 4,
+    "title": "Họp tiến độ & kiểm tra chất lượng nhà máy",
+    "titleZh": "工厂会议：生产进度与品质检验",
+    "summary": "Trao đổi tiến độ sản xuất, xử lý nguyên liệu về trễ, báo lỗi chất lượng và thống nhất phương án làm lại.",
+    "phraseCount": 8,
+    "lineCount": 10
+  },
+  {
+    "slug": "dam-phan-thuong-mai",
+    "order": 24,
+    "level": 5,
+    "title": "Đàm phán hợp đồng & giao nhận xuyên biên giới",
+    "titleZh": "商务谈判：大单折扣与跨境条款",
+    "summary": "Đàm phán chiết khấu theo số lượng lớn, điều khoản thanh toán, điều kiện giao hàng quốc tế và trách nhiệm chậm trễ.",
+    "phraseCount": 9,
+    "lineCount": 10
   }
 ]

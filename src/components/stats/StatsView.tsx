@@ -100,7 +100,7 @@ export function StatsView() {
           <Link href="/thi-thu" className="btn btn-ghost !py-2">Thi thử ngay</Link>
         </div>
         {mockHistory.length === 0 ? (
-          <p className="text-sm text-muted">Chưa có bài thi thử nào. Thử sức với đề mô phỏng HSK 1–4 có tính giờ để kiểm tra cả Nghe, Đọc và Viết.</p>
+          <p className="text-sm text-muted">Chưa có bài thi thử nào. Thử sức với đề mô phỏng HSK 1–6 có tính giờ để kiểm tra cả Nghe, Đọc và Viết.</p>
         ) : (
           <div className="divide-y divide-border text-sm">
             {mockHistory.map((h) => (

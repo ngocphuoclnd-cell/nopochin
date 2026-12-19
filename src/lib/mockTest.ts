@@ -23,6 +23,8 @@ export const MOCK_CONFIG: Record<number, MockConfig> = {
   2: { nghe: 15, doc: 15, viet: 5, minutes: 30 },
   3: { nghe: 20, doc: 20, viet: 10, minutes: 45 },
   4: { nghe: 20, doc: 20, viet: 10, minutes: 55 },
+  5: { nghe: 25, doc: 25, viet: 10, minutes: 65 },
+  6: { nghe: 25, doc: 25, viet: 10, minutes: 75 },
 };
 
 export const SECTION_LABEL: Record<MockSection, string> = { nghe: "Nghe 听力", doc: "Đọc 阅读", viet: "Viết 书写" };
@@ -67,8 +69,9 @@ export function buildMockTest(level: number, words: Word[], src: MockSource, see
   const r = rng(seed);
   const cfg = MOCK_CONFIG[level] ?? MOCK_CONFIG[1];
   const lvWords = words.filter((w) => w.lv <= level);
+  const maxSentLen = level >= 5 ? 34 : 22;
   const sents: Sent[] = [];
-  for (const w of lvWords) for (const e of w.ex ?? []) if (e.vi && [...e.zh].length <= 22) sents.push({ zh: e.zh, vi: e.vi, tk: e.tk, word: w });
+  for (const w of lvWords) for (const e of w.ex ?? []) if (e.vi && [...e.zh].length <= maxSentLen) sents.push({ zh: e.zh, vi: e.vi, tk: e.tk, word: w });
   // ưu tiên câu của đúng cấp
   const main = shuffle(sents.filter((s) => s.word.lv === level), r).concat(shuffle(sents.filter((s) => s.word.lv < level), r));
   const viPool = sents.map((s) => s.vi);
@@ -154,7 +157,8 @@ export function buildMockTest(level: number, words: Word[], src: MockSource, see
         continue;
       }
     }
-    const w = shuffle(lvWords.filter((x) => [...x.hz].length <= 2 && x.lv >= Math.max(1, level - 1)), r).find((x) => !used.has(x.hz));
+    const maxWordLen = level >= 5 ? 4 : 2;
+    const w = shuffle(lvWords.filter((x) => [...x.hz].length <= maxWordLen && x.lv >= Math.max(1, level - 1)), r).find((x) => !used.has(x.hz));
     if (!w) continue;
     used.add(w.hz);
     qs.push({ id: id(), section: "viet", kind: "write-hanzi", hint: w.py, text: w.vi[0] ?? w.en[0], answer: w.hz, explain: `${w.hz} (${w.py})` });

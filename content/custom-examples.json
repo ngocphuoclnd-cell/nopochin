@@ -1,0 +1,464 @@
+{
+  "包子": [
+    {
+      "zh": "我早上吃两个包子。",
+      "vi": "Buổi sáng tôi ăn hai cái bánh bao."
+    }
+  ],
+  "面条儿": [
+    {
+      "zh": "妈妈做的面条儿很好吃。",
+      "vi": "Mì mẹ làm rất ngon."
+    }
+  ],
+  "药店": [
+    {
+      "zh": "医院旁边有一个药店。",
+      "vi": "Bên cạnh bệnh viện có một nhà thuốc."
+    }
+  ],
+  "东北": [
+    {
+      "zh": "冬天东北的天气很冷。",
+      "vi": "Mùa đông thời tiết ở vùng Đông Bắc rất lạnh."
+    }
+  ],
+  "初中": [
+    {
+      "zh": "我弟弟今年上初中了。",
+      "vi": "Em trai tôi năm nay vào cấp hai rồi."
+    }
+  ],
+  "西南": [
+    {
+      "zh": "这个公园在城市的西南边。",
+      "vi": "Công viên này nằm ở phía tây nam thành phố."
+    }
+  ],
+  "西北": [
+    {
+      "zh": "我们去年去西北旅游了。",
+      "vi": "Năm ngoái chúng tôi đã đi du lịch vùng Tây Bắc."
+    }
+  ],
+  "体育馆": [
+    {
+      "zh": "周末我去体育馆打篮球。",
+      "vi": "Cuối tuần tôi đến nhà thi đấu chơi bóng rổ."
+    }
+  ],
+  "短裤": [
+    {
+      "zh": "夏天大家都喜欢穿短裤。",
+      "vi": "Mùa hè mọi người đều thích mặc quần đùi."
+    }
+  ],
+  "开机": [
+    {
+      "zh": "电脑开机需要一分钟。",
+      "vi": "Máy tính khởi động mất một phút."
+    }
+  ],
+  "矿泉水": [
+    {
+      "zh": "请给我一瓶矿泉水。",
+      "vi": "Làm ơn cho tôi một chai nước khoáng."
+    }
+  ],
+  "方便面": [
+    {
+      "zh": "晚上饿了就吃方便面。",
+      "vi": "Buổi tối đói thì ăn mì ăn liền."
+    }
+  ],
+  "难听": [
+    {
+      "zh": "别说这么难听的话。",
+      "vi": "Đừng nói những lời khó nghe như vậy."
+    }
+  ],
+  "前年": [
+    {
+      "zh": "我前年去过一次北京。",
+      "vi": "Năm kia tôi từng đến Bắc Kinh một lần."
+    }
+  ],
+  "高铁": [
+    {
+      "zh": "坐高铁去上海很快。",
+      "vi": "Đi tàu cao tốc đến Thượng Hải rất nhanh."
+    }
+  ],
+  "后年": [
+    {
+      "zh": "哥哥后年就要毕业了。",
+      "vi": "Anh trai năm sau nữa là tốt nghiệp rồi."
+    }
+  ],
+  "加上": [
+    {
+      "zh": "五加上三等于八。",
+      "vi": "Năm cộng với ba bằng tám."
+    }
+  ],
+  "大赛": [
+    {
+      "zh": "他参加了今年的中文大赛。",
+      "vi": "Anh ấy đã tham gia cuộc thi tiếng Trung năm nay."
+    }
+  ],
+  "加强": [
+    {
+      "zh": "我们需要加强身体锻炼。",
+      "vi": "Chúng ta cần tăng cường rèn luyện thân thể."
+    }
+  ],
+  "用于": [
+    {
+      "zh": "这笔钱将用于帮助学生。",
+      "vi": "Số tiền này sẽ được dùng để giúp đỡ học sinh."
+    }
+  ],
+  "西部": [
+    {
+      "zh": "国家的西部风景很美。",
+      "vi": "Phong cảnh miền tây đất nước rất đẹp."
+    }
+  ],
+  "例如": [
+    {
+      "zh": "我喜欢运动，例如游泳和跑步。",
+      "vi": "Tôi thích thể thao, ví dụ như bơi lội và chạy bộ."
+    }
+  ],
+  "加快": [
+    {
+      "zh": "我们需要加快工作的速度。",
+      "vi": "Chúng ta cần đẩy nhanh tốc độ làm việc."
+    }
+  ],
+  "路过": [
+    {
+      "zh": "昨天我路过你们学校了。",
+      "vi": "Hôm qua tôi đi ngang qua trường của các bạn."
+    }
+  ],
+  "暂停": [
+    {
+      "zh": "比赛因为下雨暂停了。",
+      "vi": "Trận đấu đã tạm dừng vì trời mưa."
+    }
+  ],
+  "此次": [
+    {
+      "zh": "此次活动取得了很大的成功。",
+      "vi": "Hoạt động lần này đã gặt hái thành công lớn."
+    }
+  ],
+  "总结": [
+    {
+      "zh": "老师让我们总结这次的经验。",
+      "vi": "Thầy giáo bảo chúng tôi tổng kết kinh nghiệm lần này."
+    }
+  ],
+  "旅客": [
+    {
+      "zh": "火车站里有很多旅客。",
+      "vi": "Trong ga tàu hỏa có rất nhiều hành khách."
+    }
+  ],
+  "美食": [
+    {
+      "zh": "这座城市有很多当地美食。",
+      "vi": "Thành phố này có rất nhiều món ngon địa phương."
+    }
+  ],
+  "院长": [
+    {
+      "zh": "王院长在会议上讲了话。",
+      "vi": "Viện trưởng Vương đã phát biểu tại cuộc họp."
+    }
+  ],
+  "中年": [
+    {
+      "zh": "那位中年男子是我叔叔。",
+      "vi": "Người đàn ông trung niên kia là chú của tôi."
+    }
+  ],
+  "办理": [
+    {
+      "zh": "请去二楼办理入住手续。",
+      "vi": "Xin mời lên tầng hai làm thủ tục nhận phòng."
+    }
+  ],
+  "快递": [
+    {
+      "zh": "你买的快递已经送到楼下了。",
+      "vi": "Đơn chuyển phát nhanh bạn mua đã giao xuống dưới lầu rồi."
+    }
+  ],
+  "获奖": [
+    {
+      "zh": "听到获奖的消息，她很激动。",
+      "vi": "Nghe tin đoạt giải, cô ấy rất xúc động."
+    }
+  ],
+  "体检": [
+    {
+      "zh": "公司每年都安排员工体检。",
+      "vi": "Công ty mỗi năm đều sắp xếp cho nhân viên khám sức khỏe."
+    }
+  ],
+  "积累": [
+    {
+      "zh": "学习语言需要慢慢积累词汇。",
+      "vi": "Học ngôn ngữ cần từ từ tích lũy từ vựng."
+    }
+  ],
+  "收听": [
+    {
+      "zh": "爷爷每天早上收听新闻广播。",
+      "vi": "Ông nội mỗi sáng đều nghe đài phát thanh tin tức."
+    }
+  ],
+  "网页": [
+    {
+      "zh": "这个网页打开得有点慢。",
+      "vi": "Trang web này mở lên hơi chậm."
+    }
+  ],
+  "小吃": [
+    {
+      "zh": "夜市里卖着各种特色小吃。",
+      "vi": "Trong chợ đêm bán đủ loại đồ ăn vặt đặc sản."
+    }
+  ],
+  "登机": [
+    {
+      "zh": "请乘客们按顺序排队登机。",
+      "vi": "Xin mời quý hành khách xếp hàng lên máy bay theo thứ tự."
+    }
+  ],
+  "高考": [
+    {
+      "zh": "姐姐今年六月要参加高考。",
+      "vi": "Chị gái tháng sáu năm nay sẽ tham gia kỳ thi đại học."
+    }
+  ],
+  "操场": [
+    {
+      "zh": "下课后同学们去操场跑步。",
+      "vi": "Sau giờ học các bạn ra sân vận động chạy bộ."
+    }
+  ],
+  "话剧": [
+    {
+      "zh": "我周末和朋友去看了一场话剧。",
+      "vi": "Cuối tuần tôi cùng bạn đi xem một vở kịch nói."
+    }
+  ],
+  "降温": [
+    {
+      "zh": "明天要降温了，记得多穿衣服。",
+      "vi": "Ngày mai trời sẽ giảm nhiệt, nhớ mặc thêm áo nhé."
+    }
+  ],
+  "孙女": [
+    {
+      "zh": "奶奶非常疼爱她的小孙女。",
+      "vi": "Bà nội rất thương yêu cô cháu gái nhỏ của mình."
+    }
+  ],
+  "高价": [
+    {
+      "zh": "他高价买下了这幅画。",
+      "vi": "Anh ấy đã mua bức tranh này với giá cao."
+    }
+  ],
+  "转机": [
+    {
+      "zh": "我们在北京机场转机去日本。",
+      "vi": "Chúng tôi quá cảnh ở sân bay Bắc Kinh để đi Nhật Bản."
+    }
+  ],
+  "年底": [
+    {
+      "zh": "爸爸年底要出差去广州。",
+      "vi": "Cuối năm bố phải đi công tác Quảng Châu."
+    }
+  ],
+  "母女": [
+    {
+      "zh": "这对母女长得非常像。",
+      "vi": "Hai mẹ con này trông rất giống nhau."
+    }
+  ],
+  "车位": [
+    {
+      "zh": "商场门口很难找到空车位。",
+      "vi": "Trước cổng trung tâm thương mại rất khó tìm được chỗ đỗ xe trống."
+    }
+  ],
+  "打针": [
+    {
+      "zh": "小朋友生病了也不怕打针。",
+      "vi": "Em nhỏ bị ốm cũng không sợ tiêm thuốc."
+    }
+  ],
+  "母子": [
+    {
+      "zh": "医生说这对母子都很健康。",
+      "vi": "Bác sĩ nói hai mẹ con đều rất khỏe mạnh."
+    }
+  ],
+  "白酒": [
+    {
+      "zh": "爸爸过年时才喝一点儿白酒。",
+      "vi": "Bố chỉ uống một chút rượu trắng vào dịp Tết."
+    }
+  ],
+  "降价": [
+    {
+      "zh": "这家商店的衣服正在降价。",
+      "vi": "Quần áo ở cửa hàng này đang giảm giá."
+    }
+  ],
+  "摄氏度": [
+    {
+      "zh": "今天的气温只有五摄氏度。",
+      "vi": "Nhiệt độ hôm nay chỉ có năm độ C."
+    }
+  ],
+  "父女": [
+    {
+      "zh": "周末父女俩一起去爬山了。",
+      "vi": "Cuối tuần hai cha con cùng nhau đi leo núi."
+    }
+  ],
+  "车速": [
+    {
+      "zh": "下雨天开车要注意控制车速。",
+      "vi": "Trời mưa lái xe phải chú ý kiểm soát tốc độ."
+    }
+  ],
+  "红包": [
+    {
+      "zh": "过年时爷爷给了我一个红包。",
+      "vi": "Dịp Tết ông nội đã cho tôi một bao lì xì."
+    }
+  ],
+  "师生": [
+    {
+      "zh": "全校师生都参加了运动会。",
+      "vi": "Thầy cô và học sinh toàn trường đều tham gia hội thao."
+    }
+  ],
+  "游玩": [
+    {
+      "zh": "假期我们去杭州游玩了三天。",
+      "vi": "Kỳ nghỉ chúng tôi đã đi chơi ở Hàng Châu ba ngày."
+    }
+  ],
+  "本科": [
+    {
+      "zh": "他去年刚刚本科毕业。",
+      "vi": "Anh ấy vừa mới tốt nghiệp đại học năm ngoái."
+    }
+  ],
+  "坏处": [
+    {
+      "zh": "经常熬夜对身体有很大坏处。",
+      "vi": "Thường xuyên thức khuya có hại rất lớn cho sức khỏe."
+    }
+  ],
+  "试题": [
+    {
+      "zh": "这次数学考试的试题不太难。",
+      "vi": "Đề thi môn toán lần này không quá khó."
+    }
+  ],
+  "结账": [
+    {
+      "zh": "服务员，请帮我们结账。",
+      "vi": "Phục vụ ơi, xin hãy thanh toán giúp chúng tôi."
+    }
+  ],
+  "网址": [
+    {
+      "zh": "请把这个网站的网址发给我。",
+      "vi": "Xin hãy gửi địa chỉ trang web này cho tôi."
+    }
+  ],
+  "千克": [
+    {
+      "zh": "这箱苹果大约重五千克。",
+      "vi": "Thùng táo này nặng khoảng năm kilôgam."
+    }
+  ],
+  "零花钱": [
+    {
+      "zh": "我把零花钱存进了银行。",
+      "vi": "Tôi đã gửi tiền tiêu vặt vào ngân hàng."
+    }
+  ],
+  "差点儿": [
+    {
+      "zh": "今早我差点儿就迟到了。",
+      "vi": "Sáng nay tôi suýt nữa thì đi muộn."
+    }
+  ],
+  "报考": [
+    {
+      "zh": "她打算报考北京的大学。",
+      "vi": "Cô ấy dự định đăng ký thi vào trường đại học ở Bắc Kinh."
+    }
+  ],
+  "笔试": [
+    {
+      "zh": "他顺利通过了公司的笔试。",
+      "vi": "Anh ấy đã vượt qua bài thi viết của công ty một cách thuận lợi."
+    }
+  ],
+  "电动车": [
+    {
+      "zh": "哥哥每天骑电动车去上班。",
+      "vi": "Anh trai mỗi ngày đi xe điện đi làm."
+    }
+  ],
+  "考生": [
+    {
+      "zh": "请各位考生带好自己的证件。",
+      "vi": "Xin mời các thí sinh mang theo đầy đủ giấy tờ tùy thân."
+    }
+  ],
+  "景区": [
+    {
+      "zh": "国庆节这个景区人山人海。",
+      "vi": "Dịp Quốc khánh khu thắng cảnh này đông nghịt người."
+    }
+  ],
+  "网友": [
+    {
+      "zh": "很多网友都喜欢这条视频。",
+      "vi": "Rất nhiều cư dân mạng đều thích video này."
+    }
+  ],
+  "预习": [
+    {
+      "zh": "上课前要先预习新课文。",
+      "vi": "Trước khi vào lớp phải xem trước bài khóa mới."
+    }
+  ],
+  "京剧": [
+    {
+      "zh": "爷爷晚上喜欢在电视上看京剧。",
+      "vi": "Buổi tối ông nội thích xem Kinh kịch trên ti vi."
+    }
+  ],
+  "干活儿": [
+    {
+      "zh": "大家一起干活儿很快就能完成。",
+      "vi": "Mọi người cùng nhau làm việc thì sẽ nhanh chóng hoàn thành thôi."
+    }
+  ]
+}

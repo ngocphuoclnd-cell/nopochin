@@ -194,6 +194,24 @@ const cleanDefs = (defs) => {
 
 // ---------- 4. HSK ----------
 log("Đọc danh sách HSK…");
+const VI_EXTRA = {
+  纪录: ["kỷ lục", "biên bản, ghi chép", "phim tài liệu"],
+  收看: ["đón xem, theo dõi (chương trình truyền hình)"],
+  下功夫: ["bỏ công sức, dày công rèn luyện"],
+  致力于: ["dốc sức vào, cống hiến cho"],
+  审视: ["quan sát kỹ, xem xét thấu đáo"],
+  不予: ["không cho phép, không chấp thuận"],
+  做主: ["làm chủ, tự quyết định"],
+  嫌弃: ["chê bai, ghét bỏ"],
+  效仿: ["bắt chước, học theo, mô phỏng"],
+  无可厚非: ["không đáng trách nặng, có thể thông cảm được"],
+  纯朴: ["chất phác, mộc mạc, thuần phác"],
+  抑扬顿挫: ["trầm bổng nhịp nhàng, lên bổng xuống trầm"],
+  啰唆: ["dài dòng, lôi thôi, nói nhiều"],
+  得意扬扬: ["đắc ý ra mặt, vênh váo tự đắc"],
+  离谱儿: ["vô lý, quá đáng, lệch chuẩn"],
+  做证: ["làm chứng, chứng thực"],
+};
 const hsk = JSON.parse(await read("hsk-complete.json"));
 const levelOf = (arr, prefix) => {
   const l = arr.find((x) => x.startsWith(prefix + "-"));
@@ -225,11 +243,21 @@ for (const w of hsk) {
   let vi = cvByKey.get(`${w.simplified}|${pnN}`);
   if (!vi) { const e = cvBySimp.get(w.simplified); vi = e ? e[0].defs : []; }
   vi = cleanDefs(vi).slice(0, 5);
+  if (!vi.length && VI_EXTRA[w.simplified]) {
+    vi = VI_EXTRA[w.simplified];
+  }
+  if (!vi.length && w.simplified.length > 1 && w.simplified.endsWith("儿")) {
+    const base = w.simplified.slice(0, -1);
+    const baseEntries = cvBySimp.get(base);
+    vi = cleanDefs(baseEntries ? baseEntries.flatMap((x) => x.defs) : []).slice(0, 5);
+    if (!vi.length && VI_EXTRA[base]) vi = VI_EXTRA[base];
+  }
+  const cleanPinyin = form.transcriptions.pinyin.replace(/r5\b/g, "r");
   const trad = form.traditional !== w.simplified ? form.traditional : undefined;
   words.push({
     hz: w.simplified,
     tr: trad,
-    py: form.transcriptions.pinyin,
+    py: cleanPinyin,
     pn: form.transcriptions.numeric,
     hv: hanViet(w.simplified, form.traditional),
     vi,
@@ -339,6 +367,12 @@ for (const [id, zh] of cmn) {
 log(`Câu ví dụ hợp lệ: ${sentences.length}`);
 // bản dịch tiếng Việt do NopoChin biên soạn cho câu chưa có cặp Việt trên Tatoeba
 const exVi = JSON.parse(await readFile(path.resolve("content/example-vi.json"), "utf8"));
+let customEx = {};
+try {
+  customEx = JSON.parse(await readFile(path.resolve("content/custom-examples.json"), "utf8"));
+} catch {
+  customEx = {};
+}
 
 const usedCount = new Map();
 const byLevelFreq = [...words].sort((a, b) => a.lv - b.lv || (a.fq ?? 1e9) - (b.fq ?? 1e9));
@@ -368,6 +402,11 @@ for (const w of byLevelFreq) {
     if (ex.length >= 2) break;
   }
   if (ex.length) w.ex = ex;
+}
+for (const w of words) {
+  if (!w.ex?.length && customEx[w.hz]?.length) {
+    w.ex = customEx[w.hz].slice(0, 2).map((c) => ({ zh: c.zh, py: pinyinZh(c.zh), vi: c.vi }));
+  }
 }
 
 // ---------- 6. Chia bài ----------

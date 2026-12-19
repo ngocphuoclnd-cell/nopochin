@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Ear, Brain, BookOpenText, PenTool, Languages, Mic, Search, Music4, AudioLines, Calculator, BarChart3, GraduationCap } from "lucide-react";
+import { ArrowRight, Ear, Brain, BookOpenText, PenTool, Languages, Mic, Search, Music4, AudioLines, Calculator, BarChart3, GraduationCap, Puzzle } from "lucide-react";
 import levels from "@/data/levels.json";
 import { HomeProgress, ContinueButton } from "@/components/home/HomeProgress";
 import { TodayPlan } from "@/components/home/TodayPlan";
@@ -58,11 +58,11 @@ export default function HomePage() {
           <TrackCard href="/lo-trinh" han="词" title="Từ vựng HSK" color="var(--primary)"
             desc="7 cấp, mỗi bài 10 từ: học thẻ → bài tập → mở khóa bài tiếp. Có thi vượt cấp." cta="Vào lộ trình" />
           <TrackCard href="/giao-tiep" han="说" title="Giao tiếp" color="#2471a3"
-            desc="16 tình huống thực tế: mẫu câu, hội thoại, nhập vai nói theo và sắp xếp câu." cta="Luyện nói" />
+            desc="24 tình huống đời sống & công sở: mẫu câu, hội thoại, nhập vai nói theo và sắp xếp câu." cta="Luyện nói" />
           <TrackCard href="/lo-trinh/ngu-phap" han="法" title="Ngữ pháp" color="var(--gold)"
-            desc="Điểm ngữ pháp giải thích bằng tiếng Việt, so sánh lỗi người Việt hay mắc, có bài tự kiểm tra." cta="Học ngữ pháp" />
+            desc="95 chuyên đề HSK 1–6 giải thích đối chiếu tiếng Việt, lỗi hay mắc và bài tự kiểm tra." cta="Học ngữ pháp" />
           <TrackCard href="/doc" han="读" title="Đọc & Nghe" color="var(--jade)"
-            desc="Bài đọc phân cấp: chạm để tra từ, bật/tắt pinyin, nghe cả bài và luyện shadowing." cta="Bắt đầu đọc" />
+            desc="24 bài đọc phân cấp HSK 1–9: chạm để tra từ, bật/tắt pinyin, nghe cả bài và shadowing." cta="Bắt đầu đọc" />
         </div>
       </section>
 
@@ -79,10 +79,11 @@ export default function HomePage() {
             ["/cong-cu/cap-am", AudioLines, "Cặp âm dễ nhầm", "z/zh, s/sh, in/ing…"],
             ["/cong-cu/so-dem", Calculator, "Số – giờ – ngày", "Giá tiền, số điện thoại"],
             ["/cong-cu/luyen-viet", PenTool, "Luyện viết chữ", "Thứ tự nét, in vở"],
+            ["/cong-cu/bo-thu", Puzzle, "Bộ thủ & Chiết tự", "60 bộ cốt lõi & trắc nghiệm"],
             ["/cong-cu/tu-dien", Search, "Từ điển", "Trung – Việt – Hán Việt"],
             ["/cong-cu/shadowing", Mic, "Shadowing", "Nghe – nhại – so sánh"],
             ["/thong-ke", BarChart3, "Thống kê", "Lịch học & từ khó"],
-            ["/thi-thu", GraduationCap, "Thi thử HSK", "Nghe – Đọc – Viết, tính giờ"],
+            ["/thi-thu", GraduationCap, "Thi thử HSK 1–6", "Nghe – Đọc – Viết, tính giờ"],
           ].map(([href, Icon, t, d]) => {
             const I = Icon as typeof Languages;
             return (

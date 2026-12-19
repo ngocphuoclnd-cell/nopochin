@@ -41,7 +41,7 @@ export default function AboutPage() {
         </div>
       </section>
       <div className="card p-5 text-sm text-muted">
-        Tiến độ học hiện được lưu trên trình duyệt của bạn. Nếu xóa dữ liệu trình duyệt hoặc đổi máy, tiến độ sẽ mất — tính năng đăng nhập & đồng bộ sẽ có trong phiên bản tiếp theo. <Link href="/ban-quyen" className="text-primary font-semibold">Xem nguồn dữ liệu</Link>.
+        Tiến độ học được lưu tức thì ngay trên trình duyệt (học được cả khi mất mạng qua PWA) và hỗ trợ <b>đăng nhập đồng bộ tự động đa thiết bị</b> giữa máy tính với điện thoại mà không lo mất dữ liệu. <Link href="/ban-quyen" className="text-primary font-semibold">Xem nguồn dữ liệu & bản quyền</Link>.
       </div>
     </div>
   );

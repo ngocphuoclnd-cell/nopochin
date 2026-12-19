@@ -1,0 +1,1072 @@
+[
+  {
+    "slug": "hsk5-yuqi-buru",
+    "level": 5,
+    "order": 1,
+    "title": "与其…不如…: thà rằng / so với… thì chi bằng…",
+    "titleZh": "与其……不如……",
+    "focus": "Đặt hai phương án lên bàn cân để chọn phương án sau: điều nên bỏ đặt sau 与其, điều nên làm đặt sau 不如.",
+    "structures": [
+      "与其 + Phương án A，不如 + Phương án B",
+      "Chủ ngữ + 与其 + Động/Cụm A，不如/倒不如 + Động/Cụm B",
+      "与其说 + A，不如说 + B (nói là A thì chi bằng nói là B)"
+    ],
+    "explain": [
+      "Tiếng Việt hay nói “Thà B còn hơn A” (đặt cái mình chọn lên trước). Tiếng Trung dùng 与其 A 不如 B lại đi ngược trật tự đó: cái BỊ LOẠI BỎ (A) đặt sau 与其, còn cái ĐƯỢC CHỌN (B) đặt sau 不如. Hiểu đúng bản chất là: “So với việc A, chi bằng B”.",
+      "Chủ ngữ thường đứng trước 与其 nếu hai vế cùng chủ ngữ (他与其抱怨，不如早点准备); nếu hai vế khác chủ ngữ, chủ ngữ đứng sau 与其 và 不如.",
+      "Có thể dùng 倒不如 hoặc 还不如 ở vế sau để nhấn mạnh sự lựa chọn hợp lý hơn hẳn.",
+      "Biến thể rất hay gặp ở HSK 5 là 与其说 A，不如说 B, dùng để điều chỉnh cách gọi tên hay nhận định bản chất vấn đề: “Nói là A thì đúng hơn phải nói là B”."
+    ],
+    "examples": [
+      {
+        "zh": "与其在家里干等消息，不如主动打电话问清楚。",
+        "vi": "Thay vì ngồi nhà chờ tin suông, chi bằng chủ động gọi điện hỏi cho rõ."
+      },
+      {
+        "zh": "周末去挤热门景点，还不如找个安静的咖啡馆看书。",
+        "vi": "Cuối tuần đi chen chúc ở mấy điểm du lịch đông đúc, thà tìm một quán cà phê yên tĩnh đọc sách còn hơn."
+      },
+      {
+        "zh": "这双鞋与其说是降价促销，不如说是先把价格抬高了再打折。",
+        "vi": "Đôi giày này nói là giảm giá khuyến mãi thì chi bằng nói là họ nâng giá lên trước rồi mới giảm."
+      },
+      {
+        "zh": "他与其花时间向别人解释，倒不如用实际成绩证明自己。",
+        "vi": "Thay vì mất thời gian giải thích với người khác, anh ấy cứ dùng thành tích thực tế chứng minh bản thân còn hơn."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "与其早点休息，不如熬夜玩手机。",
+        "right": "与其熬夜玩手机，不如早点休息。",
+        "note": "Do quen trật tự “Thà nghỉ sớm còn hơn thức khuya” của tiếng Việt nên đặt nhầm phương án muốn chọn sau 与其. Phải đưa phương án không nên làm vào sau 与其."
+      },
+      {
+        "wrong": "与其打车去，不如还是坐地铁去吧。",
+        "right": "与其打车去，不如坐地铁去吧。",
+        "note": "Trong cấu trúc 与其…不如… đã hàm ý lựa chọn vế sau rồi, không chèn thêm 还是 (lựa chọn bỏ ngỏ) vào sau 不如."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Chọn câu diễn đạt đúng ý: “Thà tự nấu ở nhà còn hơn ngày nào cũng gọi đồ ăn ngoài.”",
+        "options": [
+          "与其每天自己做饭，不如点外卖。",
+          "与其每天点外卖，不如自己做饭。",
+          "不如每天点外卖，与其自己做饭。"
+        ],
+        "answer": 1,
+        "explain": "Phương án không nên chọn (点外卖) đặt sau 与其, phương án được chọn (自己做饭) đặt sau 不如."
+      },
+      {
+        "q": "Điền vào chỗ trống: “与其说他很严厉，______说他对学生非常负责。”",
+        "options": [
+          "不如",
+          "还是",
+          "况且"
+        ],
+        "answer": 0,
+        "explain": "Cấu trúc cố định 与其说 A，不如说 B nghĩa là “nói là A thì chi bằng nói là B”."
+      }
+    ]
+  },
+  {
+    "slug": "hsk5-hekuang-kuangqie",
+    "level": 5,
+    "order": 2,
+    "title": "何况 / 况且: huống hồ, huống chi / vả lại",
+    "titleZh": "何况 / 况且",
+    "focus": "Cùng dùng để bổ sung lý lẽ tăng tiến, nhưng 何况 nhấn mạnh mức độ “đến A còn thế, huống chi B”, còn 况且 thêm lý do phụ trợ để củng cố kết luận.",
+    "structures": [
+      "A（尚且/连…都…），何况 B（呢）？",
+      "Kết luận/Nhận định，何况 + B（呢）",
+      "Nhận định/Quyết định，况且 + Lý do bổ sung"
+    ],
+    "explain": [
+      "Tiếng Việt hay dịch chung cả hai là “huống chi / vả lại”, nhưng cách lập luận khác nhau. 何况 đi theo phép so sánh tăng tiến: cái dễ hơn (hoặc khó hơn) ở vế trước còn như vậy, huống hồ cái ở vế sau. Ví dụ: “Việc nhỏ còn làm không xong, huống hồ việc lớn”.",
+      "何况 rất hay kết hợp với 连…都… hoặc 尚且 ở vế trước, và cuối câu thường mang trợ từ ngữ khí 呢 tạo sắc thái tu từ mạnh mẽ; ngoài ra 何况 còn đứng trực tiếp trước một danh từ hoặc đại từ (何况你呢？).",
+      "况且 tương đương “vả lại, hơn nữa” trong tiếng Việt: dùng để bồi thêm một lý do độc lập khác giúp lập luận trước đó thêm vững chắc (ví dụ: “Hôm nay trời lạnh, vả lại tôi cũng hơi mệt, nên không đi nữa”).",
+      "Khác biệt cốt lõi: 况且 KHÔNG đứng trực tiếp trước danh từ đơn lẻ và KHÔNG dùng kiểu câu hỏi tu từ “更况且…呢？” để suy từ cái này sang cái kia như 何况."
+    ],
+    "examples": [
+      {
+        "zh": "连当地人都经常在这条老街迷路，何况我们这些刚来的游客呢？",
+        "vi": "Ngay cả người địa phương cũng hay bị lạc ở con phố cổ này, huống hồ những du khách mới tới như chúng ta?"
+      },
+      {
+        "zh": "大人都觉得这份工作压力很大，更何况是一个刚毕业的年轻人。",
+        "vi": "Người lớn còn thấy công việc này áp lực nặng nề, nữa là một người trẻ vừa mới tốt nghiệp."
+      },
+      {
+        "zh": "这双鞋价格太高了，况且颜色也不太适合你，我们再看看别的吧。",
+        "vi": "Đôi giày này giá cao quá, vả lại màu sắc cũng không hợp với bạn lắm, mình xem đôi khác đi."
+      },
+      {
+        "zh": "晚上开车本来就不安全，况且外面还下着大雨，明天再出发吧。",
+        "vi": "Lái xe ban đêm vốn đã không an toàn, vả lại bên ngoài trời còn đang mưa to, để mai hãy xuất phát."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "他连汉语拼音都还没读准，况且声调呢？",
+        "right": "他连汉语拼音都还没读准，何况声调呢？",
+        "note": "Khi có cấu trúc suy diễn tăng tiến 连…都… và câu hỏi tu từ cuối câu với danh từ ngắn (…呢？), phải dùng 何况, không dùng 况且."
+      },
+      {
+        "wrong": "今天太晚了，何况我明天一早还有会，先回去了。",
+        "right": "今天太晚了，况且我明天一早还有会，先回去了。",
+        "note": "Đưa thêm một lý do song song (đã muộn + sáng mai có họp) chứ không phải so sánh mức độ nặng nhẹ, nên dùng 况且 (“vả lại”) mới tự nhiên."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Chọn từ thích hợp nhất: “我平时连十公里都跑不下来，更______参加全程马拉松了。”",
+        "options": [
+          "况且",
+          "何况",
+          "毕竟"
+        ],
+        "answer": 1,
+        "explain": "Có cặp 连…都… và 更… để so sánh mức độ từ thấp lên cao (10 km còn không chạy nổi, huống chi full marathon), bắt buộc dùng 何况."
+      },
+      {
+        "q": "Câu nào dùng đúng 况且?",
+        "options": [
+          "这家店味道不错，况且离地铁站也很近，咱们就在这儿吃吧。",
+          "连专业选手都拿不到满分，况且我呢？",
+          "这种小事你都办不好，况且大事呢？"
+        ],
+        "answer": 0,
+        "explain": "Câu đầu bổ sung thêm một ưu điểm song song (“vả lại cũng gần ga tàu điện ngầm”); hai câu sau là phép so sánh tăng tiến có danh từ ngắn + 呢, phải dùng 何况."
+      }
+    ]
+  },
+  {
+    "slug": "hsk5-weimian-bumian-nanmian",
+    "level": 5,
+    "order": 3,
+    "title": "未免 / 不免 / 难免: hơi quá / không khỏi / khó tránh",
+    "titleZh": "未免 / 不免 / 难免",
+    "focus": "Ba phó từ phủ định kép dễ nhầm: 未免 đánh giá chủ quan “hơi quá”, 不免 chỉ phản ứng tâm lý “không khỏi”, 难免 chỉ kết quả khách quan “khó tránh”.",
+    "structures": [
+      "未免 + 太/有点儿 + Tính từ/Động từ (+ 了)",
+      "不免 + Động từ tâm lý / Tính từ (感到/觉得/有些…)",
+      "难免 + (会) + Động từ xấu / (Chuyện gì) + 是难免的"
+    ],
+    "explain": [
+      "Cả ba từ đều có chữ 免 (“tránh”) nhưng nghĩa và sắc thái tách biệt rõ. 未免 KHÔNG mang nghĩa “khó tránh” như hai từ kia, mà dùng để chê nhẹ hay nhận xét điều gì đó “e rằng hơi quá đà / không thỏa đáng”, rất hay đi kèm 太…了 hoặc 有点儿 (ví dụ: “Làm thế thì hơi quá đáng rồi”).",
+      "Tiếng Việt dịch cả 不免 và 难免 là “khó tránh / không khỏi”, nên người học rất dễ lẫn. Mẹo phân biệt: 不免 nghiêng về phản ứng tâm lý, cảm xúc tự nhiên nảy sinh khi gặp hoàn cảnh nào đó (“không khỏi chạnh lòng”, “không khỏi lo lắng”), thường đi với 有些, 觉得, 感到.",
+      "难免 lại thiên về sự việc, hậu quả khách quan khó né được theo lẽ thường (“làm nhiều thì khó tránh sai sót”). Khác với 未免 và 不免 chỉ làm trạng ngữ, 难免 còn đứng cuối câu làm vị ngữ trong mẫu …是难免的.",
+      "Tóm gọn: chê “hơi quá” dùng 未免; cảm xúc “không khỏi” dùng 不免; sự cố khách quan “khó tránh” dùng 难免."
+    ],
+    "examples": [
+      {
+        "zh": "只因为迟到了五分钟就扣他半天工资，这种惩罚未免太重了。",
+        "vi": "Chỉ vì đi muộn năm phút mà trừ nửa ngày lương của cậu ấy, hình phạt này e rằng hơi nặng quá rồi."
+      },
+      {
+        "zh": "一个人在外地过春节，心里不免感到有些孤单。",
+        "vi": "Một thân một mình đón Tết ở nơi đất khách, trong lòng không khỏi cảm thấy hơi cô đơn."
+      },
+      {
+        "zh": "刚开始学开车时紧张是在所难免的，多练几次就好了。",
+        "vi": "Lúc mới bắt đầu học lái xe thì căng thẳng là chuyện khó tránh khỏi, tập thêm vài lần là ổn thôi."
+      },
+      {
+        "zh": "工作量这么大，偶尔出点儿小差错也难免，别太自责了。",
+        "vi": "Khối lượng công việc lớn thế này, thỉnh thoảng mắc chút sai sót nhỏ cũng khó tránh, đừng tự trách mình quá."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "刚来新环境，遇到点儿困难是不免的。",
+        "right": "刚来新环境，遇到点儿困难是难免的。",
+        "note": "不免 chỉ làm trạng ngữ trước động từ/tính từ, không dùng trong mẫu 是…的 ở cuối câu như 难免; hơn nữa đây là sự việc khách quan nên phải dùng 难免."
+      },
+      {
+        "wrong": "你这么说难免太不客气了吧。",
+        "right": "你这么说未免太不客气了吧。",
+        "note": "Muốn nhận xét lời nói “e là hơi thiếu lịch sự quá rồi” (đánh giá chủ quan có từ 太), phải dùng 未免, không dùng 难免."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Chọn từ đúng cho câu: “刚进决赛就以为自己赢定了，这种想法______太乐观了。”",
+        "options": [
+          "未免",
+          "不免",
+          "难免"
+        ],
+        "answer": 0,
+        "explain": "Đánh giá một suy nghĩ là “có phần hơi lạc quan quá mức” (đi với 太乐观了), dùng 未免."
+      },
+      {
+        "q": "Điền vào chỗ trống: “第一次上台演讲，紧张是______的，深呼吸一下吧。”",
+        "options": [
+          "未免",
+          "不免",
+          "难免"
+        ],
+        "answer": 2,
+        "explain": "Trong mẫu …是 + X + 的, chỉ có 难免 dùng làm vị ngữ được."
+      }
+    ]
+  },
+  {
+    "slug": "hsk5-bufang-gancui-suoxing",
+    "level": 5,
+    "order": 4,
+    "title": "不妨 / 干脆 / 索性: chi bằng cứ thử / dứt khoát làm luôn",
+    "titleZh": "不妨 / 干脆 / 索性",
+    "focus": "Phân biệt sắc thái khi đề xuất hay quyết định hành động: 不妨 gợi ý nhẹ nhàng, 干脆 dứt khoát gọn lẹ, 索性 “đằng nào cũng thế thì làm luôn cho trót”.",
+    "structures": [
+      "Chủ ngữ + 不妨 + Động từ / Thử làm gì (hàm ý khuyên nhẹ)",
+      "Chủ ngữ + 干脆 + Động từ (+ 吧/算了) | 干脆 (tính từ: dứt khoát, rành mạch)",
+      "既然… / Tiện thể…，索性 + Động từ (+ 吧)"
+    ],
+    "explain": [
+      "Cả ba từ khi dịch sang tiếng Việt đều có lúc nghe giống “thôi thì / cứ / dứt khoát”, nhưng thái độ người nói khác nhau rõ rệt. 不妨 (nghĩa gốc: không ngại/không hại gì) dùng để gợi ý một cách lịch sự, nhẹ nhàng: “chi bằng cứ thử xem, có mất gì đâu”.",
+      "干脆 thể hiện sự quyết đoán nhanh gọn, chấm dứt do dự hoặc phiền phức (“dứt khoát làm luôn đi / thôi bỏ đi cho gọn”). Điểm ngữ pháp riêng: 干脆 vừa là phó từ vừa là tính từ (ví dụ: 他回答得很干脆 — Cậu ấy trả lời rất dứt khoát), còn 不妨 và 索性 chỉ làm phó từ.",
+      "索性 (hay đi với 既然… hoặc bối cảnh “lỡ rồi / đằng nào cũng vậy”) mang ý “tiện thể / làm tới luôn cho trót, khỏi nửa vời”: chẳng hạn đã ướt rồi thì chạy thẳng dưới mưa luôn, đã nghỉ một ngày thì nghỉ nốt cuối tuần luôn.",
+      "Mẹo chọn nhanh: khuyên người khác nhẹ nhàng chọn 不妨; cắt đứt lằng nhằng chọn 干脆; nhân đà/lỡ rồi làm luôn cho xong chọn 索性."
+    ],
+    "examples": [
+      {
+        "zh": "如果你对这个岗位感兴趣，不妨先投一份简历试试看。",
+        "vi": "Nếu bạn hứng thú với vị trí này, chi bằng cứ nộp thử một bản hồ sơ xem sao."
+      },
+      {
+        "zh": "改来改去还是不满意，干脆推倒重做吧！",
+        "vi": "Sửa đi sửa lại vẫn không ưng ý, dứt khoát bỏ hết làm lại từ đầu đi!"
+      },
+      {
+        "zh": "既然外面已经下大雨了，咱们索性等雨停了再走。",
+        "vi": "Đằng nào bên ngoài cũng mưa to rồi, thôi mình cứ đợi tạnh hẳn rồi hãy đi luôn."
+      },
+      {
+        "zh": "她性格很干脆，从来不拖泥带水。",
+        "vi": "Tính cô ấy rất dứt khoát, chẳng bao giờ lề mề dây dưa."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "他这个人做决定非常索性，从不犹豫。",
+        "right": "他这个人做决定非常干脆，从不犹豫。",
+        "note": "索性 chỉ là phó từ đứng trước động từ, không dùng làm tính từ sau 非常 để miêu tả tính cách như 干脆."
+      },
+      {
+        "wrong": "这么贵又不好吃，我们不妨别来这家店了！",
+        "right": "这么贵又不好吃，我们干脆别来这家店了！",
+        "note": "不妨 dùng cho lời gợi ý nhẹ, mang tính thử làm điều gì đó (thường ở thể khẳng định); khi tỏ thái độ dứt khoát từ bỏ vì bực/chán, phải dùng 干脆."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Chọn từ phù hợp với giọng điệu gợi ý lịch sự: “明天有空的话，你______来我家尝尝我新学的菜。”",
+        "options": [
+          "不妨",
+          "干脆",
+          "索性"
+        ],
+        "answer": 0,
+        "explain": "Lời mời, gợi ý nhẹ nhàng (“có rảnh thì cứ qua nhà mình nếm thử xem”), dùng 不妨 là tự nhiên và lịch sự nhất."
+      },
+      {
+        "q": "Từ nào có thể làm tính từ trong câu: “老板的拒绝十分______，一点儿余地都没留。”?",
+        "options": [
+          "不妨",
+          "索性",
+          "干脆"
+        ],
+        "answer": 2,
+        "explain": "Chỉ có 干脆 có từ loại tính từ (dứt khoát, thẳng thừng), đứng được sau phó từ mức độ 十分."
+      }
+    ]
+  },
+  {
+    "slug": "hsk5-xingkui-duokui-haozai",
+    "level": 5,
+    "order": 5,
+    "title": "幸亏 / 多亏 / 好在: may mà, nhờ có",
+    "titleZh": "幸亏 / 多亏 / 好在",
+    "focus": "Cùng bày tỏ sự may mắn nhưng 幸亏 nhấn mạnh thoát rủi ro, 多亏 nhấn mạnh công lao/sự trợ giúp, còn 好在 chỉ điểm gỡ lại tích cực.",
+    "structures": [
+      "幸亏 + Mệnh đề，不然/要不然/否则 + Hậu quả xấu suýt xảy ra",
+      "多亏(了) + Danh từ/Đại từ/Mệnh đề（的帮忙/提醒），才…",
+      "（Tuy có bất lợi）+ 好在 + Điểm tích cực giúp gỡ lại"
+    ],
+    "explain": [
+      "Tiếng Việt có thể dịch cả ba từ là “may mà”, nhưng trong tiếng Trung mỗi từ gắn với một tình huống rất rõ. 幸亏 dùng khi chuyện xui xẻo suýt xảy ra nhưng nhờ có điều kiện thuận lợi nào đó mà tránh được; vế sau hay đi kèm 不然 / 否则 để nêu giả định nếu không thì đã nguy.",
+      "多亏 (“may nhờ / nhờ có”) nhấn mạnh sự giúp đỡ, công lao của người hoặc vật cụ thể. Điểm ngữ pháp cần nhớ: chỉ 多亏 có thể thêm 了 và đứng thẳng trước danh từ/đại từ (多亏了你, 多亏了那场雨), còn 幸亏 và 好在 thường kéo theo một cụm chủ vị.",
+      "好在 (“may ở chỗ là / được cái là”) dùng khi tình huống thực tế vốn có mặt bất lợi hoặc chưa hoàn hảo, nhưng nhờ có một yếu tố bù đắp nên kết cục vẫn chấp nhận được — không nhất thiết phải là suýt gặp tai họa như 幸亏.",
+      "Ví dụ đối chiếu: “Đi lạc đường, may mà gặp cảnh sát chỉ giúp” -> thoát rắc rối nhờ người khác (幸亏 / 多亏); “Chỗ làm hơi xa, được cái gần bến xe buýt” -> chỉ có 好在 tự nhiên nhất."
+    ],
+    "examples": [
+      {
+        "zh": "幸亏你提醒我带伞，要不然我肯定被淋成落汤鸡了。",
+        "vi": "May mà bạn nhắc tôi mang ô, nếu không chắc chắn tôi bị ướt như chuột lột rồi."
+      },
+      {
+        "zh": "这次项目能顺利完成，多亏了张经理一直耐心地指导我们。",
+        "vi": "Dự án lần này hoàn thành suôn sẻ được là nhờ có quản lý Trương luôn kiên nhẫn hướng dẫn chúng tôi."
+      },
+      {
+        "zh": "今天风虽然有点儿大，好在出了太阳，感觉还算暖和。",
+        "vi": "Hôm nay gió tuy hơi to một chút, nhưng được cái trời có nắng nên cảm giác vẫn khá ấm áp."
+      },
+      {
+        "zh": "多亏那位好心的路人帮忙，我才找回了丢失的钱包。",
+        "vi": "May nhờ người qua đường tốt bụng đó giúp đỡ, tôi mới tìm lại được chiếc ví bị mất."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "这间房子有点儿小，幸亏离公司很近，上班很方便。",
+        "right": "这间房子有点儿小，好在离公司很近，上班很方便。",
+        "note": "Nhà nhỏ không phải tai họa suýt xảy ra; đây là nói “tuy có điểm trừ nhưng được cái có điểm cộng gỡ lại”, nên phải dùng 好在."
+      },
+      {
+        "wrong": "好在了你的帮助，不然我真不知道该怎么办。",
+        "right": "多亏了你的帮助，不然我真不知道该怎么办。",
+        "note": "好在 không đi với 了 và không ghép trực tiếp trước cụm danh từ 你的帮助; muốn cảm ơn sự giúp đỡ trực tiếp phải dùng 多亏(了)."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Chọn câu tự nhiên nhất để nói: “Đề thi lần này hơi khó, được cái thời gian làm bài khá dư dả.”",
+        "options": [
+          "这次考题有点儿难，多亏了考试时间还算充足。",
+          "这次考题有点儿难，好在考试时间还算充足。",
+          "这次考题有点儿难，幸亏否则时间充足。"
+        ],
+        "answer": 1,
+        "explain": "Thừa nhận khuyết điểm (đề khó) nhưng có điểm gỡ lại (thời gian dư), dùng 好在 là chuẩn xác nhất."
+      },
+      {
+        "q": "Điền vào chỗ trống: “______了大家的共同努力，问题才这么快得到解决。”",
+        "options": [
+          "多亏",
+          "幸亏",
+          "好在"
+        ],
+        "answer": 0,
+        "explain": "Chỉ có 多亏 nhận hậu tố 了 và đi trực tiếp với cụm danh từ 大家的共同努力."
+      }
+    ]
+  },
+  {
+    "slug": "hsk5-bijing-zhongjiu-guigendaodi",
+    "level": 5,
+    "order": 6,
+    "title": "毕竟 / 终究 / 归根到底: dẫu sao, rốt cuộc, suy cho cùng",
+    "titleZh": "毕竟 / 终究 / 归根到底",
+    "focus": "Phân biệt ba cách chốt vấn đề: 毕竟 nhấn bản chất để cảm thông/khẳng định, 终究 nhấn kết cục sau quá trình, 归根到底 quy về nguyên nhân gốc rễ.",
+    "structures": [
+      "（Chủ ngữ）+ 毕竟 +（Chủ ngữ）+ Vị ngữ (dẫu sao cũng là…)",
+      "Chủ ngữ + 终究 +（还是）+ Động từ/Vị ngữ (rốt cuộc rồi cũng…)",
+      "归根到底，+ Mệnh đề tổng kết bản chất / nguyên nhân sâu xa"
+    ],
+    "explain": [
+      "Cả ba từ đều có thể dịch thoáng sang tiếng Việt là “suy cho cùng”, nhưng mục đích lập luận khác nhau. 毕竟 (“dẫu sao đi nữa / xét cho cùng cũng là”) dùng để nhắc tới một sự thật hiển nhiên nhằm giải thích, bênh vực hoặc thuyết phục người nghe chấp nhận (ví dụ: “Dẫu sao cậu ấy cũng mới vào làm”).",
+      "终究 (“rốt cuộc / cuối cùng thì vẫn”) mang chiều thời gian hoặc tiến trình: dù trước đó có cố gắng che giấu, trì hoãn hay trải qua nhiều biến cố thế nào, kết cục cuối cùng vẫn diễn ra đúng như thế (ví dụ: “Giấy cuối cùng vẫn không gói được lửa”).",
+      "归根到底 (“xét đến tận cùng / quy về gốc rễ thì”) là cụm cố định dùng để đúc kết bản chất sâu xa nhất hoặc nguyên nhân cốt lõi của một vấn đề phức tạp, thường đứng đầu câu hoặc trước nhận định tổng kết.",
+      "Về vị trí: 毕竟 có thể đứng trước hoặc sau chủ ngữ; 终究 luôn là phó từ đứng sau chủ ngữ (trước vị ngữ); 归根到底 thường đứng đầu mệnh đề sau dấu phẩy."
+    ],
+    "examples": [
+      {
+        "zh": "他毕竟是第一次独立负责这么大的活动，出点儿小问题可以理解。",
+        "vi": "Dẫu sao đây cũng là lần đầu cậu ấy tự mình phụ trách sự kiện lớn thế này, xảy ra chút trục trặc nhỏ là điều có thể thông cảm."
+      },
+      {
+        "zh": "虽然两人努力挽留过这段感情，但性格不合，终究还是分手了。",
+        "vi": "Tuy cả hai đã cố gắng níu kéo tình cảm này, nhưng tính cách không hợp nên rốt cuộc vẫn chia tay."
+      },
+      {
+        "zh": "这件事表面上看是沟通失误，归根到底还是缺乏互信。",
+        "vi": "Chuyện này bề ngoài nhìn như là sai sót trong giao tiếp, nhưng suy cho cùng vẫn là do thiếu sự tin tưởng lẫn nhau."
+      },
+      {
+        "zh": "机器再聪明，毕竟也是人类设计出来的，不可能完全替代人的创造力。",
+        "vi": "Máy móc có thông minh đến đâu thì dẫu sao cũng do con người thiết kế ra, không thể thay thế hoàn toàn sức sáng tạo của con người."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "终究，这还是个人能力的问题。",
+        "right": "归根到底，这还是个人能力的问题。",
+        "note": "终究 là phó từ đứng sau chủ ngữ để nói về kết cục sau một quá trình, không đứng độc lập đầu câu trước dấu phẩy để quy kết nguyên nhân gốc rễ như 归根到底."
+      },
+      {
+        "wrong": "纸归根到底包不住火，真相迟早会被发现。",
+        "right": "纸终究包不住火，真相迟早会被发现。",
+        "note": "Câu này nhấn mạnh kết quả cuối cùng qua thời gian (“rốt cuộc thì chân tướng vẫn lộ ra”), phải dùng 终究 (hoặc 毕竟 nếu muốn nhấn quy luật), không dùng 归根到底 làm trạng ngữ như vậy."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Chọn từ thích hợp để biện hộ nhẹ nhàng: “别对他要求太高了，他______才学了半年中文。”",
+        "options": [
+          "毕竟",
+          "终究",
+          "归根到底"
+        ],
+        "answer": 0,
+        "explain": "Nêu lý do hiển nhiên (“dẫu sao cậu ấy cũng mới học nửa năm”) để giải thích và thông cảm, dùng 毕竟."
+      },
+      {
+        "q": "Câu nào dùng đúng 终究?",
+        "options": [
+          "终究他是一个好人，大家都很喜欢他。",
+          "无论怎么拖延，该面对的责任终究还是要面对。",
+          "产品卖不出去，终究还是质量太差。"
+        ],
+        "answer": 1,
+        "explain": "终究 đứng sau chủ ngữ, diễn tả kết cục tất yếu sau một quá trình trì hoãn hoặc diễn biến."
+      }
+    ]
+  },
+  {
+    "slug": "hsk5-jianzhi-jihu-chadianr",
+    "level": 5,
+    "order": 7,
+    "title": "简直 / 几乎 / 差点儿: như thể là / hầu như / suýt nữa",
+    "titleZh": "简直 / 几乎 / 差点儿",
+    "focus": "Phân biệt ba phó từ chỉ mức độ tiệm cận: 简直 cường điệu chủ quan, 几乎 ước lượng khách quan “gần hết”, 差点儿 “suýt chút nữa thì”.",
+    "structures": [
+      "简直 + 太…了 / 像…一样 / 是… (cường điệu, cảm thán)",
+      "几乎 + 所有/每天/全部/V (ước lượng khách quan gần 100%)",
+      "差点儿 + (没) + Động từ (suýt xảy ra ở ranh giới)"
+    ],
+    "explain": [
+      "Người Việt dịch 简直 và 几乎 đều dễ ra chữ “gần như”, dẫn đến dùng sai hẳn sắc thái. 简直 là CƯỜNG ĐIỆU cảm xúc: thực tế chưa hẳn là thế, nhưng người nói phóng đại lên để nhấn mạnh ấn tượng (“căn phòng này nóng như lò lửa vậy”).",
+      "几乎 là đánh giá KHÁCH QUAN về số lượng, tần suất hoặc mức độ sát 100% (“hầu như ngày nào cũng mưa”, “gần như tất cả đều đồng ý”). Tuyệt đối không dùng 简直 trước 所有, 每天, 百分之百.",
+      "差点儿 (“suýt nữa / thiếu chút nữa”) nhấn vào ranh giới suýt xảy ra một hành động cụ thể. Lưu ý quy tắc kinh điển dễ nhầm với tiếng Việt: với chuyện KHÔNG MONG MUỐN (ngã, muộn, quên…), 差点儿睡过头 và 差点儿没睡过头 đều nghĩa là “suýt ngủ quên (may mà tỉnh kịp)”.",
+      "Ngược lại, với chuyện MONG MUỐN (đỗ, kịp xe…): 差点儿赶上 = “suýt thì kịp” (tức là ĐÃ LỠ), còn 差点儿没赶上 = “suýt chút nữa thì lỡ” (tức là VẪN KỊP)."
+    ],
+    "examples": [
+      {
+        "zh": "今天风大得让人站都站不稳，简直像刮台风一样。",
+        "vi": "Hôm nay gió to đến mức đứng còn không vững, cứ như thể đang có bão vậy."
+      },
+      {
+        "zh": "为了准备这场演出，她几乎每天晚上都练习到十一点。",
+        "vi": "Để chuẩn bị cho buổi biểu diễn này, hầu như tối nào cô ấy cũng tập đến tận mười một giờ."
+      },
+      {
+        "zh": "刚才路面太滑，我差点儿摔了一跤，幸好扶住了栏杆。",
+        "vi": "Lúc nãy mặt đường trơn quá, tôi suýt nữa thì ngã một cú, may mà vịn kịp lan can."
+      },
+      {
+        "zh": "我跑到站台时列车正要关门，真是差点儿没赶上！",
+        "vi": "Lúc tôi chạy tới sân ga thì tàu vừa sắp đóng cửa, đúng là suýt nữa thì lỡ chuyến rồi!"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "这个班简直所有的学生都通过了HSK五级考试。",
+        "right": "这个班几乎所有的学生都通过了HSK五级考试。",
+        "note": "Khi thống kê khách quan số lượng (“gần như tất cả”), phải dùng 几乎, không dùng từ mang tính cảm thán cường điệu 简直."
+      },
+      {
+        "wrong": "太好了！我差点儿考上了理想的大学！",
+        "right": "太好了！我差点儿没考上理想的大学！",
+        "note": "考上 (thi đỗ) là việc mong muốn: 差点儿考上 nghĩa là suýt đỗ (thực tế bị trượt). Muốn khen may mắn là đã đỗ sát nút phải dùng 差点儿没考上."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Câu nào biểu thị người nói ĐÃ LỠ xe buýt?",
+        "options": [
+          "我差点儿赶上末班车。",
+          "我差点儿没赶上末班车。",
+          "我几乎每天都坐末班车。"
+        ],
+        "answer": 0,
+        "explain": "赶上 (bắt kịp) là việc mong muốn: 差点儿赶上 = suýt chút nữa là kịp, tức thực tế đã lỡ chuyến."
+      },
+      {
+        "q": "Điền vào chỗ trống để thể hiện sự kinh ngạc: “你才学了三个月就能看懂中文报纸，______太厉害了！”",
+        "options": [
+          "几乎",
+          "简直",
+          "差点儿"
+        ],
+        "answer": 1,
+        "explain": "Đi với 太…了 để bày tỏ sự thán phục cường điệu (“quả thực quá giỏi”), dùng 简直."
+      }
+    ]
+  },
+  {
+    "slug": "hsk5-yidan-jiu",
+    "level": 5,
+    "order": 8,
+    "title": "一旦…就…: một khi… thì lập tức…",
+    "titleZh": "一旦……就……",
+    "focus": "Nhấn mạnh điều kiện giả thiết mang tính bước ngoặt: hễ ngưỡng đó xảy ra thì hệ quả tất yếu hoặc tức thời ở vế sau sẽ lập tức kéo theo.",
+    "structures": [
+      "一旦 + Điều kiện bước ngoặt，就/便 + Kết quả tất yếu",
+      "Chủ ngữ + 一旦 + Động từ…，就 + … (khi hai vế cùng chủ ngữ)",
+      "一旦 + Vế 1，Chủ ngữ 2 + 就 + Vế 2 (khi hai vế khác chủ ngữ)"
+    ],
+    "explain": [
+      "Tương đương “một khi… thì…” trong tiếng Việt, 一旦…就… nhấn mạnh ranh giới quyết định: điều kiện ở vế 1 có thể chưa xảy ra hoặc mang tính quy luật, nhưng một khi đã bước qua ngưỡng đó thì vế sau lập tức xảy ra hoặc khó cứu vãn.",
+      "Đừng nhầm 一旦…就… với 一…就… và 如果…就…: 一…就… dùng cho hành động nối tiếp nhau bình thường hoặc chuyện ĐÃ xảy ra trong quá khứ (昨天我一到家就下雨了). Còn 一旦…就… KHÔNG dùng để kể lại một việc cụ thể đã qua một lần.",
+      "So với 如果…就… (giả thiết trung tính), 一旦…就… mạnh hơn nhiều về tính nghiêm trọng, dứt khoát hoặc không thể đảo ngược (ví dụ: mất lòng tin, lỡ cơ hội, hình thành thói quen, ban hành quy định).",
+      "Vị trí linh hoạt: cùng chủ ngữ thì 一旦 đứng trước hoặc sau chủ ngữ đều được (你一旦答应 / 一旦你答应); khác chủ ngữ thì 一旦 bắt buộc đứng đầu vế 1."
+    ],
+    "examples": [
+      {
+        "zh": "信任一旦被破坏，就很难再恢复到从前的样子了。",
+        "vi": "Niềm tin một khi đã bị phá vỡ thì rất khó quay lại được như trước đây nữa."
+      },
+      {
+        "zh": "你一旦决定了换工作，就要做好重新适应新环境的准备。",
+        "vi": "Bạn một khi đã quyết định đổi việc thì phải chuẩn bị tinh thần thích nghi lại với môi trường mới."
+      },
+      {
+        "zh": "这种电子产品一旦过保修期，维修费用就会高很多。",
+        "vi": "Loại đồ điện tử này một khi hết hạn bảo hành thì chi phí sửa chữa sẽ cao hơn nhiều."
+      },
+      {
+        "zh": "一旦发现数据有异常，系统便会自动发出警报。",
+        "vi": "Một khi phát hiện dữ liệu có dấu hiệu bất thường, hệ thống sẽ lập tức tự động phát cảnh báo."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "昨天晚上我一旦躺在床上，就马上睡着了。",
+        "right": "昨天晚上我一躺在床上，就马上睡着了。",
+        "note": "Kể lại sự việc cụ thể đã xảy ra tối qua thì dùng 一…就…, không dùng 一旦 (chỉ dùng cho giả thiết, quy luật hoặc bước ngoặt)."
+      },
+      {
+        "wrong": "我一旦离开，大家就会很快忘记这件事吗？",
+        "right": "如果我离开，大家会很快忘记这件事吗？",
+        "note": "Câu hỏi giả định nhẹ nhàng thông thường dùng 如果 là tự nhiên; dùng 一旦 khiến câu nặng nề kiểu “một khi bước qua ngưỡng không quay lại”."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Câu nào dùng ĐÚNG 一旦…就…?",
+        "options": [
+          "今天早上我一旦出门，就碰见了老同学。",
+          "好习惯一旦养成，就会让你受益终生。",
+          "上周一旦下班，我就去超市买菜了。"
+        ],
+        "answer": 1,
+        "explain": "一旦…就… dùng cho quy luật hoặc điều kiện mang tính bước ngoặt (“thói quen tốt một khi đã hình thành thì có ích suốt đời”), không dùng kể sự việc cụ thể đã xảy ra ở quá khứ."
+      },
+      {
+        "q": "Chọn vị trí đúng khi hai vế KHÁC chủ ngữ: “______天气突然变冷，很多游客就会取消行程。”",
+        "options": [
+          "一旦",
+          "干脆",
+          "未免"
+        ],
+        "answer": 0,
+        "explain": "Hai vế khác chủ ngữ (天气 và 很多游客), 一旦 đứng đầu vế 1 kết hợp 就 ở vế 2 diễn tả điều kiện bước ngoặt và hệ quả kéo theo."
+      }
+    ]
+  },
+  {
+    "slug": "hsk5-fei-buke",
+    "level": 5,
+    "order": 9,
+    "title": "非…不可: nhất định phải… mới được",
+    "titleZh": "非……不可",
+    "focus": "Cấu trúc phủ định kép diễn tả sự quyết tâm sắt đá (“nhất định phải… mới xong”) hoặc kết quả tất yếu (“kiểu gì cũng…”).",
+    "structures": [
+      "Chủ ngữ + 非 + Động từ / Cụm động từ + 不可",
+      "Chủ ngữ + 非 + Danh từ / Đại từ + 不可",
+      "Tình huống / Điều kiện + 非 + Động từ / Tính từ + 不可"
+    ],
+    "explain": [
+      "Nghĩa đen của 非……不可 là “không [làm/là X] thì không được”, tương đương với cách nói rất quen thuộc trong tiếng Việt: “không đi không xong”, “nhất định phải… mới được”.",
+      "Khi chủ ngữ là người chủ động, cấu trúc nhấn mạnh quyết tâm không thể lay chuyển hoặc yêu cầu bắt buộc: 今天我非把这个问题弄清楚不可 (Hôm nay tôi nhất định phải làm rõ vấn đề này mới xong).",
+      "Khi đặt sau một tình huống khách quan, 非……不可 lại mang nghĩa suy đoán chắc chắn (“thế nào cũng / kiểu gì cũng…”): 外面雨这么大，你不打伞非淋湿不可 (Ngoài trời mưa to thế, bạn không che ô kiểu gì cũng ướt sũng cho xem).",
+      "Nếu thành phần ở giữa là danh từ hoặc đại từ (非你不可, 非这家店不可), cấu trúc biểu thị sự lựa chọn duy nhất: “chỉ có thể là bạn / nhất định phải là quán này”.",
+      "Lưu ý: trong khẩu ngữ, 非 thường đi cùng 得 hoặc 要 (như 非得去, 非要买), nhưng khi dùng đúng khung 非……不可 thì tuyệt đối không chèn 不 vào giữa và không thêm 才行 thừa ở cuối câu."
+    ],
+    "examples": [
+      {
+        "zh": "这次比赛我非拿第一不可，谁劝也没用。",
+        "vi": "Cuộc thi lần này tôi nhất định phải giành hạng nhất mới được, ai khuyên cũng vô ích."
+      },
+      {
+        "zh": "这么冷的天穿这么少，你非感冒不可。",
+        "vi": "Trời lạnh thế này mà mặc phong phanh vậy, cậu kiểu gì cũng bị cảm cho xem."
+      },
+      {
+        "zh": "她结婚的婚纱非那位设计师做的不可。",
+        "vi": "Váy cưới của cô ấy nhất định phải do nhà thiết kế kia làm mới chịu."
+      },
+      {
+        "zh": "别拦着他了，他决定的事非干到底不可。",
+        "vi": "Đừng cản anh ta nữa, việc anh ta đã quyết thì nhất định phải làm tới cùng mới thôi."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "今天下午我非不去医院不可。",
+        "right": "今天下午我非去医院不可。",
+        "note": "Bản thân 非……不可 đã là phủ định kép mang nghĩa khẳng định mạnh, không thêm 不 vào trước động từ ở giữa."
+      },
+      {
+        "wrong": "她非买那双鞋，不然不回家。",
+        "right": "她非买那双鞋不可，不然不回家。",
+        "note": "Khi dùng 非 ở đầu cụm mà không có 得/要, phía sau phải khép lại bằng 不可 (hoặc 不行/不成)."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“Trời sắp tối rồi mà đường vẫn tắc thế này, chúng ta kiểu gì cũng trễ mất.”",
+        "options": [
+          "天快黑了，路还这么堵，我们非迟到不可。",
+          "天快黑了，路还这么堵，我们非不迟到不可。",
+          "天快黑了，路还这么堵，我们非迟到。"
+        ],
+        "answer": 0,
+        "explain": "非……不可 diễn tả kết quả tất yếu; không chèn 不 vào giữa và phải có 不可 khép lại."
+      },
+      {
+        "q": "Câu nào dùng ĐÚNG cấu trúc 非……不可?",
+        "options": [
+          "这件事非他出面解决不可。",
+          "这件事非他出面解决不可才行。",
+          "这件事非得他出面不可去解决。"
+        ],
+        "answer": 0,
+        "explain": "不可 đã mang nghĩa “mới được/không xong”, không thêm 才行 thừa và không đặt động từ chính ra sau 不可."
+      }
+    ]
+  },
+  {
+    "slug": "hsk5-chen-zhe",
+    "level": 5,
+    "order": 10,
+    "title": "趁(着)…: nhân lúc, tranh thủ khi…",
+    "titleZh": "趁（着）……",
+    "focus": "Giới từ/liên từ chỉ việc chủ động tận dụng một khoảng thời gian, cơ hội hoặc điều kiện thuận lợi để làm việc gì trước khi nó trôi qua.",
+    "structures": [
+      "趁(着) + Thời gian / Cơ hội / Trạng thái + Động tác chính",
+      "趁(着) + Chủ ngữ + Động từ / Tính từ, + Chủ ngữ + Động tác chính",
+      "趁 + Tính từ/Động từ đơn âm tiết (趁热、趁早、趁机)"
+    ],
+    "explain": [
+      "Tiếng Việt dịch trung tính là “khi / trong lúc” (在……的时候), còn 趁(着) mang sắc thái chủ động chớp thời cơ: “nhân lúc / tranh thủ lúc…”.",
+      "Điểm cốt lõi để dùng đúng 趁(着) là vế sau phải là hành động có chủ đích nhằm tận dụng điều kiện ở vế trước, ví dụ: 趁着年轻多学点儿东西 (Nhân lúc còn trẻ học thêm chút kiến thức).",
+      "Không dùng 趁(着) cho những sự việc xảy ra thụ động hoặc ngoài ý muốn trong lúc trời mưa, lúc ốm… (không nói 趁着下雨，我的手机淋湿了, phải dùng 下雨的时候).",
+      "Thành phần sau 趁(着) thường là trạng thái đang diễn ra hoặc thời điểm hiện có (趁着周末、趁着天气不错、趁他不在), không gắn 了 chỉ sự hoàn thành đã qua vào cụm thời cơ (không nói 趁着放假了).",
+      "Chữ 着 có thể lược bỏ cho gọn, nhất là trong các kết hợp cố định như 趁早 (tranh thủ sớm), 趁热 (nhân lúc còn nóng), 趁机 (nhân cơ hội)."
+    ],
+    "examples": [
+      {
+        "zh": "趁着现在不堵车，咱们早点儿出发吧。",
+        "vi": "Nhân lúc bây giờ chưa tắc đường, chúng ta xuất phát sớm chút đi."
+      },
+      {
+        "zh": "趁着商场搞活动，我给家人买了几件冬衣。",
+        "vi": "Tranh thủ trung tâm thương mại đang khuyến mãi, tôi mua cho gia đình mấy chiếc áo mùa đông."
+      },
+      {
+        "zh": "这碗面条得趁热吃，凉了就不好吃了。",
+        "vi": "Bát mì này phải ăn nhân lúc còn nóng, nguội rồi thì không ngon nữa."
+      },
+      {
+        "zh": "他趁大家没注意，悄悄地把礼物放在了桌子上。",
+        "vi": "Anh ấy nhân lúc mọi người không để ý, lặng lẽ đặt món quà lên bàn."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "趁着昨天晚上刮大风，阳台上的花盆掉下来了。",
+        "right": "昨天晚上刮大风的时候，阳台上的花盆掉下来了。",
+        "note": "趁着 chỉ dùng khi chủ thể chủ động tận dụng cơ hội, không dùng cho sự cố ngoài ý muốn."
+      },
+      {
+        "wrong": "趁着他已经毕业了，我们去庆祝一下。",
+        "right": "趁着他还没离开学校，我们去庆祝一下。",
+        "note": "Sau 趁着 không dùng sự việc đã hoàn thành hẳn với 了; phải là khung thời gian/trạng thái còn đang mở."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“Nhân lúc cuối tuần rảnh rỗi, tôi muốn dọn dẹp lại giá sách.”",
+        "options": [
+          "趁着周末有空，我想把书架整理一下。",
+          "趁着周末有空了，我想把书架整理了。",
+          "在周末有空的趁着，我想把书架整理一下。"
+        ],
+        "answer": 0,
+        "explain": "趁着 đứng đầu cụm chỉ điều kiện thuận lợi (周末有空), không thêm 了 vào điều kiện."
+      },
+      {
+        "q": "Câu nào dùng SAI 趁(着)?",
+        "options": [
+          "趁着孩子睡着了，她赶紧去洗衣服。",
+          "趁着突然停电，我没写完作业。",
+          "趁着记忆还清晰，快把经过记下来。"
+        ],
+        "answer": 1,
+        "explain": "Mất điện khiến không làm xong bài là tình huống bất lợi thụ động, không phải tận dụng thời cơ; phải dùng 因为突然停电 hoặc 停电的时候."
+      }
+    ]
+  },
+  {
+    "slug": "hsk5-ping-kao",
+    "level": 5,
+    "order": 11,
+    "title": "凭(着) / 靠: dựa vào, nhờ vào",
+    "titleZh": "凭（着）/ 靠",
+    "focus": "Phân biệt hai giới từ/động từ đều dịch là “dựa vào”: 凭(着) thiên về bằng chứng, điều kiện, thực lực làm căn cứ; 靠 thiên về chỗ dựa, nguồn lực, sự hỗ trợ để tồn tại hoặc đạt mục tiêu.",
+    "structures": [
+      "凭(着) + Bằng chứng / Giấy tờ / Năng lực / Cảm giác + Động từ",
+      "靠 + Người / Nguồn lực / Nỗ lực + Động từ",
+      "凭什么 + Mệnh đề? (Dựa vào đâu mà…?)"
+    ],
+    "explain": [
+      "Tiếng Việt gộp khá nhiều tình huống vào một chữ “dựa vào” hoặc “nhờ vào”, nhưng tiếng Trung tách rõ 凭(着) và 靠.",
+      "凭(着) dùng khi lấy giấy tờ, chứng cứ, tiêu chuẩn, cảm giác hoặc bản lĩnh cá nhân làm CĂN CỨ / ĐIỀU KIỆN thực hiện việc gì: 凭票入场 (vào cửa theo vé), 凭本事吃饭 (kiếm sống bằng thực lực), 凭印象 (dựa theo ấn tượng).",
+      "靠 dùng khi chỉ CHỖ DỰA, NGUỒN HỖ TRỢ hoặc phương thức duy trì cuộc sống/thành công: 靠父母养活 (dựa vào bố mẹ nuôi), 靠自己努力 (nhờ tự mình nỗ lực). Ngoài ra, 靠 còn mang nghĩa vật lý là “tựa vào, sát cạnh” (靠墙站, 靠窗坐), điều mà 凭 không có.",
+      "Trong câu chất vấn lý lẽ, luôn dùng 凭什么 (Dựa vào cái gì / Lấy quyền gì mà…?), không dùng 靠什么 cho sắc thái phản bác.",
+      "Một số danh từ trừu tượng như 努力, 实力 có thể đi với cả hai nhưng sắc thái khác nhau: 凭实力 nhấn mạnh lấy năng lực làm thước đo/điều kiện; 靠实力 nhấn mạnh lấy năng lực làm chỗ dựa để đứng vững."
+    ],
+    "examples": [
+      {
+        "zh": "参观这个博物馆不需要预约，凭身份证就能直接进去。",
+        "vi": "Tham quan bảo tàng này không cần đặt trước, cứ xuất trình căn cước là vào thẳng được."
+      },
+      {
+        "zh": "创业初期谁也帮不上忙，只能靠自己一步一步摸索。",
+        "vi": "Giai đoạn đầu khởi nghiệp chẳng ai giúp được gì, chỉ có thể dựa vào bản thân tự mày mò từng bước."
+      },
+      {
+        "zh": "这根本不是我的错，你凭什么把责任都推到我头上？",
+        "vi": "Đây vốn dĩ không phải lỗi của tôi, bạn dựa vào đâu mà đổ hết trách nhiệm lên đầu tôi?"
+      },
+      {
+        "zh": "她凭着多年的教学经验，很快就找出了学生的问题所在。",
+        "vi": "Dựa vào kinh nghiệm giảng dạy nhiều năm, cô ấy nhanh chóng tìm ra vấn đề của học sinh."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "坐高铁的时候，请靠车票和证件进站。",
+        "right": "坐高铁的时候，请凭车票和证件进站。",
+        "note": "Vé và giấy tờ là căn cứ xác nhận để vào ga, phải dùng 凭 chứ không dùng 靠."
+      },
+      {
+        "wrong": "他已经三十岁了，还天天凭父母给零花钱。",
+        "right": "他已经三十岁了，还天天靠父母给零花钱。",
+        "note": "Sống nhờ sự chu cấp của bố mẹ là “chỗ dựa/nguồn hỗ trợ”, phải dùng 靠."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“Ở đây toàn là thực lực mới được công nhận, nói suông không ăn thua đâu.”",
+        "options": [
+          "在这里得凭真本事说话，光靠嘴皮子是不行的。",
+          "在这里得靠真本事说话，光凭嘴皮子是靠不住的。",
+          "在这里得凭嘴皮子靠真本事说话。"
+        ],
+        "answer": 0,
+        "explain": "凭真本事 (lấy thực lực làm căn cứ/điều kiện) và 光靠嘴皮子 (chỉ dựa vào khua môi múa mép) đều dùng tự nhiên và chính xác."
+      },
+      {
+        "q": "Chọn từ đúng điền vào chỗ trống: “这是我应得的休息时间，你____不让我下班？”",
+        "options": [
+          "靠什么",
+          "凭什么",
+          "凭着"
+        ],
+        "answer": 1,
+        "explain": "Câu chất vấn “dựa vào cái gì / lấy quyền gì mà…” dùng cụm cố định 凭什么."
+      }
+    ]
+  },
+  {
+    "slug": "hsk5-zhiyu-shenzhi",
+    "level": 5,
+    "order": 12,
+    "title": "至于 / 甚至: còn về phần… / thậm chí…",
+    "titleZh": "至于 / 甚至",
+    "focus": "Phân biệt hai từ nối dễ nhầm: 至于 dùng để chuyển sang đề tài/khía cạnh khác (“còn về…”); 甚至 dùng để tăng tiến mức độ đến trường hợp cực đoan (“thậm chí…”).",
+    "structures": [
+      "Vế 1 + 。至于 + Chủ đề mới, + Vế 2",
+      "不至于 + Động từ / Cụm từ (Không đến mức…)",
+      "Vế 1 + ，甚至 + (连…) + Thành phần tăng tiến cực đoan"
+    ],
+    "explain": [
+      "至于 và 甚至 đều xuất hiện ở phần chuyển tiếp giữa hai ý, nhưng hướng đi ngược nhau về mặt logic: 至于 RẼ SANG nhánh khác, còn 甚至 ĐẨY SÂU THÊM theo cùng một chiều.",
+      "至于 tương đương “còn về phần… / đối với việc…”: dùng sau khi đã nói xong chuyện chính để nhắc tới một khía cạnh phụ, hoặc một vấn đề chưa quyết định: 机票已经订好了，至于住哪家酒店，明天再商量 (Vé máy bay đặt rồi, còn về ở khách sạn nào thì mai bàn tiếp).",
+      "Ngoài ra, 至于 còn xuất hiện trong cấu trúc phủ định 不至于 nghĩa là “không đến mức / không đến nỗi thế đâu”: 只是小感冒，不至于住院吧 (Chỉ cảm nhẹ thôi, không đến mức phải nhập viện đâu nhỉ).",
+      "甚至 tương đương “thậm chí (đến mức)”: nêu ra ví dụ hoặc mức độ cao nhất/khó tin nhất để nhấn mạnh ý vừa nói, rất hay kết hợp với 连……都/也: 他忙得连饭都顾不上吃，甚至忘了今天是自己的生日.",
+      "Người Việt hay đặt 至于 sau chủ ngữ (他至于去不去…) hoặc dùng 甚至 để chuyển sang chủ đề mới không liên quan; cần nhớ 至于 luôn mở đầu chủ đề mới ở đầu vế."
+    ],
+    "examples": [
+      {
+        "zh": "时间地点都定好了，至于邀请哪些嘉宾，还需要再讨论一下。",
+        "vi": "Thời gian địa điểm đều chốt rồi, còn về việc mời những khách mời nào thì vẫn cần bàn thêm chút."
+      },
+      {
+        "zh": "这本小说情节太吸引人了，他甚至熬夜一口气看完了。",
+        "vi": "Tình tiết cuốn tiểu thuyết này cuốn hút quá, cậu ấy thậm chí thức trắng đêm đọc một mạch cho hết."
+      },
+      {
+        "zh": "冬天这里冷极了，甚至连水管里的水都会冻住。",
+        "vi": "Mùa đông ở đây lạnh khủng khiếp, thậm chí đến nước trong đường ống cũng bị đóng băng."
+      },
+      {
+        "zh": "虽然结果不太理想，但也只是小失误，还不至于影响整个计划。",
+        "vi": "Tuy kết quả chưa được như ý, nhưng cũng chỉ là sơ suất nhỏ, vẫn chưa đến mức ảnh hưởng tới cả kế hoạch."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "会议内容已经发给大家了，甚至什么时候开会还没通知。",
+        "right": "会议内容已经发给大家了，至于什么时候开会还没通知。",
+        "note": "Chuyển sang đề cập một khía cạnh khác (thời gian họp) phải dùng 至于, không dùng 甚至."
+      },
+      {
+        "wrong": "她中文说得很好，甚至连当地人听不出来她是外国人。",
+        "right": "她中文说得很好，甚至连当地人都听不出来她是外国人。",
+        "note": "Khi dùng 甚至连 để nhấn mạnh cực điểm, phía sau phải có 都 hoặc 也 đi kèm."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Điền từ phù hợp: “这次旅游的费用我来出，____具体的路线，你来安排吧。”",
+        "options": [
+          "甚至",
+          "至于",
+          "不至于"
+        ],
+        "answer": 1,
+        "explain": "Chuyển từ chuyện chi phí sang chuyện lộ trình (khía cạnh khác), dùng 至于 (“còn về…”)."
+      },
+      {
+        "q": "Câu nào dùng ĐÚNG 甚至?",
+        "options": [
+          "他平时很节省，甚至连一块钱都要算得很清楚。",
+          "他平时很节省，至于连一块钱都要算得很清楚。",
+          "他平时很节省，甚至衣服的颜色他喜欢深色的。"
+        ],
+        "answer": 0,
+        "explain": "Đẩy mức độ “tiết kiệm” lên cực điểm (đến một đồng cũng tính kỹ) là chức năng tăng tiến của 甚至."
+      }
+    ]
+  },
+  {
+    "slug": "hsk5-kejian-youcikejian",
+    "level": 5,
+    "order": 13,
+    "title": "可见 / 由此可见: từ đó có thể thấy rằng",
+    "titleZh": "可见 / 由此可见",
+    "focus": "Từ/cụm liên kết đưa ra kết luận suy luận từ những bằng chứng, hiện tượng đã nêu ở vế trước (“có thể thấy”, “qua đó cho thấy”).",
+    "structures": [
+      "Hiện tượng / Căn cứ，+ 可见 + Kết luận suy ra",
+      "Hiện tượng / Căn cứ。+ 由此可见，+ Kết luận suy ra"
+    ],
+    "explain": [
+      "可见 và 由此可见 dịch sang tiếng Việt là “có thể thấy (rằng) / từ đó có thể thấy”. Cả hai đều dùng ở vế sau để rút ra một NHẬN ĐỊNH HOẶC SUY LUẬN dựa trên chứng cứ ở vế trước.",
+      "Điểm khác biệt quan trọng so với 因为……所以 (quan hệ nhân – quả trực tiếp): 可见 / 由此可见 đi từ BIỂU HIỆN BÊN NGOÀI suy ngược ra BẢN CHẤT hoặc SỰ THẬT ẨN SAU. Ví dụ: 地上全是水，可见昨晚下过雨 (Sân ướt sũng -> suy ra đêm qua có mưa), không nói ngược lại 昨晚下过雨，可见地上全是水.",
+      "可见 gọn nhẹ, dùng linh hoạt trong cả văn nói lẫn văn viết. 由此可见 mang sắc thái trang trọng, chặt chẽ hơn, rất phổ biến trong bài nghị luận, báo cáo và đề đọc hiểu HSK5.",
+      "Lưu ý cực kỳ hay sai ở người Việt: tiếng Việt hay nói “từ đó tôi thấy rằng…”, khiến người học viết nhầm thành 我由此可见…… Đây là lỗi sai ngữ pháp vì bản thân 可见 / 由此可见 mang nghĩa phiếm chỉ (“người ta có thể thấy / suy ra được”), không đặt chủ ngữ chỉ người như 我, 我们 đứng trước.",
+      "Không ghép trùng 因为……由此可见 hoặc 由此可见……所以 vì bản thân 由此 đã chứa sẵn ý “từ việc này”. "
+    ],
+    "examples": [
+      {
+        "zh": "这家餐馆每天晚上都排长队，可见它的菜有多受欢迎。",
+        "vi": "Nhà hàng này tối nào cũng xếp hàng dài, chứng tỏ món ăn ở đây được ưa chuộng đến mức nào."
+      },
+      {
+        "zh": "调查显示，越来越多年轻人愿意购买二手书。由此可见，大家的环保意识提高了。",
+        "vi": "Khảo sát cho thấy ngày càng nhiều bạn trẻ sẵn lòng mua sách cũ. Từ đó có thể thấy ý thức bảo vệ môi trường của mọi người đã nâng cao."
+      },
+      {
+        "zh": "他连续三次拒绝了高薪邀请，可见他非常看重目前的工作环境。",
+        "vi": "Anh ấy ba lần liên tiếp từ chối lời mời lương cao, qua đó thấy rõ anh ấy rất coi trọng môi trường làm việc hiện tại."
+      },
+      {
+        "zh": "不到半小时，展览会门口就挤满了观众，由此可见这次展览的影响力很大。",
+        "vi": "Chưa đầy nửa tiếng mà cổng triển lãm đã chật kín khán giả, từ đó có thể thấy sức ảnh hưởng của triển lãm lần này rất lớn."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "他每天坚持背三十个生词，我由此可见他非常努力。",
+        "right": "他每天坚持背三十个生词，由此可见他非常努力。",
+        "note": "Không thêm chủ ngữ người (我, 我们) vào trước 由此可见 hoặc 可见."
+      },
+      {
+        "wrong": "因为她没怎么复习，所以可见这次考试没考好。",
+        "right": "她这次考试没考好，而且之前没怎么复习，可见平时基础也不够扎实。",
+        "note": "因为……所以 diễn tả nguyên nhân dẫn tới kết quả, không xếp chồng với 可见; 可见 dùng để suy luận bản chất từ dấu hiệu."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Câu nào đúng logic của 可见 / 由此可见?",
+        "options": [
+          "他脸色很差，说话也没力气，可见最近身体不太好。",
+          "他最近身体不太好，可见脸色很差。",
+          "因为他身体不太好，我由此可见他今天请假了。"
+        ],
+        "answer": 0,
+        "explain": "Đi từ dấu hiệu quan sát được (sắc mặt kém, nói yếu) để suy ra kết luận (sức khỏe không tốt); không thêm 我 trước 由此可见."
+      },
+      {
+        "q": "Chọn câu sửa đúng cho câu sai: “经过这次教训，我们由此可见安全是多么重要。”",
+        "options": [
+          "经过这次教训，由此可见我们安全是多么重要。",
+          "经过这次教训，由此可见安全是多么重要。",
+          "因为经过这次教训，由此可见安全是多么重要。"
+        ],
+        "answer": 1,
+        "explain": "Bỏ đại từ 我们 trước 由此可见 và không thêm 因为 thừa."
+      }
+    ]
+  },
+  {
+    "slug": "hsk5-lian-dai",
+    "level": 5,
+    "order": 14,
+    "title": "连…带…: vừa… vừa…, cả… lẫn…",
+    "titleZh": "连……带……",
+    "focus": "Cấu trúc kết hợp hai động tác diễn ra đồng thời hoặc gộp chung hai sự vật vào làm một (“vừa… vừa…”, “tính cả… lẫn…”).",
+    "structures": [
+      "Chủ ngữ + 连 + Động từ 1 + 带 + Động từ 2",
+      "连 + Danh từ 1 + 带 + Danh từ 2 + Động từ / Số lượng"
+    ],
+    "explain": [
+      "连……带…… có hai cách dùng chính rất hay gặp trong tiếng Trung giao tiếp và văn viết sinh động.",
+      "Cách 1 – Với động từ (连 V1 带 V2): diễn tả hai hành động xảy ra dồn dập, song song cùng lúc, dịch sang tiếng Việt là “vừa… vừa…”: 连说带笑 (vừa nói vừa cười), 连吃带拿 (vừa ăn vừa gói mang về), 连哭带喊 (vừa khóc vừa gào).",
+      "Khác với 一边……一边…… dùng được cho mọi cụm động từ dài (一边听音乐一边做饭), động từ trong 连 V1 带 V2 hầu như luôn là ĐỘNG TỪ ĐƠN ÂM TIẾT, tạo thành cụm 4 chữ giàu nhịp điệu và hình ảnh.",
+      "Cách 2 – Với danh từ (连 N1 带 N2): gộp cả hai đối tượng lại cùng chịu một hành động hoặc cùng tính tổng số lượng, tương đương “cả… lẫn… / tính gộp cả… với…”: 连人带车摔倒了 (cả người lẫn xe ngã nhào), 连本带利还清了 (trả sạch cả gốc lẫn lãi).",
+      "Đừng nhầm 连……带…… với 连……都/也……: 连……都/也…… nghĩa là “ngay cả… cũng…” để nhấn mạnh mức độ cực đoan, còn 连……带…… là phép cộng gộp hai thứ/hai việc."
+    ],
+    "examples": [
+      {
+        "zh": "老同学们一见面就聊个不停，连说带笑，别提多开心了。",
+        "vi": "Bạn học cũ vừa gặp nhau là chuyện trò không dứt, vừa nói vừa cười, vui không kể xiết."
+      },
+      {
+        "zh": "雨天路滑，他骑车拐弯时一不小心，连人带车滑倒在路边。",
+        "vi": "Trời mưa đường trơn, lúc đạp xe rẽ cua anh ấy sơ ý nên cả người lẫn xe trượt ngã bên vệ đường."
+      },
+      {
+        "zh": "那个小男孩吓坏了，连跑带跳地冲进了妈妈怀里。",
+        "vi": "Cậu bé kia sợ hết hồn, vừa chạy vừa nhảy bổ vào lòng mẹ."
+      },
+      {
+        "zh": "这些礼物连盒子带里面的点心，一共花了三百多块钱。",
+        "vi": "Mấy món quà này tính cả hộp lẫn bánh ngọt bên trong tốn tổng cộng hơn ba trăm tệ."
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "他每天晚上都连看电视带玩手机。",
+        "right": "他每天晚上都一边看电视一边玩手机。",
+        "note": "Cụm động từ dài nhiều âm tiết không lắp vào khung 连……带……; phải dùng 一边……一边……."
+      },
+      {
+        "wrong": "这道题太难了，连老师带不会做。",
+        "right": "这道题太难了，连老师都不会做。",
+        "note": "Nhấn mạnh “ngay cả thầy giáo cũng không làm được” phải dùng 连……都/也……, không dùng 连……带……."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“Trả đủ cả tiền gốc lẫn tiền lãi rồi.”",
+        "options": [
+          "连本带利都还清了。",
+          "一边本钱一边利息还清了。",
+          "连本钱都利息还清了。"
+        ],
+        "answer": 0,
+        "explain": "连本带利 là cụm cố định theo mẫu 连 N1 带 N2 mang nghĩa “cả gốc lẫn lãi”."
+      },
+      {
+        "q": "Câu nào dùng ĐÚNG cấu trúc 连……带……?",
+        "options": [
+          "听到好消息，大家连拍手带唱歌起来。",
+          "他连吃带拿地把桌上的水果全收拾走了。",
+          "昨天连下雨带刮风很冷。"
+        ],
+        "answer": 1,
+        "explain": "连吃带拿 dùng cặp động từ đơn âm tiết tự nhiên; hai câu còn lại dùng cụm đa âm tiết không hợp quy tắc 连 V1 带 V2."
+      }
+    ]
+  },
+  {
+    "slug": "hsk5-henbude-babude",
+    "level": 5,
+    "order": 15,
+    "title": "恨不得 / 巴不得: chỉ ước sao / mong còn chẳng được",
+    "titleZh": "恨不得 / 巴不得",
+    "focus": "Hai phó từ diễn tả mong muốn mãnh liệt: 恨不得 thiên về sự nóng ruột, ước muốn cường điệu hoặc bất khả thi (“hận không thể / chỉ muốn ngay lập tức”); 巴不得 thiên về sự mong mỏi háo hức một điều tốt đẹp xảy ra (“mong còn chẳng được”).",
+    "structures": [
+      "Chủ ngữ + 恨不得 + Động từ / Mệnh đề (chỉ ước có thể… ngay)",
+      "Chủ ngữ + 巴不得 + (Đối tượng) + Động từ / Mệnh đề (mong sao cho…)",
+      "Chủ ngữ + 巴不得呢！(Mong còn chẳng được ấy chứ!)"
+    ],
+    "explain": [
+      "Dù chữ 恨 đứng riêng nghĩa là “ghét/hận”, nhưng 恨不得 hoàn toàn KHÔNG mang nghĩa ghét bỏ; nó giống hệt cụm Hán-Việt “hận không thể” trong tiếng Việt, diễn tả tâm trạng nôn nóng đến tột độ hoặc ước muốn phóng đại khó thành hiện thực: 我恨不得马上飞回去见父母 (Tôi chỉ ước gì có thể bay ngay về gặp bố mẹ).",
+      "巴不得 mang nghĩa “mong ngóng, khao khát lắm rồi / mong còn chẳng được”, thường hướng tới điều có khả năng xảy ra và có lợi cho mình hoặc người mình mong: 我巴不得项目早点儿结束 (Tôi mong dự án kết thúc sớm còn chẳng được).",
+      "Khác biệt tinh tế: 恨不得 rất hay dùng trong câu cường điệu/ẩn dụ về bản thân (羞得恨不得找个地缝钻进去 — ngượng đến mức chỉ ước có cái kẽ đất mà chui xuống); còn 巴不得 thường gắn với kỳ vọng thực tế, hay đi với mong muốn dành cho người khác hoặc hoàn cảnh (我巴不得他答应).",
+      "Cả 恨不得 và 巴不得 đều là cấu trúc cố định mang sắc thái khẳng định mạnh, tuyệt đối KHÔNG thêm 不 thành 不恨不得 hay 不巴不得.",
+      "Về vị trí câu: 恨不得 bắt buộc phải có động từ hoặc mệnh đề theo sau; riêng 巴不得 có thể kết câu gọn lỏn bằng 巴不得呢！ để đáp lại lời mời hoặc tin vui (“Tôi còn mong thế chẳng được ấy chứ!”)."
+    ],
+    "examples": [
+      {
+        "zh": "听说外婆病了，他着急得恨不得立刻请假赶回老家。",
+        "vi": "Nghe tin bà ngoại ốm, anh ấy sốt ruột đến mức chỉ muốn xin nghỉ phép chạy ngay về quê."
+      },
+      {
+        "zh": "在台上念错台词的那一刻，我尴尬得恨不得找个地方躲起来。",
+        "vi": "Khoảnh khắc đọc nhầm lời thoại trên sân khấu, tôi ngượng đến nỗi chỉ ước tìm được chỗ nào trốn biệt đi."
+      },
+      {
+        "zh": "公司打算给我们多放两天假，大家巴不得这个消息是真的。",
+        "vi": "Công ty dự định cho chúng tôi nghỉ thêm hai ngày phép, mọi người mong còn chẳng được tin này là thật."
+      },
+      {
+        "zh": "你问我想不想去实习？我巴不得呢，正愁找不到好机会！",
+        "vi": "Cậu hỏi tôi có muốn đi thực tập không à? Tôi còn mong chẳng được ấy chứ, đang rầu vì không tìm được cơ hội tốt!"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "听到这个消息，我不恨不得马上告诉所有朋友。",
+        "right": "听到这个消息，我恨不得马上告诉所有朋友。",
+        "note": "恨不得 đã cố định sẵn nghĩa “rất mong muốn/nôn nóng”, không bao giờ đặt 不 ở trước."
+      },
+      {
+        "wrong": "大家都觉得那个主意不错，只有他恨不得呢。",
+        "right": "大家都觉得那个主意不错，他巴不得呢。",
+        "note": "恨不得 phải có động từ/mệnh đề đi sau, không dùng dạng đứng cuối câu 恨不得呢 như 巴不得呢."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“Nghe tin được tăng lương, tôi mong còn chẳng được ấy chứ!”",
+        "options": [
+          "听说要涨工资，我巴不得呢！",
+          "听说要涨工资，我恨不得呢！",
+          "听说要涨工资，我不巴不得呢！"
+        ],
+        "answer": 0,
+        "explain": "Đáp lại một tin vui bằng cách nói ngắn “mong còn chẳng được” phải dùng 巴不得呢; không dùng 恨不得呢 và không thêm 不."
+      },
+      {
+        "q": "Câu nào dùng ĐÚNG 恨不得?",
+        "options": [
+          "看到满桌美食，他馋得恨不得一口全吃光。",
+          "我不恨不得明天就放暑假。",
+          "他恨不得自己没考试，所以很讨厌学习。"
+        ],
+        "answer": 0,
+        "explain": "恨不得 diễn tả sự thèm thuồng/nôn nóng cường điệu (“chỉ muốn nuốt chửng hết trong một miếng”); không phủ định bằng 不 và không mang nghĩa “ghét”."
+      }
+    ]
+  }
+]

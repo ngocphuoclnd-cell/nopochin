@@ -5,8 +5,8 @@ import { levelLabel, LEVEL_COLORS } from "@/lib/levels";
 import { ReadBadge } from "@/components/reader/ReadBadge";
 
 export const metadata: Metadata = {
-  title: "Đọc & Nghe phân cấp HSK 1–6",
-  description: "20 bài đọc hiểu tiếng Trung phân cấp từ HSK 1 đến HSK 6 kèm pinyin, nghĩa Hán Việt từng từ, bản dịch tiếng Việt và luyện nghe shadowing.",
+  title: "Đọc & Nghe phân cấp HSK 1–9",
+  description: "24 bài đọc hiểu tiếng Trung phân cấp từ HSK 1 đến HSK 7–9 kèm pinyin, nghĩa Hán Việt từng từ, bản dịch tiếng Việt và luyện nghe shadowing.",
 };
 
 export default function ReadingListPage() {
@@ -41,7 +41,7 @@ export default function ReadingListPage() {
         </section>
       ))}
       <div className="card p-5 text-sm text-muted border-dashed">
-        20 bài đọc phân cấp từ HSK 1 đến HSK 6 do NopoChin tự biên soạn với chủ đề gần gũi người học Việt Nam, dùng từ vựng đúng cấp độ HSK 3.0.
+        24 bài đọc phân cấp phủ trọn từ HSK 1 đến HSK 7–9 do NopoChin tự biên soạn với chủ đề gần gũi người học Việt Nam, dùng từ vựng đúng chuẩn HSK 3.0.
       </div>
     </div>
   );

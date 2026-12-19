@@ -5,18 +5,18 @@ import { levelLabel, LEVEL_COLORS } from "@/lib/levels";
 import { DialogueDone } from "@/components/dialogue/DialogueDone";
 
 export const metadata: Metadata = {
-  title: "Giao tiếp theo tình huống",
-  description: "16 tình huống giao tiếp tiếng Trung thực tế: chào hỏi, gọi món, mặc cả, hỏi đường, sân bay, khách sạn — có luyện nói nhập vai nhận diện giọng nói.",
+  title: "Giao tiếp theo tình huống (Đời sống & Công sở)",
+  description: "24 tình huống giao tiếp tiếng Trung thực tế từ HSK 1 đến HSK 5: đời sống, du lịch, thuê nhà, ngân hàng, mua hàng Taobao/1688, phỏng vấn, họp nhà máy & đàm phán thương mại.",
 };
 
 export default function DialogueListPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 pt-8 space-y-8">
       <div>
-        <div className="text-xs font-bold tracking-[0.2em] text-primary uppercase">● Nói được ngay ngoài đời</div>
+        <div className="text-xs font-bold tracking-[0.2em] text-primary uppercase">● Nói được ngay ngoài đời & công sở</div>
         <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mt-2">Giao tiếp theo tình huống</h1>
         <p className="text-muted mt-2 max-w-3xl">
-          16 tình huống người Việt hay gặp khi sang Trung Quốc hoặc làm việc với người Trung. Mỗi bài theo 4 bước:
+          24 tình huống thực chiến từ du lịch, đời sống đến làm việc tại doanh nghiệp Trung Quốc & nhập hàng Taobao/1688. Mỗi bài gồm 4 bước:
           <b> Mẫu câu → Hội thoại → Nhập vai (bạn nói, máy nghe) → Bài tập</b>.
         </p>
       </div>

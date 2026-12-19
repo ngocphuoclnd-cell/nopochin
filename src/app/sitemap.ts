@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/cong-cu/luyen-thanh-dieu", 0.8, "monthly"),
     entry("/cong-cu/cap-am", 0.8, "monthly"),
     entry("/cong-cu/so-dem", 0.8, "monthly"),
+    entry("/cong-cu/bo-thu", 0.85, "monthly"),
     entry("/cong-cu/luyen-viet", 0.8, "monthly"),
     entry("/cong-cu/tu-dien", 0.85, "monthly"),
     entry("/cong-cu/shadowing", 0.8, "monthly"),

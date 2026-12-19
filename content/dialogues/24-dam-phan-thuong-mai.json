@@ -1,0 +1,51 @@
+{
+  "slug": "dam-phan-thuong-mai",
+  "order": 24,
+  "level": 5,
+  "title": "Đàm phán hợp đồng & giao nhận xuyên biên giới",
+  "titleZh": "商务谈判：大单折扣与跨境条款",
+  "summary": "Đàm phán chiết khấu theo số lượng lớn, điều khoản thanh toán, điều kiện giao hàng quốc tế và trách nhiệm chậm trễ.",
+  "goals": [
+    "Thương lượng mức chiết khấu theo bậc số lượng khi ký đơn lớn",
+    "Thống nhất phương thức thanh toán và điều kiện giao nhận (FOB/CIF)",
+    "Chốt điều khoản hợp đồng về thời hạn giao hàng và bồi thường"
+  ],
+  "phrases": [
+    { "zh": "如果年采购量达到一万件，价格还能再谈吗？", "vi": "Nếu lượng mua cả năm đạt 10.000 chiếc, giá có thể thương lượng thêm không?" },
+    { "zh": "我们愿意按阶梯报价给您最高八折。", "vi": "Chúng tôi sẵn sàng giảm tối đa 20% theo bảng giá bậc thang cho quý vị.", "note": "阶梯报价 = báo giá theo bậc số lượng; 八折 = giảm 20% (còn 80%)" },
+    { "zh": "这次合作我们可以先签FOB深圳港。", "vi": "Đợt hợp tác này ta có thể ký theo điều kiện FOB cảng Thâm Quyến trước." },
+    { "zh": "付款方式一般是预付三成定金，见提单付尾款。", "vi": "Phương thức thanh toán thường là đặt cọc trước 30%, thấy vận đơn thanh toán phần còn lại.", "note": "定金 = tiền cọc; 提单 = vận đơn (B/L); 尾款 = tiền còn lại" },
+    { "zh": "首批货款可以用信用证或者电汇吗？", "vi": "Tiền hàng lô đầu có thể thanh toán bằng L/C hoặc chuyển khoản quốc tế T/T không?", "note": "信用证 = L/C; 电汇 = T/T" },
+    { "zh": "清关所需的产地证由贵方提供，对吗？", "vi": "Chứng nhận xuất xứ cần để thông quan sẽ do phía quý công ty cung cấp, đúng không?", "note": "清关 = thông quan; 产地证 = C/O" },
+    { "zh": "如果延期交货，合同里要写明违约责任。", "vi": "Nếu giao hàng trễ hạn, trong hợp đồng cần ghi rõ trách nhiệm vi phạm." },
+    { "zh": "只要不是不可抗力，每延迟一天按千分之二扣款。", "vi": "Chỉ cần không phải bất khả kháng, mỗi ngày trễ sẽ trừ 0,2% giá trị đơn hàng.", "note": "不可抗力 = bất khả kháng" },
+    { "zh": "条件没问题的话，法务审完就可以签字盖章。", "vi": "Nếu các điều khoản ổn rồi thì sau khi pháp chế duyệt xong có thể ký tên đóng dấu." }
+  ],
+  "dialogue": {
+    "context": "Cuộc họp trực tuyến giữa giám đốc thu mua phía Việt Nam và giám đốc kinh doanh nhà cung cấp Trung Quốc để chốt hợp đồng khung năm.",
+    "roles": ["Phía Việt Nam (Mua)", "Phía Trung Quốc (Bán)"],
+    "lines": [
+      { "role": 0, "zh": "李总，今年我们打算扩大采购量，如果一次下五千套，单价还能优惠多少？", "vi": "Tổng giám đốc Lý, năm nay bên tôi dự định tăng lượng nhập, nếu đặt một lần 5.000 bộ thì đơn giá ưu đãi thêm được bao nhiêu?" },
+      { "role": 1, "zh": "王经理爽快，五千套我可以按阶梯价在原报价基础上再降五个点。", "vi": "Quản lý Vương rất sảng khoái, 5.000 bộ tôi có thể giảm thêm 5% trên báo giá gốc theo mức giá bậc thang." },
+      { "role": 0, "zh": "降五个点很有诚意。那贸易条款我们还是按FOB深圳港走吗？", "vi": "Giảm 5% rất có thiện chí. Vậy điều kiện thương mại mình vẫn đi theo FOB cảng Thâm Quyến chứ?" },
+      { "role": 1, "zh": "对，我们负责把货安全送到指定港口并完成出口报关。", "vi": "Đúng vậy, bên tôi chịu trách nhiệm giao hàng an toàn ra cảng chỉ định và hoàn tất thủ tục hải quan xuất khẩu." },
+      { "role": 0, "zh": "另外，我们需要Form E产地证，方便在越南清关享有关税优惠。", "vi": "Ngoài ra, bên tôi cần C/O Form E để thuận tiện thông quan tại Việt Nam và hưởng ưu đãi thuế quan." },
+      { "role": 1, "zh": "没问题，船开后三个工作日内我方把正本和扫描件发给您。", "vi": "Không thành vấn đề, trong vòng 3 ngày làm việc sau khi tàu chạy bên tôi sẽ gửi bản gốc và bản scan cho bên anh." },
+      { "role": 0, "zh": "付款方式方面，希望能改成预付两成定金，余款见提单复印件支付。", "vi": "Về phương thức thanh toán, hy vọng có thể đổi thành cọc trước 20%, phần còn lại thanh toán khi thấy bản sao vận đơn." },
+      { "role": 1, "zh": "老客户好商量，那就按二八开执行。交货周期定在三十天内。", "vi": "Khách hàng lâu năm dễ bàn bạc, vậy cứ thực hiện theo tỷ lệ 20-80 nhé. Chu kỳ giao hàng ấn định trong vòng 30 ngày." },
+      { "role": 0, "zh": "好，合同里把延期交货的违约金条款也补充完整，避免后续争议。", "vi": "Được, trong hợp đồng bổ sung đầy đủ điều khoản phạt giao hàng trễ hạn để tránh tranh chấp về sau." },
+      { "role": 1, "zh": "应该的，下午我让法务修改好合同草稿发您确认，明天签字盖章。", "vi": "Nên như vậy, chiều nay tôi bảo pháp chế sửa xong bản thảo hợp đồng gửi anh xác nhận, mai mình ký tên đóng dấu." }
+    ]
+  },
+  "culture": "Trong đàm phán thương mại với đối tác Trung Quốc, cách nói \"降五个点\" nghĩa là giảm 5%, còn \"八折\" là giảm 20% (tính 80% giá gốc) — người học hay nhầm phần trăm giảm với tỷ lệ còn lại. Khi nhập hàng chính ngạch từ Trung Quốc về Việt Nam, yêu cầu Form E (ACFTA) giúp giảm mạnh thuế nhập khẩu và nên quy định rõ thời điểm chuyển tiền cọc (定金) và kiểm tra vận đơn (提单).",
+  "quiz": [
+    { "q": "Trong thương mại, \"八折\" và \"降五个点\" lần lượt có nghĩa là gì?", "options": ["Giảm 80% và giảm 50%", "Giảm 20% (còn 80%) và giảm 5%", "Tăng thêm 8% và tăng thêm 5%"], "answer": 1, "explain": "打八折 = tính 80% giá gốc (tức giảm 20%); 降五个点 = giảm 5 điểm phần trăm (5%)." },
+    { "q": "\"见提单复印件付尾款\" có nghĩa là gì?", "options": ["Thanh toán toàn bộ tiền trước khi sản xuất", "Thanh toán phần tiền còn lại khi nhận bản sao vận đơn", "Miễn thanh toán nếu hàng đi đường biển"], "answer": 1, "explain": "提单 là vận đơn (Bill of Lading); 尾款 là khoản tiền còn lại sau khi đã đặt cọc." },
+    { "q": "Chứng từ nào phía Trung Quốc cấp giúp doanh nghiệp Việt Nam hưởng ưu đãi thuế nhập khẩu?", "options": ["Hóa đơn điện tử nội địa", "Giấy chứng nhận xuất xứ Form E (产地证)", "Phiếu xuất kho xưởng"], "answer": 1, "explain": "产地证 Form E (C/O Form E) theo hiệp định ASEAN - Trung Quốc giúp hưởng thuế suất ưu đãi khi thông quan." }
+  ],
+  "order_tasks": [
+    "预付定金见提单付尾款",
+    "产地证由贵方提供对吗",
+    "明天就可以签字盖章"
+  ]
+}

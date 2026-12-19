@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { BookOpen, ChevronDown, Lock, PenTool, Ear, Star, Trophy, Zap, ShieldCheck, Printer } from "lucide-react";
+import { BookOpen, ChevronDown, Lock, PenTool, Ear, Star, Trophy, Zap, ShieldCheck, Printer, Search, Volume2 } from "lucide-react";
 import { loadLevel } from "@/lib/data";
+import { speak } from "@/lib/tts";
+import { stripTones } from "@/lib/pinyin";
 import { LEVELS, LEVEL_COLORS, levelLabel, chapterKey } from "@/lib/levels";
 import type { LevelData, LevelMeta, Lesson } from "@/lib/types";
 import { useProgress, type LessonProgress } from "@/store/progress";
@@ -69,7 +71,36 @@ export function LevelView({ meta }: { meta: LevelMeta }) {
   }, [data]);
 
   const [openChapter, setOpenChapter] = useState<number | null>(null);
+  const [wordQuery, setWordQuery] = useState("");
+  const [oldFilter, setOldFilter] = useState<"all" | "hsk2" | "new3">("all");
   const activeChapter = openChapter ?? Math.floor((current - 1) / CHAPTER);
+
+  const filteredWords = useMemo(() => {
+    if (!data) return null;
+    const q = wordQuery.trim().toLowerCase();
+    if (!q && oldFilter === "all") return null;
+    const qPlain = stripTones(q);
+    const out: { lessonIndex: number; unlocked: boolean; word: Lesson["words"][number] }[] = [];
+    for (const l of data.lessons) {
+      const unlocked = isUnlocked(lessons, data, l.index, skipped);
+      for (const w of l.words) {
+        if (oldFilter === "hsk2" && !w.old) continue;
+        if (oldFilter === "new3" && w.old) continue;
+        if (q) {
+          const hit =
+            w.hz.includes(q) ||
+            (w.tr?.includes(q) ?? false) ||
+            w.py.toLowerCase().includes(q) ||
+            stripTones(w.py.toLowerCase()).replace(/\s+/g, "").includes(qPlain.replace(/\s+/g, "")) ||
+            (w.hv?.toLowerCase().includes(q) ?? false) ||
+            w.vi.some((m) => m.toLowerCase().includes(q));
+          if (!hit) continue;
+        }
+        out.push({ lessonIndex: l.index, unlocked, word: w });
+      }
+    }
+    return out;
+  }, [data, wordQuery, oldFilter, lessons, skipped]);
 
   return (
     <div className="mx-auto max-w-6xl px-4 pt-8">
@@ -124,6 +155,81 @@ export function LevelView({ meta }: { meta: LevelMeta }) {
 
           {error && <div className="text-danger">Không tải được dữ liệu. Kiểm tra kết nối và thử lại.</div>}
           {!data && !error && <div className="space-y-3">{[0, 1, 2].map((i) => <div key={i} className="h-28 rounded-2xl bg-bg-soft animate-pulse" />)}</div>}
+
+          {data && (
+            <div className="flex flex-col sm:flex-row gap-2.5">
+              <div className="relative flex-1">
+                <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
+                <input
+                  value={wordQuery}
+                  onChange={(e) => setWordQuery(e.target.value)}
+                  placeholder={`Tìm từ trong ${levelLabel(meta.level)} (chữ Hán, pinyin, Hán Việt, nghĩa)…`}
+                  className="w-full rounded-xl border border-border bg-bg pl-9 pr-3 py-2 text-sm outline-none focus:border-primary han-sans"
+                />
+              </div>
+              <div className="flex gap-1 overflow-x-auto scrollbar-thin">
+                {([
+                  ["all", "Tất cả"],
+                  ["hsk2", "Có ở HSK 2.0 cũ"],
+                  ["new3", "Mới ở HSK 3.0"],
+                ] as const).map(([k, label]) => (
+                  <button
+                    key={k}
+                    onClick={() => setOldFilter(k)}
+                    className={`pill shrink-0 !px-3 !py-1.5 ${oldFilter === k ? "bg-primary text-on-primary" : "bg-bg-soft"}`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {filteredWords && (
+            <div className="rounded-2xl border border-border bg-bg p-3.5 space-y-2.5" data-testid="level-filter-results">
+              <div className="flex items-center justify-between text-xs text-muted">
+                <span>Tìm thấy <b className="text-ink">{filteredWords.length}</b> từ phù hợp</span>
+                <button onClick={() => { setWordQuery(""); setOldFilter("all"); }} className="text-primary font-bold">Xóa bộ lọc</button>
+              </div>
+              {filteredWords.length === 0 ? (
+                <div className="text-sm text-muted py-2">Không có từ nào trong cấp này khớp với bộ lọc hiện tại.</div>
+              ) : (
+                <div className="grid sm:grid-cols-2 gap-2 max-h-80 overflow-y-auto pr-1 scrollbar-thin">
+                  {filteredWords.slice(0, 60).map(({ lessonIndex, unlocked, word }) => (
+                    <div key={word.id} className="rounded-xl border border-border bg-surface p-2.5 flex items-center gap-2.5">
+                      <button onClick={() => speak(word.hz)} className="han text-2xl font-bold hover:text-primary shrink-0" title="Nghe phát âm">
+                        {word.hz}
+                      </button>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5 text-xs">
+                          <span className="font-semibold">{word.py}</span>
+                          {word.hv && <span className="text-muted uppercase">· {word.hv}</span>}
+                          {word.old ? (
+                            <span className="pill bg-gold-soft !text-[10px] !py-0 !px-1.5">2.0 Cấp {word.old}</span>
+                          ) : (
+                            <span className="pill bg-primary-soft text-primary !text-[10px] !py-0 !px-1.5">Mới 3.0</span>
+                          )}
+                        </div>
+                        <div className="text-xs text-muted truncate">{word.vi[0] ?? word.en[0]}</div>
+                      </div>
+                      <div className="flex items-center gap-1 shrink-0">
+                        <button onClick={() => speak(word.hz)} aria-label={`Nghe ${word.hz}`} className="p-1 text-muted hover:text-primary">
+                          <Volume2 size={14} />
+                        </button>
+                        {unlocked ? (
+                          <Link href={`/lo-trinh/hsk/${meta.level}/hoc/?bai=${lessonIndex}`} className="pill bg-primary text-on-primary !text-[11px]">
+                            Bài {lessonIndex}
+                          </Link>
+                        ) : (
+                          <span className="pill bg-bg-soft text-muted !text-[11px]">Bài {lessonIndex}</span>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
 
           {data && chapters.map((chap, ci) => {
             const open = ci === activeChapter;

@@ -89,7 +89,7 @@ export function MockTest() {
         </div>
         <div className="card p-6 space-y-5">
           <div className="flex flex-wrap gap-2">
-            {[1, 2, 3, 4].map((lv) => (
+            {[1, 2, 3, 4, 5, 6].map((lv) => (
               <button key={lv} onClick={() => setLevel(lv)} className={`rounded-2xl border-2 px-5 py-3 font-extrabold ${level === lv ? "border-primary bg-primary text-on-primary" : "border-border hover:border-primary"}`}>HSK {lv}</button>
             ))}
           </div>

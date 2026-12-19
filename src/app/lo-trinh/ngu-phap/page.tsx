@@ -6,8 +6,8 @@ import { levelLabel, LEVEL_COLORS } from "@/lib/levels";
 import { GrammarDone } from "@/components/grammar/GrammarDone";
 
 export const metadata: Metadata = {
-  title: "Ngữ pháp tiếng Trung theo HSK",
-  description: "50 trọng điểm ngữ pháp HSK 1–3 giải thích đối chiếu tiếng Việt, kèm ví dụ phát âm, lỗi thường gặp và bài tập tự kiểm tra.",
+  title: "Ngữ pháp tiếng Trung trọn bộ HSK 1–6",
+  description: "95 trọng điểm ngữ pháp HSK 1–6 giải thích đối chiếu tiếng Việt, kèm ví dụ phát âm, lỗi thường gặp và bài tập tự kiểm tra.",
 };
 
 export default function GrammarListPage() {
@@ -44,7 +44,7 @@ export default function GrammarListPage() {
           </div>
         </section>
       ))}
-      <div className="card p-5 text-sm text-muted border-dashed">Trọn bộ 50 điểm ngữ pháp cốt lõi HSK 1–3 do NopoChin tự biên soạn riêng cho người học Việt Nam. Các cấp HSK 4–6 sẽ tiếp tục được mở rộng.</div>
+      <div className="card p-5 text-sm text-muted border-dashed">Trọn bộ 95 chuyên đề ngữ pháp cốt lõi phủ kín từ HSK 1 đến HSK 6 do NopoChin tự biên soạn riêng cho người học Việt Nam.</div>
     </div>
   );
 }

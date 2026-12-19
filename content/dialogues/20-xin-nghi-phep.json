@@ -1,0 +1,49 @@
+{
+  "slug": "xin-nghi-phep",
+  "order": 20,
+  "level": 3,
+  "title": "Công sở: xin nghỉ phép và bàn giao công việc",
+  "titleZh": "职场：请假与工作交接",
+  "summary": "Trao đổi với quản lý người Trung để xin nghỉ phép năm, báo cáo tiến độ và bàn giao đầu việc cho đồng nghiệp.",
+  "goals": [
+    "Nêu lý do và thời gian xin nghỉ phép với quản lý",
+    "Báo cáo tiến độ và bàn giao công việc cho đồng nghiệp",
+    "Cam kết giữ liên lạc khi có việc khẩn cấp"
+  ],
+  "phrases": [
+    { "zh": "王总，下周我想请两天年假。", "vi": "Sếp Vương ơi, tuần sau tôi muốn xin nghỉ hai ngày phép năm.", "note": "年假 = phép năm; 请假 = xin nghỉ phép" },
+    { "zh": "我家里有点儿急事要处理。", "vi": "Nhà tôi có chút việc gấp cần giải quyết." },
+    { "zh": "请假手续我在系统上提交了。", "vi": "Thủ tục xin nghỉ phép tôi đã gửi trên hệ thống rồi." },
+    { "zh": "这期间的工作怎么安排？", "vi": "Công việc trong thời gian này sắp xếp thế nào?" },
+    { "zh": "我已经跟小李做好交接了。", "vi": "Tôi đã bàn giao xong với Tiểu Lý rồi.", "note": "交接 = bàn giao công việc" },
+    { "zh": "手头的项目进度我都整理好了。", "vi": "Tiến độ dự án đang làm tôi đều đã tổng hợp xong xuôi." },
+    { "zh": "如果有急事，随时给我打电话。", "vi": "Nếu có việc gấp, cứ gọi điện cho tôi bất cứ lúc nào." },
+    { "zh": "祝你休假愉快，注意安全。", "vi": "Chúc bạn nghỉ phép vui vẻ, chú ý an toàn nhé." },
+    { "zh": "谢谢领导批准，我周一准时回来上班。", "vi": "Cảm ơn sếp đã phê duyệt, thứ Hai tôi sẽ đi làm đúng giờ." }
+  ],
+  "dialogue": {
+    "context": "Bạn đến gặp quản lý người Trung Quốc để xin nghỉ phép hai ngày cuối tuần tới và báo cáo phương án bàn giao công việc.",
+    "roles": ["Nhân viên", "Quản lý"],
+    "lines": [
+      { "role": 0, "zh": "王总，您现在方便吗？我想跟您请个假。", "vi": "Sếp Vương, giờ anh có tiện không ạ? Tôi muốn xin anh nghỉ phép." },
+      { "role": 1, "zh": "请说，打算什么时候请，请几天？", "vi": "Cứ nói đi, dự định nghỉ khi nào, nghỉ mấy ngày?" },
+      { "role": 0, "zh": "下周四和周五我想请两天年假，家里有点儿事要回老家一趟。", "vi": "Thứ Năm và thứ Sáu tuần sau tôi muốn xin nghỉ hai ngày phép năm, nhà có chút việc nên phải về quê một chuyến." },
+      { "role": 1, "zh": "可以。那你请假期间，手头的工作怎么安排？", "vi": "Được thôi. Thế trong lúc bạn nghỉ, công việc đang làm sắp xếp thế nào?" },
+      { "role": 0, "zh": "客户报告我明天就能发出去，剩下的事已经跟小李做好交接了。", "vi": "Báo cáo khách hàng ngày mai tôi sẽ gửi đi được, phần việc còn lại đã bàn giao xong với Tiểu Lý rồi." },
+      { "role": 1, "zh": "行，把交接文档也抄送我一份吧。", "vi": "Được, gửi bản sao tài liệu bàn giao cho tôi một bản nữa nhé." },
+      { "role": 0, "zh": "好的，待会儿就发到您邮箱，审批单也在系统上提交了。", "vi": "Vâng, lát nữa tôi gửi vào email của anh ngay, đơn xin nghỉ cũng đã nộp trên hệ thống rồi ạ." },
+      { "role": 1, "zh": "没问题，我一会儿就给你批。这几天手机保持畅通就行。", "vi": "Không vấn đề gì, lát nữa tôi duyệt cho bạn. Mấy hôm đó cứ giữ điện thoại liên lạc thông suốt là được." },
+      { "role": 0, "zh": "放心吧，有急事您随时给我打电话或者发微信。", "vi": "Anh yên tâm, có việc gấp anh cứ gọi điện hoặc nhắn WeChat cho tôi bất cứ lúc nào." },
+      { "role": 1, "zh": "好，那你回去注意安全，顺便替我向家人问好。", "vi": "Được, thế bạn về chú ý an toàn, tiện thể cho tôi gửi lời hỏi thăm gia đình nhé." },
+      { "role": 0, "zh": "谢谢王总批准，我下周一准时回来上班。", "vi": "Cảm ơn sếp Vương đã duyệt, thứ Hai tuần sau tôi sẽ quay lại làm việc đúng giờ." },
+      { "role": 1, "zh": "不用客气，路上注意安全。", "vi": "Không có gì, đi đường cẩn thận nhé." }
+    ]
+  },
+  "culture": "Trong môi trường công sở Trung Quốc, khi xin nghỉ phép (请假), nhân viên thường chủ động sắp xếp người thay thế và viết tài liệu bàn giao (交接文档) trước khi trình sếp duyệt trên hệ thống nội bộ (như OA, DingTalk hoặc Feishu). Với cấp quản lý, người Trung thường xưng hô là \"X总\" (tổng giám đốc/sếp) hoặc \"领导\" (lãnh đạo), và việc giữ điện thoại liên lạc trong thời gian nghỉ để hỗ trợ khi khẩn cấp được đánh giá là tác phong chuyên nghiệp.",
+  "quiz": [
+    { "q": "\"工作交接\" trong môi trường công sở có nghĩa là gì?", "options": ["Tăng ca cuối tuần", "Bàn giao công việc", "Phỏng vấn ứng viên"], "answer": 1, "explain": "交接 = bàn giao (công việc, tài liệu cho người phụ trách tạm thời)." },
+    { "q": "Khi xin nghỉ phép năm, bạn dùng từ nào?", "options": ["请年假", "请病假", "加班"], "answer": 0, "explain": "年假 = phép năm; 病假 = nghỉ ốm; 加班 = tăng ca." },
+    { "q": "Câu nào thể hiện thái độ chuyên nghiệp khi xin nghỉ?", "options": ["我休假了，别找我。", "我已经跟同事做好交接了。", "系统坏了，你自己看吧。"], "answer": 1, "explain": "Chủ động bàn giao công việc (做好交接) với đồng nghiệp là quy tắc quan trọng trước khi nghỉ phép." }
+  ],
+  "order_tasks": ["下周我想请两天年假", "我已经做好工作交接了", "有急事随时给我打电话"]
+}

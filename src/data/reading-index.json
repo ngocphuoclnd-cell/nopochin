@@ -178,5 +178,41 @@
     "topic": "Ngôn ngữ",
     "charCount": 965,
     "summary": "Học tiếng Trung giúp người Việt hiểu sâu hơn tiếng mẹ đẻ qua từ Hán Việt, nhận ra khác biệt văn hóa trong cách xưng hô, thành ngữ và hình thành tư duy cởi mở, bao dung."
+  },
+  {
+    "slug": "hsk6-03-kuajing-dianshang",
+    "title": "跨境电商浪潮下，越南年轻人的新机遇",
+    "titleVi": "Làn sóng thương mại điện tử xuyên biên giới và cơ hội mới cho giới trẻ Việt Nam",
+    "level": 6,
+    "topic": "Kinh tế & Thương mại",
+    "charCount": 945,
+    "summary": "Thương mại điện tử xuyên biên giới Việt – Trung đang bùng nổ nhờ chuỗi cung ứng gần kề và mạng xã hội, mở ra nhiều cơ hội nghề nghiệp lẫn thách thức cho người trẻ Việt Nam biết tiếng Trung."
+  },
+  {
+    "slug": "hsk7-01-chengyu-zhihui",
+    "title": "成语的生命力：四字之间的历史回响与当代新生",
+    "titleVi": "Sức sống của thành ngữ: Dư vang lịch sử và sự tái sinh đương đại trong bốn chữ",
+    "level": 7,
+    "topic": "Ngôn ngữ & Văn hóa",
+    "charCount": 984,
+    "summary": "Khám phá lý do thành ngữ bốn chữ vẫn giữ sức sống bền bỉ trong báo chí và giao tiếp Trung Quốc hiện đại, từ tính cô đọng, nhịp điệu hài hòa đến khả năng chuyển nghĩa sáng tạo trên mạng xã hội."
+  },
+  {
+    "slug": "hsk7-02-rengong-zhineng",
+    "title": "算法时代，语言与文化理解为何依然不可替代",
+    "titleVi": "Trong thời đại thuật toán, vì sao việc thấu hiểu ngôn ngữ và văn hóa vẫn không thể thay thế",
+    "level": 7,
+    "topic": "Khoa học & Công nghệ",
+    "charCount": 1006,
+    "summary": "Khi AI dịch thuật và mô hình ngôn ngữ lớn ngày càng mạnh mẽ, việc học ngoại ngữ không hề mất giá trị; trái lại, sự thấu hiểu ngữ cảnh văn hóa, ẩn ý và trách nhiệm giao tiếp của con người càng trở nên quý giá."
+  },
+  {
+    "slug": "hsk7-03-man-shenghuo",
+    "title": "在“内卷”与“松弛”之间：当代都市人的生活节奏之思",
+    "titleVi": "Giữa “nội quyển” và “thả lỏng”: Suy ngẫm về nhịp sống của người đô thị đương đại",
+    "level": 7,
+    "topic": "Xã hội & Lối sống",
+    "charCount": 1013,
+    "summary": "Phân tích tâm lý chạy đua kiệt sức (“nội quyển”) nơi đô thị hiện đại và làn sóng tìm về sự cân bằng (“thả lỏng”, “cuộc sống chậm”), từ đó gợi mở cách sống tỉnh thức thay vì cực đoan."
   }
 ]

@@ -1,0 +1,50 @@
+{
+  "slug": "hop-cong-viec-nha-may",
+  "order": 23,
+  "level": 4,
+  "title": "Họp tiến độ & kiểm tra chất lượng nhà máy",
+  "titleZh": "工厂会议：生产进度与品质检验",
+  "summary": "Trao đổi tiến độ sản xuất, xử lý nguyên liệu về trễ, báo lỗi chất lượng và thống nhất phương án làm lại.",
+  "goals": [
+    "Hỏi và cập nhật tiến độ sản xuất theo từng công đoạn",
+    "Báo cáo nguyên nhân chậm tiến độ và bàn giải pháp tăng ca",
+    "Kiểm tra chất lượng hàng mẫu, xử lý sản phẩm lỗi và làm lại"
+  ],
+  "phrases": [
+    { "zh": "这批订单目前的生产进度怎么样？", "vi": "Tiến độ sản xuất hiện tại của lô đơn hàng này thế nào rồi?" },
+    { "zh": "还有三天就要交货了，来得及吗？", "vi": "Còn ba ngày nữa phải giao hàng rồi, có kịp không?", "note": "交货 = giao hàng; 来得及 = kịp" },
+    { "zh": "因为辅料晚到，耽误了两天。", "vi": "Vì phụ liệu về muộn nên bị trễ mất hai ngày.", "note": "辅料 = phụ liệu (khuy, khóa, chỉ...)" },
+    { "zh": "今晚安排两条产线加班赶一下。", "vi": "Tối nay sắp xếp hai chuyền tăng ca đẩy nhanh tiến độ một chút.", "note": "产线 = dây chuyền sản xuất" },
+    { "zh": "这批货的抽检良率不太理想。", "vi": "Tỷ lệ hàng đạt chuẩn khi kiểm tra ngẫu nhiên của lô này chưa được tốt lắm.", "note": "抽检 = kiểm tra chọn mẫu; 良率 = tỷ lệ đạt chuẩn" },
+    { "zh": "有几件表面有划痕，需要返工。", "vi": "Có vài cái bề mặt bị trầy xước, cần phải làm lại.", "note": "返工 = sửa chữa / làm lại hàng lỗi" },
+    { "zh": "不良品要挑出来单独放，别混在一起。", "vi": "Hàng lỗi phải lọc ra để riêng, đừng để lẫn vào nhau.", "note": "不良品 = sản phẩm lỗi / hàng NG" },
+    { "zh": "品控部门今天下午再复检一次。", "vi": "Bộ phận QC chiều nay kiểm tra lại lần nữa nhé.", "note": "品控 = kiểm soát chất lượng (QC)" }
+  ],
+  "dialogue": {
+    "context": "Buổi họp sáng tại xưởng giữa quản lý sản xuất người Trung Quốc và trưởng chuyền/nhân viên theo đơn người Việt.",
+    "roles": ["Nhân viên theo đơn", "Quản lý xưởng"],
+    "lines": [
+      { "role": 0, "zh": "陈厂长，A客户的五千件外套目前做到哪一步了？", "vi": "Xưởng trưởng Trần, 5.000 chiếc áo khoác của khách A hiện làm đến bước nào rồi?" },
+      { "role": 1, "zh": "裁剪和车缝已经完成百分之八十，现在在后整包装阶段。", "vi": "Công đoạn cắt và may đã xong 80%, hiện đang ở khâu hoàn thiện đóng gói." },
+      { "role": 0, "zh": "周六就要装柜了，剩下的百分之二十来得及吗？", "vi": "Thứ Bảy phải đóng container rồi, 20% còn lại có kịp không?" },
+      { "role": 1, "zh": "前天拉链辅料晚到了一天，不过我已经安排两条产线今晚加班赶货。", "vi": "Hôm kia phụ liệu khóa kéo về trễ một ngày, nhưng tôi đã bố trí hai chuyền tối nay tăng ca làm bù rồi." },
+      { "role": 0, "zh": "好的，另外我刚才去质检区看了一下，发现有几箱线头太多，还有几件污渍。", "vi": "Được rồi, ngoài ra nãy tôi có qua khu QC xem thử, thấy vài thùng bị thừa chỉ nhiều, còn mấy cái bị dính bẩn." },
+      { "role": 1, "zh": "我已经让品控把不良品全部挑出来，送回小组返工处理。", "vi": "Tôi đã bảo bộ phận QC lọc hết hàng lỗi ra, chuyển lại cho tổ sửa lại rồi." },
+      { "role": 0, "zh": "记得把返工品和合格品分开摆放，千万别混装箱。", "vi": "Nhớ để riêng hàng làm lại với hàng đạt chuẩn, tuyệt đối đừng đóng lẫn vào thùng nhé." },
+      { "role": 1, "zh": "放心，我们贴了不同颜色的标签，今天下午再抽检一遍。", "vi": "Yên tâm, bên tôi đã dán tem khác màu, chiều nay sẽ kiểm tra chọn mẫu lại một lượt." },
+      { "role": 0, "zh": "好，明天中午十二点前把最终质检报告发到群里。", "vi": "Vậy trước 12 giờ trưa mai gửi báo cáo kiểm định cuối cùng vào nhóm nhé." },
+      { "role": 1, "zh": "没问题，保证按时保质交货。", "vi": "Không vấn đề gì, đảm bảo giao hàng đúng hạn và đạt chất lượng." }
+    ]
+  },
+  "culture": "Tại các nhà máy Trung Quốc hoặc xưởng có chủ quản người Hoa ở Việt Nam, tiến độ và chất lượng thường được trao đổi rất ngắn gọn qua nhóm WeChat hoặc Zalo nội bộ (群里). Người ta hay dùng thuật ngữ rút gọn như QC/品控 (kiểm định chất lượng), NG/不良品 (hàng lỗi), 交期 (kỳ hạn giao hàng), và luôn nhấn mạnh \"保质保量\" (đảm bảo cả chất lẫn lượng).",
+  "quiz": [
+    { "q": "\"返工\" trong sản xuất nhà máy có nghĩa là gì?", "options": ["Nghỉ việc giữa chừng", "Làm lại / sửa lại sản phẩm lỗi", "Tăng giá gia công"], "answer": 1, "explain": "返工 là đưa hàng lỗi (不良品) quay lại công đoạn trước để sửa chữa cho đạt chuẩn." },
+    { "q": "Khi muốn hỏi \"Chuyến hàng này còn 3 ngày nữa giao, có kịp không?\", bạn nói:", "options": ["还有三天就要交货了，来得及吗？", "这批货为什么不要了？", "昨天已经装柜了吗？"], "answer": 0, "explain": "交货 = giao hàng; 来得及 = kịp thời gian." },
+    { "q": "\"不良品要挑出来单独放\" nhắc nhở điều gì?", "options": ["Phải đóng gói hàng lỗi trước", "Phải lọc riêng hàng lỗi để không lẫn với hàng đạt chuẩn", "Phải bán thanh lý ngay trong xưởng"], "answer": 1, "explain": "挑出来 = lọc/chọn ra; 单独放 = để riêng biệt." }
+  ],
+  "order_tasks": [
+    "这批货生产进度怎么样",
+    "辅料晚到耽误了两天",
+    "不良品要挑出来单独放"
+  ]
+}
