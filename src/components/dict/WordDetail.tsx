@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Volume2, Plus, Check, PenTool, BookOpen } from "lucide-react";
+import { Volume2, Plus, Check, PenLine, BookOpen } from "lucide-react";
 import type { DictHit } from "@/lib/dict";
 import { grammarForWord } from "@/lib/crossLinks";
 import { loadChars } from "@/lib/data";
@@ -32,6 +32,13 @@ export function WordDetail({ hit, compact = false }: { hit: DictHit; compact?: b
   const [stroke, setStroke] = useState(false);
   const shown = trad ? hit.trad : hit.simp;
 
+  useEffect(() => {
+    if (!stroke) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setStroke(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [stroke]);
+
   return (
     <div className="space-y-3">
       <div className="flex items-start justify-between gap-3">
@@ -57,7 +64,7 @@ export function WordDetail({ hit, compact = false }: { hit: DictHit; compact?: b
         >
           {saved ? <Check size={14} /> : <Plus size={14} />} {saved ? "Đã lưu" : "Ôn tập"}
         </button>
-        <button onClick={() => setStroke(true)} className="btn btn-ghost !py-1.5 !px-3 text-xs"><PenTool size={14} /> Viết</button>
+        <button onClick={() => setStroke(true)} className="btn btn-ghost !py-1.5 !px-3 text-xs"><PenLine size={14} /> Viết</button>
       </div>
       {grammarForWord(hit.simp, hit.lv).length > 0 && (
         <div className="rounded-xl bg-primary-soft/35 border border-primary/20 p-2.5 space-y-1.5" data-testid="dict-grammar-links">

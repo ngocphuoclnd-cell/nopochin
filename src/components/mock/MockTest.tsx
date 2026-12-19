@@ -203,9 +203,9 @@ export function MockTest() {
           <div className="space-y-3">
             {qs.map((q, k) => {
               const ok = isCorrect(q, answers[q.id]);
-              const audioPy = q.audio && /\p{Script=Han}/u.test(q.audio) ? pinyin(q.audio) : null;
-              const textPy = q.text && /\p{Script=Han}/u.test(q.text) ? pinyin(q.text) : null;
-              const ansPy = /\p{Script=Han}/u.test(q.answer) ? pinyin(q.answer) : null;
+              const audioPy = q.audioPy ?? (q.audio && /\p{Script=Han}/u.test(q.audio) ? pinyin(q.audio) : null);
+              const textPy = q.textPy ?? (q.text && /\p{Script=Han}/u.test(q.text) ? pinyin(q.text) : null);
+              const ansPy = q.answerPy ?? (/\p{Script=Han}/u.test(q.answer) ? pinyin(q.answer) : null);
               return (
                 <div key={q.id} className={`rounded-xl border p-3 text-sm ${ok ? "border-jade/40 bg-jade-soft/40" : "border-danger/40 bg-danger-soft/40"}`}>
                   <div className="flex items-center gap-2 font-semibold">{ok ? <Check size={15} className="text-jade" /> : <X size={15} className="text-danger" />} Câu {k + 1} · {KIND_LABEL[q.kind]}</div>

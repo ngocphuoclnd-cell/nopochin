@@ -9,10 +9,13 @@ export interface MockQ {
   section: MockSection;
   kind: MockKind;
   audio?: string;      // câu được đọc (phần nghe)
+  audioPy?: string;    // pinyin ngữ cảnh đã chuẩn hóa cho phần nghe
   text?: string;       // câu/đoạn hiển thị
+  textPy?: string;     // pinyin ngữ cảnh cho câu hiển thị
   hint?: string;       // gợi ý (pinyin, nghĩa)
   options?: string[];
   answer: string;
+  answerPy?: string;   // pinyin ngữ cảnh của đáp án
   tokens?: string[];   // sắp xếp câu
   explain?: string;    // bản dịch / giải thích khi xem lại
 }
@@ -63,7 +66,7 @@ function pickDistinct(pool: string[], exclude: string, n: number, r: () => numbe
   return out;
 }
 
-interface Sent { zh: string; vi: string; tk?: string[]; word: Word }
+interface Sent { zh: string; py?: string; vi: string; tk?: string[]; word: Word }
 
 export function buildMockTest(level: number, words: Word[], src: MockSource, seed = Date.now()): MockQ[] {
   const r = rng(seed);
@@ -84,7 +87,7 @@ export function buildMockTest(level: number, words: Word[], src: MockSource, see
           if (outOfLv > maxOut) continue;
         }
         seenSent.add(e.zh);
-        arr.push({ zh: e.zh, vi: e.vi, tk: e.tk, word: w });
+        arr.push({ zh: e.zh, py: e.py, vi: e.vi, tk: e.tk, word: w });
       }
     }
     return arr;
@@ -143,9 +146,9 @@ export function buildMockTest(level: number, words: Word[], src: MockSource, see
     if (kind === "listen-tf") {
       const truth = r() < 0.5;
       const shown = truth ? s.vi : pickDistinct(viPool, s.vi, 1, r)[0] ?? s.vi;
-      qs.push({ id: id(), section: "nghe", kind, audio: s.zh, text: shown, options: ["Đúng", "Sai"], answer: shown === s.vi ? "Đúng" : "Sai", explain: `${s.zh} — ${s.vi}` });
+      qs.push({ id: id(), section: "nghe", kind, audio: s.zh, audioPy: s.py, text: shown, options: ["Đúng", "Sai"], answer: shown === s.vi ? "Đúng" : "Sai", explain: `${s.zh} — ${s.vi}` });
     } else {
-      qs.push({ id: id(), section: "nghe", kind: "listen-meaning", audio: s.zh, answer: s.vi, options: shuffle([s.vi, ...pickDistinct(viPool, s.vi, 3, r)], r), explain: s.zh });
+      qs.push({ id: id(), section: "nghe", kind: "listen-meaning", audio: s.zh, audioPy: s.py, answer: s.vi, options: shuffle([s.vi, ...pickDistinct(viPool, s.vi, 3, r)], r), explain: s.zh });
     }
   }
   // ---- ĐỌC ----
@@ -176,7 +179,7 @@ export function buildMockTest(level: number, words: Word[], src: MockSource, see
     const s = takeSent((x) => x.zh.includes(x.word.hz));
     if (!s) break;
     const sameLen = hzPool.filter((h) => [...h].length === [...s.word.hz].length);
-    qs.push({ id: id(), section: "doc", kind: "read-fill", text: s.zh.split(s.word.hz).join("（　）"), answer: s.word.hz, options: shuffle([s.word.hz, ...pickDistinct(sameLen.length > 6 ? sameLen : hzPool, s.word.hz, 3, r)], r), explain: `${s.zh} — ${s.vi}` });
+    qs.push({ id: id(), section: "doc", kind: "read-fill", text: s.zh.split(s.word.hz).join("（　）"), answer: s.word.hz, answerPy: s.word.py, options: shuffle([s.word.hz, ...pickDistinct(sameLen.length > 6 ? sameLen : hzPool, s.word.hz, 3, r)], r), explain: `${s.zh} — ${s.vi}` });
   }
   // ---- VIẾT ----
   for (let i = 0; i < cfg.viet; i++) {
@@ -185,7 +188,7 @@ export function buildMockTest(level: number, words: Word[], src: MockSource, see
       if (s?.tk) {
         let t = shuffle(s.tk, r);
         for (let k = 0; k < 5 && t.join("") === s.tk.join(""); k++) t = shuffle(s.tk, r);
-        qs.push({ id: id(), section: "viet", kind: "write-order", text: s.vi, tokens: t, answer: s.tk.join(""), explain: s.zh });
+        qs.push({ id: id(), section: "viet", kind: "write-order", text: s.vi, tokens: t, answer: s.tk.join(""), answerPy: s.py, explain: s.zh });
         continue;
       }
     }
