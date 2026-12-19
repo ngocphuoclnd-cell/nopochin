@@ -75,11 +75,14 @@ const OFFLINE_URLS = [
   "/data/dict-core.json",
   "/",
   "/lo-trinh",
+  "/lo-trinh/nhap-mon",
   "/giao-tiep",
   "/on-tap",
   "/doc",
   "/thi-thu",
   "/cong-cu",
+  "/cong-cu/bo-thu",
+  "/cong-cu/tro-ly-ai",
 ];
 
 function BackupRow({ onOpenAccount }: { onOpenAccount: () => void }) {
@@ -95,7 +98,7 @@ function BackupRow({ onOpenAccount }: { onOpenAccount: () => void }) {
     setOfflineBusy(true);
     setMsg("Đang tải dữ liệu HSK 1–3…");
     try {
-      const cache = typeof caches !== "undefined" ? await caches.open("nopochin-v2") : null;
+      const cache = typeof caches !== "undefined" ? await caches.open("nopochin-v3") : null;
       let done = 0;
       for (const u of OFFLINE_URLS) {
         const res = await fetch(u);

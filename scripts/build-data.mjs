@@ -99,6 +99,10 @@ const HV_OVERRIDE = {
   们: "môn", 呀: "nha", 嗯: "ân", 告: "cáo", 啤: "tỳ", 饮: "ẩm", 梯: "thê", 值: "trị", 既: "ký", 乒: "binh",
   乓: "bàng", 哎: "ai", 躲: "đóa", 挡: "đáng", 捡: "kiểm", 弯: "loan", 啦: "la", 嘿: "hắc", 尴: "câm", 储: "trữ",
   氧: "dưỡng", 棕: "tông", 碳: "thán",
+  // Chuẩn hóa âm Hán Việt hiện đại phổ thông (thay cho cổ âm / âm biến thể xếp đầu trong Thiều Chửu)
+  生: "sinh", 济: "tế", 传: "truyền", 号: "hiệu", 划: "hoạch", 强: "cường", 数: "số",
+  正: "chính", 政: "chính", 差: "sai", 单: "đơn", 实: "thực", 住: "trú", 校: "hiệu", 技: "kỹ",
+  乐: "lạc", 着: "trước",
 };
 for (const [k, v] of Object.entries(HV_OVERRIDE)) hvMap.set(k, v);
 
@@ -172,9 +176,24 @@ for (const line of (await read("makemeahanzi-dictionary.txt")).split(/\r?\n/)) {
   mmah.set(o.character, o);
 }
 
-const hanViet = (simp, trad) => {
+// Chuẩn hóa âm Hán Việt phụ thuộc cách đọc Pinyin cho chữ đa âm phổ biến (长 trường/trưởng, 乐 nhạc/lạc, 行 hàng/hành, 重 trọng/trùng, 传 truyền/truyện)
+const POLY_HV_BY_PY = {
+  长: { zhang3: "trưởng", chang2: "trường" },
+  乐: { yue4: "nhạc", le4: "lạc" },
+  行: { hang2: "hàng", xing2: "hành" },
+  重: { chong2: "trùng", zhong4: "trọng" },
+  传: { zhuan4: "truyện", chuan2: "truyền" },
+  校: { jiao4: "giáo", xiao4: "hiệu" },
+};
+
+const hanViet = (simp, trad, numericPy = "") => {
   const s = [...simp], t = [...(trad || simp)];
-  const parts = s.map((c, i) => hvMap.get(t[i]) || hvMap.get(c));
+  const syls = numericPy.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const parts = s.map((c, i) => {
+    const poly = POLY_HV_BY_PY[c];
+    if (poly && syls[i] && poly[syls[i]]) return poly[syls[i]];
+    return HV_OVERRIDE[c] || HV_OVERRIDE[t[i]] || hvMap.get(t[i]) || hvMap.get(c);
+  });
   if (parts.some((p) => !p)) return undefined;
   return parts.join(" ");
 };
@@ -212,6 +231,34 @@ const VI_EXTRA = {
   离谱儿: ["vô lý, quá đáng, lệch chuẩn"],
   做证: ["làm chứng, chứng thực"],
 };
+const VI_OVERRIDE = {
+  一块儿: ["cùng nhau, một chỗ", "một miếng, một khối"],
+  干: ["làm, làm việc, đảm nhiệm", "khô, sạch (gān)"],
+};
+// Các từ đa âm trong danh sách HSK gốc bị xếp thứ tự chữ cái vào nghĩa cổ/hiếm -> khóa đúng cách đọc chuẩn HSK
+const WORD_PY_OVERRIDE = {
+  便宜: "pián yi",
+  脏: "zāng",
+  结果: "jié guǒ",
+  重点: "zhòng diǎn",
+  弹: "tán",
+  教学: "jiào xué",
+  大夫: "dài fu",
+  看好: "kàn hǎo",
+  漂: "piāo",
+  结实: "jiē shi",
+  空地: "kòng dì",
+  好学: "hào xué",
+  佛: "fó",
+  幢: "zhuàng",
+  哄: "hǒng",
+  拧: "nǐng",
+  裁缝: "cái feng",
+  下调: "xià tiáo",
+  追: "zhuī",
+  粥: "zhōu",
+  足: "zú",
+};
 const hsk = JSON.parse(await read("hsk-complete.json"));
 const levelOf = (arr, prefix) => {
   const l = arr.find((x) => x.startsWith(prefix + "-"));
@@ -227,7 +274,11 @@ for (const w of hsk) {
   // ưu tiên cách đọc viết thường (tránh dạng họ/tên riêng như "Yě", "Chē")
   const lowerForms = w.forms.filter((f) => !/^[A-ZĀÁǍÀĒÉĚÈŌÓǑÒ]/.test(f.transcriptions.pinyin));
   let form = lowerForms[0] ?? w.forms[0];
-  if ([...w.simplified].length === 1 && lowerForms.length > 1 && mandarin.has(w.simplified)) {
+  if (WORD_PY_OVERRIDE[w.simplified]) {
+    const wanted = WORD_PY_OVERRIDE[w.simplified].toLowerCase();
+    const hit = w.forms.find((f) => f.transcriptions.pinyin.toLowerCase() === wanted);
+    if (hit) form = hit;
+  } else if ([...w.simplified].length === 1 && lowerForms.length > 1 && mandarin.has(w.simplified)) {
     const PY_OVERRIDE = { 长: "cháng", 教: "jiāo", 得: "de", 行: "xíng", 还: "hái", 都: "dōu", 便: "biàn", 种: "zhǒng", 重: "zhòng", 觉: "jué" };
     const common = PY_OVERRIDE[w.simplified] ?? mandarin.get(w.simplified);
     form = lowerForms.find((f) => f.transcriptions.pinyin === common) ?? form;
@@ -240,7 +291,7 @@ for (const w of hsk) {
     }
   }
   const pnN = normPn(form.transcriptions.numeric);
-  let vi = cvByKey.get(`${w.simplified}|${pnN}`);
+  let vi = VI_OVERRIDE[w.simplified] ?? cvByKey.get(`${w.simplified}|${pnN}`);
   if (!vi) { const e = cvBySimp.get(w.simplified); vi = e ? e[0].defs : []; }
   vi = cleanDefs(vi).slice(0, 5);
   if (!vi.length && VI_EXTRA[w.simplified]) {
@@ -252,14 +303,22 @@ for (const w of hsk) {
     vi = cleanDefs(baseEntries ? baseEntries.flatMap((x) => x.defs) : []).slice(0, 5);
     if (!vi.length && VI_EXTRA[base]) vi = VI_EXTRA[base];
   }
-  const cleanPinyin = form.transcriptions.pinyin.replace(/r5\b/g, "r");
+  const cleanPinyin = form.transcriptions.pinyin
+    .replace(/r5\b/g, "r")
+    .replace(/˙/g, "")
+    .replace(/u:e/g, "üe")
+    .replace(/u:ē/g, "üē")
+    .replace(/u:é/g, "üé")
+    .replace(/u:ě/g, "üě")
+    .replace(/u:è/g, "üè")
+    .replace(/u:/g, "ü");
   const trad = form.traditional !== w.simplified ? form.traditional : undefined;
   words.push({
     hz: w.simplified,
     tr: trad,
     py: cleanPinyin,
     pn: form.transcriptions.numeric,
-    hv: hanViet(w.simplified, form.traditional),
+    hv: hanViet(w.simplified, form.traditional, form.transcriptions.numeric),
     vi,
     en: form.meanings.slice(0, 4),
     pos: w.pos?.length ? w.pos : undefined,
@@ -468,7 +527,7 @@ const chars = {};
 for (const c of charsUsed) {
   const m = mmah.get(c);
   const tr = [...(cvBySimp.get(c)?.[0]?.trad || c)][0];
-  const info = { hv: hvMap.get(tr) || hvMap.get(c), nv: tcMeaning.get(tr) || tcMeaning.get(c) || NV_EXTRA[c] || NV_EXTRA[tr], rad: m?.radical, dec: m?.decomposition && m.decomposition !== "？" ? m.decomposition : undefined, ety: m?.etymology?.hint, def: m?.definition };
+  const info = { hv: HV_OVERRIDE[c] || HV_OVERRIDE[tr] || hvMap.get(tr) || hvMap.get(c), nv: tcMeaning.get(tr) || tcMeaning.get(c) || NV_EXTRA[c] || NV_EXTRA[tr], rad: m?.radical, dec: m?.decomposition && m.decomposition !== "？" ? m.decomposition : undefined, ety: m?.etymology?.hint, def: m?.definition };
   chars[c] = info;
 }
 await writeFile(path.join(OUT, "chars.json"), JSON.stringify(chars));

@@ -178,4 +178,28 @@ describe("Lớp 3 — Đo cao độ Thanh điệu (Web Audio F0) & Trợ lý AI 
     expect(urls.some((u) => u.endsWith("/lo-trinh/nhap-mon/7"))).toBe(true);
     expect(urls.some((u) => u.endsWith("/cong-cu/tro-ly-ai"))).toBe(true);
   });
+
+  it("chuẩn hóa 100% từ đa âm HSK, ký hiệu ü và âm Hán Việt ngữ cảnh (học sinh, kinh tế, hiệu trưởng, ngân hàng, âm nhạc / khoái lạc)", () => {
+    const all: Word[] = [1, 2, 3, 4, 5, 6, 7].flatMap((lv) =>
+      readJson<LevelData>(`public/data/hsk/${lv}.json`).lessons.flatMap((l) => l.words),
+    );
+    const byHz = new Map(all.map((w) => [w.hz, w]));
+    for (const w of all) {
+      expect(w.py, `Còn sót u: hoặc ˙ ở ${w.hz}`).not.toMatch(/u:|˙/i);
+    }
+    expect(byHz.get("便宜")?.py).toBe("pián yi");
+    expect(byHz.get("脏")?.py).toBe("zāng");
+    expect(byHz.get("结果")?.py).toBe("jié guǒ");
+    expect(byHz.get("重点")?.py).toBe("zhòng diǎn");
+    expect(byHz.get("大夫")?.py).toBe("dài fu");
+    expect(byHz.get("空地")?.py).toBe("kòng dì");
+
+    expect(byHz.get("学生")?.hv).toBe("học sinh");
+    expect(byHz.get("经济")?.hv).toBe("kinh tế");
+    expect(byHz.get("校长")?.hv).toBe("hiệu trưởng");
+    expect(byHz.get("长期")?.hv).toBe("trường kỳ");
+    expect(byHz.get("银行")?.hv).toBe("ngân hàng");
+    expect(byHz.get("音乐")?.hv).toBe("âm nhạc");
+    expect(byHz.get("快乐")?.hv).toBe("khoái lạc");
+  });
 });

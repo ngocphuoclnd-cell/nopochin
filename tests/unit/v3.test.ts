@@ -125,6 +125,6 @@ describe("SEO sitemap & robots", () => {
   it("robots cho phép lập chỉ mục trang công khai và chặn /in/, /auth/", () => {
     const r = robots();
     expect(r.sitemap).toMatch(/\/sitemap\.xml$/);
-    expect(r.rules).toMatchObject({ userAgent: "*", allow: "/", disallow: ["/in/", "/auth/"] });
+    expect(r.rules).toMatchObject({ userAgent: "*", allow: "/", disallow: ["/in/", "/auth/", "/api/"] });
   });
 });
