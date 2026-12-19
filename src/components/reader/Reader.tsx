@@ -85,12 +85,21 @@ function buildReadingComprehension(doc: ReadingDoc): ReadingCheckQ[] {
     });
   }
 
-  // Câu 2: Từ vựng trọng tâm trong ngữ cảnh bài đọc
+  // Câu 2: Từ vựng HSK trọng tâm trong ngữ cảnh bài đọc (bỏ qua tên riêng hoặc chú giải tiểu sử dài)
   const contentTokens: Token[] = [];
   const seenWord = new Set<string>();
   for (const p of doc.paragraphs) {
     for (const tk of p.tokens) {
-      if (tk.py && tk.vi && [...tk.t].length >= 1 && !/^(của|là|tôi|bạn|không|có)$/i.test(tk.vi.trim()) && !seenWord.has(tk.t)) {
+      if (
+        tk.py &&
+        tk.vi &&
+        tk.lv !== undefined &&
+        tk.vi.length <= 45 &&
+        !/\d{4}/.test(tk.vi) &&
+        [...tk.t].length >= 1 &&
+        !/^(của|là|tôi|bạn|không|có)$/i.test(tk.vi.trim()) &&
+        !seenWord.has(tk.t)
+      ) {
         seenWord.add(tk.t);
         contentTokens.push(tk);
       }

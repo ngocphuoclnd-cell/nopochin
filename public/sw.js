@@ -1,5 +1,5 @@
-// Service Worker NopoChin v3 — hỗ trợ học offline khi mất mạng, bỏ qua xác thực Supabase & API động.
-const CACHE = "nopochin-v3";
+// Service Worker NopoChin v4 — hỗ trợ học offline khi mất mạng, tự làm mới dữ liệu bài học HSK, bỏ qua xác thực Supabase & API động.
+const CACHE = "nopochin-v4";
 const PRECACHE = [
   "/",
   "/lo-trinh",
@@ -34,6 +34,8 @@ self.addEventListener("activate", (event) => {
 
 function isCacheFirst(url) {
   if (url.origin === self.location.origin) {
+    // Riêng dữ liệu bài học /data/hsk/ đi theo nhánh ưu tiên mạng (có lưu đệm offline) để cập nhật giáo trình tức thì
+    if (url.pathname.startsWith("/data/hsk/")) return false;
     return (
       url.pathname.startsWith("/data/") ||
       url.pathname.startsWith("/_next/static/") ||

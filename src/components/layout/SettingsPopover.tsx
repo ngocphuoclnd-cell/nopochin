@@ -108,7 +108,7 @@ function BackupRow({ onOpenAccount }: { onOpenAccount: () => void }) {
     setOfflineBusy(true);
     setMsg("Đang tải dữ liệu HSK 1–3…");
     try {
-      const cache = typeof caches !== "undefined" ? await caches.open("nopochin-v3") : null;
+      const cache = typeof caches !== "undefined" ? await caches.open("nopochin-v4") : null;
       let done = 0;
       for (const u of OFFLINE_URLS) {
         const res = await fetch(u);
