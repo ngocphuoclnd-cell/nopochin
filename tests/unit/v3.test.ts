@@ -122,9 +122,9 @@ describe("SEO sitemap & robots", () => {
     expect(urls.some((u) => u.includes("/in/"))).toBe(false);
   });
 
-  it("robots cho phép lập chỉ mục trang công khai và chặn /in/", () => {
+  it("robots cho phép lập chỉ mục trang công khai và chặn /in/, /auth/", () => {
     const r = robots();
     expect(r.sitemap).toMatch(/\/sitemap\.xml$/);
-    expect(r.rules).toMatchObject({ userAgent: "*", allow: "/", disallow: ["/in/"] });
+    expect(r.rules).toMatchObject({ userAgent: "*", allow: "/", disallow: ["/in/", "/auth/"] });
   });
 });

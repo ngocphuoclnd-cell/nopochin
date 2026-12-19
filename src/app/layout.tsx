@@ -7,6 +7,8 @@ import { MobileNav } from "@/components/layout/MobileNav";
 import { ClientEffects } from "@/components/layout/ClientEffects";
 import { FloatingTools } from "@/components/layout/FloatingTools";
 import { SwRegister } from "@/components/layout/SwRegister";
+import { CloudSyncEffects } from "@/components/auth/CloudSyncEffects";
+import { AccountModal } from "@/components/auth/AccountModal";
 import { SITE_URL } from "@/lib/site";
 
 const vn = Be_Vietnam_Pro({ subsets: ["latin", "vietnamese"], weight: ["400", "500", "600", "700", "800"], variable: "--font-vn", display: "swap" });
@@ -42,12 +44,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="vi" data-theme="light" suppressHydrationWarning className={`${vn.variable} ${hanSerif.variable} ${hanSans.variable}`}>
       <body className="min-h-screen flex flex-col">
         <ClientEffects />
+        <CloudSyncEffects />
         <SwRegister />
         <Header />
         <main className="flex-1 pb-24 lg:pb-10">{children}</main>
         <Footer />
         <FloatingTools />
         <MobileNav />
+        <AccountModal />
       </body>
     </html>
   );

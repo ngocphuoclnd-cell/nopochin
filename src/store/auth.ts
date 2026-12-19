@@ -1,0 +1,282 @@
+"use client";
+import { create } from "zustand";
+import type { User } from "@supabase/supabase-js";
+import { getSupabase, isSupabaseConfigured } from "@/lib/supabase";
+import { mergeProgress } from "@/lib/syncMerge";
+import { parseBackup, snapshot, useProgress, type DataState } from "@/store/progress";
+
+export type SyncStatus = "idle" | "syncing" | "synced" | "offline" | "error";
+
+export interface AuthUser {
+  id: string;
+  email?: string;
+  name?: string;
+  avatarUrl?: string;
+}
+
+export interface AuthState {
+  configured: boolean;
+  ready: boolean;
+  user: AuthUser | null;
+  syncStatus: SyncStatus;
+  lastSyncedAt?: string;
+  errorMsg?: string;
+  modalOpen: boolean;
+
+  setModalOpen: (open: boolean) => void;
+  setUserFromSupabase: (u: User | null) => void;
+  setSyncStatus: (status: SyncStatus, errorMsg?: string) => void;
+  signInWithPassword: (email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
+  signUpWithPassword: (email: string, password: string) => Promise<{ ok: boolean; needsOtp?: boolean; error?: string }>;
+  sendEmailOtp: (email: string) => Promise<{ ok: boolean; error?: string }>;
+  verifyEmailOtp: (email: string, token: string) => Promise<{ ok: boolean; error?: string }>;
+  signInWithOAuth: (provider: "google" | "github") => Promise<{ ok: boolean; error?: string }>;
+  syncNow: () => Promise<boolean>;
+  signOut: (opts?: { wipeLocal?: boolean }) => Promise<void>;
+  deleteCloudData: () => Promise<{ ok: boolean; error?: string }>;
+}
+
+let lastSyncedFingerprint = "";
+let lastBaseNotebook: string | undefined;
+let syncInFlight: Promise<boolean> | null = null;
+
+export function getLastSyncedFingerprint(): string {
+  return lastSyncedFingerprint;
+}
+
+export function stateFingerprint(s: DataState): string {
+  return JSON.stringify({
+    lessons: s.lessons,
+    skipped: s.skipped,
+    cards: s.cards,
+    saved: s.saved,
+    decks: s.decks,
+    xp: s.xp,
+    xpByDay: s.xpByDay,
+    reviewsByDay: s.reviewsByDay,
+    notebook: s.notebook,
+    settings: s.settings,
+    lastLesson: s.lastLesson,
+    activity: s.activity,
+    onboarded: s.onboarded,
+    goal: s.goal,
+    deletedCards: s.deletedCards,
+    deletedDecks: s.deletedDecks,
+  });
+}
+
+export function toAuthUser(u: User | null): AuthUser | null {
+  if (!u) return null;
+  const meta = (u.user_metadata ?? {}) as Record<string, unknown>;
+  return {
+    id: u.id,
+    email: u.email,
+    name: typeof meta.full_name === "string" ? meta.full_name : typeof meta.name === "string" ? meta.name : undefined,
+    avatarUrl: typeof meta.avatar_url === "string" ? meta.avatar_url : undefined,
+  };
+}
+
+export function translateAuthError(msg: string): string {
+  const m = msg.toLowerCase();
+  if (m.includes("invalid login credentials")) return "Email hoặc mật khẩu chưa đúng.";
+  if (m.includes("email not confirmed")) return "Email chưa được xác nhận. Hãy mở hộp thư bấm link xác nhận hoặc dùng mục Mã OTP Email.";
+  if (m.includes("user already registered")) return "Email này đã có tài khoản. Hãy chuyển sang tab Đăng nhập.";
+  if (m.includes("password should be at least")) return "Mật khẩu cần tối thiểu 6 ký tự.";
+  if (m.includes("rate limit") || m.includes("security purposes")) return "Bạn thao tác quá nhanh, vui lòng đợi khoảng 1 phút rồi thử lại.";
+  if (m.includes("token has expired or is invalid") || m.includes("otp")) return "Mã xác nhận không đúng hoặc đã hết hạn.";
+  if (m.includes("failed to fetch") || m.includes("network")) return "Không kết nối được máy chủ. Kiểm tra lại mạng Internet.";
+  return msg;
+}
+
+export const useAuth = create<AuthState>()((set, get) => ({
+  configured: isSupabaseConfigured(),
+  ready: false,
+  user: null,
+  syncStatus: "idle",
+  lastSyncedAt: undefined,
+  errorMsg: undefined,
+  modalOpen: false,
+
+  setModalOpen: (open) => set({ modalOpen: open, errorMsg: undefined }),
+
+  setUserFromSupabase: (u) => {
+    const next = toAuthUser(u);
+    const prevId = get().user?.id;
+    if (next?.id !== prevId) {
+      lastSyncedFingerprint = "";
+      lastBaseNotebook = undefined;
+    }
+    set({ user: next, ready: true, syncStatus: next ? get().syncStatus : "idle", errorMsg: undefined });
+  },
+
+  setSyncStatus: (syncStatus, errorMsg) => set({ syncStatus, errorMsg }),
+
+  signInWithPassword: async (email, password) => {
+    const sb = getSupabase();
+    if (!sb) return { ok: false, error: "Chưa cấu hình máy chủ đồng bộ." };
+    const { data, error } = await sb.auth.signInWithPassword({ email: email.trim(), password });
+    if (error) return { ok: false, error: translateAuthError(error.message) };
+    get().setUserFromSupabase(data.user);
+    await get().syncNow();
+    return { ok: true };
+  },
+
+  signUpWithPassword: async (email, password) => {
+    const sb = getSupabase();
+    if (!sb) return { ok: false, error: "Chưa cấu hình máy chủ đồng bộ." };
+    const redirectTo = typeof window !== "undefined" ? `${window.location.origin}/auth/callback/` : undefined;
+    const { data, error } = await sb.auth.signUp({
+      email: email.trim(),
+      password,
+      options: { emailRedirectTo: redirectTo },
+    });
+    if (error) return { ok: false, error: translateAuthError(error.message) };
+    if (data.session && data.user) {
+      get().setUserFromSupabase(data.user);
+      await get().syncNow();
+      return { ok: true, needsOtp: false };
+    }
+    return { ok: true, needsOtp: true };
+  },
+
+  sendEmailOtp: async (email) => {
+    const sb = getSupabase();
+    if (!sb) return { ok: false, error: "Chưa cấu hình máy chủ đồng bộ." };
+    const redirectTo = typeof window !== "undefined" ? `${window.location.origin}/auth/callback/` : undefined;
+    const { error } = await sb.auth.signInWithOtp({
+      email: email.trim(),
+      options: { emailRedirectTo: redirectTo },
+    });
+    if (error) return { ok: false, error: translateAuthError(error.message) };
+    return { ok: true };
+  },
+
+  verifyEmailOtp: async (email, token) => {
+    const sb = getSupabase();
+    if (!sb) return { ok: false, error: "Chưa cấu hình máy chủ đồng bộ." };
+    const cleanEmail = email.trim();
+    const cleanToken = token.trim();
+    let res = await sb.auth.verifyOtp({ email: cleanEmail, token: cleanToken, type: "email" });
+    if (res.error) {
+      res = await sb.auth.verifyOtp({ email: cleanEmail, token: cleanToken, type: "signup" });
+    }
+    if (res.error) return { ok: false, error: translateAuthError(res.error.message) };
+    get().setUserFromSupabase(res.data.user);
+    await get().syncNow();
+    return { ok: true };
+  },
+
+  signInWithOAuth: async (provider) => {
+    const sb = getSupabase();
+    if (!sb) return { ok: false, error: "Chưa cấu hình máy chủ đồng bộ." };
+    const redirectTo = typeof window !== "undefined" ? `${window.location.origin}/auth/callback/` : undefined;
+    const { error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo } });
+    if (error) return { ok: false, error: translateAuthError(error.message) };
+    return { ok: true };
+  },
+
+  syncNow: async () => {
+    if (syncInFlight) return syncInFlight;
+    syncInFlight = (async () => {
+      const sb = getSupabase();
+      if (!sb) return false;
+      if (typeof navigator !== "undefined" && !navigator.onLine) {
+        set({ syncStatus: "offline" });
+        return false;
+      }
+      const { data: sessData } = await sb.auth.getSession();
+      const sessionUser = sessData.session?.user;
+      if (!sessionUser) {
+        set({ user: null, syncStatus: "idle" });
+        return false;
+      }
+      if (!get().user) set({ user: toAuthUser(sessionUser) });
+      set({ syncStatus: "syncing", errorMsg: undefined });
+
+      try {
+        const { data: row, error: selErr } = await sb
+          .from("user_progress")
+          .select("state, revision, updated_at")
+          .eq("user_id", sessionUser.id)
+          .maybeSingle();
+
+        if (selErr) throw selErr;
+
+        const localSnap = snapshot(useProgress.getState());
+        const localFp = stateFingerprint(localSnap);
+
+        if (row && row.state) {
+          const remoteParsed = parseBackup(row.state);
+          if (remoteParsed) {
+            const merged = mergeProgress(localSnap, remoteParsed, { baseNotebook: lastBaseNotebook });
+            const mergedFp = stateFingerprint(merged);
+            const remoteFp = stateFingerprint({ ...merged, ...remoteParsed, settings: merged.settings } as DataState);
+
+            if (mergedFp !== localFp) {
+              useProgress.getState().applyMergedState(merged);
+            }
+            if (mergedFp !== remoteFp) {
+              const nextRev = Number(row.revision ?? 1) + 1;
+              const { error: upErr } = await sb
+                .from("user_progress")
+                .upsert({ user_id: sessionUser.id, state: merged, revision: nextRev }, { onConflict: "user_id" });
+              if (upErr) throw upErr;
+            }
+            lastSyncedFingerprint = mergedFp;
+            lastBaseNotebook = merged.notebook;
+          } else {
+            // Dòng từ xa rỗng `{}` -> ghi dữ liệu máy hiện tại lên
+            const { error: upErr } = await sb
+              .from("user_progress")
+              .upsert({ user_id: sessionUser.id, state: localSnap, revision: Number(row.revision ?? 0) + 1 }, { onConflict: "user_id" });
+            if (upErr) throw upErr;
+            lastSyncedFingerprint = localFp;
+            lastBaseNotebook = localSnap.notebook;
+          }
+        } else {
+          // Lần đầu tiên đăng nhập tài khoản mới -> đưa tiến độ đang học trên máy lên mây
+          const { error: insErr } = await sb
+            .from("user_progress")
+            .upsert({ user_id: sessionUser.id, state: localSnap, revision: 1 }, { onConflict: "user_id" });
+          if (insErr) throw insErr;
+          lastSyncedFingerprint = localFp;
+          lastBaseNotebook = localSnap.notebook;
+        }
+
+        set({ syncStatus: "synced", lastSyncedAt: new Date().toISOString(), errorMsg: undefined });
+        return true;
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : "Lỗi đồng bộ dữ liệu";
+        const isOffline = typeof navigator !== "undefined" && (!navigator.onLine || /fetch|network/i.test(msg));
+        set({ syncStatus: isOffline ? "offline" : "error", errorMsg: translateAuthError(msg) });
+        return false;
+      } finally {
+        syncInFlight = null;
+      }
+    })();
+    return syncInFlight;
+  },
+
+  signOut: async (opts) => {
+    const sb = getSupabase();
+    lastSyncedFingerprint = "";
+    lastBaseNotebook = undefined;
+    if (sb) await sb.auth.signOut().catch(() => {});
+    if (opts?.wipeLocal) {
+      useProgress.getState().wipeForSignOut();
+    }
+    set({ user: null, syncStatus: "idle", lastSyncedAt: undefined, errorMsg: undefined, modalOpen: false });
+  },
+
+  deleteCloudData: async () => {
+    const sb = getSupabase();
+    const u = get().user;
+    if (!sb || !u) return { ok: false, error: "Bạn chưa đăng nhập." };
+    const { error } = await sb.from("user_progress").delete().eq("user_id", u.id);
+    if (error) return { ok: false, error: translateAuthError(error.message) };
+    lastSyncedFingerprint = "";
+    lastBaseNotebook = undefined;
+    set({ syncStatus: "idle", lastSyncedAt: undefined });
+    return { ok: true };
+  },
+}));

@@ -1,5 +1,5 @@
 "use client";
-// Kho tiến độ người học. Giai đoạn 1 lưu localStorage; giai đoạn 2 thay storage bằng Supabase.
+// Kho tiến độ người học (v3): lưu tức thì vào localStorage (Offline-first) và hỗ trợ hợp nhất đám mây qua Supabase.
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { newCard, review as srsReview, type Grade, type StoredCard } from "@/lib/srs";
@@ -60,6 +60,14 @@ export interface ProgressState {
   onboarded: boolean;
   goal?: LearnGoal;
 
+  // Siêu dữ liệu phục vụ đồng bộ đa thiết bị (v3)
+  updatedAt?: string;
+  notebookUpdatedAt?: string;
+  settingsUpdatedAt?: string;
+  decksUpdatedAt?: Record<string, string>;
+  deletedCards?: Record<string, string>;
+  deletedDecks?: Record<string, string>;
+
   addXp: (n: number) => void;
   logActivity: (k: ActivityKey, n?: number) => void;
   logAnswer: (correct: boolean) => void;
@@ -77,6 +85,8 @@ export interface ProgressState {
   upsertDeck: (d: CustomDeck) => void;
   deleteDeck: (id: string) => void;
   resetAll: () => void;
+  applyMergedState: (merged: DataState) => void;
+  wipeForSignOut: () => void;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -90,21 +100,28 @@ export const DEFAULT_SETTINGS: Settings = {
   rate: 0.9,
 };
 
-const initial = {
-  version: 2,
+export const INITIAL_PROGRESS_DATA = {
+  version: 3,
   activity: {} as Record<string, DayActivity>,
   onboarded: false,
   goal: undefined as LearnGoal | undefined,
-  lessons: {},
-  skipped: {},
-  cards: {},
-  saved: {},
-  decks: [],
+  lessons: {} as Record<string, LessonProgress>,
+  skipped: {} as Record<string, boolean>,
+  cards: {} as Record<string, StoredCard>,
+  saved: {} as Record<string, SavedWord>,
+  decks: [] as CustomDeck[],
   xp: 0,
-  xpByDay: {},
-  reviewsByDay: {},
+  xpByDay: {} as Record<string, number>,
+  reviewsByDay: {} as Record<string, number>,
   notebook: "",
   settings: DEFAULT_SETTINGS,
+  lastLesson: undefined as { level: number; lesson: number } | undefined,
+  updatedAt: undefined as string | undefined,
+  notebookUpdatedAt: undefined as string | undefined,
+  settingsUpdatedAt: undefined as string | undefined,
+  decksUpdatedAt: {} as Record<string, string>,
+  deletedCards: {} as Record<string, string>,
+  deletedDecks: {} as Record<string, string>,
 };
 
 export function starsFor(score: number): number {
@@ -114,21 +131,23 @@ export function starsFor(score: number): number {
   return 0;
 }
 
+const nowIso = () => new Date().toISOString();
+
 export const useProgress = create<ProgressState>()(
   persist(
     (set, get) => ({
-      ...initial,
+      ...INITIAL_PROGRESS_DATA,
 
       addXp: (n) => set((s) => {
         const k = todayKey();
-        return { xp: s.xp + n, xpByDay: { ...s.xpByDay, [k]: (s.xpByDay[k] ?? 0) + n } };
+        return { xp: s.xp + n, xpByDay: { ...s.xpByDay, [k]: (s.xpByDay[k] ?? 0) + n }, updatedAt: nowIso() };
       }),
 
       logActivity: (key, n = 1) => set((s) => {
         const k = todayKey();
         const day = { ...EMPTY_DAY, ...s.activity[k] };
         day[key] += n;
-        return { activity: { ...s.activity, [k]: day } };
+        return { activity: { ...s.activity, [k]: day }, updatedAt: nowIso() };
       }),
 
       logAnswer: (correct) => set((s) => {
@@ -136,61 +155,91 @@ export const useProgress = create<ProgressState>()(
         const day = { ...EMPTY_DAY, ...s.activity[k] };
         day.answered += 1;
         if (correct) day.correct += 1;
-        return { activity: { ...s.activity, [k]: day } };
+        return { activity: { ...s.activity, [k]: day }, updatedAt: nowIso() };
       }),
 
-      completeOnboarding: (goal, dailyGoal) => set((s) => ({ onboarded: true, goal, settings: { ...s.settings, dailyGoal } })),
+      completeOnboarding: (goal, dailyGoal) => {
+        const t = nowIso();
+        set((s) => ({ onboarded: true, goal, settings: { ...s.settings, dailyGoal }, settingsUpdatedAt: t, updatedAt: t }));
+      },
 
       importBackup: (data) => {
         const parsed = parseBackup(data);
         if (!parsed) return false;
-        set({ ...initial, ...parsed, settings: { ...DEFAULT_SETTINGS, ...(parsed.settings ?? {}) }, version: 2 });
+        const t = nowIso();
+        set({
+          ...INITIAL_PROGRESS_DATA,
+          ...parsed,
+          settings: { ...DEFAULT_SETTINGS, ...(parsed.settings ?? {}) },
+          version: 3,
+          updatedAt: t,
+          settingsUpdatedAt: t,
+          notebookUpdatedAt: parsed.notebook ? (parsed.notebookUpdatedAt ?? t) : undefined,
+        });
         return true;
       },
 
       markLearned: (lessonId, wordIds) => set((s) => {
+        const t = nowIso();
         const cards = { ...s.cards };
-        for (const id of wordIds) if (!cards[`w:${id}`]) cards[`w:${id}`] = newCard();
+        const deletedCards = { ...(s.deletedCards ?? {}) };
+        for (const id of wordIds) {
+          const key = `w:${id}`;
+          if (!cards[key]) cards[key] = newCard();
+          delete deletedCards[key];
+        }
         const k = todayKey();
         const day = { ...EMPTY_DAY, ...s.activity[k] };
         day.learn += 1;
         return {
           cards,
+          deletedCards,
           activity: { ...s.activity, [k]: day },
-          lessons: { ...s.lessons, [lessonId]: { ...s.lessons[lessonId], learned: true, updatedAt: new Date().toISOString() } },
+          lessons: { ...s.lessons, [lessonId]: { ...s.lessons[lessonId], learned: true, updatedAt: t } },
+          updatedAt: t,
         };
       }),
 
       recordQuiz: (lessonId, score) => {
+        const t = nowIso();
         const prev = get().lessons[lessonId] ?? {};
         const stars = Math.max(prev.stars ?? 0, starsFor(score));
         const passed = !!prev.passed || score >= 0.8;
         set((s) => ({
           lessons: {
             ...s.lessons,
-            [lessonId]: { ...prev, learned: true, best: Math.max(prev.best ?? 0, score), stars, passed, updatedAt: new Date().toISOString() },
+            [lessonId]: { ...prev, learned: true, best: Math.max(prev.best ?? 0, score), stars, passed, updatedAt: t },
           },
+          updatedAt: t,
         }));
         return { stars: starsFor(score), passed: score >= 0.8 };
       },
 
       skipLevel: (level, lessonIds) => set((s) => {
+        const t = nowIso();
         const lessons = { ...s.lessons };
-        for (const id of lessonIds) lessons[id] = { ...lessons[id], passed: true, stars: Math.max(lessons[id]?.stars ?? 0, 1) };
-        return { lessons, skipped: { ...s.skipped, [level]: true } };
+        for (const id of lessonIds) lessons[id] = { ...lessons[id], passed: true, stars: Math.max(lessons[id]?.stars ?? 0, 1), updatedAt: t };
+        return { lessons, skipped: { ...s.skipped, [level]: true }, updatedAt: t };
       }),
 
-      addToReview: (itemId, word) => set((s) => ({
-        cards: s.cards[itemId] ? s.cards : { ...s.cards, [itemId]: newCard() },
-        saved: word ? { ...s.saved, [itemId]: word } : s.saved,
-      })),
+      addToReview: (itemId, word) => set((s) => {
+        const deletedCards = { ...(s.deletedCards ?? {}) };
+        delete deletedCards[itemId];
+        return {
+          cards: s.cards[itemId] ? s.cards : { ...s.cards, [itemId]: newCard() },
+          saved: word ? { ...s.saved, [itemId]: word } : s.saved,
+          deletedCards,
+          updatedAt: nowIso(),
+        };
+      }),
 
       removeFromReview: (itemId) => set((s) => {
+        const t = nowIso();
         const cards = { ...s.cards };
         delete cards[itemId];
         const saved = { ...s.saved };
         delete saved[itemId];
-        return { cards, saved };
+        return { cards, saved, deletedCards: { ...(s.deletedCards ?? {}), [itemId]: t }, updatedAt: t };
       }),
 
       reviewCard: (itemId, grade) => set((s) => {
@@ -202,22 +251,55 @@ export const useProgress = create<ProgressState>()(
           cards: { ...s.cards, [itemId]: srsReview(cur, grade) },
           reviewsByDay: { ...s.reviewsByDay, [k]: (s.reviewsByDay[k] ?? 0) + 1 },
           activity: { ...s.activity, [k]: day },
+          updatedAt: nowIso(),
         };
       }),
 
-      setSettings: (p) => set((s) => ({ settings: { ...s.settings, ...p } })),
-      setNotebook: (t) => set({ notebook: t }),
-      setLastLesson: (level, lesson) => set({ lastLesson: { level, lesson } }),
-      upsertDeck: (d) => set((s) => ({ decks: s.decks.some((x) => x.id === d.id) ? s.decks.map((x) => (x.id === d.id ? d : x)) : [...s.decks, d] })),
-      deleteDeck: (id) => set((s) => {
-        const cards = Object.fromEntries(Object.entries(s.cards).filter(([k]) => !k.startsWith(`d:${id}:`)));
-        return { decks: s.decks.filter((d) => d.id !== id), cards };
+      setSettings: (p) => {
+        const t = nowIso();
+        set((s) => ({ settings: { ...s.settings, ...p }, settingsUpdatedAt: t, updatedAt: t }));
+      },
+      setNotebook: (txt) => {
+        const t = nowIso();
+        set({ notebook: txt, notebookUpdatedAt: t, updatedAt: t });
+      },
+      setLastLesson: (level, lesson) => set({ lastLesson: { level, lesson }, updatedAt: nowIso() }),
+      upsertDeck: (d) => set((s) => {
+        const t = nowIso();
+        const deletedDecks = { ...(s.deletedDecks ?? {}) };
+        delete deletedDecks[d.id];
+        return {
+          decks: s.decks.some((x) => x.id === d.id) ? s.decks.map((x) => (x.id === d.id ? d : x)) : [...s.decks, d],
+          decksUpdatedAt: { ...(s.decksUpdatedAt ?? {}), [d.id]: t },
+          deletedDecks,
+          updatedAt: t,
+        };
       }),
-      resetAll: () => set({ ...initial, onboarded: true, settings: get().settings }),
+      deleteDeck: (id) => set((s) => {
+        const t = nowIso();
+        const cards = Object.fromEntries(Object.entries(s.cards).filter(([k]) => !k.startsWith(`d:${id}:`)));
+        const decksUpdatedAt = { ...(s.decksUpdatedAt ?? {}) };
+        delete decksUpdatedAt[id];
+        return {
+          decks: s.decks.filter((d) => d.id !== id),
+          cards,
+          decksUpdatedAt,
+          deletedDecks: { ...(s.deletedDecks ?? {}), [id]: t },
+          updatedAt: t,
+        };
+      }),
+      resetAll: () => set({ ...INITIAL_PROGRESS_DATA, onboarded: true, settings: get().settings, updatedAt: nowIso() }),
+      applyMergedState: (merged) => set({
+        ...INITIAL_PROGRESS_DATA,
+        ...merged,
+        settings: { ...DEFAULT_SETTINGS, ...(merged.settings ?? {}) },
+        version: 3,
+      }),
+      wipeForSignOut: () => set({ ...INITIAL_PROGRESS_DATA, onboarded: true }),
     }),
     {
       name: "nopochin-progress",
-      version: 2,
+      version: 3,
       // chỉ dùng localStorage ở trình duyệt (khi build tĩnh trên Node thì bỏ qua)
       storage: createJSONStorage(() => {
         if (typeof window === "undefined") throw new Error("no localStorage");
@@ -225,10 +307,16 @@ export const useProgress = create<ProgressState>()(
       }),
       partialize: (s) => snapshot(s),
       migrate: (persisted, fromVersion) => {
-        const p = persisted as Partial<ProgressState>;
-        // v1 -> v2: thêm activity/onboarded; người dùng cũ coi như đã qua hướng dẫn
+        const p = (persisted ?? {}) as Partial<ProgressState>;
+        // v1 -> v2+: thêm activity/onboarded; v2 -> v3: thêm siêu dữ liệu đồng bộ đám mây
         const onboarded = fromVersion < 2 ? true : !!p.onboarded;
-        return { ...initial, ...p, onboarded, version: 2, settings: { ...DEFAULT_SETTINGS, ...(p.settings ?? {}) } } as ProgressState;
+        return {
+          ...INITIAL_PROGRESS_DATA,
+          ...p,
+          onboarded,
+          version: 3,
+          settings: { ...DEFAULT_SETTINGS, ...(p.settings ?? {}) },
+        } as ProgressState;
       },
     },
   ),
@@ -255,19 +343,19 @@ export function shiftDay(key: string, delta: number): string {
 
 export { dayDiff };
 
-type DataState = Omit<ProgressState, { [K in keyof ProgressState]-?: ProgressState[K] extends (...a: never[]) => unknown ? K : never }[keyof ProgressState]>;
+export type DataState = Omit<ProgressState, { [K in keyof ProgressState]-?: ProgressState[K] extends (...a: never[]) => unknown ? K : never }[keyof ProgressState]>;
 
-/** Lấy phần dữ liệu (bỏ hàm) để lưu / sao lưu */
-export function snapshot(s: ProgressState): DataState {
+/** Lấy phần dữ liệu (bỏ hàm) để lưu / sao lưu / đồng bộ đám mây */
+export function snapshot(s: ProgressState | DataState): DataState {
   return Object.fromEntries(Object.entries(s).filter(([, v]) => typeof v !== "function")) as DataState;
 }
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 
-/** Kiểm tra file sao lưu: đúng định dạng NopoChin, kiểu dữ liệu hợp lệ */
+/** Kiểm tra file sao lưu hoặc gói dữ liệu từ đám mây: đúng định dạng NopoChin, kiểu dữ liệu hợp lệ */
 export function parseBackup(data: unknown): Partial<DataState> | null {
   if (!isObj(data)) return null;
-  const root = isObj(data.state) ? data.state : data; // chấp nhận cả {app, state} và state trần
+  const root = isObj(data.state) ? data.state : data;
   if (isObj(data) && data.app !== undefined && data.app !== "nopochin") return null;
   const s = root as Record<string, unknown>;
   if (!isObj(s.lessons) || !isObj(s.cards) || typeof s.xp !== "number") return null;
@@ -279,5 +367,5 @@ export function parseBackup(data: unknown): Partial<DataState> | null {
 }
 
 export function makeBackup(s: ProgressState) {
-  return { app: "nopochin", exportedAt: new Date().toISOString(), version: 2, state: snapshot(s) };
+  return { app: "nopochin", exportedAt: new Date().toISOString(), version: 3, state: snapshot(s) };
 }

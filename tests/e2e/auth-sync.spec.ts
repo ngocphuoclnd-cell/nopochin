@@ -1,0 +1,141 @@
+import { test, expect } from "@playwright/test";
+
+test("đăng nhập đồng bộ đám mây: gộp tiến độ khách + mây, đăng xuất xóa máy công cộng, đăng nhập lại khôi phục đủ", async ({ page }) => {
+  // Giả lập trạng thái đám mây đang có sẵn từ thiết bị khác (80 XP ngày 17/12 + đã qua bài 2)
+  let cloudRow: { user_id: string; state: Record<string, unknown>; revision: number; updated_at: string } | null = {
+    user_id: "11111111-2222-3333-4444-555555555555",
+    revision: 1,
+    updated_at: "2026-12-18T08:00:00.000Z",
+    state: {
+      version: 3,
+      onboarded: true,
+      xp: 80,
+      xpByDay: { "2026-12-17": 80 },
+      reviewsByDay: {},
+      activity: {},
+      lessons: { "h1-l002": { learned: true, passed: true, best: 1, stars: 3, updatedAt: "2026-12-17T08:00:00.000Z" } },
+      skipped: {},
+      cards: {},
+      saved: {},
+      decks: [],
+      notebook: "Ghi chú từ điện thoại",
+      notebookUpdatedAt: "2026-12-17T08:00:00.000Z",
+    },
+  };
+
+  const fakeUser = {
+    id: "11111111-2222-3333-4444-555555555555",
+    aud: "authenticated",
+    role: "authenticated",
+    email: "hocvien@nopochin.test",
+    user_metadata: { full_name: "Học Viên Nopo" },
+  };
+
+  const fakeSession = {
+    access_token: "fake-jwt-access-token",
+    token_type: "bearer",
+    expires_in: 3600,
+    expires_at: Math.floor(Date.now() / 1000) + 3600,
+    refresh_token: "fake-refresh-token",
+    user: fakeUser,
+  };
+
+  await page.route("**/*.supabase.co/**", async (route) => {
+    const req = route.request();
+    const url = new URL(req.url());
+
+    if (url.pathname.includes("/auth/v1/token")) {
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(fakeSession) });
+    }
+    if (url.pathname.includes("/auth/v1/user")) {
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(fakeUser) });
+    }
+    if (url.pathname.includes("/auth/v1/logout")) {
+      return route.fulfill({ status: 204, body: "" });
+    }
+    if (url.pathname.includes("/rest/v1/user_progress")) {
+      if (req.method() === "GET") {
+        const accept = req.headers()["accept"] ?? "";
+        const body = accept.includes("vnd.pgrst.object")
+          ? JSON.stringify(cloudRow)
+          : JSON.stringify(cloudRow ? [cloudRow] : []);
+        return route.fulfill({ status: 200, contentType: "application/json", body });
+      }
+      if (req.method() === "POST" || req.method() === "PATCH") {
+        const payload = JSON.parse(req.postData() ?? "{}");
+        const item = Array.isArray(payload) ? payload[0] : payload;
+        cloudRow = {
+          user_id: item.user_id,
+          state: item.state,
+          revision: item.revision ?? 2,
+          updated_at: new Date().toISOString(),
+        };
+        return route.fulfill({ status: 201, contentType: "application/json", body: JSON.stringify([cloudRow]) });
+      }
+    }
+    return route.fulfill({ status: 200, contentType: "application/json", body: "{}" });
+  });
+
+  // Trạng thái học cục bộ trước khi đăng nhập: 50 XP ngày 18/12 + đã qua bài 1
+  await page.addInitScript(() => {
+    if (!sessionStorage.getItem("seeded-guest")) {
+      sessionStorage.setItem("seeded-guest", "1");
+      localStorage.setItem(
+        "nopochin-progress",
+        JSON.stringify({
+          version: 3,
+          state: {
+            version: 3,
+            onboarded: true,
+            xp: 50,
+            xpByDay: { "2026-12-18": 50 },
+            reviewsByDay: {},
+            activity: {},
+            lessons: { "h1-l001": { learned: true, passed: true, best: 0.9, stars: 2, updatedAt: "2026-12-18T09:00:00.000Z" } },
+            skipped: {},
+            cards: {},
+            saved: {},
+            decks: [],
+            notebook: "Ghi chú từ máy tính",
+            notebookUpdatedAt: "2026-12-18T09:00:00.000Z",
+          },
+        }),
+      );
+    }
+  });
+
+  await page.goto("/");
+  await expect(page.locator("header")).toContainText("50 XP");
+
+  // 1. Mở hộp thoại Đăng nhập và đăng nhập
+  await page.getByRole("button", { name: "Đăng nhập đồng bộ" }).click();
+  const dlg = page.getByRole("dialog", { name: "Tài khoản & Đồng bộ" });
+  await expect(dlg).toBeVisible();
+  await dlg.locator("input[type='email']").fill("hocvien@nopochin.test");
+  await dlg.locator("input[type='password']").fill("matkhau123");
+  await dlg.getByRole("button", { name: "Đăng nhập & Đồng bộ" }).click();
+
+  // 2. Sau khi đăng nhập: XP gộp 50 + 80 = 130 XP, giữ cả 2 bài học và cả 2 ghi chú sổ tay
+  await expect(page.locator("header")).toContainText("130 XP");
+  const mergedLocal = await page.evaluate(() => JSON.parse(localStorage.getItem("nopochin-progress")!).state);
+  expect(mergedLocal.lessons["h1-l001"]?.passed).toBe(true);
+  expect(mergedLocal.lessons["h1-l002"]?.passed).toBe(true);
+  expect(mergedLocal.notebook).toContain("Ghi chú từ máy tính");
+  expect(mergedLocal.notebook).toContain("Ghi chú từ điện thoại");
+  expect((cloudRow?.state as { xp?: number })?.xp).toBe(130);
+
+  // 3. Mở lại hộp thoại tài khoản -> chọn xóa tiến độ cục bộ (chế độ máy công cộng) -> Đăng xuất
+  await page.getByRole("button", { name: "Tài khoản & trạng thái đồng bộ" }).click();
+  await expect(page.getByTestId("auth-user-email")).toHaveText("hocvien@nopochin.test");
+  await expect(page.getByTestId("sync-badge-synced")).toBeVisible();
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Đăng xuất" }).click();
+  await expect(page.locator("header")).toContainText("0 XP");
+
+  // 4. Đăng nhập lại trên máy trống -> toàn bộ 130 XP và bài học được kéo từ mây về đầy đủ
+  await page.getByRole("button", { name: "Đăng nhập đồng bộ" }).click();
+  await dlg.locator("input[type='email']").fill("hocvien@nopochin.test");
+  await dlg.locator("input[type='password']").fill("matkhau123");
+  await dlg.getByRole("button", { name: "Đăng nhập & Đồng bộ" }).click();
+  await expect(page.locator("header")).toContainText("130 XP");
+});

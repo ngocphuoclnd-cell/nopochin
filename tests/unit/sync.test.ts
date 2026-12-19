@@ -1,0 +1,108 @@
+import { describe, expect, it } from "vitest";
+import { mergeProgress } from "@/lib/syncMerge";
+import { newCard } from "@/lib/srs";
+import { INITIAL_PROGRESS_DATA, useProgress, type DataState } from "@/store/progress";
+
+const makeState = (patch: Partial<DataState>): DataState => ({
+  ...INITIAL_PROGRESS_DATA,
+  ...patch,
+});
+
+describe("hợp nhất tiến độ đa thiết bị (mergeProgress)", () => {
+  it("gộp bài học, điểm cao nhất và XP theo ngày có tính giao hoán & lũy đẳng", () => {
+    const laptop = makeState({
+      xp: 60,
+      xpByDay: { "2026-12-18": 40, "2026-12-19": 20 },
+      lessons: {
+        "h1-l001": { learned: true, passed: true, best: 0.85, stars: 1, updatedAt: "2026-12-18T10:00:00Z" },
+        "h1-l002": { learned: true, passed: false, best: 0.6, stars: 0, updatedAt: "2026-12-19T08:00:00Z" },
+      },
+      onboarded: true,
+    });
+    const phone = makeState({
+      xp: 80,
+      xpByDay: { "2026-12-17": 30, "2026-12-19": 50 },
+      lessons: {
+        "h1-l001": { learned: true, passed: true, best: 0.95, stars: 2, updatedAt: "2026-12-19T09:00:00Z" },
+        "h1-l003": { learned: true, passed: true, best: 1, stars: 3, updatedAt: "2026-12-19T09:30:00Z" },
+      },
+    });
+
+    const ab = mergeProgress(laptop, phone);
+    const ba = mergeProgress(phone, laptop);
+    expect(ab).toEqual(ba);
+
+    // Lũy đẳng: gộp lặp lại không bao giờ nhân đôi XP
+    expect(mergeProgress(ab, phone)).toEqual(ab);
+    expect(mergeProgress(ab, laptop)).toEqual(ab);
+
+    expect(ab.xpByDay).toEqual({ "2026-12-17": 30, "2026-12-18": 40, "2026-12-19": 50 });
+    expect(ab.xp).toBe(120);
+    expect(ab.lessons["h1-l001"]).toMatchObject({ passed: true, best: 0.95, stars: 2 });
+    expect(ab.lessons["h1-l002"]).toMatchObject({ learned: true, passed: false, best: 0.6 });
+    expect(ab.lessons["h1-l003"]).toMatchObject({ passed: true, best: 1, stars: 3 });
+  });
+
+  it("ưu tiên thẻ FSRS có số lần ôn (reps) cao hơn và tôn trọng dấu xóa (tombstones)", () => {
+    const base = newCard(new Date("2026-12-15T00:00:00Z"));
+    const local = makeState({
+      cards: {
+        "w:h1-0001": { ...base, reps: 4, stability: 12, last_review: "2026-12-19T08:00:00Z" },
+      },
+      deletedCards: {
+        "w:h1-0002": "2026-12-19T09:00:00Z",
+      },
+      deletedDecks: {
+        deckOld: "2026-12-19T09:00:00Z",
+      },
+    });
+    const remote = makeState({
+      cards: {
+        "w:h1-0001": { ...base, reps: 2, stability: 4, last_review: "2026-12-17T08:00:00Z" },
+        "w:h1-0002": { ...base, reps: 1, stability: 2, last_review: "2026-12-18T08:00:00Z" },
+        "d:deckOld:c1": { ...base, reps: 1, stability: 2, last_review: "2026-12-18T08:00:00Z" },
+      },
+      decks: [
+        { id: "deckOld", name: "Bộ cũ đã xóa", createdAt: "2026-12-16T00:00:00Z", cards: [{ id: "c1", front: "好", back: "tốt" }] },
+        { id: "deckKeep", name: "Bộ giữ lại", createdAt: "2026-12-18T00:00:00Z", cards: [{ id: "c2", front: "茶", back: "trà" }] },
+      ],
+    });
+
+    const merged = mergeProgress(local, remote, { nowMs: Date.parse("2026-12-19T10:00:00Z") });
+    expect(merged.cards["w:h1-0001"].reps).toBe(4);
+    expect(merged.cards["w:h1-0002"]).toBeUndefined();
+    expect(merged.cards["d:deckOld:c1"]).toBeUndefined();
+    expect(merged.decks.map((d) => d.id)).toEqual(["deckKeep"]);
+  });
+
+  it("bảo toàn cả hai ghi chú sổ tay khi sửa lệch nhau lúc offline và cho phép xóa chủ đích khi có baseNotebook", () => {
+    const a = makeState({ notebook: "Từ vựng bài 3: 便宜 (tiện nghi -> rẻ)", notebookUpdatedAt: "2026-12-19T09:00:00Z" });
+    const b = makeState({ notebook: "Ngữ pháp câu chữ 把", notebookUpdatedAt: "2026-12-19T08:00:00Z" });
+
+    const offlineMerged = mergeProgress(a, b);
+    expect(offlineMerged.notebook).toContain("Từ vựng bài 3");
+    expect(offlineMerged.notebook).toContain("Ngữ pháp câu chữ 把");
+    // Gộp lại lần nữa vẫn giữ nguyên, không nhân bản đoạn văn
+    expect(mergeProgress(offlineMerged, b).notebook).toBe(offlineMerged.notebook);
+
+    // Khi máy A chủ đích sửa ngắn lại từ baseNotebook còn máy B chưa đổi -> lấy bản mới của máy A
+    const edited = makeState({ notebook: "Đã rút gọn", notebookUpdatedAt: "2026-12-19T10:00:00Z" });
+    const untouched = makeState({ notebook: "Đoạn cũ dài trước đó", notebookUpdatedAt: "2026-12-18T10:00:00Z" });
+    expect(mergeProgress(edited, untouched, { baseNotebook: "Đoạn cũ dài trước đó" }).notebook).toBe("Đã rút gọn");
+  });
+
+  it("store v3 ghi nhận tombstones khi xóa thẻ/deck và hỗ trợ xóa cục bộ khi đăng xuất máy công cộng", () => {
+    useProgress.getState().resetAll();
+    useProgress.getState().addXp(45);
+    useProgress.getState().addToReview("s:茶|chá", { id: "s:茶|chá", hz: "茶", py: "chá", vi: "trà" });
+    expect(useProgress.getState().cards["s:茶|chá"]).toBeDefined();
+
+    useProgress.getState().removeFromReview("s:茶|chá");
+    expect(useProgress.getState().cards["s:茶|chá"]).toBeUndefined();
+    expect(useProgress.getState().deletedCards?.["s:茶|chá"]).toBeTruthy();
+
+    useProgress.getState().wipeForSignOut();
+    expect(useProgress.getState().xp).toBe(0);
+    expect(useProgress.getState().onboarded).toBe(true);
+  });
+});

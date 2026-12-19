@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Settings2, Download, Upload, Trash2, WifiOff } from "lucide-react";
+import { Settings2, Download, Upload, Trash2, WifiOff, Cloud } from "lucide-react";
 import { useProgress, makeBackup, type Settings } from "@/store/progress";
+import { useAuth } from "@/store/auth";
 import { todayKey } from "@/lib/date";
 import { useMounted } from "@/lib/useMounted";
 
@@ -55,8 +56,8 @@ export function SettingsPopover() {
           <Row label={`Mục tiêu mỗi ngày: ${settings.dailyGoal} XP`}>
             <Seg value={settings.dailyGoal} onChange={set("dailyGoal")} options={[[20, "Nhẹ"], [50, "Vừa"], [100, "Chăm"], [200, "Cày"]]} />
           </Row>
-          <BackupRow />
-          <p className="text-[11px] text-muted pt-1">Tiến độ được lưu trên trình duyệt này. Hãy tải bản sao lưu để chuyển sang máy khác hoặc phòng khi xóa dữ liệu trình duyệt.</p>
+          <BackupRow onOpenAccount={() => { setOpen(false); useAuth.getState().setModalOpen(true); }} />
+          <p className="text-[11px] text-muted pt-1">Tiến độ lưu tức thì trên trình duyệt và có thể đồng bộ tự động đa thiết bị khi đăng nhập tài khoản.</p>
         </div>
       )}
     </div>
@@ -81,10 +82,12 @@ const OFFLINE_URLS = [
   "/cong-cu",
 ];
 
-function BackupRow() {
+function BackupRow({ onOpenAccount }: { onOpenAccount: () => void }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const importBackup = useProgress((s) => s.importBackup);
   const resetAll = useProgress((s) => s.resetAll);
+  const authConfigured = useAuth((s) => s.configured);
+  const authUser = useAuth((s) => s.user);
   const [msg, setMsg] = useState("");
   const [offlineBusy, setOfflineBusy] = useState(false);
 
@@ -92,7 +95,7 @@ function BackupRow() {
     setOfflineBusy(true);
     setMsg("Đang tải dữ liệu HSK 1–3…");
     try {
-      const cache = typeof caches !== "undefined" ? await caches.open("nopochin-v1") : null;
+      const cache = typeof caches !== "undefined" ? await caches.open("nopochin-v2") : null;
       let done = 0;
       for (const u of OFFLINE_URLS) {
         const res = await fetch(u);
@@ -133,6 +136,11 @@ function BackupRow() {
     <div className="space-y-1 pt-2 border-t border-border">
       <div className="text-xs font-bold uppercase tracking-wider text-muted">Dữ liệu học</div>
       <div className="grid grid-cols-1 gap-1.5">
+        {authConfigured && (
+          <button onClick={onOpenAccount} className="btn btn-primary !px-2 !py-1.5 text-xs justify-center">
+            <Cloud size={13} /> {authUser ? `Đã nối: ${authUser.email ?? "Tài khoản"}` : "Đăng nhập đồng bộ đám mây"}
+          </button>
+        )}
         <div className="grid grid-cols-2 gap-1.5">
           <button onClick={download} className="btn btn-ghost !px-2 !py-1.5 text-xs whitespace-nowrap"><Download size={13} /> Sao lưu</button>
           <button onClick={() => fileRef.current?.click()} className="btn btn-ghost !px-2 !py-1.5 text-xs whitespace-nowrap"><Upload size={13} /> Khôi phục</button>

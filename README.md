@@ -2,8 +2,8 @@
 
 Web app học tiếng Trung miễn phí theo chuẩn **HSK 3.0** (cấp 1–6 và 7–9): **10.057 từ vựng** kèm âm Hán Việt, **100% câu ví dụ HSK 1–6 có dịch tiếng Việt**, ôn tập thông minh **FSRS**, **16 tình huống giao tiếp thực tế** (có nhập vai nhận dạng giọng nói), **50 điểm ngữ pháp HSK 1–3**, **20 bài đọc phân cấp HSK 1–6**, **thi thử HSK 1–4 có tính giờ**, luyện thanh điệu, cặp âm dễ nhầm, số đếm, luyện viết chữ Hán, in vở ô 米字格, từ điển Trung–Việt 122.452 mục và chế độ học **Offline (PWA)**.
 
-- **Công nghệ:** Next.js 16 (App Router, SSG), React 19, TypeScript, Tailwind CSS v4, Zustand (`localStorage` + sao lưu/khôi phục JSON), `ts-fsrs` v6, `hanzi-writer`, `pinyin-pro`, Service Worker PWA.
-- **Lưu tiến độ:** `localStorage` của trình duyệt (Giai đoạn 1) kèm tính năng **Sao lưu / Khôi phục file JSON** trong Cài đặt. Lớp lưu trữ nằm gọn ở `src/store/progress.ts`, sẵn sàng nối Supabase Auth + Cloud Sync ở Giai đoạn 2.
+- **Công nghệ:** Next.js 16 (App Router, SSG), React 19, TypeScript, Tailwind CSS v4, Zustand (`localStorage` + đồng bộ Supabase + sao lưu JSON), `ts-fsrs` v6, `hanzi-writer`, `pinyin-pro`, Service Worker PWA.
+- **Lưu tiến độ & Đồng bộ đa thiết bị (Giai đoạn 2):** Kiến trúc **Offline-first** — dữ liệu luôn ghi tức thì vào `localStorage` (`0ms`) và tự động hợp nhất 2 chiều không mất dữ liệu (`src/lib/syncMerge.ts`) lên **Supabase Postgres** (bảo vệ bằng Row Level Security tại `supabase/migrations/`). Khi chưa đăng nhập hoặc mất mạng, toàn bộ tính năng học vẫn hoạt động bình thường.
 
 ## Chạy trên máy
 

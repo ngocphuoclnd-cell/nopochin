@@ -5,6 +5,7 @@ import { Flame, Sparkles } from "lucide-react";
 import { Logo } from "./Logo";
 import { NAV, isActive } from "./nav";
 import { SettingsPopover } from "./SettingsPopover";
+import { AccountButton } from "@/components/auth/AccountButton";
 import { useProgress, computeStreak } from "@/store/progress";
 import { useMounted } from "@/lib/useMounted";
 
@@ -34,7 +35,7 @@ export function Header() {
             );
           })}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <span className="pill bg-gold-soft text-ink whitespace-nowrap" title="Chuỗi ngày học liên tiếp">
             <Flame size={14} className={streak > 0 ? "text-primary" : "text-muted"} />
             {mounted ? streak : "–"}
@@ -43,6 +44,7 @@ export function Header() {
             <Sparkles size={14} />
             {mounted ? xp : "–"} XP
           </Link>
+          <AccountButton />
           <SettingsPopover />
         </div>
       </div>
