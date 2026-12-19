@@ -61,9 +61,9 @@ export default function HomePage() {
             desc="7 cấp, mỗi bài 10 từ: học thẻ → bài tập → mở khóa bài tiếp. Có thi vượt cấp." cta="Vào lộ trình" />
           <TrackCard href="/giao-tiep" han="说" title="Giao tiếp" color="#2471a3"
             desc="24 tình huống đời sống & công sở: mẫu câu, hội thoại, nhập vai nói theo và sắp xếp câu." cta="Luyện nói" />
-          <TrackCard href="/lo-trinh/ngu-phap" han="法" title="Ngữ pháp" color="var(--gold)"
+          <TrackCard href="/lo-trinh/ngu-phap" han="法" title="Ngữ pháp" color="var(--gold)" iconTextClass="text-white dark:text-[#1c1510]"
             desc="95 chuyên đề HSK 1–6 giải thích đối chiếu tiếng Việt, lỗi hay mắc và bài tự kiểm tra." cta="Học ngữ pháp" />
-          <TrackCard href="/doc" han="读" title="Đọc & Nghe" color="var(--jade)"
+          <TrackCard href="/doc" han="读" title="Đọc & Nghe" color="var(--jade)" iconTextClass="text-white dark:text-[#0f241f]"
             desc="24 bài đọc phân cấp HSK 1–9: chạm để tra từ, bật/tắt pinyin, nghe cả bài và shadowing." cta="Bắt đầu đọc" />
         </div>
       </section>
@@ -130,10 +130,10 @@ export default function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="rounded-[28px] bg-ink text-bg p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
+      <section className="rounded-[28px] banner-night p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
         <div>
           <div className="han text-3xl text-gold">千里之行，始于足下</div>
-          <div className="text-bg/70 mt-1 text-sm">Hành trình nghìn dặm bắt đầu từ một bước chân. Bắt đầu bài đầu tiên chỉ mất 5 phút.</div>
+          <div className="banner-night-sub mt-1 text-sm">Hành trình nghìn dặm bắt đầu từ một bước chân. Bắt đầu bài đầu tiên chỉ mất 5 phút.</div>
         </div>
         <Link href="/lo-trinh/hsk/1" className="btn btn-gold">Học HSK 1 ngay <ArrowRight size={16} /></Link>
       </section>
@@ -141,11 +141,11 @@ export default function HomePage() {
   );
 }
 
-function TrackCard({ href, han, title, desc, cta, color }: { href: string; han: string; title: string; desc: string; cta: string; color: string }) {
+function TrackCard({ href, han, title, desc, cta, color, iconTextClass = "text-white" }: { href: string; han: string; title: string; desc: string; cta: string; color: string; iconTextClass?: string }) {
   return (
     <Link href={href} className="group card p-6 relative overflow-hidden hover:shadow-lg transition">
       <div aria-hidden className="absolute -right-4 -top-6 han text-[120px] leading-none opacity-10 select-none" style={{ color }}>{han}</div>
-      <span aria-hidden className="w-14 h-14 rounded-2xl grid place-items-center han text-3xl text-white mb-4" style={{ background: color }}>{han}</span>
+      <span aria-hidden className={`w-14 h-14 rounded-2xl grid place-items-center han text-3xl mb-4 ${iconTextClass}`} style={{ background: color }}>{han}</span>
       <div className="text-xl font-extrabold">{title}</div>
       <p className="text-sm text-muted mt-2 min-h-[60px]">{desc}</p>
       <div className="mt-4 text-sm font-bold text-primary inline-flex items-center gap-1 group-hover:gap-2 transition-all">{cta} <ArrowRight size={16} /></div>

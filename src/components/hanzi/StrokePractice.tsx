@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { X, RotateCcw, Play, Eye } from "lucide-react";
+import { useProgress } from "@/store/progress";
 
 interface Props { chars: string; onClose?: () => void; size?: number; inline?: boolean }
 
@@ -13,6 +14,7 @@ export function StrokePractice({ chars, onClose, size = 260, inline = false }: P
   const ref = useRef<HTMLDivElement>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const writerRef = useRef<any>(null);
+  const theme = useProgress((s) => s.settings.theme);
   const ch = list[idx];
 
   useEffect(() => {
@@ -23,16 +25,25 @@ export function StrokePractice({ chars, onClose, size = 260, inline = false }: P
     import("hanzi-writer").then(({ default: HanziWriter }) => {
       if (cancelled || !ref.current) return;
       const css = getComputedStyle(document.documentElement);
+      const isDark =
+        theme === "dark" ||
+        (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
       const writer = HanziWriter.create(ref.current, ch, {
         width: size,
         height: size,
         padding: 10,
         showOutline: true,
-        strokeColor: css.getPropertyValue("--primary").trim() || "#8e1f2b",
+        strokeColor: isDark
+          ? css.getPropertyValue("--ink").trim() || "#f5efe6"
+          : css.getPropertyValue("--primary").trim() || "#8e1f2b",
         radicalColor: css.getPropertyValue("--gold").trim() || "#c9a54a",
         outlineColor: css.getPropertyValue("--border").trim() || "#ddd",
-        drawingColor: css.getPropertyValue("--ink").trim() || "#333",
-        highlightColor: css.getPropertyValue("--jade").trim() || "#3e8e7e",
+        drawingColor: isDark
+          ? css.getPropertyValue("--jade").trim() || "#58ccb6"
+          : css.getPropertyValue("--ink").trim() || "#333",
+        highlightColor: isDark
+          ? css.getPropertyValue("--primary-fg").trim() || "#f68a94"
+          : css.getPropertyValue("--jade").trim() || "#3e8e7e",
         strokeAnimationSpeed: 1.2,
         delayBetweenStrokes: 180,
         onLoadCharDataError: () => setMsg("Chưa có dữ liệu nét cho chữ này."),
@@ -48,7 +59,7 @@ export function StrokePractice({ chars, onClose, size = 260, inline = false }: P
       }
     });
     return () => { cancelled = true; };
-  }, [ch, mode, size]);
+  }, [ch, mode, size, theme]);
 
   if (!list.length) return null;
 

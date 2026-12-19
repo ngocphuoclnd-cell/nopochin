@@ -88,7 +88,7 @@ export function ToneTrainer() {
         <div className="flex gap-1 flex-wrap">
           {[1, 2, 3, 4].map((lv) => (
             <button key={lv} onClick={() => setLevels((ls) => (ls.includes(lv) ? (ls.length > 1 ? ls.filter((x) => x !== lv) : ls) : [...ls, lv].sort()))}
-              className={`pill !px-3 !py-1 ${levels.includes(lv) ? "bg-gold text-ink" : "bg-bg-soft text-muted"}`}>HSK {lv}</button>
+              className={`pill !px-3 !py-1 ${levels.includes(lv) ? "bg-gold text-[#2a211c]" : "bg-bg-soft text-muted"}`}>HSK {lv}</button>
           ))}
         </div>
         <div className="flex items-center gap-3 text-sm">

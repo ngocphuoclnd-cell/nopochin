@@ -12,6 +12,7 @@
   --muted: #7a6a5e;
   --primary: #8e1f2b;      /* đỏ táo tàu 枣红 */
   --primary-strong: #6f1520;
+  --primary-fg: #8e1f2b;
   --primary-soft: #f5e3e1;
   --on-primary: #fff8ef;
   --gold: #c9a54a;         /* vàng kim 金 */
@@ -25,31 +26,49 @@
   --tone3: #1e8449;
   --tone4: #2471a3;
   --tone5: #8a8a8a;
+  --lv1: #c0392b; --lv1-fg: #c0392b;
+  --lv2: #d35400; --lv2-fg: #d35400;
+  --lv3: #b7950b; --lv3-fg: #9a7b08;
+  --lv4: #3e8e7e; --lv4-fg: #2f7769;
+  --lv5: #2471a3; --lv5-fg: #1d5f8a;
+  --lv6: #6c3483; --lv6-fg: #6c3483;
+  --lv7: #2a211c; --lv7-fg: #2a211c;
   --radius: 20px;
   --font-scale: 1;
 }
 
+/* ===== Dark Mode: Sơn Mài Đêm & Mực Tuyên (chuẩn tương phản WCAG AAA >= 7:1) ===== */
 [data-theme="dark"] {
-  --bg: #1a1614;
-  --bg-soft: #241e1b;
-  --surface: #221c19;
-  --border: #3a302b;
-  --ink: #f3ebe0;
-  --muted: #b4a597;
-  --primary: #c2414f;
-  --primary-strong: #a32f3c;
-  --primary-soft: #3a1f22;
+  color-scheme: dark;
+  --bg: #100e0d;           /* tầng 0: nền trang đêm sâu */
+  --surface: #1d1917;      /* tầng 1: bề mặt thẻ nổi rõ */
+  --bg-soft: #2a2421;      /* tầng 2: nút phụ, ô hover, pill */
+  --border: #433a35;       /* viền ấm tách bạch khối */
+  --ink: #f5efe6;          /* chữ chính trắng ngà dịu mắt (15.3:1) */
+  --muted: #bdb1a4;        /* chữ phụ & pinyin sắc nét (8.3:1) */
+  --primary: #9b2332;      /* nền nút chính, Hero & mặt trước thẻ: đỏ sơn mài trầm (7.4:1) */
+  --primary-strong: #b42b3c;
+  --primary-fg: #f68a94;   /* chữ & icon nhấn trên nền tối: chu sa sáng ấm (7.5:1) */
+  --primary-soft: #2d191d;
   --on-primary: #fff8ef;
-  --gold: #d9b862;
-  --gold-soft: #3a321f;
-  --jade: #5fb3a1;
-  --jade-soft: #1f3330;
-  --danger: #f08a5d;
-  --danger-soft: #3b241b;
-  --tone1: #ff6b5b;
-  --tone2: #f5b041;
-  --tone3: #52be80;
-  --tone4: #5dade2;
+  --gold: #eac86b;         /* vàng kim sáng trong (10.8:1) */
+  --gold-soft: #2b2314;
+  --jade: #58ccb6;         /* ngọc bích sáng (7.6:1 trên jade-soft) */
+  --jade-soft: #152b27;
+  --danger: #fb9668;       /* cam chu sa (7.5:1 trên danger-soft) */
+  --danger-soft: #2e1c16;
+  --tone1: #ff7d73;
+  --tone2: #f7bf54;
+  --tone3: #62d692;
+  --tone4: #72c3fa;
+  --tone5: #afa59c;
+  --lv1: #b83227; --lv1-fg: #ff857a;
+  --lv2: #c24d00; --lv2-fg: #ffa366;
+  --lv3: #8c6d06; --lv3-fg: #f5d061;
+  --lv4: #2d7a6c; --lv4-fg: #66d9c2;
+  --lv5: #1f6391; --lv5-fg: #7cc6fa;
+  --lv6: #6d3587; --lv6-fg: #d29eff;
+  --lv7: #5b3b8c; --lv7-fg: #c4b5fd;
 }
 
 [data-font="sm"] { --font-scale: 0.92; }
@@ -103,6 +122,66 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+}
+
+[data-theme="dark"] .card {
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 248, 239, 0.045);
+}
+
+/* Chữ và icon nhấn trên nền tối tự động dùng sắc chu sa sáng (--primary-fg) thay vì đỏ trầm của nền nút */
+[data-theme="dark"] .text-primary {
+  color: var(--primary-fg);
+}
+[data-theme="dark"] .hover\:text-primary:hover,
+[data-theme="dark"] .group:hover .group-hover\:text-primary {
+  color: var(--primary-fg);
+}
+[data-theme="dark"] .border-primary {
+  border-color: var(--primary-fg);
+}
+/* Nút đặc dùng nền ngọc bích / cam chu sa / vàng kim giữ độ tương phản chuẩn AAA ở chế độ tối */
+[data-theme="dark"] .bg-jade.text-white {
+  background-color: #217a6a;
+  color: #fff8ef;
+}
+[data-theme="dark"] .bg-danger.text-white {
+  background-color: #c43c14;
+  color: #fff8ef;
+}
+[data-theme="dark"] .bg-gold.text-ink {
+  color: #1c1510;
+}
+
+/* Khối banner mực đêm (CTA cuối trang chủ & hộp Thi vượt cấp): luôn giữ nền tối sang trọng ở cả Sáng lẫn Tối */
+.banner-night {
+  background: #2a211c;
+  color: #f7f1e5;
+}
+.banner-night-sub {
+  color: rgba(247, 241, 229, 0.74);
+}
+.banner-night-btn {
+  background: #fffdf8;
+  color: #2a211c;
+}
+.banner-night-btn:hover {
+  background: #f4ead0;
+}
+[data-theme="dark"] .banner-night {
+  background: linear-gradient(135deg, #241b18 0%, #191311 100%);
+  color: #f5efe6;
+  border: 1px solid rgba(234, 200, 107, 0.32);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.4);
+}
+[data-theme="dark"] .banner-night-sub {
+  color: #c8bcb0;
+}
+[data-theme="dark"] .banner-night-btn {
+  background: var(--gold);
+  color: #1c1510;
+}
+[data-theme="dark"] .banner-night-btn:hover {
+  filter: brightness(1.07);
 }
 
 .btn {

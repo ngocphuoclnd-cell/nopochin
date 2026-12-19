@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { LEVELS, LEVEL_COLORS, lessonId, levelLabel } from "@/lib/levels";
+import { LEVELS, LEVEL_COLORS, LEVEL_TEXT_COLORS, lessonId, levelLabel } from "@/lib/levels";
 import { useProgress } from "@/store/progress";
 import { useMounted } from "@/lib/useMounted";
 
@@ -20,12 +20,13 @@ function LevelCard({ level }: { level: (typeof LEVELS)[number] }) {
   const mounted = useMounted();
   const { passed, pct } = useLevelStats(level.level, level.lessonCount);
   const color = LEVEL_COLORS[level.level];
+  const textColor = LEVEL_TEXT_COLORS[level.level];
   return (
     <Link href={`/lo-trinh/hsk/${level.level}`} className="group card p-5 hover:shadow-lg transition relative overflow-hidden">
       <div className="absolute right-0 top-0 h-full w-1.5" style={{ background: color }} />
       <div className="flex items-start justify-between gap-3">
         <div>
-          <div className="text-xs font-bold uppercase tracking-wider" style={{ color }}>{level.short}</div>
+          <div className="text-xs font-bold uppercase tracking-wider" style={{ color: textColor }}>{level.short}</div>
           <div className="text-2xl font-extrabold">{levelLabel(level.level)}</div>
         </div>
         <span className="w-12 h-12 rounded-2xl grid place-items-center text-white font-extrabold text-lg" style={{ background: color }}>

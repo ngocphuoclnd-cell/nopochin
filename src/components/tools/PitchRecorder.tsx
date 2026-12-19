@@ -115,7 +115,7 @@ export function PitchRecorder() {
             <button
               key={s.key}
               onClick={() => { setSylIdx(idx); setResult(null); }}
-              className={`pill !px-3 !py-1 text-xs font-bold ${sylIdx === idx ? "bg-ink text-bg" : "bg-bg-soft"}`}
+              className={`pill !px-3 !py-1 text-xs font-bold ${sylIdx === idx ? "bg-ink text-bg dark:bg-primary dark:text-on-primary" : "bg-bg-soft"}`}
             >
               {s.key}
             </button>

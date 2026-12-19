@@ -73,4 +73,29 @@ test.describe("NopoChin v3.0 — trọn bộ nâng cấp 3 lớp", () => {
     await page.getByTestId("ai-roleplay-send").click();
     await expect(page.getByTestId("ai-roleplay-chat").getByText("我想喝一杯少糖奶茶。")).toBeVisible();
   });
+
+  test("Giao diện Tối Sơn Mài Đêm: chuyển Sáng/Tối 1 chạm trên Header, bền vững sau F5, rõ nét HSK 7–9 và không tràn ngang ở 375x812", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+
+    await page.getByTestId("theme-toggle").click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+    // Tải lại trang: script đồng bộ trong <head> phải giữ nguyên data-theme="dark" ngay lập tức
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+    // Kiểm tra trang Lộ trình: nhãn cấp HSK 7–9 ("Cao cấp") sáng rõ trên nền thẻ tối (không còn đen #2a211c)
+    await page.goto("/lo-trinh/");
+    const hsk7Card = page.locator("a[href*='/lo-trinh/hsk/7']");
+    await expect(hsk7Card).toBeVisible();
+    const labelRgb = await hsk7Card.locator("div").filter({ hasText: /^Cao cấp$/i }).first().evaluate((el) => getComputedStyle(el).color);
+    expect(labelRgb).not.toBe("rgb(42, 33, 28)");
+
+    // Kiểm tra màn hình di động 375x812 không bị tràn ngang thanh Header khi có thêm nút Sáng/Tối
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/");
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
 });

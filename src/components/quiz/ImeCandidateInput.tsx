@@ -200,7 +200,7 @@ export function ImeCandidateInput({
                     data-testid={`ime-cand-${idx + 1}`}
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => pickCandidate(hz)}
-                    className="rounded-xl border border-border bg-surface hover:border-primary hover:bg-white px-3 py-1.5 flex items-center gap-1.5 shadow-sm transition"
+                    className="rounded-xl border border-border bg-surface hover:border-primary hover:bg-bg-soft px-3 py-1.5 flex items-center gap-1.5 shadow-sm transition"
                   >
                     <span className="kbd !text-[11px]">{idx + 1}</span>
                     <span className="han text-xl font-bold">{hz}</span>

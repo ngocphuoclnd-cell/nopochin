@@ -94,7 +94,7 @@ export function Shadowing() {
           <div className="flex items-center justify-center gap-2 mt-5 text-xs">
             <span className="text-muted">Tốc độ:</span>
             {[0.6, 0.8, 1].map((r) => (
-              <button key={r} onClick={() => setRate(r)} className={`pill ${rate === r ? "bg-gold text-ink" : "bg-bg-soft"}`}>{r}×</button>
+              <button key={r} onClick={() => setRate(r)} className={`pill ${rate === r ? "bg-gold text-[#2a211c]" : "bg-bg-soft"}`}>{r}×</button>
             ))}
           </div>
 

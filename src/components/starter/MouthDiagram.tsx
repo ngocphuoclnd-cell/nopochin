@@ -130,19 +130,19 @@ export function MouthDiagram({
             <text x="94" y="45" fontSize="9" fill="var(--muted)" fontWeight="700">Vòm ngạc cứng</text>
 
             {/* Răng cửa trên & dưới */}
-            <rect x="184" y="80" width="9" height="18" rx="3" fill="#ffffff" stroke="var(--ink)" strokeWidth="2" />
-            <rect x="184" y="114" width="9" height="17" rx="3" fill="#ffffff" stroke="var(--ink)" strokeWidth="2" />
+            <rect x="184" y="80" width="9" height="18" rx="3" fill="#f5efe6" stroke="var(--ink)" strokeWidth="2" />
+            <rect x="184" y="114" width="9" height="17" rx="3" fill="#f5efe6" stroke="var(--ink)" strokeWidth="2" />
 
             {/* Môi trên & môi dưới */}
             {active.roundLips ? (
               <>
-                <ellipse cx="203" cy="96" rx="8" ry="6" fill="var(--primary)" opacity="0.85" />
-                <ellipse cx="203" cy="112" rx="8" ry="6" fill="var(--primary)" opacity="0.85" />
+                <ellipse cx="203" cy="96" rx="8" ry="6" fill="var(--primary-fg)" opacity="0.88" />
+                <ellipse cx="203" cy="112" rx="8" ry="6" fill="var(--primary-fg)" opacity="0.88" />
               </>
             ) : (
               <>
-                <path d="M 193 80 Q 206 82 204 94" fill="none" stroke="var(--primary)" strokeWidth="5" strokeLinecap="round" />
-                <path d="M 193 130 Q 206 128 204 116" fill="none" stroke="var(--primary)" strokeWidth="5" strokeLinecap="round" />
+                <path d="M 193 80 Q 206 82 204 94" fill="none" stroke="var(--primary-fg)" strokeWidth="5" strokeLinecap="round" />
+                <path d="M 193 130 Q 206 128 204 116" fill="none" stroke="var(--primary-fg)" strokeWidth="5" strokeLinecap="round" />
               </>
             )}
 
@@ -152,13 +152,13 @@ export function MouthDiagram({
             {/* Khối lưỡi */}
             <path
               d={active.tonguePath}
-              fill="var(--primary)"
-              fillOpacity="0.22"
-              stroke="var(--primary)"
+              fill="var(--primary-fg)"
+              fillOpacity="0.24"
+              stroke="var(--primary-fg)"
               strokeWidth="3.5"
               strokeLinejoin="round"
             />
-            <text x="78" y="136" fontSize="10" fill="var(--primary)" fontWeight="800">Lưỡi</text>
+            <text x="78" y="136" fontSize="10" fill="var(--primary-fg)" fontWeight="800">Lưỡi</text>
 
             {/* Điểm chạm / tạo khe âm */}
             {active.contactPoint && (

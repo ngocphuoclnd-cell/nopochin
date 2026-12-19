@@ -203,3 +203,75 @@ describe("Lớp 3 — Đo cao độ Thanh điệu (Web Audio F0) & Trợ lý AI 
     expect(byHz.get("快乐")?.hv).toBe("khoái lạc");
   });
 });
+
+function parseCssVars(cssText: string, selector: string): Record<string, string> {
+  const esc = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const m = cssText.match(new RegExp(`${esc}\\s*\\{([\\s\\S]*?)\\}`));
+  if (!m) return {};
+  const out: Record<string, string> = {};
+  for (const [, k, v] of m[1].matchAll(/--([a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{6})/g)) {
+    out[k] = v.toLowerCase();
+  }
+  return out;
+}
+
+function wcagContrast(hexA: string, hexB: string): number {
+  const lum = (hex: string) => {
+    const n = parseInt(hex.slice(1), 16);
+    const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => {
+      const s = c / 255;
+      return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+  };
+  const l1 = lum(hexA);
+  const l2 = lum(hexB);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+
+describe("Giao diện Tối Sơn Mài Đêm — Chuẩn độ tương phản quang học WCAG AAA & Bảo toàn Light Mode", () => {
+  it("giữ nguyên 100% mã màu Light Mode (:root) và mọi cặp chữ/nền Dark Mode đều vượt ngưỡng WCAG AA+/AAA", () => {
+    const css = fs.readFileSync(path.resolve("src/app/globals.css"), "utf8");
+    const light = parseCssVars(css, ":root");
+    const dark = parseCssVars(css, '[data-theme="dark"]');
+
+    // Bảo toàn tuyệt đối bảng màu Sáng (Giấy Tuyên - Đỏ Táo Tàu - Vàng Kim)
+    expect(light["bg"]).toBe("#f7f1e5");
+    expect(light["surface"]).toBe("#fffdf8");
+    expect(light["ink"]).toBe("#2a211c");
+    expect(light["primary"]).toBe("#8e1f2b");
+    expect(light["gold"]).toBe("#c9a54a");
+    expect(light["jade"]).toBe("#3e8e7e");
+
+    // 4 tầng nền tối phải tách bạch rõ ràng
+    expect(wcagContrast(dark["surface"], dark["bg"])).toBeGreaterThan(1.09);
+    expect(wcagContrast(dark["bg-soft"], dark["surface"])).toBeGreaterThan(1.12);
+    expect(wcagContrast(dark["border"], dark["surface"])).toBeGreaterThan(1.45);
+
+    // Chữ chính & phụ đạt chuẩn AAA (>= 7:1)
+    expect(wcagContrast(dark["ink"], dark["bg"])).toBeGreaterThanOrEqual(14);
+    expect(wcagContrast(dark["ink"], dark["surface"])).toBeGreaterThanOrEqual(13);
+    expect(wcagContrast(dark["muted"], dark["bg"])).toBeGreaterThanOrEqual(7);
+    expect(wcagContrast(dark["muted"], dark["surface"])).toBeGreaterThanOrEqual(7);
+
+    // Nền nút chính (Đỏ Sơn Mài) vs Chữ nhấn (Chu Sa sáng)
+    expect(wcagContrast(dark["on-primary"], dark["primary"])).toBeGreaterThanOrEqual(7);
+    expect(wcagContrast(dark["primary-fg"], dark["surface"])).toBeGreaterThanOrEqual(7);
+    expect(wcagContrast(dark["primary-fg"], dark["primary-soft"])).toBeGreaterThanOrEqual(6.5);
+    expect(wcagContrast(dark["primary-fg"], dark["gold-soft"])).toBeGreaterThanOrEqual(6);
+
+    // Vàng kim, Ngọc bích, Cảnh báo và 5 màu Thanh điệu trên nền thẻ tối
+    expect(wcagContrast(dark["gold"], dark["surface"])).toBeGreaterThanOrEqual(9);
+    expect(wcagContrast(dark["jade"], dark["jade-soft"])).toBeGreaterThanOrEqual(7);
+    expect(wcagContrast(dark["danger"], dark["danger-soft"])).toBeGreaterThanOrEqual(7);
+    for (const t of ["tone1", "tone2", "tone3", "tone4", "tone5"]) {
+      expect(wcagContrast(dark[t], dark["surface"]), `Màu ${t} quá chìm`).toBeGreaterThanOrEqual(6.5);
+    }
+
+    // Toàn bộ 7 cấp HSK (đặc biệt HSK 7-9) nổi rõ cả chữ nhãn (--lv*-fg) lẫn huy hiệu (--lv*)
+    for (let lv = 1; lv <= 7; lv++) {
+      expect(wcagContrast(dark[`lv${lv}-fg`], dark["surface"]), `Chữ HSK ${lv} chìm`).toBeGreaterThanOrEqual(6.5);
+      expect(wcagContrast("#ffffff", dark[`lv${lv}`]), `Huy hiệu HSK ${lv} chìm`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+});

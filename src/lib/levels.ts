@@ -8,13 +8,23 @@ export const CHAPTER_SIZE = 10;
 export const chapterKey = (level: number, chapter: number) => `c:h${level}-${chapter}`;
 
 export const LEVEL_COLORS: Record<number, string> = {
-  1: "#c0392b",
-  2: "#d35400",
-  3: "#b7950b",
-  4: "#3e8e7e",
-  5: "#2471a3",
-  6: "#6c3483",
-  7: "#2a211c",
+  1: "var(--lv1)",
+  2: "var(--lv2)",
+  3: "var(--lv3)",
+  4: "var(--lv4)",
+  5: "var(--lv5)",
+  6: "var(--lv6)",
+  7: "var(--lv7)",
+};
+
+export const LEVEL_TEXT_COLORS: Record<number, string> = {
+  1: "var(--lv1-fg)",
+  2: "var(--lv2-fg)",
+  3: "var(--lv3-fg)",
+  4: "var(--lv4-fg)",
+  5: "var(--lv5-fg)",
+  6: "var(--lv6-fg)",
+  7: "var(--lv7-fg)",
 };
 
 export const POS_VI: Record<string, string> = {

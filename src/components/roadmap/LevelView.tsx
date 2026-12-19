@@ -6,7 +6,7 @@ import { loadLevel } from "@/lib/data";
 import { dialoguesForLevel, readingsForLevel } from "@/lib/crossLinks";
 import { speak } from "@/lib/tts";
 import { stripTones } from "@/lib/pinyin";
-import { LEVELS, LEVEL_COLORS, levelLabel, chapterKey } from "@/lib/levels";
+import { LEVELS, LEVEL_COLORS, LEVEL_TEXT_COLORS, levelLabel, chapterKey } from "@/lib/levels";
 import type { LevelData, LevelMeta, Lesson } from "@/lib/types";
 import { useProgress, type LessonProgress } from "@/store/progress";
 import { useMounted } from "@/lib/useMounted";
@@ -107,7 +107,7 @@ export function LevelView({ meta }: { meta: LevelMeta }) {
     <div className="mx-auto max-w-6xl px-4 pt-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
-          <div className="text-xs font-bold tracking-[0.2em] uppercase" style={{ color: LEVEL_COLORS[meta.level] }}>● Lộ trình từ vựng · {meta.short}</div>
+          <div className="text-xs font-bold tracking-[0.2em] uppercase" style={{ color: LEVEL_TEXT_COLORS[meta.level] }}>● Lộ trình từ vựng · {meta.short}</div>
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mt-1">{levelLabel(meta.level)}</h1>
           <p className="text-muted mt-1">{meta.desc}</p>
         </div>
@@ -146,12 +146,12 @@ export function LevelView({ meta }: { meta: LevelMeta }) {
             )}
           </div>
 
-          <div className="rounded-2xl bg-ink text-bg p-5 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
+          <div className="rounded-2xl banner-night p-5 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
             <div>
               <div className="text-lg font-extrabold flex items-center gap-2"><Trophy size={18} className="text-gold" /> Thi vượt cấp {levelLabel(meta.level)}</div>
-              <div className="text-sm text-bg/70">30 câu ngẫu nhiên trong toàn cấp. Đúng từ 85% trở lên sẽ mở khóa mọi bài của cấp này.</div>
+              <div className="text-sm banner-night-sub">30 câu ngẫu nhiên trong toàn cấp. Đúng từ 85% trở lên sẽ mở khóa mọi bài của cấp này.</div>
             </div>
-            <Link href={`/lo-trinh/hsk/${meta.level}/vuot-cap/`} className="btn bg-bg text-ink hover:bg-white shrink-0">{mounted && skipped ? "Đã vượt cấp ✓" : "Làm bài thi"}</Link>
+            <Link href={`/lo-trinh/hsk/${meta.level}/vuot-cap/`} className="btn banner-night-btn shrink-0">{mounted && skipped ? "Đã vượt cấp ✓" : "Làm bài thi"}</Link>
           </div>
 
           {error && <div className="text-danger">Không tải được dữ liệu. Kiểm tra kết nối và thử lại.</div>}

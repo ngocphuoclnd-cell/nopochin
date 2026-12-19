@@ -116,13 +116,13 @@ export function NumberTrainer() {
         <div className="flex flex-wrap gap-3 items-center justify-between">
           <div className="flex gap-1 p-1 rounded-full bg-bg-soft">
             {([["nghe", "Nghe → gõ"], ["doc", "Nhìn → chọn cách đọc"]] as const).map(([d, l]) => (
-              <button key={d} onClick={() => { setDir(d); next(mode, range, d); }} className={`px-3 py-1 rounded-full text-xs font-semibold ${dir === d ? "bg-ink text-bg" : "text-muted"}`}>{l}</button>
+              <button key={d} onClick={() => { setDir(d); next(mode, range, d); }} className={`px-3 py-1 rounded-full text-xs font-semibold ${dir === d ? "bg-ink text-bg dark:bg-primary dark:text-on-primary" : "text-muted"}`}>{l}</button>
             ))}
           </div>
           {mode === "so" && (
             <div className="flex gap-1 text-xs">
               {["0–10", "11–99", "100–999", "đến 10 vạn", "đến 1 tỷ"].map((l, i) => (
-                <button key={l} onClick={() => { setRange(i); next(mode, i, dir); }} className={`pill ${range === i ? "bg-gold" : "bg-bg-soft"}`}>{l}</button>
+                <button key={l} onClick={() => { setRange(i); next(mode, i, dir); }} className={`pill ${range === i ? "bg-gold text-[#2a211c]" : "bg-bg-soft"}`}>{l}</button>
               ))}
             </div>
           )}

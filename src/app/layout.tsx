@@ -39,9 +39,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#8E1F2B", width: "device-width", initialScale: 1 };
 
+const THEME_INIT_SCRIPT = `(function(){try{var raw=localStorage.getItem("nopochin-progress");var st=raw?JSON.parse(raw).state:null;var set=st&&st.settings;var t=(set&&set.theme)||"light";var dark=t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var el=document.documentElement;el.dataset.theme=dark?"dark":"light";if(set&&set.font)el.dataset.font=set.font;}catch(e){}})();`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="vi" data-theme="light" suppressHydrationWarning className={`${vn.variable} ${hanSerif.variable} ${hanSans.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="min-h-screen flex flex-col">
         <ClientEffects />
         <CloudSyncEffects />

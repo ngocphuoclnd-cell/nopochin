@@ -38,7 +38,7 @@ export function SettingsPopover() {
 
   return (
     <div className="relative" ref={ref}>
-      <button aria-label="Cài đặt" onClick={() => setOpen((o) => !o)} className="w-9 h-9 grid place-items-center rounded-full border border-border bg-surface hover:bg-bg-soft">
+      <button aria-label="Cài đặt" onClick={() => setOpen((o) => !o)} className="w-8 h-8 sm:w-9 sm:h-9 grid place-items-center rounded-full border border-border bg-surface hover:bg-bg-soft">
         <Settings2 size={17} />
       </button>
       {open && mounted && (
