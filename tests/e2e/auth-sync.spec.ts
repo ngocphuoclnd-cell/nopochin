@@ -138,4 +138,12 @@ test("đăng nhập đồng bộ đám mây: gộp tiến độ khách + mây, �
   await dlg.locator("input[type='password']").fill("matkhau123");
   await dlg.getByRole("button", { name: "Đăng nhập & Đồng bộ" }).click();
   await expect(page.locator("header")).toContainText("130 XP");
+
+  // 5. Đảm bảo không xuất hiện thanh cuộn ngang trên điện thoại 375x812 (kể cả khi trình duyệt có scrollbar 15px = 360px clientWidth)
+  await page.setViewportSize({ width: 375, height: 812 });
+  const overflowInfo = await page.evaluate(() => ({
+    scrollW: document.documentElement.scrollWidth,
+    clientW: document.documentElement.clientWidth,
+  }));
+  expect(overflowInfo.scrollW).toBeLessThanOrEqual(overflowInfo.clientW);
 });

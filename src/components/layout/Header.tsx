@@ -18,7 +18,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-bg/85 backdrop-blur border-b border-border/70">
-      <div className="mx-auto max-w-6xl px-4 h-16 flex items-center justify-between gap-4">
+      <div className="mx-auto max-w-6xl px-3 sm:px-4 h-16 flex items-center justify-between gap-2 sm:gap-4">
         <Logo />
         <nav className="hidden lg:flex items-center gap-1" aria-label="Điều hướng chính">
           {NAV.map((n) => {
@@ -35,14 +35,14 @@ export function Header() {
             );
           })}
         </nav>
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          <span className="pill bg-gold-soft text-ink whitespace-nowrap" title="Chuỗi ngày học liên tiếp">
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+          <span className="pill !px-2 sm:!px-3 bg-gold-soft text-ink whitespace-nowrap" title="Chuỗi ngày học liên tiếp">
             <Flame size={14} className={streak > 0 ? "text-primary" : "text-muted"} />
             {mounted ? streak : "–"}
           </span>
-          <Link href="/thong-ke" className="pill bg-primary-soft text-primary whitespace-nowrap" title="Tổng điểm kinh nghiệm — xem thống kê">
+          <Link href="/thong-ke" className="pill !px-2 sm:!px-3 bg-primary-soft text-primary whitespace-nowrap" title="Tổng điểm kinh nghiệm — xem thống kê">
             <Sparkles size={14} />
-            {mounted ? xp : "–"} XP
+            <span>{mounted ? xp : "–"}<span className="sr-only sm:not-sr-only"> XP</span></span>
           </Link>
           <AccountButton />
           <SettingsPopover />
