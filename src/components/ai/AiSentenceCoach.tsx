@@ -10,6 +10,8 @@ import {
 import { getSupabase } from "@/lib/supabase";
 import { speak } from "@/lib/tts";
 import { canRecord, recordOnce } from "@/lib/speech";
+import { commitTrailingPinyin } from "@/lib/ime";
+import { ChineseImeInput } from "@/components/common/ChineseImeInput";
 import { useMounted } from "@/lib/useMounted";
 import { useProgress } from "@/store/progress";
 
@@ -48,8 +50,11 @@ export function AiSentenceCoach({
   const logActivity = useProgress((s) => s.logActivity);
 
   const handleGrade = async () => {
-    const clean = sentence.trim();
+    const clean = commitTrailingPinyin(sentence).trim();
     if (!clean || busy) return;
+    if (clean !== sentence) setSentence(clean);
+    const cleanTarget = fixedTarget ? fixedTarget.trim() : commitTrailingPinyin(target).trim();
+    if (!fixedTarget && cleanTarget !== target) setTarget(cleanTarget);
     setBusy(true);
     setResult(null);
 
@@ -71,7 +76,7 @@ export function AiSentenceCoach({
         body: JSON.stringify({
           mode: "sentence",
           sentence: clean,
-          target: (fixedTarget ?? target).trim() || undefined,
+          target: cleanTarget || undefined,
           grammarTitle,
           level,
         }),
@@ -84,7 +89,7 @@ export function AiSentenceCoach({
     } catch {
       const fb = checkSentenceOffline({
         sentence: clean,
-        target: (fixedTarget ?? target).trim() || undefined,
+        target: cleanTarget || undefined,
         grammarTitle,
         level,
       });
@@ -173,12 +178,17 @@ export function AiSentenceCoach({
               </button>
             ))}
           </div>
-          <div className="grid sm:grid-cols-[1fr_140px] gap-2">
-            <input
+          <div className="grid sm:grid-cols-[1fr_140px] gap-2 items-start">
+            <ChineseImeInput
               value={target}
-              onChange={(e) => setTarget(e.target.value)}
-              placeholder="Từ vựng hoặc cấu trúc muốn luyện (vd: 把, 虽然…但是…, 顺便)…"
-              className="rounded-xl border border-border bg-bg px-3.5 py-2 text-sm han-sans outline-none focus:border-primary"
+              onChange={setTarget}
+              enableChinesePunctuation={false}
+              compactBar
+              candidatesTestId="ai-target-ime-candidates"
+              candTestIdPrefix="ai-target-cand-"
+              modeToggleTestId="ai-target-ime-mode"
+              placeholder="Từ vựng hoặc cấu trúc muốn luyện (gõ Pinyin vd: ba, suiran)…"
+              className="w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm han-sans outline-none focus:border-primary"
             />
             <select
               value={level}
@@ -192,17 +202,21 @@ export function AiSentenceCoach({
         </div>
       )}
 
-      {/* Ô nhập câu tiếng Trung */}
+      {/* Ô nhập câu tiếng Trung tích hợp bộ gõ Pinyin chuẩn bản xứ */}
       <div className="space-y-2">
-        <textarea
+        <ChineseImeInput
+          multiline
           rows={2}
           value={sentence}
-          data-testid="ai-sentence-input"
-          onChange={(e) => setSentence(e.target.value)}
+          onChange={setSentence}
+          inputTestId="ai-sentence-input"
+          candidatesTestId="ai-sentence-ime-candidates"
+          candTestIdPrefix="ai-sentence-cand-"
+          modeToggleTestId="ai-sentence-ime-mode"
           placeholder={
             fixedTarget
-              ? `Nhập 1 câu chữ Hán có dùng “${fixedTarget}”…`
-              : "Nhập câu tiếng Trung của bạn (vd: 我去北京明天 hoặc 请把门关上)…"
+              ? `Gõ Pinyin không dấu (vd: qingbamen...) hoặc chữ Hán có dùng “${fixedTarget}”…`
+              : "Gõ Pinyin không dấu (vd: womingtianqubeijing + Space) hoặc chữ Hán…"
           }
           className="w-full rounded-2xl border-2 border-border focus:border-primary bg-surface p-3.5 text-lg han-sans outline-none resize-none"
         />

@@ -98,4 +98,44 @@ test.describe("NopoChin v3.0 — trọn bộ nâng cấp 3 lớp", () => {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(0);
   });
+
+  test("Bộ gõ Pinyin chuẩn bản xứ: ghép cả câu bằng Space, dấu câu 。, chuyển Shift 中/英, lật trang ‹/› và xóa Backspace trực tiếp", async ({ page }) => {
+    await page.goto("/cong-cu/tro-ly-ai/");
+    const aiInput = page.getByTestId("ai-sentence-input");
+    await expect(aiInput).toBeVisible();
+
+    // Đợi kho 30.000 từ khởi động bằng cách gõ thử rồi kiểm tra ghép cả câu
+    await aiInput.click();
+    await aiInput.pressSequentially("womingtianqubeijing");
+    await expect(page.getByTestId("ai-sentence-ime-candidates")).toBeVisible();
+    await expect(page.getByTestId("ai-sentence-cand-1")).toContainText("我明天去北京");
+
+    // Bấm Space chọn ứng viên số 1 và gõ dấu "." tự đổi thành "。"
+    await aiInput.press(" ");
+    await aiInput.press(".");
+    await expect(aiInput).toHaveValue("我明天去北京。");
+
+    // Bấm Shift đơn để chuyển sang chế độ 英 (gõ chữ Latinh không bật thanh ứng viên)
+    await aiInput.press("Shift");
+    await expect(page.getByTestId("ai-sentence-ime-mode")).toHaveText("英");
+    await aiInput.pressSequentially("OK");
+    await expect(aiInput).toHaveValue("我明天去北京。OK");
+    await expect(page.getByTestId("ai-sentence-ime-candidates")).toHaveCount(0);
+
+    // Kiểm tra lật trang đồng âm (= / ›) và xóa lùi Backspace trực tiếp trên 1 dòng tại công cụ Luyện viết
+    await page.goto("/cong-cu/luyen-viet/");
+    const writeInput = page.getByTestId("writing-ime-input");
+    await writeInput.fill("");
+    await writeInput.click();
+    await writeInput.pressSequentially("shi");
+    await expect(page.getByTestId("writing-ime-candidates")).toBeVisible();
+    await expect(page.getByTestId("ime-page-indicator")).toContainText("1/");
+
+    await writeInput.press("=");
+    await expect(page.getByTestId("ime-page-indicator")).toContainText("2/");
+    await writeInput.press("1");
+    await expect(writeInput).not.toHaveValue("");
+    await writeInput.press("Backspace");
+    await expect(writeInput).toHaveValue("");
+  });
 });

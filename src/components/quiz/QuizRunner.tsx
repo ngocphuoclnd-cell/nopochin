@@ -7,6 +7,8 @@ import { checkPinyin } from "@/lib/pinyin";
 import { speak } from "@/lib/tts";
 import { useProgress } from "@/store/progress";
 import { TonePinyin, ToneHanzi, useHz } from "@/components/common/Tone";
+import { ChineseImeInput } from "@/components/common/ChineseImeInput";
+import { commitTrailingPinyin } from "@/lib/ime";
 import { ImeCandidateInput } from "./ImeCandidateInput";
 import type { Word } from "@/lib/types";
 
@@ -49,9 +51,11 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
     finishAnswer(opt === q.answer);
   };
 
-  const submitTyped = () => {
-    if (status || !typed.trim()) return;
-    const v = typed.trim();
+  const submitTyped = (overrideVal?: string) => {
+    const raw = overrideVal ?? typed;
+    if (status || !raw.trim()) return;
+    const v = q.type === "dictation" ? commitTrailingPinyin(raw, { targetWord: q.word, pool: q.pool ?? [q.word] }).trim() : raw.trim();
+    if (v !== typed) setTyped(v);
     if (/\p{Script=Han}/u.test(v)) return finishAnswer(v === q.word.hz || v === q.word.tr);
     const r = checkPinyin(v, q.word.py);
     finishAnswer(r === "exact", r === "tone-wrong");
@@ -80,11 +84,17 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.isComposing || e.keyCode === 229) return;
       const typing = (e.target as HTMLElement)?.tagName === "INPUT";
       if (e.key === "Enter") {
+        if (status) {
+          e.preventDefault();
+          next();
+          return;
+        }
+        if (q?.type === "typing" || q?.type === "dictation") return;
         e.preventDefault();
-        if (status) next();
-        else if (typing) submitTyped();
+        if (typing) submitTyped();
         else if (q?.type === "order") submitOrder();
         return;
       }
@@ -220,6 +230,24 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
             onSubmit={submitIme}
             disabled={!!status}
           />
+        ) : q.type === "dictation" ? (
+          <div className="flex items-start gap-2 max-w-xl mx-auto">
+            <ChineseImeInput
+              wrapperClassName="flex-1 min-w-0"
+              value={typed}
+              onChange={setTyped}
+              commitFirstOnEnter
+              enableChinesePunctuation={false}
+              disabled={!!status}
+              targetWord={w}
+              pool={q.pool ?? [w]}
+              onEnterSubmit={(v) => submitTyped(v)}
+              inputTestId="dictation-ime-input"
+              placeholder="Gõ pinyin không dấu chọn chữ Hán (hoặc bấm Shift gõ ni3hao3)…"
+              className={`w-full rounded-2xl border-2 px-4 py-3 text-lg han-sans bg-surface outline-none ${status === "right" ? "border-jade" : status === "wrong" ? "border-danger" : status === "almost" ? "border-gold" : "border-border focus:border-primary"}`}
+            />
+            <button onClick={() => submitTyped()} disabled={!!status} className="btn btn-primary !py-3.5 shrink-0">Kiểm tra</button>
+          </div>
         ) : (
           <div className="flex gap-2">
             <input
@@ -227,11 +255,11 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
               value={typed}
               onChange={(e) => setTyped(e.target.value)}
               disabled={!!status}
-              placeholder={q.type === "dictation" ? "Gõ pinyin (vd: ni3hao3) hoặc chữ Hán" : "Gõ pinyin kèm số thanh, vd: xue2xi2"}
+              placeholder="Gõ pinyin kèm số thanh, vd: xue2xi2"
               className={`flex-1 min-w-0 rounded-2xl border-2 px-4 py-3 text-lg bg-surface outline-none ${status === "right" ? "border-jade" : status === "wrong" ? "border-danger" : status === "almost" ? "border-gold" : "border-border focus:border-primary"}`}
               autoComplete="off" autoCapitalize="off" spellCheck={false}
             />
-            <button onClick={submitTyped} disabled={!!status} className="btn btn-primary">Kiểm tra</button>
+            <button onClick={() => submitTyped()} disabled={!!status} className="btn btn-primary">Kiểm tra</button>
           </div>
         )}
 

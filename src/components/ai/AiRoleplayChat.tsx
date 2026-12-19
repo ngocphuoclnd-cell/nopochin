@@ -11,6 +11,8 @@ import {
 import { getSupabase } from "@/lib/supabase";
 import { speak } from "@/lib/tts";
 import { canRecord, recordOnce } from "@/lib/speech";
+import { commitTrailingPinyin } from "@/lib/ime";
+import { ChineseImeInput } from "@/components/common/ChineseImeInput";
 import { useMounted } from "@/lib/useMounted";
 import { useProgress } from "@/store/progress";
 
@@ -53,8 +55,8 @@ export function AiRoleplayChat() {
     setMessages([{ role: "assistant", zh: s.openingZh, py: pinyin(s.openingZh), vi: s.openingVi }]);
   };
 
-  const sendMessage = async () => {
-    const text = input.trim();
+  const sendMessage = async (overrideText?: string) => {
+    const text = commitTrailingPinyin(overrideText ?? input).trim();
     if (!text || busy) return;
     const userTurn: ChatMsg = { role: "user", zh: text, py: pinyin(text) };
     const nextHistory = [...messages, userTurn];
@@ -218,33 +220,37 @@ export function AiRoleplayChat() {
         )}
       </div>
 
-      {/* Thanh nhập lời thoại */}
-      <div className="flex gap-2">
+      {/* Thanh nhập lời thoại tích hợp bộ gõ Pinyin bản xứ */}
+      <div className="flex items-start gap-2">
         {mounted && canRecord() && (
           recording ? (
-            <button type="button" onClick={() => stopFn?.()} className="btn bg-danger text-white !px-3 animate-pulse">
+            <button type="button" onClick={() => stopFn?.()} className="btn bg-danger text-white !px-3 !py-3 animate-pulse">
               <Square size={16} />
             </button>
           ) : (
-            <button type="button" onClick={handleVoice} className="btn btn-ghost !px-3" title="Nói tiếng Trung bằng micro">
+            <button type="button" onClick={handleVoice} className="btn btn-ghost !px-3 !py-3" title="Nói tiếng Trung bằng micro">
               <Mic size={16} />
             </button>
           )
         )}
-        <input
+        <ChineseImeInput
+          wrapperClassName="flex-1 min-w-0"
           value={input}
-          data-testid="ai-roleplay-input"
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); sendMessage(); } }}
-          placeholder="Nhập câu đáp tiếng Trung của bạn (vd: 我想喝一杯少糖的珍珠奶茶)…"
-          className="flex-1 min-w-0 rounded-2xl border-2 border-border focus:border-primary bg-surface px-4 py-2.5 han-sans outline-none"
+          onChange={setInput}
+          onEnterSubmit={(finalVal) => sendMessage(finalVal)}
+          inputTestId="ai-roleplay-input"
+          candidatesTestId="ai-roleplay-ime-candidates"
+          candTestIdPrefix="ai-roleplay-cand-"
+          modeToggleTestId="ai-roleplay-ime-mode"
+          placeholder="Gõ Pinyin không dấu (vd: woxiangheyibeinaicha + Space) hoặc chữ Hán…"
+          className="w-full rounded-2xl border-2 border-border focus:border-primary bg-surface px-4 py-2.5 han-sans outline-none"
         />
         <button
           type="button"
           disabled={!input.trim() || busy}
-          onClick={sendMessage}
+          onClick={() => sendMessage()}
           data-testid="ai-roleplay-send"
-          className="btn btn-primary disabled:opacity-45"
+          className="btn btn-primary !py-3 shrink-0 disabled:opacity-45"
         >
           <Send size={16} /> Gửi
         </button>

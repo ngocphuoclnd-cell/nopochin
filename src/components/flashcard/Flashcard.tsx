@@ -11,6 +11,8 @@ import { useProgress } from "@/store/progress";
 import { ToneHanzi, TonePinyin, useHz } from "@/components/common/Tone";
 import { CharBreakdown } from "./CharBreakdown";
 import { StrokePractice } from "@/components/hanzi/StrokePractice";
+import { commitTrailingPinyin } from "@/lib/ime";
+import { ChineseImeInput } from "@/components/common/ChineseImeInput";
 
 export interface RateButton { key: string; label: string; sub?: string; className: string; onClick: () => void }
 
@@ -56,18 +58,28 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
     });
   }, [zhFront, word.hz]);
 
-  const check = () => {
-    if (!input.trim()) return;
-    const isHan = /\p{Script=Han}/u.test(input);
-    const r = isHan ? (input.trim() === word.hz || input.trim() === word.tr ? "exact" : "wrong") : checkPinyin(input, word.py);
+  const check = (overrideVal?: string) => {
+    const raw = overrideVal ?? input;
+    const committed = !zhFront ? commitTrailingPinyin(raw, { targetWord: word }).trim() : raw.trim();
+    if (!committed) return;
+    if (committed !== input) setInput(committed);
+    const isHan = /\p{Script=Han}/u.test(committed);
+    const r = isHan ? (committed === word.hz || committed === word.tr ? "exact" : "wrong") : checkPinyin(committed, word.py);
     setResult(r);
     speak(word.hz);
   };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.isComposing || e.keyCode === 229) return;
       const typing = (e.target as HTMLElement)?.tagName === "INPUT" || (e.target as HTMLElement)?.tagName === "TEXTAREA";
-      if (e.key === "Enter" && typing) { e.preventDefault(); if (result) rateButtons[rateButtons.length - 1]?.onClick(); else check(); return; }
+      if (e.key === "Enter" && typing) {
+        if (!zhFront) return; // ChineseImeInput tự xử lý Enter khi gõ chữ Hán
+        e.preventDefault();
+        if (result) rateButtons[rateButtons.length - 1]?.onClick();
+        else check();
+        return;
+      }
       if (typing) return;
       if (e.code === "Space") { e.preventDefault(); flip(); }
       else if (e.key.toLowerCase() === "a") speak(word.hz);
@@ -134,16 +146,31 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
 
               {/* Gõ lại để nhớ chủ động */}
               <div className="mt-4 rounded-2xl bg-bg border border-border p-3">
-                <div className="flex gap-2">
-                  <input
-                    ref={inputRef}
-                    value={input}
-                    onChange={(e) => { setInput(e.target.value); setResult(null); }}
-                    placeholder={zhFront ? "Gõ pinyin để nhớ chủ động (vd: xue2xi2)" : "Gõ chữ Hán hoặc pinyin rồi Enter"}
-                    className={`flex-1 min-w-0 rounded-xl border px-3 py-2 bg-surface outline-none ${result === "exact" ? "border-jade" : result === "wrong" ? "border-danger animate-shake" : result === "tone-wrong" ? "border-gold" : "border-border focus:border-primary"}`}
-                    autoComplete="off" autoCapitalize="off" spellCheck={false}
-                  />
-                  <button onClick={check} className="btn btn-primary !py-2 !px-3"><Check size={16} /></button>
+                <div className="flex items-start gap-2">
+                  {zhFront ? (
+                    <input
+                      ref={inputRef}
+                      value={input}
+                      onChange={(e) => { setInput(e.target.value); setResult(null); }}
+                      placeholder="Gõ pinyin để nhớ chủ động (vd: xue2xi2)"
+                      className={`flex-1 min-w-0 rounded-xl border px-3 py-2 bg-surface outline-none ${result === "exact" ? "border-jade" : result === "wrong" ? "border-danger animate-shake" : result === "tone-wrong" ? "border-gold" : "border-border focus:border-primary"}`}
+                      autoComplete="off" autoCapitalize="off" spellCheck={false}
+                    />
+                  ) : (
+                    <ChineseImeInput
+                      wrapperClassName="flex-1 min-w-0"
+                      value={input}
+                      onChange={(v) => { setInput(v); setResult(null); }}
+                      commitFirstOnEnter
+                      enableChinesePunctuation={false}
+                      compactBar
+                      targetWord={word}
+                      onEnterSubmit={(v) => { if (result) rateButtons[rateButtons.length - 1]?.onClick(); else check(v); }}
+                      placeholder="Gõ Pinyin không dấu chọn chữ Hán (hoặc bấm Shift gõ xue2xi2)…"
+                      className={`w-full rounded-xl border px-3 py-2 bg-surface han-sans outline-none ${result === "exact" ? "border-jade" : result === "wrong" ? "border-danger animate-shake" : result === "tone-wrong" ? "border-gold" : "border-border focus:border-primary"}`}
+                    />
+                  )}
+                  <button onClick={() => check()} className="btn btn-primary !py-2 !px-3 shrink-0"><Check size={16} /></button>
                 </div>
                 <div className="flex items-center gap-3 mt-2 text-xs">
                   <button onClick={() => setHint((h) => Math.min(h + 1, word.py.length))} className="text-muted hover:text-primary inline-flex items-center gap-1"><Lightbulb size={13} /> Gợi ý</button>

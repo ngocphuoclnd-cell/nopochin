@@ -7,6 +7,8 @@ import { loadChars, loadLevel } from "@/lib/data";
 import type { CharInfo } from "@/lib/types";
 import { StrokePractice } from "@/components/hanzi/StrokePractice";
 import { parts } from "@/components/flashcard/CharBreakdown";
+import { commitTrailingPinyin } from "@/lib/ime";
+import { ChineseImeInput } from "@/components/common/ChineseImeInput";
 
 export function WritingTool() {
   const params = useSearchParams();
@@ -32,9 +34,29 @@ export function WritingTool() {
   return (
     <div className="grid lg:grid-cols-[1fr_360px] gap-6 items-start [&>*]:min-w-0">
       <div className="card p-4 md:p-8">
-        <div className="flex gap-2 mb-6">
-          <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Nhập chữ Hán muốn luyện…" className="flex-1 min-w-0 rounded-xl border border-border bg-bg px-3 py-2 han-sans text-lg outline-none focus:border-primary" />
-          <button onClick={() => setChars(input)} className="btn btn-primary shrink-0 !px-4">Luyện</button>
+        <div className="flex items-start gap-2 mb-6">
+          <ChineseImeInput
+            wrapperClassName="flex-1 min-w-0"
+            value={input}
+            onChange={setInput}
+            commitFirstOnEnter
+            enableChinesePunctuation={false}
+            onEnterSubmit={(finalVal) => setChars(finalVal)}
+            inputTestId="writing-ime-input"
+            candidatesTestId="writing-ime-candidates"
+            placeholder="Gõ Pinyin không dấu (vd: xuesheng) hoặc chữ Hán muốn luyện…"
+            className="w-full rounded-xl border border-border bg-bg px-3 py-2 han-sans text-lg outline-none focus:border-primary"
+          />
+          <button
+            onClick={() => {
+              const committed = commitTrailingPinyin(input);
+              setInput(committed);
+              setChars(committed);
+            }}
+            className="btn btn-primary shrink-0 !px-4 !py-2.5"
+          >
+            Luyện
+          </button>
         </div>
         {list.length ? <StrokePractice key={chars} chars={chars} inline size={size} /> : <div className="text-muted text-center py-16">Nhập ít nhất một chữ Hán.</div>}
       </div>

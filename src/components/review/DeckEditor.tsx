@@ -3,6 +3,7 @@ import { useState } from "react";
 import { X, Upload, Wand2 } from "lucide-react";
 import { useProgress, type CustomCard, type CustomDeck } from "@/store/progress";
 import { redupNeutralPinyin } from "@/lib/pinyin";
+import { ChineseImeInput } from "@/components/common/ChineseImeInput";
 
 const uid = () => Math.random().toString(36).slice(2, 9);
 
@@ -95,11 +96,29 @@ export function DeckEditor({ deck, onClose }: { deck: CustomDeck | null; onClose
             <div className="space-y-2">
               {cards.length === 0 && <div className="text-sm text-muted">Chưa có thẻ. Thêm thẻ bên dưới hoặc dán danh sách.</div>}
               {cards.map((c, i) => (
-                <div key={c.id} className="grid grid-cols-[1fr_1fr_auto] sm:grid-cols-[1fr_1fr_1.4fr_auto] gap-2 items-center rounded-xl sm:rounded-none bg-bg-soft/50 sm:bg-transparent p-2 sm:p-0">
-                  <input value={c.front} onChange={(e) => setCards((cs) => cs.map((x, j) => (j === i ? { ...x, front: e.target.value } : x)))} placeholder="Chữ Hán" className="min-w-0 rounded-lg border border-border bg-bg px-2 py-1.5 han-sans" />
+                <div key={c.id} className="grid grid-cols-[1fr_1fr_auto] sm:grid-cols-[1.15fr_1fr_1.3fr_auto] gap-2 items-start rounded-xl sm:rounded-none bg-bg-soft/50 sm:bg-transparent p-2 sm:p-0">
+                  <ChineseImeInput
+                    value={c.front}
+                    commitFirstOnEnter
+                    enableChinesePunctuation={false}
+                    showModeToggle={false}
+                    compactBar
+                    onChange={(v) => setCards((cs) => cs.map((x, j) => (j === i ? { ...x, front: v } : x)))}
+                    onPickCandidate={(cand, nextVal) =>
+                      setCards((cs) =>
+                        cs.map((x, j) =>
+                          j === i
+                            ? { ...x, front: nextVal, pinyin: x.pinyin || cand.pinyin || x.pinyin }
+                            : x,
+                        ),
+                      )
+                    }
+                    placeholder="Chữ Hán (gõ Pinyin)"
+                    className="w-full min-w-0 rounded-lg border border-border bg-bg px-2 py-1.5 han-sans outline-none focus:border-primary"
+                  />
                   <input value={c.pinyin ?? ""} onChange={(e) => setCards((cs) => cs.map((x, j) => (j === i ? { ...x, pinyin: e.target.value } : x)))} placeholder="Pinyin" className="min-w-0 rounded-lg border border-border bg-bg px-2 py-1.5 text-sm" />
                   <input value={c.back} onChange={(e) => setCards((cs) => cs.map((x, j) => (j === i ? { ...x, back: e.target.value } : x)))} placeholder="Nghĩa" className="min-w-0 col-span-2 sm:col-span-1 row-start-2 sm:row-start-auto rounded-lg border border-border bg-bg px-2 py-1.5 text-sm" />
-                  <button onClick={() => setCards((cs) => cs.filter((_, j) => j !== i))} className="p-1 text-danger row-start-1 col-start-3 sm:col-start-auto" aria-label="Xóa thẻ"><X size={16} /></button>
+                  <button onClick={() => setCards((cs) => cs.filter((_, j) => j !== i))} className="p-1.5 text-danger row-start-1 col-start-3 sm:col-start-auto" aria-label="Xóa thẻ"><X size={16} /></button>
                 </div>
               ))}
               <div className="flex gap-2 pt-1">

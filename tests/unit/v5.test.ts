@@ -8,8 +8,16 @@ import { dialoguesForLevel, grammarForWord, keywordsForGrammar, readingsForLevel
 import { buildImeCandidates, buildQuestion, plainImePinyin } from "@/lib/quiz";
 import { detectPitchHz, evaluateToneContour } from "@/lib/pitch";
 import { checkSentenceOffline, replyRoleplayOffline } from "@/lib/aiTutor";
+import {
+  commitTrailingPinyin,
+  mapChinesePunctuation,
+  queryIme,
+  seedImeIndexForTest,
+  segmentPinyin,
+  unfoldVietnameseTelex,
+} from "@/lib/ime";
 import sitemap from "@/app/sitemap";
-import type { LevelData, Word } from "@/lib/types";
+import type { DictEntry, LevelData, Word } from "@/lib/types";
 
 const readJson = <T>(rel: string): T => JSON.parse(fs.readFileSync(path.resolve(rel), "utf8")) as T;
 
@@ -273,5 +281,52 @@ describe("Giao diện Tối Sơn Mài Đêm — Chuẩn độ tương phản qua
       expect(wcagContrast(dark[`lv${lv}-fg`], dark["surface"]), `Chữ HSK ${lv} chìm`).toBeGreaterThanOrEqual(6.5);
       expect(wcagContrast("#ffffff", dark[`lv${lv}`]), `Huy hiệu HSK ${lv} chìm`).toBeGreaterThanOrEqual(4.5);
     }
+  });
+});
+
+describe("Bộ gõ Pinyin Chuẩn Bản Xứ Thống Nhất (Native Chinese IME — 30.000 từ)", () => {
+  it("tách âm tiết, xếp hạng tần suất, ghép cả câu, chọn từng phần (局部上屏), gõ tắt chữ đầu, khử Unikey Telex và đổi dấu câu Trung", () => {
+    const coreEntries = readJson<DictEntry[]>("public/data/dict-core.json");
+    seedImeIndexForTest(coreEntries);
+
+    // 1. Tách âm tiết Pinyin viết liền & dấu nháy tách âm
+    expect(segmentPinyin("womingtianqubeijing")).toEqual(["wo", "ming", "tian", "qu", "bei", "jing"]);
+    expect(segmentPinyin("xi'an")).toEqual(["xi", "an"]);
+
+    // 2. Xếp hạng tần suất chữ đồng âm chuẩn bản xứ + đủ ứng viên để lật nhiều trang (5 chữ/trang)
+    const shi = queryIme("shi");
+    expect(shi.candidates[0]?.hanzi).toBe("是");
+    expect(shi.candidates.length).toBeGreaterThanOrEqual(20);
+
+    const de = queryIme("de");
+    expect(de.candidates[0]?.hanzi).toBe("的");
+    expect(de.candidates.slice(0, 5).map((c) => c.hanzi)).toEqual(expect.arrayContaining(["的", "得", "地"]));
+
+    // 3. Ghép cả câu (整句输入) & Chốt từng phần đầu (局部上屏 - Partial Commit)
+    const full = queryIme("womingtianqubeijing");
+    expect(full.segmented).toBe("wo'ming'tian'qu'bei'jing");
+    expect(full.candidates[0]?.hanzi).toBe("我明天去北京");
+    expect(full.candidates[0]?.consumeLen).toBe("womingtianqubeijing".length);
+    const partialWo = full.candidates.find((c) => c.hanzi === "我");
+    expect(partialWo?.consumeLen).toBe(2);
+
+    // 4. Gõ tắt chữ cái đầu (Giản bính - 简拼) & phím v = ü
+    expect(queryIme("nh").candidates.map((c) => c.hanzi)).toContain("你好");
+    expect(queryIme("xx").candidates.map((c) => c.hanzi)).toEqual(expect.arrayContaining(["谢谢", "学习"]));
+    expect(queryIme("dbq").candidates.map((c) => c.hanzi)).toContain("对不起");
+    expect(queryIme("nv").candidates.slice(0, 5).map((c) => c.hanzi)).toContain("女");
+
+    // 5. Khử nhầm dấu Tiếng Việt khi người học quên tắt Unikey Telex
+    expect(unfoldVietnameseTelex("ưo").telexDetected).toBe(true);
+    expect(queryIme("ưo").candidates[0]?.hanzi).toBe("我");
+    expect(queryIme("láohi").candidates.map((c) => c.hanzi)).toContain("老师");
+    expect(queryIme("màan").candidates.map((c) => c.hanzi)).toContain("麻烦");
+
+    // 6. Đổi dấu câu chuẩn tiếng Trung & tự chốt Pinyin gõ dở cuối câu
+    expect(mapChinesePunctuation(".", "好")).toBe("。");
+    expect(mapChinesePunctuation(".", "3")).toBeNull();
+    expect(mapChinesePunctuation(",", "你")).toBe("，");
+    expect(mapChinesePunctuation("?", "吗")).toBe("？");
+    expect(commitTrailingPinyin("我去beijing")).toBe("我去北京");
   });
 });
