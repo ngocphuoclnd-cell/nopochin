@@ -43,11 +43,22 @@ for (const line of (await readFile(path.join(RAW, "CVDICT.u8"), "utf8")).split(/
   const [, , simp, pn, defs] = m;
   if (/[A-Za-z0-9]/.test(simp)) continue;
   if ([...simp].length === 2 && simp[0] === simp[1] && /5$/.test(pn.trim())) aaNeutralSet.add(simp);
-  const first = defs.split("/").map((d) => d.trim()).find((d) => d && !/^(CL|LT):|^(biến thể|xem |họ )/i.test(d));
-  if (!cv.has(simp) && first) {
+  const isProper = /^[A-Z]/.test(pn.trim());
+  const first = defs
+    .split("/")
+    .map((d) => d.trim())
+    .find((d) => d && !/^(CL|LT|Lượng từ)\s*[:：]|^(biến thể|xem |họ )/i.test(d));
+  if (first && (!cv.has(simp) || (!isProper && cv.get(simp).proper))) {
     cv.set(simp, {
-      vi: first.replace(/(\S+?)\|(\S+?)\[[^\]]*\]/g, "$2").replace(/\[[^\]]+\]/g, "").trim(),
+      vi: first
+        .replace(/(\p{Script=Han}+)\|(\p{Script=Han}+)\[[^\]]*\]/gu, "$2")
+        .replace(/(\p{Script=Han}+)\[[^\]]*\]/gu, "$1")
+        .replace(/\s*\((?:CL|LT|Lượng từ)\s*[:：][^)]*\)/gi, "")
+        .replace(/\[[^\]]+\]/g, "")
+        .replace(/\s{2,}/g, " ")
+        .trim(),
       py: /^[a-z]/.test(pn.trim()) ? numStrToMarks(pn) : undefined,
+      proper: isProper,
     });
   }
 }
@@ -107,7 +118,7 @@ function bestSplit(chars) {
   return lens;
 }
 
-function segment(text) {
+function segment(text, maxLv = 7) {
   const chars = [...text];
   const pys = pinyin(text, { type: "array", nonZh: "consecutive" });
   const charPy = [];
@@ -146,7 +157,11 @@ function segment(text) {
             : `${charPy[i]} ${stripTone(charPy[i + 1])}`;
       }
       const baseInfo = len === 2 && w[0] === w[1] ? hsk.get(w[0]) : null;
-      const vi = info?.vi ?? cvInfo?.vi ?? (baseInfo?.vi ? `${baseInfo.vi} (một chút)` : undefined);
+      let cvVi = cvInfo?.vi;
+      if (cvVi && cvInfo?.proper && /\(\d{3,4}-\d{3,4}\)/.test(cvVi) && maxLv <= 4) {
+        cvVi = `${cvVi.split(/\s*\(\d{3,4}/)[0].trim()} (tên riêng)`;
+      }
+      const vi = info?.vi ?? cvVi ?? (baseInfo?.vi ? `${baseInfo.vi} (một chút)` : undefined);
       tokens.push({ t: w, py, vi, lv: info?.lv ?? baseInfo?.lv, hv: info?.hv ?? (baseInfo?.hv ? `${baseInfo.hv} ${baseInfo.hv}` : undefined) });
       i += len;
     }
@@ -162,7 +177,7 @@ const files = (await readdir(readingDir)).filter((f) => f.endsWith(".json")).sor
 const index = [];
 for (const f of files) {
   const doc = JSON.parse(await readFile(path.join(readingDir, f), "utf8"));
-  const paragraphs = doc.paragraphs.map((p) => ({ vi: p.vi, tokens: segment(p.zh), zh: p.zh }));
+  const paragraphs = doc.paragraphs.map((p) => ({ vi: p.vi, tokens: segment(p.zh, doc.level), zh: p.zh }));
   const charCount = doc.paragraphs.reduce((a, p) => a + [...p.zh].filter(isHan).length, 0);
   const out = { ...doc, paragraphs, charCount };
   await writeFile(path.join(OUT, "reading", `${doc.slug}.json`), JSON.stringify(out, (k, v) => (v === undefined ? undefined : v)));
@@ -195,7 +210,7 @@ const dIndex = [];
 const strip = (o) => JSON.stringify(o, (k, v) => (v === undefined ? undefined : v));
 for (const f of (await readdir(dDir)).filter((f) => f.endsWith(".json")).sort()) {
   const d = JSON.parse(await readFile(path.join(dDir, f), "utf8"));
-  const withTokens = (x) => ({ ...x, py: pinyinZh(x.zh), tokens: segment(x.zh) });
+  const withTokens = (x) => ({ ...x, py: pinyinZh(x.zh), tokens: segment(x.zh, d.level) });
   const out = {
     ...d,
     phrases: d.phrases.map(withTokens),

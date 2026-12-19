@@ -17,10 +17,11 @@ const t0 = Date.now();
 const log = (...a) => console.log(`[${((Date.now() - t0) / 1000).toFixed(1)}s]`, ...a);
 
 // ---------- 1. CVDICT ----------
-// "中央黨校|中央党校[Zhong1 yang1 Dang3 xiao4]" -> "中央党校"; "您[nin2]" -> "您"
+// "中央黨校|中央党校[Zhong1 yang1 Dang3 xiao4]" -> "中央党校"; "您[nin2]" -> "您"; bỏ chú thích lượng từ (LT:個|个[ge4])
 const cleanRef = (d) => d
-  .replace(/(\S+?)\|(\S+?)\[[^\]]*\]/g, "$2")
+  .replace(/(\p{Script=Han}+)\|(\p{Script=Han}+)\[[^\]]*\]/gu, "$2")
   .replace(/(\p{Script=Han}+)\[[^\]]*\]/gu, "$1")
+  .replace(/\s*\((?:CL|LT|Lượng từ)\s*[:：][^)]*\)/gi, "")
   .replace(/\s{2,}/g, " ")
   .trim();
 log("Đọc CVDICT…");
@@ -36,13 +37,21 @@ for (const line of cvLines) {
   const m = line.match(/^(\S+) (\S+) \[([^\]]*)\] \/(.*)\/\s*$/);
   if (!m) continue;
   const [, trad, simp, pn, defsRaw] = m;
-  const defs = defsRaw.split("/").map((d) => cleanRef(d.trim())).filter((d) => d && !/^(CL|LT):/.test(d));
+  const defs = defsRaw
+    .split("/")
+    .map((d) => d.trim())
+    .filter((d) => d && !/^(CL|LT|Lượng từ)\s*[:：]/i.test(d))
+    .map((d) => cleanRef(d))
+    .filter(Boolean);
   if (!defs.length) continue;
+  const isProper = /^[A-Z]/.test(pn.trim());
   const key = `${simp}|${normPn(pn)}`;
-  if (!cvByKey.has(key)) cvByKey.set(key, defs);
+  if (!cvByKey.has(key)) cvByKey.set(key, [...defs]);
+  else if (!isProper) cvByKey.set(key, [...defs, ...cvByKey.get(key)]);
   else cvByKey.get(key).push(...defs);
-  if (!cvBySimp.has(simp)) cvBySimp.set(simp, []);
-  cvBySimp.get(simp).push({ trad, pn, defs });
+  if (!cvBySimp.has(simp)) cvBySimp.set(simp, [{ trad, pn, defs }]);
+  else if (!isProper) cvBySimp.get(simp).unshift({ trad, pn, defs });
+  else cvBySimp.get(simp).push({ trad, pn, defs });
   for (const c of simp) simpChars.add(c);
   [...trad].forEach((c, i) => { if (c !== [...simp][i]) tradOnlyCandidates.add(c); });
   if (!/[A-Za-z0-9]/.test(simp)) {
@@ -205,7 +214,7 @@ const cleanDefs = (defs) => {
   for (let d of defs) {
     d = d.replace(/\s*\((?:Lưu ý|Note)[^)]*\)/gi, "").replace(/\s*\(cách đọc ở Đài Loan[^)]*\)/gi, "").replace(/\[[a-zA-Z:]+\d(?: [a-zA-Z:]+\d)*\]/g, "").trim();
     if (!d || /^(biến thể|variant|xem |dùng trong )/i.test(d)) continue;
-    if (/^họ(\s|$|,|;)/i.test(d) || /^(tên|viết tắt)/i.test(d)) later.push(d);
+    if (/^họ(\s|$|,|;)/i.test(d) || /^(tên riêng|tên cũ|tên khác|tên gọi tắt|viết tắt)/i.test(d)) later.push(d);
     else out.push(d.length > 90 ? d.slice(0, 88) + "…" : d);
   }
   return [...new Set([...out, ...later])];
@@ -264,6 +273,11 @@ const VI_OVERRIDE = {
   第: ["thứ… (chỉ số thứ tự: 第一 thứ nhất)"],
   有的: ["có một số, có người, có cái"],
   米饭: ["cơm, cơm trắng"],
+  名字: ["tên, họ tên"],
+  店: ["cửa hàng, tiệm, quán"],
+  我: ["tôi, mình"],
+  叫: ["gọi là, tên là", "gọi, kêu"],
+  什么: ["gì, cái gì"],
 };
 // Các từ đa âm trong danh sách HSK gốc bị xếp thứ tự chữ cái vào nghĩa cổ/hiếm -> khóa đúng cách đọc chuẩn HSK
 const WORD_PY_OVERRIDE = {

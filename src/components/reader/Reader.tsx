@@ -96,6 +96,7 @@ function buildReadingComprehension(doc: ReadingDoc): ReadingCheckQ[] {
         tk.lv !== undefined &&
         tk.vi.length <= 45 &&
         !/\d{4}/.test(tk.vi) &&
+        !/^[\p{Script=Han}\s,，、()]+$/u.test(tk.vi) &&
         [...tk.t].length >= 1 &&
         !/^(của|là|tôi|bạn|không|có)$/i.test(tk.vi.trim()) &&
         !seenWord.has(tk.t)
