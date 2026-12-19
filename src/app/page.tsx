@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Ear, Brain, BookOpenText, PenTool, Languages, Mic, Search, Music4, AudioLines, Calculator, BarChart3, GraduationCap, Puzzle } from "lucide-react";
+import { ArrowRight, Ear, Brain, BookOpenText, PenTool, Languages, Mic, Search, Music4, AudioLines, Calculator, BarChart3, GraduationCap, Puzzle, Sparkles, Sprout } from "lucide-react";
 import levels from "@/data/levels.json";
 import { HomeProgress, ContinueButton } from "@/components/home/HomeProgress";
 import { TodayPlan } from "@/components/home/TodayPlan";
@@ -27,7 +27,9 @@ export default function HomePage() {
             </p>
             <div className="flex flex-wrap gap-3">
               <ContinueButton />
-              <Link href="/cong-cu/bang-pinyin" className="btn border border-white/25 text-on-primary hover:bg-white/10">Học phát âm trước</Link>
+              <Link href="/lo-trinh/nhap-mon" className="btn border border-white/25 text-on-primary hover:bg-white/10">
+                <Sprout size={16} /> Nhập môn từ số 0 (7 ngày)
+              </Link>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3 self-end">
@@ -74,8 +76,10 @@ export default function HomePage() {
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-3">
           {[
-            ["/cong-cu/bang-pinyin", Languages, "Bảng pinyin", "Bấm để nghe 4 thanh"],
-            ["/cong-cu/luyen-thanh-dieu", Music4, "Luyện thanh điệu", "Nghe & đoán cặp thanh"],
+            ["/lo-trinh/nhap-mon", Sprout, "7 Ngày Nhập Môn", "Lộ trình từ con số 0"],
+            ["/cong-cu/tro-ly-ai", Sparkles, "Trợ lý AI Gemini", "Chấm đặt câu & nhập vai HSK"],
+            ["/cong-cu/bang-pinyin", Languages, "Bảng pinyin", "Âm chuẩn Bắc Kinh cố định"],
+            ["/cong-cu/luyen-thanh-dieu", Music4, "Đo cao độ Thanh điệu", "Sóng âm 5 bậc & cặp thanh"],
             ["/cong-cu/cap-am", AudioLines, "Cặp âm dễ nhầm", "z/zh, s/sh, in/ing…"],
             ["/cong-cu/so-dem", Calculator, "Số – giờ – ngày", "Giá tiền, số điện thoại"],
             ["/cong-cu/luyen-viet", PenTool, "Luyện viết chữ", "Thứ tự nét, in vở"],
@@ -83,7 +87,7 @@ export default function HomePage() {
             ["/cong-cu/tu-dien", Search, "Từ điển", "Trung – Việt – Hán Việt"],
             ["/cong-cu/shadowing", Mic, "Shadowing", "Nghe – nhại – so sánh"],
             ["/thong-ke", BarChart3, "Thống kê", "Lịch học & từ khó"],
-            ["/thi-thu", GraduationCap, "Thi thử HSK 1–6", "Nghe – Đọc – Viết, tính giờ"],
+            ["/thi-thu", GraduationCap, "Thi thử HSK 1–6", "Nghe – Đọc – Viết IME"],
           ].map(([href, Icon, t, d]) => {
             const I = Icon as typeof Languages;
             return (

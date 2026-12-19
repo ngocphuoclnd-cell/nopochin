@@ -7,6 +7,7 @@ import { checkPinyin } from "@/lib/pinyin";
 import { speak } from "@/lib/tts";
 import { useProgress } from "@/store/progress";
 import { TonePinyin, ToneHanzi, useHz } from "@/components/common/Tone";
+import { ImeCandidateInput } from "./ImeCandidateInput";
 import type { Word } from "@/lib/types";
 
 export interface QuizResult { correct: number; total: number; wrong: Word[] }
@@ -54,6 +55,13 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
     if (/\p{Script=Han}/u.test(v)) return finishAnswer(v === q.word.hz || v === q.word.tr);
     const r = checkPinyin(v, q.word.py);
     finishAnswer(r === "exact", r === "tone-wrong");
+  };
+
+  const submitIme = (finalHanzi?: string) => {
+    const val = (finalHanzi ?? typed).trim();
+    if (status || !val) return;
+    setTyped(val);
+    finishAnswer(val === q.word.hz || val === q.word.tr);
   };
 
   const submitOrder = () => {
@@ -119,10 +127,15 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
               {q.type === "zh2vi" && showPinyin && <div className="text-lg text-muted mt-2">{w.py}</div>}
             </>
           )}
-          {q.type === "vi2zh" && (
+          {(q.type === "vi2zh" || q.type === "typing") && (
             <>
               <div className="text-2xl md:text-3xl font-extrabold max-w-xl">{meaningOf(w)}</div>
               {w.hv && <div className="text-sm text-muted mt-2">Gợi ý Hán Việt: <b className="uppercase">{w.hv}</b></div>}
+              {q.type === "typing" && (
+                <div className="text-xs text-muted mt-2">
+                  Gõ Pinyin không dấu để mở thanh chọn chữ Hán đồng âm ({[...w.hz].length} chữ)
+                </div>
+              )}
             </>
           )}
           {(q.type === "audio2zh" || q.type === "dictation") && (
@@ -197,6 +210,16 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
               );
             })}
           </div>
+        ) : q.type === "typing" ? (
+          <ImeCandidateInput
+            pool={q.pool ?? [w]}
+            presetCandidates={q.candidates}
+            targetWord={w}
+            value={typed}
+            onChange={setTyped}
+            onSubmit={submitIme}
+            disabled={!!status}
+          />
         ) : (
           <div className="flex gap-2">
             <input

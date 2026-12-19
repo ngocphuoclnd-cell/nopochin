@@ -28,7 +28,7 @@ export function Onboarding() {
   const [closed, setClosed] = useState(false);
   if (!mounted || onboarded || closed) return null;
 
-  const finish = () => { complete(goal ?? "ca-hai", daily); setClosed(true); };
+  const finish = () => { complete(goal ?? "ca-hai", daily, beginner === true); setClosed(true); };
 
   return (
     <div className="fixed inset-0 z-[60] bg-black/50 flex items-center justify-center p-3">
@@ -70,8 +70,8 @@ export function Onboarding() {
             <ol className="mt-3 space-y-2 text-sm list-decimal list-inside">
               {beginner ? (
                 <>
-                  <li><b>2–3 ngày đầu:</b> học Bảng pinyin, luyện thanh điệu và cặp âm.</li>
-                  <li>Học <b>HSK 1 · Bài 1</b>, mỗi ngày 1 bài (10 từ).</li>
+                  <li><b>Chặng 0 — 7 ngày đầu:</b> học khóa <b>7 Ngày Nhập Môn</b> (thanh điệu → bật hơi → vị trí lưỡi → bút thuận → câu đầu tiên).</li>
+                  <li>Tốt nghiệp ngày 7 sẽ nối thẳng vào <b>HSK 1 · Bài 1</b>, mỗi ngày 10 từ.</li>
                 </>
               ) : (
                 <>
@@ -82,8 +82,8 @@ export function Onboarding() {
               <li>Mỗi ngày làm theo <b>Kế hoạch hôm nay</b> trên trang chủ: ôn thẻ → bài mới → {goal === "hsk" ? "bài đọc" : "giao tiếp"} → phát âm.</li>
             </ol>
             <div className="grid gap-2 mt-5">
-              <Link href={beginner ? "/cong-cu/bang-pinyin" : "/lo-trinh/hsk/1/vuot-cap"} onClick={finish} className="btn btn-primary">
-                {beginner ? "Bắt đầu với Bảng pinyin" : "Làm thi vượt cấp HSK 1"}
+              <Link href={beginner ? "/lo-trinh/nhap-mon/1/" : "/lo-trinh/hsk/1/vuot-cap"} onClick={finish} className="btn btn-primary">
+                {beginner ? "Bắt đầu Ngày 1 Nhập môn" : "Làm thi vượt cấp HSK 1"}
               </Link>
               <button onClick={finish} className="btn btn-ghost">Để sau, vào trang chủ</button>
             </div>

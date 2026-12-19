@@ -1,6 +1,6 @@
 {
   "name": "nopochin",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "description": "NopoChin - nền tảng học tiếng Trung HSK cho người Việt",
   "scripts": {
@@ -17,7 +17,10 @@
     "e2e": "playwright test"
   },
   "dependencies": {
+    "@ai-sdk/google": "^4.0.146",
     "@supabase/supabase-js": "2.120.1",
+    "@vercel/functions": "^4.0.5",
+    "ai": "^7.1.15",
     "clsx": "^2.1.1",
     "hanzi-writer": "^3.7.3",
     "lucide-react": "^1.94.0",
@@ -26,6 +29,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "ts-fsrs": "^6.0.1",
+    "zod": "^4.6.7",
     "zustand": "^5.1.0"
   },
   "devDependencies": {

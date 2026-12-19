@@ -1,8 +1,9 @@
-// Service Worker NopoChin v2 — hỗ trợ học offline khi mất mạng, bỏ qua xác thực Supabase.
-const CACHE = "nopochin-v2";
+// Service Worker NopoChin v3 — hỗ trợ học offline khi mất mạng, bỏ qua xác thực Supabase & API động.
+const CACHE = "nopochin-v3";
 const PRECACHE = [
   "/",
   "/lo-trinh",
+  "/lo-trinh/nhap-mon",
   "/giao-tiep",
   "/on-tap",
   "/doc",
@@ -53,7 +54,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.protocol !== "http:" && url.protocol !== "https:") return;
-  if (url.hostname.endsWith(".supabase.co") || url.pathname.startsWith("/auth/")) return;
+  if (url.hostname.endsWith(".supabase.co") || url.pathname.startsWith("/auth/") || url.pathname.startsWith("/api/")) return;
 
   if (isCacheFirst(url)) {
     event.respondWith(

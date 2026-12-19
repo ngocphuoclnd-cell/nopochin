@@ -1,9 +1,9 @@
 "use client";
 import { Fragment, useEffect, useMemo, useState } from "react";
-import { Volume2 } from "lucide-react";
+import { Volume2, Download, CheckCircle2 } from "lucide-react";
 import { loadSyllables } from "@/lib/data";
 import { numToMark } from "@/lib/pinyin";
-import { speak } from "@/lib/tts";
+import { playPinyinSyllable, prefetchCorePinyinAudio } from "@/lib/pinyinAudio";
 import { ToneContour } from "./ToneContour";
 
 const INITIALS = ["", "b", "p", "m", "f", "d", "t", "n", "l", "g", "k", "h", "j", "q", "x", "zh", "ch", "sh", "r", "z", "c", "s"];
@@ -39,11 +39,28 @@ function spell(ini: string, fin: string): [string, string] | null {
 export function PinyinChart() {
   const [syl, setSyl] = useState<Record<string, Record<string, string>> | null>(null);
   const [sel, setSel] = useState<{ key: string; label: string } | null>({ key: "ma", label: "ma" });
+  const [dlState, setDlState] = useState<string>("");
+  const [dlBusy, setDlBusy] = useState(false);
   useEffect(() => { loadSyllables().then(setSyl); }, []);
 
   const play = (key: string, tone: string) => {
     const ch = syl?.[key]?.[tone];
-    if (ch) speak(ch, { rate: 0.75 });
+    playPinyinSyllable(key, tone, ch, 0.9);
+  };
+
+  const handlePrefetch = async () => {
+    setDlBusy(true);
+    setDlState("Đang tải gói âm chuẩn Bắc Kinh…");
+    try {
+      const res = await prefetchCorePinyinAudio((done, total) => {
+        setDlState(`Đang lưu offline… ${Math.round((done / total) * 100)}%`);
+      });
+      setDlState(`✓ Đã lưu ${res.cached} âm mẫu chuẩn để nghe offline`);
+    } catch {
+      setDlState("Không tải đủ gói âm. Hệ thống vẫn dùng giọng máy dự phòng khi mất mạng.");
+    } finally {
+      setDlBusy(false);
+    }
   };
 
   const selTones = useMemo(() => (sel && syl?.[sel.key] ? syl[sel.key] : null), [sel, syl]);
@@ -109,7 +126,12 @@ export function PinyinChart() {
               );
             })}
           </div>
-          <p className="text-xs text-muted mt-3">Mỗi thanh phát âm bằng một chữ Hán thông dụng có cách đọc đó. Nhại theo 3 lần mỗi thanh.</p>
+          <p className="text-xs text-muted mt-3">Phát bằng bản thu âm tiết chuẩn Bắc Kinh cố định trên mọi thiết bị (tự chuyển giọng máy nếu ngoại tuyến). Nhại theo 3 lần mỗi thanh.</p>
+          <button onClick={handlePrefetch} disabled={dlBusy} className="btn btn-ghost !py-1.5 !px-3 text-xs w-full mt-3 justify-center">
+            {dlState.startsWith("✓") ? <CheckCircle2 size={14} className="text-jade" /> : <Download size={14} />}
+            {dlBusy ? dlState : "Lưu gói âm chuẩn Offline"}
+          </button>
+          {dlState && !dlBusy && <div className="text-[11px] text-jade mt-1.5 text-center">{dlState}</div>}
         </div>
       </div>
     </section>

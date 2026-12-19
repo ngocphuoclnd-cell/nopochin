@@ -5,6 +5,7 @@ import { Clock, Volume2, ChevronLeft, ChevronRight, Send, Trophy, RotateCcw, Hea
 import { loadLevel } from "@/lib/data";
 import { speak } from "@/lib/tts";
 import { buildMockTest, isCorrect, KIND_LABEL, MOCK_CONFIG, scoreMock, SECTION_LABEL, type MockQ, type MockScore, type MockSection, type MockSource } from "@/lib/mockTest";
+import { ImeCandidateInput } from "@/components/quiz/ImeCandidateInput";
 import { useProgress } from "@/store/progress";
 import { useMounted } from "@/lib/useMounted";
 import type { Word } from "@/lib/types";
@@ -26,6 +27,7 @@ export function MockTest() {
   const logAnswer = useProgress((s) => s.logAnswer);
   const [level, setLevel] = useState(1);
   const [qs, setQs] = useState<MockQ[] | null>(null);
+  const [poolWords, setPoolWords] = useState<Word[]>([]);
   const [loading, setLoading] = useState(false);
   const [i, setI] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -46,6 +48,7 @@ export function MockTest() {
     const words: Word[] = datas.flatMap((d) => d.lessons.flatMap((l) => l.words));
     const test = buildMockTest(level, words, src);
     submittedRef.current = false;
+    setPoolWords(words);
     setQs(test); setI(0); setAnswers({}); setPlays({}); setBuilt({}); setResult(null);
     const t = Date.now();
     setNow(t);
@@ -237,7 +240,13 @@ export function MockTest() {
         )}
 
         {q.kind === "write-hanzi" && (
-          <input value={answers[q.id] ?? ""} onChange={(e) => setAns(e.target.value)} placeholder="Gõ chữ Hán (dùng bộ gõ tiếng Trung)" className="w-full max-w-sm mx-auto block rounded-2xl border-2 border-border px-4 py-3 text-2xl text-center han-sans bg-surface outline-none focus:border-primary" />
+          <ImeCandidateInput
+            pool={poolWords}
+            targetWord={poolWords.find((w) => w.hz === q.answer)}
+            value={answers[q.id] ?? ""}
+            onChange={(v) => setAns(v)}
+            placeholder="Gõ chữ Hán hoặc gõ pinyin không dấu để chọn chữ đồng âm…"
+          />
         )}
 
         <div className="flex justify-between mt-6">

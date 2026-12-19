@@ -3,6 +3,7 @@ import { SITE_URL } from "@/lib/site";
 import grammar from "@/data/grammar.json";
 import readings from "@/data/reading-index.json";
 import dialogues from "@/data/dialogues-index.json";
+import { STARTER_DAYS } from "@/lib/starterCourse";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -16,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const core: MetadataRoute.Sitemap = [
     entry("", 1.0, "daily"),
     entry("/lo-trinh", 0.9),
+    entry("/lo-trinh/nhap-mon", 0.92),
     entry("/giao-tiep", 0.9),
     entry("/on-tap", 0.9),
     entry("/doc", 0.9),
@@ -28,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/cong-cu/cap-am", 0.8, "monthly"),
     entry("/cong-cu/so-dem", 0.8, "monthly"),
     entry("/cong-cu/bo-thu", 0.85, "monthly"),
+    entry("/cong-cu/tro-ly-ai", 0.88, "monthly"),
     entry("/cong-cu/luyen-viet", 0.8, "monthly"),
     entry("/cong-cu/tu-dien", 0.85, "monthly"),
     entry("/cong-cu/shadowing", 0.8, "monthly"),
@@ -44,9 +47,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry(`/lo-trinh/hsk/${lv}/kiem-tra`, 0.7),
   ]);
 
+  const starterRoutes = STARTER_DAYS.map((d) => entry(`/lo-trinh/nhap-mon/${d.day}`, 0.85, "monthly"));
   const grammarRoutes = grammar.map((g) => entry(`/lo-trinh/ngu-phap/${g.slug}`, 0.75, "monthly"));
   const readingRoutes = readings.map((r) => entry(`/doc/${r.slug}`, 0.75, "monthly"));
   const dialogueRoutes = dialogues.map((d) => entry(`/giao-tiep/${d.slug}`, 0.8, "monthly"));
 
-  return [...core, ...hskRoutes, ...grammarRoutes, ...readingRoutes, ...dialogueRoutes];
+  return [...core, ...starterRoutes, ...hskRoutes, ...grammarRoutes, ...readingRoutes, ...dialogueRoutes];
 }

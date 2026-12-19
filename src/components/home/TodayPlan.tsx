@@ -15,13 +15,14 @@ export function TodayPlan() {
   const lessons = useProgress((s) => s.lessons);
   const last = useProgress((s) => s.lastLesson);
   const goal = useProgress((s) => s.goal);
+  const beginnerMode = useProgress((s) => s.settings.beginnerMode);
   if (!mounted) return <section className="card h-48 animate-pulse" />;
 
   const now = new Date();
   const dueNow = Object.values(cards).filter((c) => isDue(c, now)).length;
   let next = last ?? { level: 1, lesson: 1 };
   if (lessons[lessonId(next.level, next.lesson)]?.passed) next = { level: next.level, lesson: next.lesson + 1 };
-  const tasks = computeTodayPlan({ dueNow, totalCards: Object.keys(cards).length, today: activity[todayKey()], nextLesson: next, goal });
+  const tasks = computeTodayPlan({ dueNow, totalCards: Object.keys(cards).length, today: activity[todayKey()], nextLesson: next, goal, beginnerMode, lessons });
   const done = tasks.filter((t) => t.done).length;
 
   return (

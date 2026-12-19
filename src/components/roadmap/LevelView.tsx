@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { BookOpen, ChevronDown, Lock, PenTool, Ear, Star, Trophy, Zap, ShieldCheck, Printer, Search, Volume2 } from "lucide-react";
+import { BookOpen, ChevronDown, Lock, PenTool, Ear, Star, Trophy, Zap, ShieldCheck, Printer, Search, Volume2, MessagesSquare, BookOpenText } from "lucide-react";
 import { loadLevel } from "@/lib/data";
+import { dialoguesForLevel, readingsForLevel } from "@/lib/crossLinks";
 import { speak } from "@/lib/tts";
 import { stripTones } from "@/lib/pinyin";
 import { LEVELS, LEVEL_COLORS, levelLabel, chapterKey } from "@/lib/levels";
@@ -266,6 +267,39 @@ export function LevelView({ meta }: { meta: LevelMeta }) {
                         </div>
                       </div>
                       <Link href={`/lo-trinh/hsk/${meta.level}/kiem-tra/?chang=${ci + 1}`} className="btn btn-ghost !py-2">Làm bài kiểm tra</Link>
+                    </div>
+                    <div className="rounded-2xl bg-bg p-3.5 border border-border space-y-2" data-testid="chapter-cross-links">
+                      <div className="text-xs font-bold uppercase tracking-wider text-primary">
+                        Thực hành phản xạ câu cho Chặng {ci + 1} (Giao tiếp & Đọc hiểu)
+                      </div>
+                      <div className="grid sm:grid-cols-2 gap-2">
+                        {dialoguesForLevel(meta.level, ci, 1).map((d) => (
+                          <Link
+                            key={d.slug}
+                            href={`/giao-tiep/${d.slug}/`}
+                            className="rounded-xl border border-border bg-surface hover:border-primary p-2.5 flex items-center gap-2.5 transition text-xs"
+                          >
+                            <MessagesSquare size={16} className="text-primary shrink-0" />
+                            <span className="min-w-0">
+                              <b className="block truncate">Giao tiếp: {d.title}</b>
+                              <span className="text-muted han-sans truncate block">{d.titleZh}</span>
+                            </span>
+                          </Link>
+                        ))}
+                        {readingsForLevel(meta.level, ci, 1).map((r) => (
+                          <Link
+                            key={r.slug}
+                            href={`/doc/${r.slug}/`}
+                            className="rounded-xl border border-border bg-surface hover:border-jade p-2.5 flex items-center gap-2.5 transition text-xs"
+                          >
+                            <BookOpenText size={16} className="text-jade shrink-0" />
+                            <span className="min-w-0">
+                              <b className="block truncate">Bài đọc: {r.titleVi}</b>
+                              <span className="text-muted han-sans truncate block">{r.title}</span>
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 )}

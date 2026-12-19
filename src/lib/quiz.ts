@@ -1,13 +1,15 @@
 import type { Word } from "@/lib/types";
 import { stripTones, tonesOf } from "@/lib/pinyin";
 
-export type QType = "zh2vi" | "vi2zh" | "audio2zh" | "pinyin" | "tone" | "cloze" | "dictation" | "order";
+export type QType = "zh2vi" | "vi2zh" | "audio2zh" | "pinyin" | "tone" | "cloze" | "dictation" | "order" | "typing";
 
 export interface Question {
   id: string;
   type: QType;
   word: Word;
   options?: string[];     // với dạng trắc nghiệm
+  candidates?: string[];  // với dạng gõ bộ gõ IME: chữ đúng + chữ đồng âm/gần âm dễ nhầm
+  pool?: Word[];          // kho từ để thanh bộ gõ IME tra theo Pinyin người học gõ
   answer: string;         // đáp án đúng (với trắc nghiệm = 1 phần tử options)
   prompt?: string;        // câu ví dụ đã che (cloze) / pinyin không dấu (tone) / nghĩa tiếng Việt (order)
   tokens?: string[];      // dạng sắp xếp câu: các từ đã xáo trộn
@@ -22,7 +24,47 @@ export const QTYPE_LABEL: Record<QType, string> = {
   cloze: "Điền từ vào câu",
   dictation: "Nghe và viết lại",
   order: "Sắp xếp thành câu đúng",
+  typing: "Gõ Pinyin & chọn đúng chữ Hán",
 };
+
+/** Chuẩn hóa Pinyin sang chuỗi gõ bàn phím IME không dấu (ü / u: -> v, bỏ số thanh và khoảng trắng) */
+export function plainImePinyin(py: string): string {
+  const s = py
+    .toLowerCase()
+    .replace(/u:/g, "v")
+    .replace(/[üǖǘǚǜ]/g, "v");
+  return stripTones(s).replace(/[^a-z]/g, "");
+}
+
+/** Dựng danh sách 5 ứng viên chữ Hán đồng âm hoặc gần âm dễ nhầm nhất cho thanh bộ gõ IME */
+export function buildImeCandidates(word: Word, pool: Word[], count = 5): string[] {
+  const targetPlain = plainImePinyin(word.py);
+  const targetSyllables = stripTones(word.py.toLowerCase()).trim().split(/\s+/).filter(Boolean);
+  const targetLen = [...word.hz].length;
+  const scored: { hz: string; score: number }[] = [];
+  const seen = new Set<string>([word.hz]);
+
+  for (const w of pool) {
+    if (!w.hz || seen.has(w.hz)) continue;
+    seen.add(w.hz);
+    const wp = plainImePinyin(w.py);
+    const ws = stripTones(w.py.toLowerCase()).trim().split(/\s+/).filter(Boolean);
+    const len = [...w.hz].length;
+    let sc = 0;
+    if (wp === targetPlain) sc += 100; // đồng âm hoàn toàn (vd: 在/再, 做/坐/座, 他/她/它)
+    else {
+      if (ws.length === targetSyllables.length) sc += 25;
+      if (ws[0] && ws[0] === targetSyllables[0]) sc += 35;
+      if (ws.length > 1 && ws[ws.length - 1] === targetSyllables[targetSyllables.length - 1]) sc += 30;
+    }
+    if (len === targetLen) sc += 20;
+    if ([...w.hz].some((c) => word.hz.includes(c))) sc += 25;
+    if (sc > 0) scored.push({ hz: w.hz, score: sc + Math.random() * 5 });
+  }
+  scored.sort((a, b) => b.score - a.score);
+  const distractors = scored.slice(0, Math.max(0, count - 1)).map((x) => x.hz);
+  return shuffle([word.hz, ...distractors]);
+}
 
 function shuffle<T>(arr: T[], rnd = Math.random): T[] {
   const a = [...arr];
@@ -108,6 +150,17 @@ export function buildQuestion(word: Word, type: QType, pool: Word[], idx: number
       if (!ex?.tk) return buildQuestion(word, "zh2vi", pool, idx);
       return orderQuestion(id, word, ex.tk, ex.vi ?? ex.en ?? "");
     }
+    case "typing": {
+      return {
+        id,
+        type,
+        word,
+        answer: word.hz,
+        prompt: meaningOf(word),
+        candidates: buildImeCandidates(word, pool, 5),
+        pool,
+      };
+    }
   }
 }
 
@@ -130,7 +183,7 @@ export function buildLessonQuiz(words: Word[], pool: Word[], count = 15): Questi
   const plan: [Word, QType][] = [];
   const mainTypes: QType[] = ["zh2vi", "vi2zh", "audio2zh", "pinyin"];
   shuffle(words).forEach((w, i) => plan.push([w, mainTypes[i % mainTypes.length]]));
-  const extra: QType[] = ["cloze", "order", "tone", "zh2vi", "audio2zh", "pinyin", "vi2zh"];
+  const extra: QType[] = ["typing", "cloze", "order", "tone", "typing", "zh2vi", "audio2zh", "pinyin", "vi2zh"];
   let k = 0;
   for (const w of shuffle(words)) {
     if (plan.length >= count) break;
@@ -150,7 +203,7 @@ export function buildDictation(words: Word[]): Question[] {
 
 /** Kiểm tra định kỳ theo chặng: n câu tổng hợp nhiều dạng, ưu tiên phủ đều các bài */
 export function buildChapterTest(words: Word[], n = 20): Question[] {
-  const types: QType[] = ["zh2vi", "vi2zh", "audio2zh", "pinyin", "order", "cloze", "tone", "order"];
+  const types: QType[] = ["zh2vi", "typing", "audio2zh", "pinyin", "order", "cloze", "tone", "vi2zh"];
   return shuffle(words).slice(0, n).map((w, i) => {
     let t = types[i % types.length];
     if (t === "order" && !w.ex?.some((e) => e.tk)) t = "audio2zh";

@@ -1,7 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Volume2, Plus, Check, PenTool } from "lucide-react";
+import Link from "next/link";
+import { Volume2, Plus, Check, PenTool, BookOpen } from "lucide-react";
 import type { DictHit } from "@/lib/dict";
+import { grammarForWord } from "@/lib/crossLinks";
 import { loadChars } from "@/lib/data";
 import { speak } from "@/lib/tts";
 import { levelLabel } from "@/lib/levels";
@@ -57,6 +59,24 @@ export function WordDetail({ hit, compact = false }: { hit: DictHit; compact?: b
         </button>
         <button onClick={() => setStroke(true)} className="btn btn-ghost !py-1.5 !px-3 text-xs"><PenTool size={14} /> Viết</button>
       </div>
+      {grammarForWord(hit.simp).length > 0 && (
+        <div className="rounded-xl bg-primary-soft/35 border border-primary/20 p-2.5 space-y-1.5" data-testid="dict-grammar-links">
+          <div className="text-[11px] font-bold tracking-[0.14em] text-primary uppercase flex items-center gap-1">
+            <BookOpen size={12} /> Chuyên đề ngữ pháp
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {grammarForWord(hit.simp).map((g) => (
+              <Link
+                key={g.slug}
+                href={`/lo-trinh/ngu-phap/${g.slug}/`}
+                className="pill bg-surface border border-border hover:border-primary text-xs font-semibold"
+              >
+                HSK {g.level} · {g.title}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
       {!compact && (
         <div>
           <div className="text-[11px] font-bold tracking-[0.18em] text-muted uppercase mb-1">Chiết tự</div>

@@ -13,6 +13,7 @@ const SOURCES = [
   { name: "Tatoeba", by: "Cộng đồng Tatoeba", license: "CC BY 2.0 FR", url: "https://tatoeba.org/", use: "Câu ví dụ song ngữ và câu luyện shadowing." },
   { name: "ts-fsrs", by: "Open Spaced Repetition", license: "MIT", url: "https://github.com/open-spaced-repetition/ts-fsrs", use: "Thuật toán lặp lại ngắt quãng FSRS." },
   { name: "pinyin-pro", by: "zh-lx", license: "MIT", url: "https://github.com/zh-lx/pinyin-pro", use: "Chuyển chữ Hán sang pinyin cho câu ví dụ và bài đọc." },
+  { name: "MP3 Chinese Pinyin Sound", by: "Davin Fifield & cộng đồng", license: "Unlicense / Phạm vi công cộng", url: "https://github.com/davinfifield/mp3-chinese-pinyin-sound", use: "Bộ âm thanh Pinyin giọng chuẩn phổ thông cố định cho Bảng Pinyin và khóa Nhập môn 7 ngày." },
 ];
 
 export default function LicensePage() {
@@ -34,7 +35,7 @@ export default function LicensePage() {
           </div>
         ))}
       </div>
-      <p className="text-sm text-muted">Phát âm sử dụng giọng đọc có sẵn trong trình duyệt/hệ điều hành của bạn (Web Speech API). Chất lượng giọng phụ thuộc thiết bị.</p>
+      <p className="text-sm text-muted">Bảng Pinyin và khóa Nhập môn sử dụng bản thu âm tiết chuẩn cố định kết hợp giọng đọc Neural của trình duyệt/hệ điều hành (Web Speech API) cho câu dài và chế độ ngoại tuyến.</p>
     </div>
   );
 }

@@ -1,7 +1,9 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Volume2, Plus, Check, PenTool, Maximize2, RotateCw, Lightbulb, Eye } from "lucide-react";
+import Link from "next/link";
+import { Volume2, Plus, Check, PenTool, Maximize2, RotateCw, Lightbulb, Eye, BookOpen } from "lucide-react";
 import type { Word } from "@/lib/types";
+import { grammarForWord } from "@/lib/crossLinks";
 import { speak } from "@/lib/tts";
 import { checkPinyin } from "@/lib/pinyin";
 import { posLabel, levelLabel } from "@/lib/levels";
@@ -176,6 +178,24 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
                 <div className="mt-4">
                   <div className="text-[11px] font-bold tracking-[0.18em] text-muted uppercase mb-1">Chiết tự</div>
                   <CharBreakdown hz={word.hz} />
+                </div>
+              )}
+              {grammarForWord(word.hz).length > 0 && (
+                <div className="mt-4 rounded-2xl bg-primary-soft/40 border border-primary/20 p-3 space-y-1.5" data-testid="word-grammar-links">
+                  <div className="text-[11px] font-bold tracking-[0.15em] text-primary uppercase flex items-center gap-1.5">
+                    <BookOpen size={13} /> Ngữ pháp gắn với từ này
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {grammarForWord(word.hz).map((g) => (
+                      <Link
+                        key={g.slug}
+                        href={`/lo-trinh/ngu-phap/${g.slug}/`}
+                        className="pill bg-surface border border-border hover:border-primary text-xs font-semibold"
+                      >
+                        HSK {g.level} · {g.title}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               )}
               <button onClick={flip} className="mt-4 text-xs text-muted inline-flex items-center gap-1 hover:text-primary"><RotateCw size={12} /> Xem lại mặt trước</button>

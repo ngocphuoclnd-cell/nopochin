@@ -1,0 +1,254 @@
+"use client";
+import { useState } from "react";
+import { Send, Volume2, Mic, Square, RotateCcw, Sparkles, Eye, Loader2 } from "lucide-react";
+import { pinyin } from "pinyin-pro";
+import {
+  ROLEPLAY_SCENARIOS,
+  getLocalGeminiKey,
+  replyRoleplayOffline,
+  type RoleplayOutput,
+} from "@/lib/aiTutor";
+import { getSupabase } from "@/lib/supabase";
+import { speak } from "@/lib/tts";
+import { canRecord, recordOnce } from "@/lib/speech";
+import { useMounted } from "@/lib/useMounted";
+import { useProgress } from "@/store/progress";
+
+interface ChatMsg {
+  role: "assistant" | "user";
+  zh: string;
+  py: string;
+  vi?: string;
+  correctionZh?: string;
+  correctionVi?: string;
+  source?: "gemini" | "offline";
+}
+
+export function AiRoleplayChat() {
+  const mounted = useMounted();
+  const [scenIdx, setScenIdx] = useState(0);
+  const scenario = ROLEPLAY_SCENARIOS[scenIdx];
+  const [level, setLevel] = useState(scenario.level);
+  const [showVi, setShowVi] = useState(true);
+  const [messages, setMessages] = useState<ChatMsg[]>(() => [
+    {
+      role: "assistant",
+      zh: ROLEPLAY_SCENARIOS[0].openingZh,
+      py: pinyin(ROLEPLAY_SCENARIOS[0].openingZh),
+      vi: ROLEPLAY_SCENARIOS[0].openingVi,
+    },
+  ]);
+  const [input, setInput] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [recording, setRecording] = useState(false);
+  const [stopFn, setStopFn] = useState<(() => void) | null>(null);
+  const addXp = useProgress((s) => s.addXp);
+  const logActivity = useProgress((s) => s.logActivity);
+
+  const selectScenario = (idx: number) => {
+    const s = ROLEPLAY_SCENARIOS[idx];
+    setScenIdx(idx);
+    setLevel(s.level);
+    setInput("");
+    setMessages([{ role: "assistant", zh: s.openingZh, py: pinyin(s.openingZh), vi: s.openingVi }]);
+  };
+
+  const sendMessage = async () => {
+    const text = input.trim();
+    if (!text || busy) return;
+    const userTurn: ChatMsg = { role: "user", zh: text, py: pinyin(text) };
+    const nextHistory = [...messages, userTurn];
+    setMessages(nextHistory);
+    setInput("");
+    setBusy(true);
+
+    try {
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      const localKey = getLocalGeminiKey();
+      if (localKey) headers["x-user-gemini-key"] = localKey;
+      const sb = getSupabase();
+      if (sb) {
+        const { data } = await sb.auth.getSession();
+        if (data.session?.access_token) headers.authorization = `Bearer ${data.session.access_token}`;
+      }
+
+      const res = await fetch("/api/ai-tutor/", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          mode: "roleplay",
+          scenarioId: scenario.id,
+          scenarioTitle: scenario.title,
+          aiPersona: scenario.aiPersona,
+          level,
+          history: messages.map((m) => ({ role: m.role, zh: m.zh })),
+          userMessage: text,
+        }),
+      });
+      if (!res.ok) throw new Error("http_error");
+      const out = (await res.json()) as RoleplayOutput;
+      setMessages((cur) => {
+        const updated = [...cur];
+        const lastUser = updated[updated.length - 1];
+        if (lastUser && lastUser.role === "user") {
+          updated[updated.length - 1] = {
+            ...lastUser,
+            correctionZh: out.correctionZh,
+            correctionVi: out.correctionVi,
+          };
+        }
+        updated.push({
+          role: "assistant",
+          zh: out.replyZh,
+          py: out.replyPy,
+          vi: out.replyVi,
+          source: out.source,
+        });
+        return updated;
+      });
+      speak(out.replyZh, { rate: 0.9 });
+      addXp(4);
+      logActivity("speak", 1);
+    } catch {
+      const fb = replyRoleplayOffline({
+        scenarioId: scenario.id,
+        scenarioTitle: scenario.title,
+        aiPersona: scenario.aiPersona,
+        level,
+        history: messages.map((m) => ({ role: m.role, zh: m.zh })),
+        userMessage: text,
+      });
+      setMessages((cur) => [
+        ...cur,
+        { role: "assistant", zh: fb.replyZh, py: fb.replyPy, vi: fb.replyVi, source: "offline" },
+      ]);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleVoice = async () => {
+    try {
+      setRecording(true);
+      const { stop, result } = await recordOnce(7000, () => setRecording(false));
+      setStopFn(() => stop);
+      const r = await result;
+      if (r.transcript) setInput(r.transcript);
+    } catch {
+      setRecording(false);
+    }
+  };
+
+  return (
+    <section className="card p-5 md:p-6 space-y-4" data-testid="ai-roleplay-chat">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div className="text-xs font-bold uppercase tracking-[0.18em] text-primary flex items-center gap-1.5">
+            <Sparkles size={14} /> Đối thoại nhập vai tự do theo trần từ vựng HSK
+          </div>
+          <h2 className="text-xl md:text-2xl font-extrabold mt-0.5">{scenario.title}</h2>
+          <p className="text-xs text-muted">Vai của AI: {scenario.aiPersona}</p>
+        </div>
+        <div className="flex items-center gap-2">
+          <select
+            value={level}
+            onChange={(e) => setLevel(Number(e.target.value))}
+            aria-label="Giới hạn cấp độ HSK của AI"
+            className="rounded-xl border border-border bg-bg px-2.5 py-1.5 text-xs font-bold"
+          >
+            {[1, 2, 3, 4, 5, 6].map((lv) => <option key={lv} value={lv}>Từ vựng ≤ HSK {lv}</option>)}
+          </select>
+          <button type="button" onClick={() => setShowVi((v) => !v)} className="btn btn-ghost !py-1.5 !px-3 text-xs">
+            <Eye size={13} /> {showVi ? "Ẩn dịch Việt" : "Hiện dịch Việt"}
+          </button>
+          <button type="button" onClick={() => selectScenario(scenIdx)} className="btn btn-ghost !py-1.5 !px-3 text-xs">
+            <RotateCcw size={13} /> Làm mới
+          </button>
+        </div>
+      </div>
+
+      {/* Chọn bối cảnh */}
+      <div className="flex gap-1.5 overflow-x-auto scrollbar-thin pb-1">
+        {ROLEPLAY_SCENARIOS.map((s, idx) => (
+          <button
+            key={s.id}
+            type="button"
+            onClick={() => selectScenario(idx)}
+            className={`pill shrink-0 !px-3 !py-1.5 text-xs ${idx === scenIdx ? "bg-primary text-on-primary" : "bg-bg-soft hover:bg-primary-soft"}`}
+          >
+            HSK {s.level} · {s.title}
+          </button>
+        ))}
+      </div>
+
+      {/* Khung hội thoại */}
+      <div className="rounded-2xl bg-bg border border-border p-4 space-y-3 max-h-[420px] overflow-y-auto scrollbar-thin">
+        {messages.map((m, idx) => (
+          <div key={idx} className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}>
+            <div
+              className={`max-w-[85%] rounded-2xl p-3.5 space-y-1 ${
+                m.role === "user" ? "bg-primary text-on-primary" : "bg-surface border border-border"
+              }`}
+            >
+              <div className="flex items-start justify-between gap-2">
+                <span className="han text-xl leading-relaxed">{m.zh}</span>
+                <button
+                  type="button"
+                  onClick={() => speak(m.zh, { rate: 0.9 })}
+                  className={`shrink-0 p-1 rounded-lg ${m.role === "user" ? "text-gold hover:bg-white/10" : "text-primary hover:bg-bg-soft"}`}
+                >
+                  <Volume2 size={15} />
+                </button>
+              </div>
+              <div className={`text-xs ${m.role === "user" ? "text-on-primary/80" : "text-muted"}`}>{m.py}</div>
+              {showVi && m.vi && <div className="text-sm pt-0.5">{m.vi}</div>}
+            </div>
+            {m.role === "user" && (m.correctionZh || m.correctionVi) && (
+              <div className="max-w-[85%] mt-1.5 rounded-xl bg-gold-soft/80 border border-gold/40 px-3 py-2 text-xs text-ink han-sans">
+                <b>💡 Gợi ý nói tự nhiên hơn:</b> {m.correctionZh && <span className="font-bold text-primary mr-1">{m.correctionZh}</span>}
+                {m.correctionVi && <span>— {m.correctionVi}</span>}
+              </div>
+            )}
+          </div>
+        ))}
+        {busy && (
+          <div className="text-xs text-muted flex items-center gap-1.5">
+            <Loader2 size={14} className="animate-spin text-primary" /> Đối tác đang trả lời…
+          </div>
+        )}
+      </div>
+
+      {/* Thanh nhập lời thoại */}
+      <div className="flex gap-2">
+        {mounted && canRecord() && (
+          recording ? (
+            <button type="button" onClick={() => stopFn?.()} className="btn bg-danger text-white !px-3 animate-pulse">
+              <Square size={16} />
+            </button>
+          ) : (
+            <button type="button" onClick={handleVoice} className="btn btn-ghost !px-3" title="Nói tiếng Trung bằng micro">
+              <Mic size={16} />
+            </button>
+          )
+        )}
+        <input
+          value={input}
+          data-testid="ai-roleplay-input"
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); sendMessage(); } }}
+          placeholder="Nhập câu đáp tiếng Trung của bạn (vd: 我想喝一杯少糖的珍珠奶茶)…"
+          className="flex-1 min-w-0 rounded-2xl border-2 border-border focus:border-primary bg-surface px-4 py-2.5 han-sans outline-none"
+        />
+        <button
+          type="button"
+          disabled={!input.trim() || busy}
+          onClick={sendMessage}
+          data-testid="ai-roleplay-send"
+          className="btn btn-primary disabled:opacity-45"
+        >
+          <Send size={16} /> Gửi
+        </button>
+      </div>
+    </section>
+  );
+}

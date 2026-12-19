@@ -1,0 +1,76 @@
+import { test, expect } from "@playwright/test";
+
+const skipOnboarding = async (page: import("@playwright/test").Page) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("nopochin-progress")) {
+      localStorage.setItem("nopochin-progress", JSON.stringify({ state: { onboarded: true }, version: 3 }));
+    }
+  });
+};
+
+test.describe("NopoChin v3.0 — trọn bộ nâng cấp 3 lớp", () => {
+  test.beforeEach(async ({ page }) => {
+    await skipOnboarding(page);
+  });
+
+  test("Lớp 1: Khóa 7 Ngày Nhập Môn, sơ đồ SVG vị trí lưỡi, phòng đo cao độ và vượt bài kiểm tra Ngày 1", async ({ page }) => {
+    await page.goto("/lo-trinh/nhap-mon/");
+    await expect(page.getByRole("heading", { level: 1, name: "7 Ngày Nhập Môn Tiếng Trung" })).toBeVisible();
+    await expect(page.getByTestId("mouth-diagram")).toBeVisible();
+    await page.getByRole("tab", { name: "j · q · x" }).click();
+    await expect(page.getByText(/Âm mặt lưỡi/)).toBeVisible();
+
+    await page.getByTestId("starter-day-1").click();
+    await expect(page.getByTestId("pitch-recorder")).toBeVisible();
+
+    // Trả lời đúng 5 câu hỏi Ngày 1 (đáp án lần lượt: 0, 3, 1, 1, 1)
+    const answers = [0, 3, 1, 1, 1];
+    const blocks = page.getByTestId("starter-quiz").locator("> div.space-y-5 > div");
+    for (let i = 0; i < answers.length; i++) {
+      await blocks.nth(i).locator("button").filter({ hasNotText: "Nghe mẫu" }).nth(answers[i]).click();
+    }
+    await page.getByTestId("starter-submit").click();
+    await expect(page.getByText(/5\/5 câu đúng/)).toBeVisible();
+    await expect(page.getByRole("link", { name: /Học tiếp Ngày 2/ })).toBeVisible();
+  });
+
+  test("Lớp 2: Liên kết chéo Ngữ pháp <-> Từ điển/Chặng HSK & thanh bộ gõ IME chọn chữ Hán đồng âm", async ({ page }) => {
+    await page.goto("/lo-trinh/ngu-phap/ba-xu-tri/");
+    await expect(page.getByTestId("grammar-vocab-links")).toBeVisible();
+    await expect(page.getByTestId("ai-sentence-coach")).toBeVisible();
+
+    await page.goto("/lo-trinh/hsk/1/");
+    await expect(page.getByTestId("chapter-cross-links").first()).toBeVisible();
+
+    // Kiểm tra thanh bộ gõ IME trong phần Viết của Thi thử HSK 1
+    await page.goto("/thi-thu/");
+    await page.getByRole("button", { name: "Bắt đầu thi HSK 1" }).click();
+    await page.getByRole("button", { name: "Viết" }).click();
+    // Tìm câu write-hanzi trong phần Viết
+    for (let step = 0; step < 5; step++) {
+      if (await page.getByTestId("ime-pinyin-input").isVisible()) break;
+      await page.getByRole("button", { name: /Câu sau/ }).click();
+    }
+    await expect(page.getByTestId("ime-pinyin-input")).toBeVisible();
+    await page.getByTestId("ime-pinyin-input").fill("yi");
+    await expect(page.getByTestId("ime-candidates")).toBeVisible();
+    await page.getByTestId("ime-cand-1").click();
+    await expect(page.getByTestId("ime-selected")).toBeVisible();
+  });
+
+  test("Lớp 3: Trợ lý AI chấm đặt câu bắt lỗi trật tự Việt -> Trung và đối thoại nhập vai HSK", async ({ page }) => {
+    await page.goto("/cong-cu/tro-ly-ai/");
+    await expect(page.getByRole("heading", { level: 1, name: /Luyện đặt câu & Nhập vai AI/ })).toBeVisible();
+
+    await page.getByTestId("ai-sentence-input").fill("我去北京明天");
+    await page.getByTestId("ai-sentence-submit").click();
+    await expect(page.getByTestId("ai-sentence-result")).toBeVisible();
+    await expect(page.getByTestId("ai-sentence-result")).toContainText("我明天去北京");
+
+    await page.getByTestId("ai-tab-roleplay").click();
+    await expect(page.getByTestId("ai-roleplay-chat")).toBeVisible();
+    await page.getByTestId("ai-roleplay-input").fill("我想喝一杯少糖奶茶。");
+    await page.getByTestId("ai-roleplay-send").click();
+    await expect(page.getByTestId("ai-roleplay-chat").getByText("我想喝一杯少糖奶茶。")).toBeVisible();
+  });
+});

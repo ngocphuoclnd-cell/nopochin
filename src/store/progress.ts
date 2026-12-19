@@ -27,6 +27,7 @@ export interface Settings {
   theme: "light" | "dark" | "system";
   dailyGoal: number;       // XP mỗi ngày
   rate: number;            // tốc độ đọc
+  beginnerMode?: boolean;  // ưu tiên khóa 7 Ngày Nhập Môn trước khi vào HSK 1
 }
 
 export interface DayActivity {
@@ -71,7 +72,7 @@ export interface ProgressState {
   addXp: (n: number) => void;
   logActivity: (k: ActivityKey, n?: number) => void;
   logAnswer: (correct: boolean) => void;
-  completeOnboarding: (goal: LearnGoal, dailyGoal: number) => void;
+  completeOnboarding: (goal: LearnGoal, dailyGoal: number, beginnerMode?: boolean) => void;
   importBackup: (data: unknown) => boolean;
   markLearned: (lessonId: string, wordIds: string[]) => void;
   recordQuiz: (lessonId: string, score: number) => { stars: number; passed: boolean };
@@ -98,6 +99,7 @@ export const DEFAULT_SETTINGS: Settings = {
   theme: "light",
   dailyGoal: 50,
   rate: 0.9,
+  beginnerMode: false,
 };
 
 export const INITIAL_PROGRESS_DATA = {
@@ -158,9 +160,15 @@ export const useProgress = create<ProgressState>()(
         return { activity: { ...s.activity, [k]: day }, updatedAt: nowIso() };
       }),
 
-      completeOnboarding: (goal, dailyGoal) => {
+      completeOnboarding: (goal, dailyGoal, beginnerMode = false) => {
         const t = nowIso();
-        set((s) => ({ onboarded: true, goal, settings: { ...s.settings, dailyGoal }, settingsUpdatedAt: t, updatedAt: t }));
+        set((s) => ({
+          onboarded: true,
+          goal,
+          settings: { ...s.settings, dailyGoal, beginnerMode },
+          settingsUpdatedAt: t,
+          updatedAt: t,
+        }));
       },
 
       importBackup: (data) => {

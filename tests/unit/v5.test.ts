@@ -1,0 +1,181 @@
+import { describe, expect, it } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { STARTER_DAYS, countCompletedStarterDays, getNextStarterDay } from "@/lib/starterCourse";
+import { computeTodayPlan } from "@/lib/todayPlan";
+import { normalizePinyinAudioKey, pinyinAudioUrl } from "@/lib/pinyinAudio";
+import { dialoguesForLevel, grammarForWord, keywordsForGrammar, readingsForLevel } from "@/lib/crossLinks";
+import { buildImeCandidates, buildQuestion, plainImePinyin } from "@/lib/quiz";
+import { detectPitchHz, evaluateToneContour } from "@/lib/pitch";
+import { checkSentenceOffline, replyRoleplayOffline } from "@/lib/aiTutor";
+import sitemap from "@/app/sitemap";
+import type { LevelData, Word } from "@/lib/types";
+
+const readJson = <T>(rel: string): T => JSON.parse(fs.readFileSync(path.resolve(rel), "utf8")) as T;
+
+/** Tạo khung sóng âm điều hòa (F0 + họa âm bậc 2) để kiểm thử bộ tách cao độ */
+function makeHarmonicFrame(freqHz: number, sampleRate = 44100, length = 2048): Float32Array {
+  const buf = new Float32Array(length);
+  for (let i = 0; i < length; i++) {
+    const t = i / sampleRate;
+    buf[i] = 0.6 * Math.sin(2 * Math.PI * freqHz * t) + 0.2 * Math.sin(4 * Math.PI * freqHz * t);
+  }
+  return buf;
+}
+
+describe("Lớp 1 — Chặng 0 (7 Ngày Nhập Môn) & Âm Pinyin chuẩn Bắc Kinh cố định", () => {
+  it("đủ 7 ngày nhập môn từ thanh điệu tới câu đầu tiên, dữ liệu bài tập hợp lệ 100%", () => {
+    expect(STARTER_DAYS).toHaveLength(7);
+    STARTER_DAYS.forEach((d, idx) => {
+      expect(d.day).toBe(idx + 1);
+      expect(d.id).toBe(`starter-${idx + 1}`);
+      expect(d.quiz.length).toBeGreaterThanOrEqual(5);
+      for (const q of d.quiz) {
+        expect(q.options.length).toBeGreaterThanOrEqual(3);
+        expect(q.answer).toBeGreaterThanOrEqual(0);
+        expect(q.answer).toBeLessThan(q.options.length);
+        expect(q.explain.length).toBeGreaterThan(10);
+      }
+    });
+  });
+
+  it("TodayPlan tự động ưu tiên bài Nhập môn khi bật beginnerMode và chuyển sang HSK 1 sau khi tốt nghiệp", () => {
+    const planDay1 = computeTodayPlan({
+      dueNow: 0,
+      totalCards: 0,
+      nextLesson: { level: 1, lesson: 1 },
+      beginnerMode: true,
+      lessons: {},
+    });
+    expect(planDay1[1].href).toBe("/lo-trinh/nhap-mon/1/");
+    expect(planDay1[1].title).toContain("Nhập môn Ngày 1/7");
+
+    const allStarterDone = Object.fromEntries(STARTER_DAYS.map((d) => [d.id, { passed: true }]));
+    expect(countCompletedStarterDays(allStarterDone)).toBe(7);
+    expect(getNextStarterDay(allStarterDone)).toBeNull();
+
+    const planGraduated = computeTodayPlan({
+      dueNow: 0,
+      totalCards: 10,
+      nextLesson: { level: 1, lesson: 1 },
+      beginnerMode: true,
+      lessons: allStarterDone,
+    });
+    expect(planGraduated[1].href).toContain("/lo-trinh/hsk/1/hoc/");
+  });
+
+  it("ánh xạ URL âm chuẩn Pinyin xử lý đúng ü/lv/nv -> luu/nuu và chặn trước 26 âm hiếm để tránh lỗi 404", () => {
+    expect(normalizePinyinAudioKey("ma", 1)).toBe("ma1");
+    expect(normalizePinyinAudioKey("lv", 4)).toBe("luu4");
+    expect(normalizePinyinAudioKey("nü", 3)).toBe("nuu3");
+    expect(normalizePinyinAudioKey("lve", 4)).toBe("luue4");
+    expect(pinyinAudioUrl("zhai", 4)).toBeNull(); // nằm trong NO_MP3 -> fallback sang TTS không gây 404
+    expect(pinyinAudioUrl("ma", 5)).toBeNull();   // thanh nhẹ -> fallback TTS
+    expect(pinyinAudioUrl("qi", 1)).toContain("/mp3/qi1.mp3");
+  });
+});
+
+describe("Lớp 2 — Liên kết chéo 4 chiều & Bộ gõ Pinyin chọn chữ Hán đồng âm (IME)", () => {
+  it("liên kết chính xác từ vựng HSK sang chuyên đề ngữ pháp, hội thoại và bài đọc cùng cấp", () => {
+    expect(grammarForWord("把").some((g) => g.titleZh.includes("把"))).toBe(true);
+    expect(grammarForWord("比").some((g) => g.titleZh.includes("比"))).toBe(true);
+    expect(grammarForWord("既然").some((g) => g.level === 4)).toBe(true);
+    expect(keywordsForGrammar({ title: "Câu chữ 把", titleZh: "“把”字句", structures: ["S + 把 + O + V + 了"] })).toContain("把");
+    expect(dialoguesForLevel(4, 1).length).toBeGreaterThan(0);
+    expect(readingsForLevel(7, 0).length).toBeGreaterThan(0);
+  });
+
+  it("chuẩn hóa Pinyin bộ gõ IME và ưu tiên ứng viên chữ Hán đồng âm (vd: 在 vs 再)", () => {
+    expect(plainImePinyin("nǚ hái")).toBe("nvhai");
+    expect(plainImePinyin("xué xí")).toBe("xuexi");
+
+    const hsk1 = readJson<LevelData>("public/data/hsk/1.json").lessons.flatMap((l) => l.words);
+    const zai: Word = hsk1.find((w) => w.hz === "在")!;
+    const cands = buildImeCandidates(zai, hsk1, 5);
+    expect(cands).toContain("在");
+    expect(cands).toContain("再");
+
+    const q = buildQuestion(zai, "typing", hsk1, 0);
+    expect(q.type).toBe("typing");
+    expect(q.answer).toBe("在");
+    expect(q.candidates).toContain("在");
+  });
+});
+
+describe("Lớp 3 — Đo cao độ Thanh điệu (Web Audio F0) & Trợ lý AI chấm câu", () => {
+  it("tách chính xác tần số F0 và phân loại đúng cả 4 thanh điệu từ sóng âm tổng hợp", () => {
+    const sr = 44100;
+    const f220 = detectPitchHz(makeHarmonicFrame(220, sr), sr);
+    expect(f220).not.toBeNull();
+    expect(Math.abs((f220 ?? 0) - 220)).toBeLessThan(3);
+
+    // Thanh 1: cao và phẳng (240 Hz đều)
+    const t1Frames = Array.from({ length: 24 }, () => detectPitchHz(makeHarmonicFrame(240, sr), sr));
+    const r1 = evaluateToneContour(1, t1Frames);
+    expect(r1.detectedTone).toBe(1);
+    expect(r1.score).toBeGreaterThanOrEqual(80);
+
+    // Thanh 2: đi lên từ 155 Hz -> 250 Hz
+    const t2Frames = Array.from({ length: 24 }, (_, i) =>
+      detectPitchHz(makeHarmonicFrame(155 + (95 * i) / 23, sr), sr),
+    );
+    const r2 = evaluateToneContour(2, t2Frames);
+    expect(r2.detectedTone).toBe(2);
+    expect(r2.score).toBeGreaterThanOrEqual(80);
+
+    // Thanh 3: hạ trầm xuống đáy rồi vòng lên (185 -> 118 -> 205 Hz)
+    const t3Frames = Array.from({ length: 24 }, (_, i) => {
+      const u = i / 23;
+      const hz = u < 0.5 ? 185 - (u / 0.5) * 67 : 118 + ((u - 0.5) / 0.5) * 87;
+      return detectPitchHz(makeHarmonicFrame(hz, sr), sr);
+    });
+    const r3 = evaluateToneContour(3, t3Frames);
+    expect(r3.detectedTone).toBe(3);
+    expect(r3.score).toBeGreaterThanOrEqual(80);
+
+    // Thanh 4: rơi mạnh từ 260 Hz -> 125 Hz
+    const t4Frames = Array.from({ length: 24 }, (_, i) =>
+      detectPitchHz(makeHarmonicFrame(260 - (135 * i) / 23, sr), sr),
+    );
+    const r4 = evaluateToneContour(4, t4Frames);
+    expect(r4.detectedTone).toBe(4);
+    expect(r4.score).toBeGreaterThanOrEqual(80);
+  });
+
+  it("bộ chấm câu Offline bắt chính xác các lỗi dịch từng chữ Việt -> Trung và hội thoại dự phòng hoạt động mượt", () => {
+    const trapTime = checkSentenceOffline({ sentence: "我去北京明天", level: 1 });
+    expect(trapTime.isNatural).toBe(false);
+    expect(trapTime.correctedZh).toContain("我明天去北京");
+    expect(trapTime.vietnameseTrapVi).toContain("明天");
+
+    const trapShi = checkSentenceOffline({ sentence: "我是很忙。", level: 1 });
+    expect(trapShi.isNatural).toBe(false);
+    expect(trapShi.correctedZh).toBe("我很忙。");
+
+    const goodJiran = checkSentenceOffline({
+      sentence: "既然你喜欢这本书，我们就买吧。",
+      target: "既然…就…",
+      level: 4,
+    });
+    expect(goodJiran.isNatural).toBe(true);
+    expect(goodJiran.score).toBeGreaterThanOrEqual(85);
+
+    const rp = replyRoleplayOffline({
+      scenarioId: "tra-sua",
+      scenarioTitle: "Gọi trà sữa",
+      aiPersona: "Nhân viên",
+      level: 1,
+      history: [],
+      userMessage: "我想喝一杯奶茶。",
+    });
+    expect(rp.replyZh.length).toBeGreaterThan(2);
+  });
+
+  it("sitemap xuất đầy đủ đường dẫn khóa 7 Ngày Nhập Môn và Trợ lý AI (>= 207 URL)", () => {
+    const urls = sitemap().map((e) => e.url);
+    expect(urls.length).toBeGreaterThanOrEqual(207);
+    expect(urls.some((u) => u.endsWith("/lo-trinh/nhap-mon"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/lo-trinh/nhap-mon/7"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/cong-cu/tro-ly-ai"))).toBe(true);
+  });
+});

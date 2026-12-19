@@ -1,11 +1,13 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Target, Sigma, Lightbulb, AlertTriangle, Quote } from "lucide-react";
+import { ArrowLeft, ArrowRight, Target, Sigma, Lightbulb, AlertTriangle, Quote, Search } from "lucide-react";
 import grammar from "@/data/grammar.json";
 import { levelLabel } from "@/lib/levels";
 import { SpeakButton } from "@/components/common/SpeakButton";
 import { GrammarQuiz } from "@/components/grammar/GrammarQuiz";
+import { keywordsForGrammar } from "@/lib/crossLinks";
+import { AiSentenceCoach } from "@/components/ai/AiSentenceCoach";
 
 export function generateStaticParams() {
   return grammar.map((g) => ({ slug: g.slug }));
@@ -24,6 +26,8 @@ export default async function GrammarPage({ params }: { params: Promise<{ slug: 
   const sameLevel = grammar.filter((x) => x.level === g.level).sort((a, b) => a.order - b.order);
   const idx = sameLevel.findIndex((x) => x.slug === slug);
   const prev = sameLevel[idx - 1], next = sameLevel[idx + 1];
+  const keywords = keywordsForGrammar(g);
+  const primaryPattern = keywords.slice(0, 2).join("…") || g.titleZh;
 
   return (
     <div className="mx-auto max-w-3xl px-4 pt-6 space-y-5">
@@ -87,7 +91,26 @@ export default async function GrammarPage({ params }: { params: Promise<{ slug: 
         </section>
       )}
 
+      {keywords.length > 0 && (
+        <section className="card p-4 flex flex-wrap items-center gap-2" data-testid="grammar-vocab-links">
+          <span className="text-xs font-bold uppercase tracking-wider text-muted flex items-center gap-1 mr-1">
+            <Search size={13} /> Tra nhanh từ khóa cấu trúc:
+          </span>
+          {keywords.map((kw) => (
+            <Link
+              key={kw}
+              href={`/cong-cu/tu-dien/?q=${encodeURIComponent(kw)}`}
+              className="pill bg-bg border border-border hover:border-primary han-sans text-sm font-bold"
+            >
+              {kw}
+            </Link>
+          ))}
+        </section>
+      )}
+
       <GrammarQuiz slug={g.slug} quiz={g.quiz} />
+
+      <AiSentenceCoach fixedTarget={primaryPattern} grammarTitle={g.title} defaultLevel={g.level} compact />
 
       <div className="flex justify-between gap-3 pt-2">
         {prev ? <Link href={`/lo-trinh/ngu-phap/${prev.slug}`} className="btn btn-ghost"><ArrowLeft size={16} /> {prev.title.slice(0, 28)}</Link> : <span />}

@@ -4,11 +4,11 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "Giới thiệu & phương pháp" };
 
 const STEPS = [
-  ["Tuần 1: Phát âm", "Luyện bảng pinyin và 4 thanh điệu mỗi ngày 20 phút. Dùng công cụ Luyện thanh điệu đến khi đoán đúng ≥ 80% cặp thanh."],
-  ["Mỗi ngày: 1 bài mới + ôn tập", "Học 1 bài (10 từ) theo thứ tự Học thẻ → Bài tập, rồi ôn hết thẻ đến hạn. 10 từ/ngày ≈ 3.600 từ/năm."],
-  ["Mỗi tuần: ngữ pháp + bài đọc", "Học 2–3 điểm ngữ pháp và đọc 1–2 bài đọc đúng cấp. Lưu từ mới từ bài đọc vào ôn tập."],
-  ["Nói mỗi ngày", "Shadowing 5–10 câu: nghe mẫu → nhại → ghi âm → so sánh. Nói to, bắt chước cả ngữ điệu."],
-  ["Kiểm tra cấp độ", "Hết mỗi cấp, làm bài thi vượt cấp; đạt ≥ 85% thì sang cấp tiếp theo."],
+  ["Chặng 0 — 7 Ngày Nhập Môn (cho người mới từ số 0)", "Mỗi ngày 10 phút cầm tay chỉ việc: 4 thanh điệu + đo sóng âm giọng thật, âm bật hơi, sơ đồ vị trí lưỡi z/zh/j, 7 quy tắc bút thuận và 8 câu mở lời đầu tiên."],
+  ["Mỗi ngày: 1 bài mới + ôn tập FSRS", "Học 1 bài (10 từ) theo thứ tự Học thẻ → Bài tập (có thanh bộ gõ Pinyin chọn chữ đồng âm), rồi ôn hết thẻ đến hạn. 10 từ/ngày ≈ 3.600 từ/năm."],
+  ["Mỗi tuần: ngữ pháp + đặt câu với Trợ lý AI", "Học 2–3 điểm ngữ pháp, tự đặt câu ngay dưới bài để Trợ lý AI sửa lỗi dịch từng chữ Việt → Trung, và đọc 1–2 bài đọc cùng cấp."],
+  ["Nói mỗi ngày", "Shadowing & Đối thoại nhập vai AI theo trần từ vựng HSK: nghe mẫu → nhại → đo cao độ thanh điệu."],
+  ["Kiểm tra cấp độ & Thi thử HSK 1–6", "Cuối mỗi chặng làm kiểm tra định kỳ; hết cấp làm bài Thi thử HSK có đồng hồ đếm ngược 3 kỹ năng Nghe – Đọc – Viết."],
 ];
 
 export default function AboutPage() {

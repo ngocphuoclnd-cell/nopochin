@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { PinyinChart } from "@/components/tools/PinyinChart";
 import { ToneContour } from "@/components/tools/ToneContour";
+import { MouthDiagram } from "@/components/starter/MouthDiagram";
 
 export const metadata: Metadata = { title: "Bảng pinyin & phát âm" };
 
@@ -35,6 +38,14 @@ export default function PinyinPage() {
         <div className="text-xs font-bold tracking-[0.2em] text-primary uppercase">● Phát âm chuẩn ngay từ đầu</div>
         <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mt-2">Bảng pinyin & thanh điệu</h1>
         <p className="text-muted mt-2 max-w-3xl">Phát âm sai từ đầu rất khó sửa về sau. Hãy dành 2–3 ngày đầu luyện kỹ 4 thanh điệu và các cặp âm dễ nhầm. Bấm vào bất kỳ ô nào trong bảng để nghe 4 thanh của âm tiết đó.</p>
+        <div className="mt-4 rounded-2xl bg-gold-soft border border-gold/40 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="text-sm">
+            <b className="text-primary">Bạn mới học từ số 0?</b> Đừng tự bơi một mình trong bảng 400 âm — hãy học từng bước theo khóa <b>7 Ngày Nhập Môn</b>.
+          </div>
+          <Link href="/lo-trinh/nhap-mon/" className="btn btn-primary !py-2 !px-4 text-xs">
+            Vào khóa 7 Ngày Nhập Môn <ArrowRight size={14} />
+          </Link>
+        </div>
       </div>
 
       <section className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -52,6 +63,8 @@ export default function PinyinPage() {
       </section>
 
       <PinyinChart />
+
+      <MouthDiagram initial="zhchsh" />
 
       <section className="grid md:grid-cols-2 gap-6">
         <div className="space-y-3">

@@ -1,7 +1,8 @@
 import Link from "next/link";
 
-export function RoadmapTabs({ active }: { active: "vocab" | "grammar" }) {
+export function RoadmapTabs({ active }: { active: "starter" | "vocab" | "grammar" }) {
   const tabs = [
+    { k: "starter", href: "/lo-trinh/nhap-mon", label: "Nhập môn (7 ngày)" },
     { k: "vocab", href: "/lo-trinh", label: "Từ vựng HSK" },
     { k: "grammar", href: "/lo-trinh/ngu-phap", label: "Ngữ pháp" },
   ];
