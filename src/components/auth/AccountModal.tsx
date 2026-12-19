@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { X, Cloud, RefreshCw, LogOut, Trash2, Mail, KeyRound, ShieldCheck, Loader2, WifiOff, Check, AlertTriangle } from "lucide-react";
 import { useAuth } from "@/store/auth";
 import { useProgress } from "@/store/progress";
@@ -38,6 +38,15 @@ export function AccountModal() {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null);
   const [wipeLocal, setWipeLocal] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, setOpen]);
 
   if (!open) return null;
 

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Volume2, Target, CheckCircle2, XCircle, PenTool, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Volume2, Target, CheckCircle2, XCircle, PenLine, Sparkles } from "lucide-react";
 import { getNextStarterDay, type StarterDay } from "@/lib/starterCourse";
 import { playPinyinSyllable } from "@/lib/pinyinAudio";
 import { speak } from "@/lib/tts";
@@ -207,7 +207,7 @@ export function StarterLessonView({ day }: { day: StarterDay }) {
           </div>
           {day.strokeChars && (
             <button onClick={() => setStrokeChar(day.strokeChars![0])} className="btn btn-ghost !py-1.5 !px-3 text-xs">
-              <PenTool size={13} /> Tập viết
+              <PenLine size={13} /> Tập viết
             </button>
           )}
         </div>

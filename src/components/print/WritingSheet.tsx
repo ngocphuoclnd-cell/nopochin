@@ -5,6 +5,24 @@ import { Printer } from "lucide-react";
 import { loadChars } from "@/lib/data";
 import type { CharInfo } from "@/lib/types";
 
+const NEUTRAL_WORD_PY: Record<string, string> = {
+  谢谢: "xiè xie",
+  不客气: "bú kè qi",
+  对不起: "duì bu qǐ",
+  没关系: "méi guān xi",
+  爸爸: "bà ba",
+  妈妈: "mā ma",
+  哥哥: "gē ge",
+  姐姐: "jiě jie",
+  弟弟: "dì di",
+  妹妹: "mèi mei",
+  东西: "dōng xi",
+  先生: "xiān sheng",
+  名字: "míng zi",
+  妻子: "qī zi",
+  告诉: "gào su",
+  意思: "yì si",
+};
 const CELLS = 10;      // ô mỗi hàng
 const TRACE = 3;       // số ô chữ mờ để tô
 
@@ -68,7 +86,12 @@ export function WritingSheet() {
       for (const word of wordsParam) {
         const wChars = [...word].filter((c) => /\p{Script=Han}/u.test(c));
         if (!wChars.length) continue;
-        const arr = wChars.length === 1 && wChars[0] === "了" ? ["le"] : pinyin(wChars.join(""), { type: "array" });
+        const cleanWord = wChars.join("");
+        const arr = NEUTRAL_WORD_PY[cleanWord]
+          ? NEUTRAL_WORD_PY[cleanWord].split(" ")
+          : wChars.length === 1 && wChars[0] === "了"
+            ? ["le"]
+            : pinyin(cleanWord, { type: "array" });
         wPyMap[word] = arr.join(" ");
         wChars.forEach((ch, idx) => {
           if (!charPyMap[ch] && arr[idx]) charPyMap[ch] = arr[idx];

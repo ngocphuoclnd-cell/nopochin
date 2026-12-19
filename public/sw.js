@@ -1,5 +1,5 @@
 // Service Worker NopoChin v4 — hỗ trợ học offline khi mất mạng, tự làm mới dữ liệu bài học HSK, bỏ qua xác thực Supabase & API động.
-const CACHE = "nopochin-v5";
+const CACHE = "nopochin-v6";
 const PRECACHE = [
   "/",
   "/lo-trinh",

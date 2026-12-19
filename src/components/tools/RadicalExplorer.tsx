@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Search, Volume2, PenTool, Printer, Sparkles, Check, X, ArrowRight } from "lucide-react";
+import { Search, Volume2, PenLine, Printer, Sparkles, Check, X, ArrowRight } from "lucide-react";
 import { loadChars } from "@/lib/data";
 import { speak } from "@/lib/tts";
 import { buildRadicalQuestion, charsForRadical, RADICAL_GROUPS, RADICALS, type RadicalGroup, type RadicalItem, type RadicalQuestion } from "@/lib/radicals";
@@ -201,7 +201,7 @@ export function RadicalExplorer() {
                       href={`/cong-cu/luyen-viet/?chu=${encodeURIComponent((matchedChars.length ? matchedChars.slice(0, 12).map((x) => x.ch) : activeRadical.examples).join(""))}`}
                       className="text-xs font-bold text-primary inline-flex items-center gap-1"
                     >
-                      <PenTool size={12} /> Luyện viết bộ này
+                      <PenLine size={12} /> Luyện viết bộ này
                     </Link>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-72 overflow-y-auto pr-1 scrollbar-thin">

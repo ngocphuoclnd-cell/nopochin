@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { BookOpen, ChevronDown, Lock, PenTool, Ear, Star, Trophy, Zap, ShieldCheck, Printer, Search, Volume2, MessagesSquare, BookOpenText } from "lucide-react";
+import { BookOpen, ChevronDown, Lock, PenLine, Ear, Star, Trophy, Zap, ShieldCheck, Printer, Search, Volume2, MessagesSquare, BookOpenText } from "lucide-react";
 import { loadLevel } from "@/lib/data";
 import { dialoguesForLevel, readingsForLevel } from "@/lib/crossLinks";
 import { speak } from "@/lib/tts";
@@ -356,7 +356,7 @@ function LessonCard({ lesson, unlocked, progress, isCurrent }: { lesson: Lesson;
               href={`/cong-cu/luyen-viet/?chu=${encodeURIComponent(lesson.words.map((w) => hz(w)).join(""))}&tu=${encodeURIComponent(lesson.words.map((w) => hz(w)).join(","))}`}
               className="btn btn-ghost !py-2"
             >
-              <PenTool size={15} /> Viết chữ
+              <PenLine size={15} /> Viết chữ
             </Link>
             <Link
               href={`/in/vo-luyen-viet/?chu=${encodeURIComponent(lesson.words.map((w) => hz(w)).join(""))}&tu=${encodeURIComponent(lesson.words.map((w) => hz(w)).join(","))}&ten=${encodeURIComponent(`HSK ${lesson.level} · Bài ${lesson.index}`)}`}

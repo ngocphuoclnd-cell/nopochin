@@ -82,10 +82,18 @@ test.describe("NopoChin v3.4 — Hành trình người dùng thực tế toàn d
     await page.keyboard.press("Escape");
     await expect(page.getByRole("button", { name: "Đóng chú giải từ" })).toBeHidden();
 
-    // 4. Đóng Cài đặt bằng phím Escape
+    // 4. Đóng Cài đặt và hộp thoại Tài khoản bằng phím Escape
     await page.getByRole("button", { name: "Cài đặt" }).click();
     await expect(page.getByText("Chọn lại trình độ & lộ trình học")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.getByText("Chọn lại trình độ & lộ trình học")).toBeHidden();
+
+    const loginBtn = page.getByRole("button", { name: "Đăng nhập đồng bộ" });
+    if (await loginBtn.isVisible().catch(() => false)) {
+      await loginBtn.click();
+      await expect(page.getByRole("dialog", { name: "Tài khoản & Đồng bộ" })).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("dialog", { name: "Tài khoản & Đồng bộ" })).toBeHidden();
+    }
   });
 });

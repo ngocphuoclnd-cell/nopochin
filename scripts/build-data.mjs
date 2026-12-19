@@ -144,7 +144,7 @@ const HV_OVERRIDE = {
   // Chuẩn hóa âm Hán Việt hiện đại phổ thông (thay cho cổ âm / âm biến thể xếp đầu trong Thiều Chửu)
   生: "sinh", 济: "tế", 传: "truyền", 号: "hiệu", 划: "hoạch", 强: "cường", 数: "số",
   正: "chính", 政: "chính", 差: "sai", 单: "đơn", 实: "thực", 住: "trú", 校: "hiệu", 技: "kỹ",
-  乐: "lạc", 着: "trước", 钱: "tiền", 找: "trảo", 您: "nhẫm", 没: "mạt",
+  乐: "lạc", 着: "trước", 钱: "tiền", 找: "trảo", 您: "nhẫm", 没: "một",
 };
 for (const [k, v] of Object.entries(HV_OVERRIDE)) hvMap.set(k, v);
 
@@ -476,7 +476,7 @@ for (const w of hsk) {
     hv: hanViet(w.simplified, form.traditional, form.transcriptions.numeric),
     vi,
     en: form.meanings.slice(0, 4),
-    pos: w.pos?.length ? w.pos : undefined,
+    pos: w.pos?.length ? w.pos : ["不客气", "对不起", "没关系"].includes(w.simplified) ? ["l"] : undefined,
     cl: form.classifiers?.length ? form.classifiers : undefined,
     lv,
     old: levelOf(w.level, "old"),
@@ -664,17 +664,17 @@ log(`Câu ví dụ hợp lệ: ${sentences.length}`);
 
 // Câu ví dụ siêu chuẩn theo đúng nghĩa giao tiếp cốt lõi cho Bài 1–10 HSK 1 và các từ dễ ghép sai chuỗi con
 const BEGINNER_EX_OVERRIDE = {
-  // Trọn bộ 10 từ HSK 1 · Bài 01 (Chào hỏi & Lịch sự) — ngắn gọn, lịch sự, dễ hiểu ngay từ ngày đầu
-  我: [{ zh: "你好，我姓王。", vi: "Xin chào, tôi họ Vương." }],
-  你: [{ zh: "你好，请问你叫什么名字？", vi: "Xin chào, xin hỏi bạn tên là gì?" }],
-  您: [{ zh: "老师，您好！请坐。", vi: "Em chào thầy/cô ạ! Mời thầy/cô ngồi." }],
-  好: [{ zh: "你好！今天你身体好吗？", vi: "Xin chào! Hôm nay bạn có khỏe không?" }],
-  谢谢: [{ zh: "谢谢你的帮忙！", vi: "Cảm ơn sự giúp đỡ của bạn!" }],
+  // Trọn bộ 10 từ HSK 1 · Bài 01 (Chào hỏi & Lịch sự) — 100% dùng từ vựng ngay trong Bài 01 để người mới không gặp chữ lạ
+  我: [{ zh: "你好，我很好，谢谢！", vi: "Xin chào, tôi rất khỏe, cảm ơn!" }],
+  你: [{ zh: "你好，谢谢你！", vi: "Xin chào, cảm ơn bạn!" }],
+  您: [{ zh: "您好，谢谢您，再见！", vi: "Xin chào ngài, cảm ơn ngài, tạm biệt!" }],
+  好: [{ zh: "你好！您好！", vi: "Xin chào bạn! Xin chào ngài!" }],
+  谢谢: [{ zh: "你好，谢谢你！", vi: "Xin chào, cảm ơn bạn!" }],
   不客气: [{ zh: "谢谢你！— 不客气。", vi: "Cảm ơn bạn! — Không có gì đâu." }],
-  对不起: [{ zh: "对不起，我来晚了。", vi: "Xin lỗi, tôi đến muộn rồi." }],
-  没关系: [{ zh: "对不起！— 没关系。", vi: "Xin lỗi nhé! — Không sao đâu." }],
-  请: [{ zh: "请进，请坐，请喝茶！", vi: "Mời vào, mời ngồi, mời uống trà!" }],
-  再见: [{ zh: "老师，明天见，再见！", vi: "Thầy/cô ơi, hẹn mai gặp, tạm biệt ạ!" }],
+  对不起: [{ zh: "对不起！— 没关系。", vi: "Xin lỗi nhé! — Không sao đâu." }],
+  没关系: [{ zh: "对不起，没关系！", vi: "Xin lỗi nhé, không sao đâu!" }],
+  请: [{ zh: "您好，请！谢谢您。", vi: "Xin chào ngài, xin mời! Cảm ơn ngài." }],
+  再见: [{ zh: "谢谢你，再见！", vi: "Cảm ơn bạn, tạm biệt nhé!" }],
   // Các từ nền tảng HSK 1 Bài 2–29
   的: [{ zh: "他是我的老师。", vi: "Thầy ấy là giáo viên của tôi." }],
   了: [{ zh: "我吃了早饭。", vi: "Tôi đã ăn sáng rồi." }],

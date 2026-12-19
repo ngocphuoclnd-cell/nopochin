@@ -119,9 +119,9 @@ export function DialogueLesson({ doc, total = 24, next }: { doc: DialogueDoc; to
         </div>
       </section>
 
-      <div className="flex gap-1 p-1 rounded-2xl bg-surface border border-border overflow-x-auto scrollbar-none sticky top-[4.25rem] z-30">
+      <div className="grid grid-cols-2 sm:flex gap-1 p-1 rounded-2xl bg-surface border border-border sticky top-[4.25rem] z-30">
         {TABS.map(([k, l, I]) => (
-          <button key={k} onClick={() => { stopRef.current = true; stopSpeaking(); setPlaying(null); setSelToken(null); setTab(k); }} className={`flex-1 shrink-0 whitespace-nowrap px-3 py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-1.5 transition ${tab === k ? "bg-primary text-on-primary" : "text-muted hover:text-ink"}`}>
+          <button key={k} onClick={() => { stopRef.current = true; stopSpeaking(); setPlaying(null); setSelToken(null); setTab(k); }} className={`sm:flex-1 whitespace-nowrap px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition ${tab === k ? "bg-primary text-on-primary" : "text-muted hover:text-ink"}`}>
             <I size={15} /> {l}
           </button>
         ))}

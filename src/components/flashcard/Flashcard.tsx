@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Volume2, Plus, Check, PenTool, Maximize2, RotateCw, Lightbulb, Eye, BookOpen } from "lucide-react";
+import { Volume2, Plus, Check, PenLine, Maximize2, RotateCw, Lightbulb, Eye, BookOpen } from "lucide-react";
 import type { Word } from "@/lib/types";
 import { grammarForWord } from "@/lib/crossLinks";
 import { speak } from "@/lib/tts";
@@ -176,6 +176,7 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
                       targetWord={word}
                       onEnterSubmit={(v) => { if (result) rateButtons[rateButtons.length - 1]?.onClick(); else check(v); }}
                       placeholder="Gõ Pinyin không dấu chọn chữ Hán (hoặc bấm Shift gõ xue2xi2)…"
+                      enPlaceholder="Chế độ 英: gõ Pinyin + số thanh 1-4 (vd: xue2xi2)"
                       className={`w-full rounded-xl border px-3 py-2 bg-surface han-sans outline-none ${result === "exact" ? "border-jade" : result === "wrong" ? "border-danger animate-shake" : result === "tone-wrong" ? "border-gold" : "border-border focus:border-primary"}`}
                     />
                   )}
@@ -282,12 +283,12 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
 
       {/* thanh công cụ */}
       <div className="flex flex-wrap justify-center gap-2 mt-4">
-        <button onClick={(e) => { e.currentTarget.blur(); speak(word.hz); }} className="btn btn-ghost !py-2 text-xs"><Volume2 size={15} /> NGHE</button>
-        <button onClick={(e) => { e.currentTarget.blur(); addToReview(itemId); }} disabled={inReview} className="btn btn-ghost !py-2 text-xs">
+        <button onClick={(e) => { e.currentTarget.blur(); speak(word.hz); }} className="btn btn-ghost !bg-surface !text-ink !py-2 text-xs"><Volume2 size={15} /> NGHE</button>
+        <button onClick={(e) => { e.currentTarget.blur(); addToReview(itemId); }} disabled={inReview} className="btn btn-ghost !bg-surface !text-ink !py-2 text-xs">
           {inReview ? <Check size={15} /> : <Plus size={15} />} {inReview ? "ĐÃ CÓ TRONG ÔN TẬP" : "ÔN TẬP"}
         </button>
-        <button onClick={(e) => { e.currentTarget.blur(); setStroke(true); }} className="btn btn-ghost !py-2 text-xs"><PenTool size={15} /> VIẾT CHỮ</button>
-        <button onClick={(e) => { e.currentTarget.blur(); setZoom((z) => !z); }} className="btn btn-ghost !py-2 text-xs"><Maximize2 size={15} /> {zoom ? "THU NHỎ" : "PHÓNG TO"}</button>
+        <button onClick={(e) => { e.currentTarget.blur(); setStroke(true); }} className="btn btn-ghost !bg-surface !text-ink !py-2 text-xs"><PenLine size={15} /> VIẾT CHỮ</button>
+        <button onClick={(e) => { e.currentTarget.blur(); setZoom((z) => !z); }} className="btn btn-ghost !bg-surface !text-ink !py-2 text-xs"><Maximize2 size={15} /> {zoom ? "THU NHỎ" : "PHÓNG TO"}</button>
       </div>
 
       {/* nút chấm */}

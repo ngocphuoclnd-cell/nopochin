@@ -12,7 +12,7 @@ export function CharBreakdown({ hz }: { hz: string }) {
   const [chars, setChars] = useState<Record<string, CharInfo> | null>(null);
   useEffect(() => { loadChars().then(setChars).catch(() => {}); }, []);
   if (!chars) return null;
-  const list = [...hz].filter((c) => chars[c]);
+  const list = [...new Set([...hz])].filter((c) => chars[c]);
   if (!list.length) return null;
   return (
     <div className="grid gap-2">

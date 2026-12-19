@@ -71,28 +71,44 @@ export function buildMockTest(level: number, words: Word[], src: MockSource, see
   const lvWords = words.filter((w) => w.lv <= level);
   const allowedChars = new Set<string>();
   for (const w of lvWords) for (const ch of w.hz) allowedChars.add(ch);
-  const maxSentLen = level >= 5 ? 34 : level <= 2 ? 16 : 22;
-  const sents: Sent[] = [];
-  const seenSent = new Set<string>();
-  for (const w of lvWords) {
-    for (const e of w.ex ?? []) {
-      if (!e.vi || [...e.zh].length > maxSentLen || seenSent.has(e.zh)) continue;
-      // Ở HSK 1–2, loại bỏ câu có quá 2 chữ Hán nằm ngoài kho từ vựng của cấp thi để không lọt câu vượt cấp
-      if (level <= 2) {
-        const outOfLv = [...e.zh].filter((ch) => /\p{Script=Han}/u.test(ch) && !allowedChars.has(ch)).length;
-        if (outOfLv > 2) continue;
+  const maxSentLen = level >= 5 ? 34 : level === 1 ? 14 : level === 2 ? 17 : 22;
+  const maxOutOfLv = level === 1 ? 0 : level === 2 ? 1 : 99;
+  const collectSents = (maxOut: number) => {
+    const arr: Sent[] = [];
+    const seenSent = new Set<string>();
+    for (const w of lvWords) {
+      for (const e of w.ex ?? []) {
+        if (!e.vi || [...e.zh].length > maxSentLen || seenSent.has(e.zh)) continue;
+        if (maxOut < 99) {
+          const outOfLv = [...e.zh].filter((ch) => /\p{Script=Han}/u.test(ch) && !allowedChars.has(ch)).length;
+          if (outOfLv > maxOut) continue;
+        }
+        seenSent.add(e.zh);
+        arr.push({ zh: e.zh, vi: e.vi, tk: e.tk, word: w });
       }
-      seenSent.add(e.zh);
-      sents.push({ zh: e.zh, vi: e.vi, tk: e.tk, word: w });
     }
+    return arr;
+  };
+  let sents = collectSents(maxOutOfLv);
+  if (sents.length < cfg.nghe + cfg.doc + cfg.viet) {
+    sents = collectSents(level <= 2 ? 2 : 99);
   }
   // ưu tiên câu của đúng cấp
   const main = shuffle(sents.filter((s) => s.word.lv === level), r).concat(shuffle(sents.filter((s) => s.word.lv < level), r));
   const viPool = sents.map((s) => s.vi);
   const lvDialogues = src.dialogues.filter((d) => d.level <= level);
   const activeDialogues = lvDialogues.length >= 2 ? lvDialogues : src.dialogues.filter((d) => d.level <= Math.max(level, 2));
-  const pairs = activeDialogues.flatMap((d) => d.lines.slice(0, -1).map((l, i) => ({ q: l, a: d.lines[i + 1] })).filter((p) => p.q.role !== p.a.role));
-  const replyPool = activeDialogues.flatMap((d) => d.lines.map((l) => l.zh));
+  const lineFitsLevel = (zh: string) => {
+    if (level > 2) return true;
+    const out = [...zh].filter((ch) => /\p{Script=Han}/u.test(ch) && !allowedChars.has(ch)).length;
+    return out <= (level === 1 ? 0 : 1);
+  };
+  const allPairs = activeDialogues.flatMap((d) => d.lines.slice(0, -1).map((l, i) => ({ q: l, a: d.lines[i + 1] })).filter((p) => p.q.role !== p.a.role));
+  const strictPairs = allPairs.filter((p) => lineFitsLevel(p.q.zh) && lineFitsLevel(p.a.zh));
+  const pairs = strictPairs.length >= 4 ? strictPairs : allPairs;
+  const allReplies = activeDialogues.flatMap((d) => d.lines.map((l) => l.zh));
+  const strictReplies = allReplies.filter(lineFitsLevel);
+  const replyPool = strictReplies.length >= 6 ? strictReplies : allReplies;
   const passages = src.passages.filter((p) => p.level <= level).length ? src.passages.filter((p) => p.level <= level) : src.passages;
   const used = new Set<string>();
   let n = 0;

@@ -18,12 +18,20 @@ export function TokenView({ tk, showPy, toneColors, active, onClick }: { tk: Tok
   if (!tk.py) return <span>{tk.t}</span>;
   const chars = [...tk.t];
   const syl = syllablesWithTones(tk.py);
+  // Gộp âm cuốn lưỡi 儿 vào cùng ruby với chữ liền trước (vd 点儿 -> diǎnr) tránh hiện "点 diǎnr 儿" thừa
+  const isErhuaMerged = chars.length >= 2 && chars.length === syl.length + 1 && chars[chars.length - 1] === "儿" && syl[syl.length - 1]?.s.endsWith("r");
+  const units = isErhuaMerged
+    ? [
+        ...chars.slice(0, -2).map((c, idx) => ({ text: c, s: syl[idx] })),
+        { text: chars.slice(-2).join(""), s: syl[syl.length - 1] },
+      ]
+    : chars.map((c, idx) => ({ text: c, s: syl[idx] }));
   return (
     <button onClick={onClick} className={`inline whitespace-nowrap rounded-md px-[1px] transition ${active ? "bg-gold/40" : "hover:bg-primary-soft"}`}>
-      {chars.map((c, i) => (
+      {units.map((u, i) => (
         <ruby key={i}>
-          <span className={toneColors && syl[i] ? `t${syl[i].t}` : ""}>{c}</span>
-          {showPy && <rt>{syl[i]?.s ?? ""}</rt>}
+          <span className={toneColors && u.s ? `t${u.s.t}` : ""}>{u.text}</span>
+          {showPy && <rt>{u.s?.s ?? ""}</rt>}
         </ruby>
       ))}
     </button>

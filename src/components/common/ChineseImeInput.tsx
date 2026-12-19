@@ -23,6 +23,7 @@ export interface ChineseImeInputProps {
   rows?: number;
   disabled?: boolean;
   placeholder?: string;
+  enPlaceholder?: string;
   className?: string;
   wrapperClassName?: string;
   autoFocus?: boolean;
@@ -58,6 +59,7 @@ export function ChineseImeInput({
   rows = 2,
   disabled = false,
   placeholder,
+  enPlaceholder,
   className = "",
   wrapperClassName = "",
   autoFocus = false,
@@ -308,7 +310,7 @@ export function ChineseImeInput({
     value,
     disabled,
     autoFocus,
-    placeholder,
+    placeholder: mode === "en" && enPlaceholder ? enPlaceholder : placeholder,
     "aria-label": ariaLabel,
     "data-testid": inputTestId,
     autoComplete: "off",

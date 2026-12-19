@@ -4,7 +4,7 @@ import { Volume2, Check, X as XIcon, ArrowRight, Eye, EyeOff } from "lucide-reac
 import { pinyin } from "pinyin-pro";
 import type { Question } from "@/lib/quiz";
 import { QTYPE_LABEL, meaningOf, checkOrder } from "@/lib/quiz";
-import { checkPinyin } from "@/lib/pinyin";
+import { checkPinyin, redupNeutralPinyin, stripTones } from "@/lib/pinyin";
 import { speak } from "@/lib/tts";
 import { useProgress } from "@/store/progress";
 import { TonePinyin, ToneHanzi, useHz } from "@/components/common/Tone";
@@ -25,13 +25,61 @@ const TONE_SHORT_VI: Record<string, string> = {
   "5": "Thanh nhẹ (·)",
 };
 
+const NEUTRAL_COMPOUND_PY: Record<string, string[]> = {
+  谢谢: ["xiè", "xie"],
+  不客气: ["bú", "kè", "qi"],
+  对不起: ["duì", "bu", "qǐ"],
+  没关系: ["méi", "guān", "xi"],
+  妈妈: ["mā", "ma"],
+  爸爸: ["bà", "ba"],
+  哥哥: ["gē", "ge"],
+  姐姐: ["jiě", "jie"],
+  弟弟: ["dì", "di"],
+  妹妹: ["mèi", "mei"],
+  东西: ["dōng", "xi"],
+  先生: ["xiān", "sheng"],
+  朋友: ["péng", "you"],
+  名字: ["míng", "zi"],
+  妻子: ["qī", "zi"],
+  告诉: ["gào", "su"],
+  意思: ["yì", "si"],
+  喜欢: ["xǐ", "huan"],
+  漂亮: ["piào", "liang"],
+  认识: ["rèn", "shi"],
+  知道: ["zhī", "dao"],
+  早上: ["zǎo", "shang"],
+  晚上: ["wǎn", "shang"],
+};
+
+function applyNeutralToArray(hanStr: string, arr: string[]): string[] {
+  const out = [...arr];
+  if (NEUTRAL_COMPOUND_PY[hanStr] && NEUTRAL_COMPOUND_PY[hanStr].length === out.length) {
+    return [...NEUTRAL_COMPOUND_PY[hanStr]];
+  }
+  const chars = [...hanStr];
+  for (const [kw, kwPy] of Object.entries(NEUTRAL_COMPOUND_PY)) {
+    const kwChars = [...kw];
+    for (let i = 0; i <= chars.length - kwChars.length; i++) {
+      if (chars.slice(i, i + kwChars.length).join("") === kw) {
+        kwPy.forEach((p, k) => { if (out[i + k]) out[i + k] = p; });
+      }
+    }
+  }
+  if (chars.length === 2 && chars[0] === chars[1] && out.length === 2) {
+    const redup = redupNeutralPinyin(hanStr, out.join(" ")).split(" ");
+    if (redup.length === 2) return redup;
+  }
+  void stripTones;
+  return out;
+}
+
 /** Hiển thị câu hoặc cụm chữ Hán kèm ruby Pinyin phía trên (ưu tiên câu đầy đủ trước khi đục lỗ để giữ đúng chữ đa âm & biến điệu) */
 function HanziWithRuby({ text, fullZh, showPy }: { text: string; fullZh?: string; showPy: boolean }) {
   if (!showPy) return <>{text}</>;
   const chars = [...text];
   const refChars = fullZh && [...fullZh].length === chars.length ? [...fullZh] : chars;
   const hanOnly = refChars.filter((c) => /\p{Script=Han}/u.test(c)).join("");
-  const hanPy = hanOnly ? pinyin(hanOnly, { type: "array" }) : [];
+  const hanPy = hanOnly ? applyNeutralToArray(hanOnly, pinyin(hanOnly, { type: "array" })) : [];
   let hi = 0;
   return (
     <span className="leading-[2.3]">
@@ -371,6 +419,7 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
               onEnterSubmit={(v) => submitTyped(v)}
               inputTestId="dictation-ime-input"
               placeholder="Gõ Pinyin chọn chữ Hán (hoặc bấm Shift gõ ni3 hao3)"
+              enPlaceholder="Chế độ 英: gõ Pinyin + số thanh 1-4 (vd: ni3, xie4 xie)"
               className={`w-full rounded-2xl border-2 px-4 py-3 text-lg han-sans bg-surface outline-none ${status === "right" ? "border-jade" : status === "wrong" ? "border-danger" : status === "almost" ? "border-gold" : "border-border focus:border-primary"}`}
             />
             <button onClick={() => submitTyped()} disabled={!!status || !typed.trim()} className="btn btn-primary !py-3.5 shrink-0">Kiểm tra</button>

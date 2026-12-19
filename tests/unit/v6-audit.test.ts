@@ -24,6 +24,9 @@ describe("NopoChin v3.4 — Kiểm toán học liệu, Từ điển 4 chiều, T
     expect(by1.get("东西")?.py).toBe("dōng xi");
     expect(by1.get("东西")?.vi[0]).toContain("đồ");
     expect(by1.get("没关系")?.py).toBe("méi guān xi");
+    expect(by1.get("没关系")?.hv).toBe("một quan hệ");
+    expect(by1.get("不客气")?.pos).toEqual(["l"]);
+    expect(by1.get("谢谢")?.ex?.[0]?.zh).toBe("你好，谢谢你！");
     expect(by1.get("不客气")?.ex?.[0]?.zh).not.toContain("出洋相");
     expect(by1.get("再见")?.ex?.[0]?.zh).not.toContain("再见面");
     expect(by1.get("下课")?.ex?.[0]?.zh).not.toContain("一下课文");
@@ -143,9 +146,10 @@ describe("NopoChin v3.4 — Kiểm toán học liệu, Từ điển 4 chiều, T
     expect(Object.keys(useProgress.getState().cards)).toEqual(["d:dk1:c1"]);
   });
 
-  it("đề thi thử HSK 1 chỉ lấy hội thoại và câu đáp nhiễu đúng cấp HSK 1", () => {
+  it("đề thi thử HSK 1 chỉ lấy câu và câu đáp nhiễu nằm trọn trong từ vựng HSK 1", () => {
     const src = readJson<MockSource>("public/data/mock-src.json");
     const hsk1Words: Word[] = readJson<LevelData>("public/data/hsk/1.json").lessons.flatMap((l) => l.words);
+    const hsk1Chars = new Set([...hsk1Words.map((w) => w.hz).join("")]);
     const hsk1DialogueLines = new Set(src.dialogues.filter((d) => d.level <= 1).flatMap((d) => d.lines.map((l) => l.zh)));
     const qs = buildMockTest(1, hsk1Words, src, 20261220);
     for (const q of qs) {
@@ -153,6 +157,11 @@ describe("NopoChin v3.4 — Kiểm toán học liệu, Từ điển 4 chiều, T
         for (const opt of q.options ?? []) {
           expect(hsk1DialogueLines.has(opt), `Đáp án nhiễu vượt cấp HSK 1: ${opt}`).toBe(true);
         }
+      }
+      if (q.kind === "listen-meaning" || q.kind === "listen-tf" || q.kind === "read-fill") {
+        const text = q.audio ?? q.text ?? "";
+        const outChars = [...text].filter((c) => /\p{Script=Han}/u.test(c) && !hsk1Chars.has(c));
+        expect(outChars.length, `Câu HSK 1 có chữ vượt cấp: ${text} (${outChars.join("")})`).toBe(0);
       }
     }
   });
