@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Home, Map, Layers, MessagesSquare, Menu, BookOpen, Wrench, Library, BarChart3, NotebookPen, X, Info, GraduationCap, Sprout } from "lucide-react";
@@ -31,11 +31,23 @@ export function MobileNav() {
   const setNotebook = useProgress((s) => s.setNotebook);
   const moreActive = MORE.some((m) => isActive(pathname, m.href));
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        if (note) setNote(false);
+        else setOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, note]);
+
   return (
     <>
       {open && (
-        <div className="lg:hidden fixed inset-0 z-40 bg-black/30" onClick={() => setOpen(false)}>
-          <div className="absolute bottom-16 inset-x-2 card p-3 shadow-2xl animate-pop pb-[calc(env(safe-area-inset-bottom)+0.75rem)]" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Thêm">
+        <div className="lg:hidden fixed inset-0 z-40 bg-black/55 backdrop-blur-[1px]" onClick={() => setOpen(false)}>
+          <div className="absolute bottom-16 inset-x-2 card !bg-surface p-3 shadow-2xl animate-pop pb-[calc(env(safe-area-inset-bottom)+0.75rem)]" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Thêm">
             {note ? (
               <div>
                 <div className="flex items-center justify-between mb-2"><b>✎ Sổ tay</b><button onClick={() => setNote(false)} aria-label="Đóng sổ tay"><X size={18} /></button></div>

@@ -77,36 +77,26 @@ export function GrammarQuiz({ slug, quiz }: { slug: string; quiz: Q[] }) {
                   const oHan = extractHan(o);
                   const oPy = showPy ? hanToPinyin(o) : "";
                   return (
-                    <button
-                      key={oi}
-                      onClick={() => pick(qi, oi)}
-                      className={`text-left rounded-xl border-2 px-3 py-2 han-sans transition flex items-center justify-between gap-2 ${cls}`}
-                    >
-                      <span className="min-w-0">
+                    <div key={oi} className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => pick(qi, oi)}
+                        className={`flex-1 min-w-0 text-left rounded-xl border-2 px-3 py-2 han-sans transition ${cls}`}
+                      >
                         <span className="block">{o}</span>
                         {oPy && <span className="block text-xs text-muted font-normal mt-0.5">{oPy}</span>}
-                      </span>
+                      </button>
                       {oHan && (
-                        <span
-                          role="button"
-                          tabIndex={0}
+                        <button
+                          type="button"
                           aria-label={`Nghe ${oHan}`}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            speak(oHan);
-                          }}
-                          onKeyDown={(e) => {
-                            if (e.key === "Enter" || e.key === " ") {
-                              e.stopPropagation();
-                              speak(oHan);
-                            }
-                          }}
-                          className="p-1 rounded-md text-muted hover:text-primary shrink-0"
+                          onClick={() => speak(oHan)}
+                          className="p-2 rounded-xl border border-border bg-surface text-muted hover:text-primary hover:border-primary shrink-0 transition"
                         >
                           <Volume2 size={14} />
-                        </span>
+                        </button>
                       )}
-                    </button>
+                    </div>
                   );
                 })}
               </div>

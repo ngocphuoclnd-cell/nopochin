@@ -9,9 +9,10 @@ export interface Question {
   word: Word;
   options?: string[];     // với dạng trắc nghiệm
   candidates?: string[];  // với dạng gõ bộ gõ IME: chữ đúng + chữ đồng âm/gần âm dễ nhầm
-  pool?: Word[];          // kho từ để thanh bộ gõ IME tra theo Pinyin người học gõ
+  pool?: Word[];          // kho từ để hiển thị Phồn thể / giải nghĩa đáp án nhiễu & bộ gõ IME
   answer: string;         // đáp án đúng (với trắc nghiệm = 1 phần tử options)
   prompt?: string;        // câu ví dụ đã che (cloze) / pinyin không dấu (tone) / nghĩa tiếng Việt (order)
+  fullZh?: string;        // câu gốc đầy đủ trước khi che (giữ nguyên âm chữ đa âm & biến điệu cho Ruby Pinyin)
   tokens?: string[];      // dạng sắp xếp câu: các từ đã xáo trộn
 }
 
@@ -129,22 +130,29 @@ export function buildQuestion(word: Word, type: QType, pool: Word[], idx: number
     case "vi2zh":
     case "audio2zh": {
       const answer = word.hz;
-      return { id, type, word, answer, options: shuffle([answer, ...pickDistractors(word, pool, (w) => w.hz)]) };
+      return { id, type, word, answer, options: shuffle([answer, ...pickDistractors(word, pool, (w) => w.hz)]), pool };
     }
     case "cloze": {
       const ex = word.ex?.find((e) => e.zh.includes(word.hz));
+      const blank = "＿".repeat(Math.max(1, [...word.hz].length));
       const answer = word.hz;
       return {
-        id, type, word, answer,
-        prompt: ex ? ex.zh.split(word.hz).join("＿＿") : undefined,
+        id,
+        type,
+        word,
+        answer,
+        prompt: ex ? ex.zh.split(word.hz).join(blank) : undefined,
+        fullZh: ex?.zh,
         options: shuffle([answer, ...pickDistractors(word, pool, (w) => w.hz)]),
+        pool,
       };
     }
     case "tone":
       return { id, type, word, answer: toneKey(word.py), prompt: stripTones(word.py), options: toneOptions(word) };
     case "pinyin":
-    case "dictation":
       return { id, type, word, answer: word.py };
+    case "dictation":
+      return { id, type, word, answer: word.py, pool };
     case "order": {
       const ex = word.ex?.find((e) => e.tk && e.tk.length >= 3);
       if (!ex?.tk) return buildQuestion(word, "zh2vi", pool, idx);
@@ -196,9 +204,10 @@ export function buildLessonQuiz(words: Word[], pool: Word[], count = 15): Questi
   return shuffle(plan).map(([w, t], i) => buildQuestion(w, t, fullPool, i));
 }
 
-/** Nghe viết: nghe phát âm, gõ pinyin hoặc chữ Hán */
-export function buildDictation(words: Word[]): Question[] {
-  return shuffle(words).map((w, i) => buildQuestion(w, "dictation", [], i));
+/** Nghe viết: nghe phát âm, gõ pinyin hoặc chữ Hán (truyền kho từ các bài lân cận để bộ gõ IME không lộ đáp án sau 1 phím) */
+export function buildDictation(words: Word[], pool: Word[] = []): Question[] {
+  const dictPool = pool.length >= words.length ? pool : words;
+  return shuffle(words).map((w, i) => buildQuestion(w, "dictation", dictPool, i));
 }
 
 /** Kiểm tra định kỳ theo chặng: n câu tổng hợp nhiều dạng, ưu tiên phủ đều các bài */

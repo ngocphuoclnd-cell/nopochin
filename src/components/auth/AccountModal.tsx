@@ -110,12 +110,16 @@ export function AccountModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-3" onClick={() => setOpen(false)}>
+    <div
+      className="fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-3"
+      onClick={() => setOpen(false)}
+      onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}
+    >
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Tài khoản & Đồng bộ"
-        className="card w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl p-5 space-y-4 animate-pop"
+        className="card !bg-surface w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl p-5 space-y-4 animate-pop"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-3">

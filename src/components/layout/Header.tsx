@@ -31,7 +31,7 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-bg/85 backdrop-blur border-b border-border/70">
+    <header className="sticky top-0 z-[45] bg-bg/95 backdrop-blur border-b border-border/80">
       <div className="mx-auto max-w-6xl px-3 sm:px-4 h-16 flex items-center justify-between gap-1.5 sm:gap-4">
         <Logo />
         <nav className="hidden lg:flex items-center gap-1" aria-label="Điều hướng chính">

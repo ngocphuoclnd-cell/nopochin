@@ -45,7 +45,7 @@ test.describe("NopoChin v3.0 — trọn bộ nâng cấp 3 lớp", () => {
     // Kiểm tra thanh bộ gõ IME trong phần Viết của Thi thử HSK 1
     await page.goto("/thi-thu/");
     await page.getByRole("button", { name: "Bắt đầu thi HSK 1" }).click();
-    await page.getByRole("button", { name: "Viết" }).click();
+    await page.getByRole("button", { name: "Viết", exact: true }).click();
     // Tìm câu write-hanzi trong phần Viết
     for (let step = 0; step < 5; step++) {
       if (await page.getByTestId("ime-pinyin-input").isVisible()) break;

@@ -8,18 +8,29 @@ import type { CharInfo } from "@/lib/types";
 import { StrokePractice } from "@/components/hanzi/StrokePractice";
 import { parts } from "@/components/flashcard/CharBreakdown";
 import { findRadicalVi } from "@/lib/radicals";
+import { levelLabel } from "@/lib/levels";
 import { commitTrailingPinyin } from "@/lib/ime";
 import { ChineseImeInput } from "@/components/common/ChineseImeInput";
 
 export function WritingTool() {
   const params = useSearchParams();
   const fromQuery = params.get("chu") ?? "";
+  const wordsQuery = (params.get("tu") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
   const [input, setInput] = useState(fromQuery || "你好我是学生");
   const [chars, setChars] = useState(fromQuery || "你好我是学生");
   const [levelChars, setLevelChars] = useState<string[]>([]);
   const [level, setLevel] = useState(1);
   const [info, setInfo] = useState<Record<string, CharInfo>>({});
   const [size] = useState(() => (typeof window === "undefined" ? 300 : Math.max(200, Math.min(300, window.innerWidth - 96))));
+
+  const [prevQuery, setPrevQuery] = useState(fromQuery);
+  if (prevQuery !== fromQuery) {
+    setPrevQuery(fromQuery);
+    if (fromQuery) {
+      setInput(fromQuery);
+      setChars(fromQuery);
+    }
+  }
 
   useEffect(() => { loadChars().then(setInfo); }, []);
   useEffect(() => {
@@ -59,14 +70,44 @@ export function WritingTool() {
             Luyện
           </button>
         </div>
+        {wordsQuery.length > 0 && (
+          <div className="mb-5 flex flex-wrap items-center gap-1.5 text-xs">
+            <span className="text-muted font-semibold mr-1">Từ trong bài:</span>
+            {wordsQuery.map((w) => (
+              <button
+                key={w}
+                type="button"
+                onClick={() => {
+                  setInput(w);
+                  setChars(w);
+                }}
+                className={`pill han-sans !text-sm !px-2.5 !py-1 border transition ${chars === w ? "bg-primary text-on-primary border-primary" : "bg-bg border-border hover:border-primary"}`}
+              >
+                {w}
+              </button>
+            ))}
+            {fromQuery && chars !== fromQuery && (
+              <button
+                type="button"
+                onClick={() => {
+                  setInput(fromQuery);
+                  setChars(fromQuery);
+                }}
+                className="pill bg-bg-soft text-muted hover:text-ink !px-2.5 !py-1"
+              >
+                Tất cả chữ bài học
+              </button>
+            )}
+          </div>
+        )}
         {list.length ? <StrokePractice key={chars} chars={chars} inline size={size} /> : <div className="text-muted text-center py-16">Nhập ít nhất một chữ Hán.</div>}
       </div>
       <div className="space-y-4">
         <div className="card p-4">
           <div className="font-bold mb-2">Chữ trong từng cấp HSK</div>
           <div className="flex gap-1 flex-wrap mb-3">
-            {[1, 2, 3, 4, 5, 6].map((lv) => (
-              <button key={lv} onClick={() => setLevel(lv)} className={`pill !px-2.5 !py-1 ${level === lv ? "bg-primary text-on-primary" : "bg-bg-soft"}`}>HSK {lv}</button>
+            {[1, 2, 3, 4, 5, 6, 7].map((lv) => (
+              <button key={lv} onClick={() => setLevel(lv)} className={`pill !px-2.5 !py-1 ${level === lv ? "bg-primary text-on-primary" : "bg-bg-soft"}`}>{levelLabel(lv)}</button>
             ))}
           </div>
           <div className="flex flex-wrap gap-1 max-h-64 overflow-y-auto scrollbar-thin">
@@ -79,28 +120,30 @@ export function WritingTool() {
         <Link href={`/in/vo-luyen-viet/?chu=${encodeURIComponent(list.join(""))}`} target="_blank" className="btn btn-gold w-full"><Printer size={16} /> In vở luyện viết các chữ này</Link>
         {list.length > 0 && (
           <div className="card p-4 space-y-2">
-            <div className="font-bold">Chiết tự</div>
-            {list.slice(0, 6).map((c) => {
-              const radVi = findRadicalVi(info[c]?.rad);
-              const comp = parts(info[c]?.dec);
-              return (
-                <div key={c} className="flex gap-3 items-start text-sm">
-                  <span className="han text-2xl text-primary w-8">{c}</span>
-                  <div className="min-w-0">
-                    <b className="uppercase">{info[c]?.hv ?? "—"}</b> <span className="text-muted">{info[c]?.nv}</span>
-                    <div className="text-xs text-muted">
-                      {info[c]?.rad && (
-                        <>
-                          Bộ <span className="han-sans text-ink">{info[c]?.rad}</span>
-                          {radVi && <> ({radVi.viName} – {radVi.meaning})</>}
-                        </>
-                      )}
-                      {comp.length > 1 && <> · Gồm <span className="han-sans text-ink">{comp.join(" + ")}</span></>}
+            <div className="font-bold">Chiết tự ({list.length} chữ)</div>
+            <div className="space-y-2 max-h-96 overflow-y-auto scrollbar-thin pr-1">
+              {list.map((c) => {
+                const radVi = findRadicalVi(info[c]?.rad);
+                const comp = parts(info[c]?.dec);
+                return (
+                  <div key={c} className="flex gap-3 items-start text-sm">
+                    <span className="han text-2xl text-primary w-8 shrink-0">{c}</span>
+                    <div className="min-w-0">
+                      <b className="uppercase">{info[c]?.hv ?? "—"}</b> <span className="text-muted">{info[c]?.nv}</span>
+                      <div className="text-xs text-muted">
+                        {info[c]?.rad && (
+                          <>
+                            Bộ <span className="han-sans text-ink">{info[c]?.rad}</span>
+                            {radVi && <> ({radVi.viName} – {radVi.meaning})</>}
+                          </>
+                        )}
+                        {comp.length > 1 && <> · Gồm <span className="han-sans text-ink">{comp.join(" + ")}</span></>}
+                      </div>
                     </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         )}
       </div>

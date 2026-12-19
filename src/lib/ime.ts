@@ -435,10 +435,11 @@ export function queryIme(rawInput: string, opts: QueryImeOptions = {}): ImeQuery
     out.push({ hanzi, pinyin, consumeLen });
   };
 
-  // 0. Ưu tiên đề thi / bài học nếu khớp từ mục tiêu (bảo toàn bài kiểm tra đồng âm HSK)
+  // 0. Ưu tiên đề thi / bài học nếu khớp từ mục tiêu (chỉ bật khi đã gõ đủ độ dài tối thiểu tránh lộ từ dài quá sớm)
   if (opts.targetWord && opts.presetCandidates?.length) {
     const targetPlain = toImePlain(opts.targetWord.py);
-    if (queryKeys.some((k) => { const c = k.replace(/'/g, ""); return c === targetPlain || (c.length >= 2 && targetPlain.startsWith(c)); })) {
+    const minTrigger = Math.min(targetPlain.length, [...opts.targetWord.hz].length >= 2 ? 3 : 2);
+    if (queryKeys.some((k) => { const c = k.replace(/'/g, ""); return c === targetPlain || (c.length >= minTrigger && targetPlain.startsWith(c)); })) {
       for (const hz of opts.presetCandidates) {
         push(hz, hz === opts.targetWord.hz ? opts.targetWord.py : "", fullConsumeLen);
       }
@@ -512,9 +513,9 @@ export function queryIme(rawInput: string, opts: QueryImeOptions = {}): ImeQuery
   for (const keyVariant of queryKeys) {
     const cleanKey = keyVariant.replace(/'/g, "");
     if (cleanKey.length < 2) {
-      // Với 1 chữ cái đơn (vd: "w", "n"), gợi ý các chữ cốt lõi bắt đầu bằng chữ cái đó
+      // Với 1 chữ cái đơn (vd: "w", "n"), chỉ gợi ý chữ đơn thông dụng, không lộ từ ghép nhiều chữ trong bài kiểm tra
       for (const e of poolEntries) {
-        if (e.plain.startsWith(cleanKey)) push(e.hz, e.py, fullConsumeLen);
+        if ([...e.hz].length === 1 && e.plain.startsWith(cleanKey)) push(e.hz, e.py, fullConsumeLen);
       }
       if (resolvedCache) {
         for (const w of TOP_WORDS) {

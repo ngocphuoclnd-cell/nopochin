@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { X, Upload, Wand2 } from "lucide-react";
 import { useProgress, type CustomCard, type CustomDeck } from "@/store/progress";
 import { redupNeutralPinyin } from "@/lib/pinyin";
@@ -33,6 +33,12 @@ export function DeckEditor({ deck, onClose }: { deck: CustomDeck | null; onClose
   const [paste, setPaste] = useState("");
   const [busy, setBusy] = useState(false);
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
   const addParsed = async (text: string) => {
     const parsed = text.split(/\r?\n/).map(parseLine).filter(Boolean) as CustomCard[];
     setBusy(true);
@@ -62,8 +68,8 @@ export function DeckEditor({ deck, onClose }: { deck: CustomDeck | null; onClose
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-3" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-label={deck ? "Sửa bộ thẻ" : "Tạo bộ thẻ mới"} className="card w-full max-w-2xl max-h-[92vh] flex flex-col shadow-2xl animate-pop min-w-0" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-3" onClick={onClose}>
+      <div role="dialog" aria-modal="true" aria-label={deck ? "Sửa bộ thẻ" : "Tạo bộ thẻ mới"} className="card !bg-surface w-full max-w-2xl max-h-[92vh] flex flex-col shadow-2xl animate-pop min-w-0" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between p-4 border-b border-border">
           <div className="font-extrabold text-lg">{deck ? "Sửa bộ thẻ" : "Tạo bộ thẻ mới"}</div>
           <button onClick={onClose} aria-label="Đóng"><X size={18} /></button>

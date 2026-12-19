@@ -227,7 +227,14 @@ export const useProgress = create<ProgressState>()(
         const t = nowIso();
         const lessons = { ...s.lessons };
         for (const id of lessonIds) lessons[id] = { ...lessons[id], passed: true, stars: Math.max(lessons[id]?.stars ?? 0, 1), updatedAt: t };
-        return { lessons, skipped: { ...s.skipped, [level]: true }, updatedAt: t };
+        const nextLv = level < 7 ? level + 1 : 7;
+        const shouldAdvanceLast = !s.lastLesson || s.lastLesson.level <= level;
+        return {
+          lessons,
+          skipped: { ...s.skipped, [level]: true },
+          lastLesson: shouldAdvanceLast ? { level: nextLv, lesson: 1 } : s.lastLesson,
+          updatedAt: t,
+        };
       }),
 
       addToReview: (itemId, word) => set((s) => {
@@ -271,13 +278,31 @@ export const useProgress = create<ProgressState>()(
         const t = nowIso();
         set({ notebook: txt, notebookUpdatedAt: t, updatedAt: t });
       },
-      setLastLesson: (level, lesson) => set({ lastLesson: { level, lesson }, updatedAt: nowIso() }),
+      setLastLesson: (level, lesson) => set({
+        lastLesson: {
+          level: Math.max(1, Math.min(7, Math.floor(level) || 1)),
+          lesson: Math.max(1, Math.floor(lesson) || 1),
+        },
+        updatedAt: nowIso(),
+      }),
       upsertDeck: (d) => set((s) => {
         const t = nowIso();
         const deletedDecks = { ...(s.deletedDecks ?? {}) };
         delete deletedDecks[d.id];
+        const validCardKeys = new Set(d.cards.map((c) => `d:${d.id}:${c.id}`));
+        const prefix = `d:${d.id}:`;
+        const cards = { ...s.cards };
+        const deletedCards = { ...(s.deletedCards ?? {}) };
+        for (const k of Object.keys(cards)) {
+          if (k.startsWith(prefix) && !validCardKeys.has(k)) {
+            delete cards[k];
+            deletedCards[k] = t;
+          }
+        }
         return {
           decks: s.decks.some((x) => x.id === d.id) ? s.decks.map((x) => (x.id === d.id ? d : x)) : [...s.decks, d],
+          cards,
+          deletedCards,
           decksUpdatedAt: { ...(s.decksUpdatedAt ?? {}), [d.id]: t },
           deletedDecks,
           updatedAt: t,

@@ -6,6 +6,7 @@ import { useMounted } from "@/lib/useMounted";
 import { todayKey } from "@/lib/date";
 import { isDue } from "@/lib/srs";
 import { getNextStarterDay } from "@/lib/starterCourse";
+import { resolveNextHskTarget } from "@/lib/nextLesson";
 import { BambooArt, BAMBOO_STAGES, GoalRing, StreakWeek, stageOf } from "@/components/gamification/Gamification";
 
 export function ContinueButton() {
@@ -25,12 +26,17 @@ export function ContinueButton() {
     }
   }
 
-  if (mounted && last) {
-    return (
-      <Link href={`/lo-trinh/hsk/${last.level}/hoc/?bai=${last.lesson}`} className="btn btn-gold">
-        Học tiếp HSK {last.level === 7 ? "7–9" : last.level} · Bài {last.lesson} <ArrowRight size={16} />
-      </Link>
-    );
+  if (mounted) {
+    const target = resolveNextHskTarget(lessons, last);
+    if (target.hasStarted || beginnerMode) {
+      const lvStr = target.level === 7 ? "7–9" : String(target.level);
+      return (
+        <Link href={target.href} className="btn btn-gold">
+          {target.step === "quiz" ? `Làm bài tập HSK ${lvStr} · Bài ${target.lesson}` : `Học tiếp HSK ${lvStr} · Bài ${target.lesson}`}{" "}
+          <ArrowRight size={16} />
+        </Link>
+      );
+    }
   }
   return (
     <Link href="/lo-trinh/hsk/1" className="btn btn-gold">

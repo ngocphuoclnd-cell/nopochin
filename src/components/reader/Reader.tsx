@@ -304,7 +304,7 @@ export function Reader({ doc, next }: { doc: ReadingDoc; next?: { slug: string; 
 
       {/* popover từ */}
       {token && (
-        <div className="fixed inset-x-0 bottom-16 md:bottom-6 z-50 px-3 animate-pop">
+        <div className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] lg:bottom-6 z-50 px-3 animate-pop">
           <div className="mx-auto max-w-md card shadow-2xl p-4">
             <div className="flex items-start justify-between gap-3">
               <div>

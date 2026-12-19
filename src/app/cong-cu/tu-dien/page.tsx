@@ -13,7 +13,7 @@ export default function DictPage() {
       <div>
         <div className="text-xs font-bold tracking-[0.2em] text-primary uppercase">● 122.000+ mục từ · CVDICT</div>
         <h1 className="text-4xl font-extrabold tracking-tight mt-2">Từ điển Trung – Việt</h1>
-        <p className="text-muted mt-2">Gõ chữ Hán, pinyin (vd: <i>xuexi</i>, <i>xue2xi2</i>, <i>xuéxí</i>) hoặc tiếng Việt (vd: <i>học tập</i>).</p>
+        <p className="text-muted mt-2">Gõ chữ Hán, Pinyin (vd: <i>xuexi</i>, <i>xue2xi2</i>, <i>xuéxí</i>), âm Hán Việt (vd: <i>nhĩ hảo</i>, <i>tiên sinh</i>) hoặc nghĩa tiếng Việt (vd: <i>học tập</i>, <i>cơm</i>).</p>
       </div>
       <Suspense fallback={<div className="h-96 card animate-pulse" />}>
         <DictionaryTool />

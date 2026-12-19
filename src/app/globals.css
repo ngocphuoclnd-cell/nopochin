@@ -226,8 +226,8 @@ body {
 
 ruby rt { font-size: .5em; color: var(--muted); font-family: var(--font-sans); }
 
-@keyframes pop { 0% { transform: scale(.9); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
-.animate-pop { animation: pop .25s ease-out; }
+@keyframes pop { 0% { transform: scale(.98); opacity: .94 } 100% { transform: scale(1); opacity: 1 } }
+.animate-pop { animation: pop .14s ease-out; }
 
 @keyframes shake { 0%,100% { transform: translateX(0) } 25% { transform: translateX(-6px) } 75% { transform: translateX(6px) } }
 .animate-shake { animation: shake .3s ease; }
@@ -240,8 +240,21 @@ ruby rt { font-size: .5em; color: var(--muted); font-family: var(--font-sans); }
 .zen header, .zen footer, .zen .hide-in-zen { display: none !important; }
 
 @media print {
+  :root, [data-theme="dark"], html, body {
+    color-scheme: light !important;
+    --bg: #ffffff !important;
+    --bg-soft: #f5f2ec !important;
+    --surface: #ffffff !important;
+    --border: #d8cebe !important;
+    --ink: #2a211c !important;
+    --muted: #5c4f45 !important;
+    --primary: #8e1f2b !important;
+    --primary-fg: #8e1f2b !important;
+    background: #ffffff !important;
+    color: #2a211c !important;
+  }
+  .card { box-shadow: none !important; background: #ffffff !important; border-color: #d8cebe !important; }
   header, footer, nav, .no-print, .hide-in-zen { display: none !important; }
-  html, body { background: #fff !important; }
   main { padding: 0 !important; }
   @page { size: A4; margin: 10mm; }
 }

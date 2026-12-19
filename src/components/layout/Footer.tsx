@@ -25,7 +25,7 @@ export function Footer() {
           <Link href="/hoc-lieu" className="block text-muted hover:text-primary">Học liệu</Link>
         </div>
       </div>
-      <div className="text-center text-xs text-muted pb-8">© {new Date().getFullYear()} NopoChin · 学而时习之，不亦说乎</div>
+      <div className="text-center text-xs text-muted pb-16">© {new Date().getFullYear()} NopoChin · 学而时习之，不亦说乎</div>
     </footer>
   );
 }

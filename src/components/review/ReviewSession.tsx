@@ -18,13 +18,19 @@ export function ReviewSession({ ids, title, onExit }: { ids: string[]; title: st
   const reviewCard = useProgress((s) => s.reviewCard);
   const addXp = useProgress((s) => s.addXp);
 
+  const removeFromReview = useProgress((s) => s.removeFromReview);
+
   useEffect(() => {
     const st = useProgress.getState();
     resolveItems(ids, st.saved, st.decks).then((m) => {
+      // Tự động dọn thẻ FSRS mồ côi (vd thẻ trong bộ thẻ đã xóa) để không bao giờ kẹt bộ đếm "thẻ cần ôn"
+      for (const id of ids) {
+        if (!m.has(id) && st.cards[id]) removeFromReview(id);
+      }
       setItems(m);
       setQueue(ids.filter((id) => m.has(id)));
     });
-  }, [ids]);
+  }, [ids, removeFromReview]);
 
   const currentId = queue[0];
   const word = currentId ? items?.get(currentId) : undefined;

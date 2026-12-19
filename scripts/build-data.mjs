@@ -17,13 +17,40 @@ const t0 = Date.now();
 const log = (...a) => console.log(`[${((Date.now() - t0) / 1000).toFixed(1)}s]`, ...a);
 
 // ---------- 1. CVDICT ----------
-// "中央黨校|中央党校[Zhong1 yang1 Dang3 xiao4]" -> "中央党校"; "您[nin2]" -> "您"; bỏ chú thích lượng từ (LT:個|个[ge4])
-const cleanRef = (d) => d
-  .replace(/(\p{Script=Han}+)\|(\p{Script=Han}+)\[[^\]]*\]/gu, "$2")
-  .replace(/(\p{Script=Han}+)\[[^\]]*\]/gu, "$1")
-  .replace(/\s*\((?:CL|LT|Lượng từ)\s*[:：][^)]*\)/gi, "")
-  .replace(/\s{2,}/g, " ")
-  .trim();
+// "中央黨校|中央党校[Zhong1 yang1 Dang3 xiao4]" -> "中央党校"; "您[nin2]" -> "您"; bỏ chú thích lượng từ & mảnh thừa CVDICT
+function smartTruncate(str, max = 115) {
+  let s = str.trim();
+  if (s.length > max + 8) {
+    let cut = s.slice(0, max);
+    const sp = Math.max(cut.lastIndexOf("; "), cut.lastIndexOf(", "), cut.lastIndexOf(" "));
+    if (sp > max * 0.6) cut = cut.slice(0, sp);
+    s = cut.replace(/[,;:\s]+$/, "") + "…";
+  }
+  const opens = (s.match(/\(/g) || []).length;
+  const closes = (s.match(/\)/g) || []).length;
+  if (opens > closes) s += ")".repeat(opens - closes);
+  else if (closes > opens && /^[^()]+\)\s+/.test(s)) s = s.replace(/^[^()]+\)\s+/, "");
+  return s;
+}
+
+const cleanRef = (d, selfSimp = "") => {
+  let s = d
+    .replace(/([\p{Script=Han}A-Za-z0-9]+)\|([\p{Script=Han}A-Za-z0-9]+)(?:\[[^\]]*\])?/gu, "$2")
+    .replace(/(\p{Script=Han}+)\[[^\]]*\]/gu, "$1")
+    .replace(/\[[^\]]*\]/g, "")
+    .replace(/\s*\{[^}]{1,30}\}\s*/g, " ")
+    .replace(/\s*\((?:CL|LT|Lượng từ)\s*[:：][^)]*\)/gi, "")
+    .replace(/\s*\((?:Lưu ý|Note)[^)]*\)/gi, "")
+    .replace(/\s*\(?(?:cũng (?:đọc|phát âm)(?: là)?|tiếng Đài Loan (?:đọc|phát âm)(?: là)?|cách (?:đọc|phát âm) ở Đài Loan)\s*[:：]?[^);]*\)?/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .replace(/^[,;:\s]+|[,;:\s]+$/g, "")
+    .trim();
+  if (selfSimp) {
+    s = s.replace(new RegExp(`\\s*\\(biến thể của\\s+${selfSimp.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")}\\)\\s*`, "gi"), " ").trim();
+  }
+  if (/^[^()]+\)\s+\S/.test(s)) s = s.replace(/^[^()]+\)\s+/, "").trim();
+  return s;
+};
 log("Đọc CVDICT…");
 const cvLines = (await read("CVDICT.u8")).split(/\r?\n/);
 /** key simp|pn -> defs[] ; simp -> entries */
@@ -41,8 +68,8 @@ for (const line of cvLines) {
     .split("/")
     .map((d) => d.trim())
     .filter((d) => d && !/^(CL|LT|Lượng từ)\s*[:：]/i.test(d))
-    .map((d) => cleanRef(d))
-    .filter(Boolean);
+    .map((d) => cleanRef(d, simp))
+    .filter((d) => d && !/^(cũng (?:đọc|phát âm)|tiếng Đài Loan|cách (?:đọc|phát âm) ở Đài Loan)$/i.test(d));
   if (!defs.length) continue;
   const isProper = /^[A-Z]/.test(pn.trim());
   const key = `${simp}|${normPn(pn)}`;
@@ -56,7 +83,7 @@ for (const line of cvLines) {
   [...trad].forEach((c, i) => { if (c !== [...simp][i]) tradOnlyCandidates.add(c); });
   if (!/[A-Za-z0-9]/.test(simp)) {
     let vi = defs.join(" / ");
-    if (vi.length > 220) vi = vi.slice(0, 217) + "…";
+    if (vi.length > 220) vi = smartTruncate(vi, 215);
     dict.push([simp, trad === simp ? "" : trad, pn, vi]);
   }
 }
@@ -92,11 +119,17 @@ for (const line of (await read("TudienThienChuu.tab")).split(/\r?\n/)) {
   const reading = readingsRaw.split("|")[0].trim().toLowerCase();
   if (!reading || reading.length > 12) continue;
   const first = (rest.find((r) => /^\s*1\./.test(r)) || rest[0] || "")
-    .replace(/^\s*1\.\s*/, "").replace(/<[^>]+>/g, "").split(/\.\s/)[0].trim();
+    .replace(/^\s*1\.\s*/, "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/Ð/g, "Đ")
+    .replace(/ð/g, "đ")
+    .replace(/^\(\d+\s*n\)\s*/i, "")
+    .split(/\.\s/)[0]
+    .trim();
   for (const k of keys) {
     if ([...k].length !== 1) continue;
     hvMap.set(k, reading);
-    if (first) tcMeaning.set(k, first.slice(0, 80));
+    if (first) tcMeaning.set(k, smartTruncate(first, 110));
     tcCount++;
   }
 }
@@ -111,7 +144,7 @@ const HV_OVERRIDE = {
   // Chuẩn hóa âm Hán Việt hiện đại phổ thông (thay cho cổ âm / âm biến thể xếp đầu trong Thiều Chửu)
   生: "sinh", 济: "tế", 传: "truyền", 号: "hiệu", 划: "hoạch", 强: "cường", 数: "số",
   正: "chính", 政: "chính", 差: "sai", 单: "đơn", 实: "thực", 住: "trú", 校: "hiệu", 技: "kỹ",
-  乐: "lạc", 着: "trước",
+  乐: "lạc", 着: "trước", 钱: "tiền", 找: "trảo", 您: "nhẫm", 没: "mạt",
 };
 for (const [k, v] of Object.entries(HV_OVERRIDE)) hvMap.set(k, v);
 
@@ -207,17 +240,24 @@ const hanViet = (simp, trad, numericPy = "") => {
   return parts.join(" ");
 };
 
-// làm sạch nghĩa: đưa nghĩa "họ ..." và "(cách đọc ở Đài Loan)" xuống cuối, rút gọn chú thích dài
-const cleanDefs = (defs) => {
+// làm sạch nghĩa: đưa nghĩa "họ ...", tiếng lóng, "(hình thức kết hợp)" xuống sau, rút gọn thông minh không vỡ ngoặc
+const cleanDefs = (defs, selfSimp = "") => {
   const out = [];
+  const bound = [];
   const later = [];
   for (let d of defs) {
-    d = d.replace(/\s*\((?:Lưu ý|Note)[^)]*\)/gi, "").replace(/\s*\(cách đọc ở Đài Loan[^)]*\)/gi, "").replace(/\[[a-zA-Z:]+\d(?: [a-zA-Z:]+\d)*\]/g, "").trim();
-    if (!d || /^(biến thể|variant|xem |dùng trong )/i.test(d)) continue;
-    if (/^họ(\s|$|,|;)/i.test(d) || /^(tên riêng|tên cũ|tên khác|tên gọi tắt|viết tắt)/i.test(d)) later.push(d);
-    else out.push(d.length > 90 ? d.slice(0, 88) + "…" : d);
+    d = cleanRef(d, selfSimp);
+    if (!d || /^(biến thể|variant|xem |dùng trong |cũng (?:đọc|phát âm)|tiếng Đài Loan|cách (?:đọc|phát âm))/i.test(d)) continue;
+    const isBound = /^\((?:hình thức|dạng|hình thái) (?:kết hợp|hạn chế)\)\s*/i.test(d);
+    if (/^họ(\s|$|,|;)/i.test(d) || /^(tên riêng|tên cũ|tên khác|tên gọi tắt|viết tắt)/i.test(d) || /\((?:slang|tiếng lóng)\)/i.test(d)) {
+      later.push(smartTruncate(d, 105));
+    } else if (isBound) {
+      bound.push(smartTruncate(d.replace(/^\((?:hình thức|dạng|hình thái) (?:kết hợp|hạn chế)\)\s*/i, ""), 105));
+    } else {
+      out.push(smartTruncate(d, 105));
+    }
   }
-  return [...new Set([...out, ...later])];
+  return [...new Set([...out, ...bound, ...later])];
 };
 
 // ---------- 4. HSK ----------
@@ -278,6 +318,77 @@ const VI_OVERRIDE = {
   我: ["tôi, mình"],
   叫: ["gọi là, tên là", "gọi, kêu"],
   什么: ["gì, cái gì"],
+  // Chuẩn hóa toàn diện HSK 1 & HSK 2 để không lấy nhầm nghĩa từ nguyên cổ / dịch máy ở vi[0]
+  您: ["ngài, ông, bà (xưng hô kính trọng)"],
+  对不起: ["xin lỗi"],
+  不客气: ["không có gì, đừng khách sáo"],
+  没关系: ["không sao, không sao đâu"],
+  我们: ["chúng tôi, chúng ta"],
+  你们: ["các bạn, các anh chị"],
+  他们: ["họ, bọn họ (nam / chung)"],
+  她们: ["họ, các cô ấy (nữ)"],
+  同学: ["bạn học, bạn cùng lớp"],
+  汉语: ["tiếng Trung, tiếng Hán"],
+  中文: ["tiếng Trung, Trung văn"],
+  零: ["số không (0)", "lẻ (trong số đếm)"],
+  几: ["mấy, vài"],
+  多少: ["bao nhiêu"],
+  口: ["người (nhân khẩu trong gia đình)", "miệng"],
+  年: ["năm"],
+  月: ["tháng", "mặt trăng"],
+  日: ["ngày", "mặt trời"],
+  点: ["giờ (đồng hồ)", "chút, ít", "điểm; gọi món"],
+  分: ["phút", "điểm số; xu", "chia, phân biệt"],
+  回: ["về, quay về", "lần, hồi"],
+  玩: ["chơi, đi chơi"],
+  东西: ["đồ vật, đồ đạc, thứ"],
+  里: ["trong, bên trong"],
+  太: ["quá, lắm"],
+  钱: ["tiền"],
+  块: ["đồng, tệ (tiền)", "miếng, cục, mảnh"],
+  哪: ["nào (ở đâu, cái nào)"],
+  先生: ["ông, ngài, tiên sinh", "chồng"],
+  热: ["nóng", "hâm nóng"],
+  喂: ["a-lô (nghe điện thoại)", "này!"],
+  好玩儿: ["vui, thú vị, hay"],
+  想: ["muốn", "nhớ", "nghĩ, suy nghĩ"],
+  找: ["tìm, tìm kiếm", "thối lại (tiền)"],
+  告诉: ["nói với, bảo, cho biết"],
+  下面: ["bên dưới, phía dưới", "tiếp theo, sau đây"],
+  妻子: ["vợ"],
+  跟: ["cùng, với", "đi theo"],
+  别: ["đừng, chớ", "khác"],
+  次: ["lần"],
+  不错: ["khá tốt, không tệ, tuyệt", "đúng"],
+  面: ["mì, mì sợi", "mặt, phía, bề mặt"],
+  离: ["cách (khoảng cách, thời gian)", "rời khỏi"],
+  意思: ["ý nghĩa, ý", "thú vị"],
+  酒店: ["khách sạn, nhà hàng lớn"],
+  本子: ["vở, cuốn sổ"],
+  机场: ["sân bay, phi trường"],
+  绿茶: ["trà xanh"],
+  帅: ["đẹp trai, bảnh bao", "tổng tư lệnh, chủ soái"],
+};
+// Ghi đè Pinyin hiển thị chuẩn thanh nhẹ / cuốn lưỡi cho từ vựng cốt lõi
+const DISPLAY_PY_OVERRIDE = {
+  东西: "dōng xi",
+  没关系: "méi guān xi",
+  不客气: "bú kè qi",
+  对不起: "duì bu qǐ",
+  先生: "xiān sheng",
+  告诉: "gào su",
+  妻子: "qī zi",
+  意思: "yì si",
+  名字: "míng zi",
+  好玩儿: "hǎo wánr",
+  一点儿: "yì diǎnr",
+  有点儿: "yǒu diǎnr",
+  面条儿: "miàn tiáor",
+  小孩儿: "xiǎo háir",
+  一会儿: "yí huìr",
+  哪儿: "nǎr",
+  这儿: "zhèr",
+  那儿: "nàr",
 };
 // Các từ đa âm trong danh sách HSK gốc bị xếp thứ tự chữ cái vào nghĩa cổ/hiếm -> khóa đúng cách đọc chuẩn HSK
 const WORD_PY_OVERRIDE = {
@@ -314,7 +425,7 @@ for (const w of hsk) {
   if (!lv) continue;
   // chọn cách đọc có trong CVDICT (ưu tiên form đầu)
   // giữ cách đọc đầu tiên của danh sách HSK; chỉ đổi nếu nó không có nghĩa thật (vd 个 gě chỉ "dùng trong…")
-  const defsOf = (f) => cleanDefs(cvByKey.get(`${w.simplified}|${normPn(f.transcriptions.numeric)}`) ?? []);
+  const defsOf = (f) => cleanDefs(cvByKey.get(`${w.simplified}|${normPn(f.transcriptions.numeric)}`) ?? [], w.simplified);
   // ưu tiên cách đọc viết thường (tránh dạng họ/tên riêng như "Yě", "Chē")
   const lowerForms = w.forms.filter((f) => !/^[A-ZĀÁǍÀĒÉĚÈŌÓǑÒ]/.test(f.transcriptions.pinyin));
   let form = lowerForms[0] ?? w.forms[0];
@@ -337,17 +448,17 @@ for (const w of hsk) {
   const pnN = normPn(form.transcriptions.numeric);
   let vi = VI_OVERRIDE[w.simplified] ?? cvByKey.get(`${w.simplified}|${pnN}`);
   if (!vi) { const e = cvBySimp.get(w.simplified); vi = e ? e[0].defs : []; }
-  vi = cleanDefs(vi).slice(0, 5);
+  vi = VI_OVERRIDE[w.simplified] ? [...VI_OVERRIDE[w.simplified]] : cleanDefs(vi, w.simplified).slice(0, 5);
   if (!vi.length && VI_EXTRA[w.simplified]) {
     vi = VI_EXTRA[w.simplified];
   }
   if (!vi.length && w.simplified.length > 1 && w.simplified.endsWith("儿")) {
     const base = w.simplified.slice(0, -1);
     const baseEntries = cvBySimp.get(base);
-    vi = cleanDefs(baseEntries ? baseEntries.flatMap((x) => x.defs) : []).slice(0, 5);
+    vi = cleanDefs(baseEntries ? baseEntries.flatMap((x) => x.defs) : [], base).slice(0, 5);
     if (!vi.length && VI_EXTRA[base]) vi = VI_EXTRA[base];
   }
-  const cleanPinyin = form.transcriptions.pinyin
+  const cleanPinyin = DISPLAY_PY_OVERRIDE[w.simplified] ?? form.transcriptions.pinyin
     .replace(/r5\b/g, "r")
     .replace(/˙/g, "")
     .replace(/u:e/g, "üe")
@@ -393,6 +504,14 @@ for (const [simp, es] of cvBySimp) {
   if ([...simp].length === 2 && simp[0] === simp[1] && es.some((e) => /5$/.test(e.pn.trim()))) aaNeutralSet.add(simp);
 }
 const isNeutralAA = (aa) => !AA_KEEP_TONE.has(aa) && (aaNeutralSet.has(aa) || verbChars.has(aa[0]));
+const NEUTRAL_SECOND_WORDS = new Set([
+  "东西", "先生", "朋友", "认识", "知道", "告诉", "意思", "喜欢", "漂亮", "衣服", "便宜",
+  "故事", "事情", "时候", "地方", "名字", "妻子", "桌子", "椅子", "杯子", "孩子", "儿子",
+  "包子", "饺子", "裤子", "本子", "早上", "晚上", "客气", "关系",
+]);
+const ERHUA_BASES = new Set(["一点", "有点", "一会", "好玩", "面条", "小孩", "哪", "这", "那", "聊天", "一块", "门", "花"]);
+const ZHI3_NEXT = new Set(["知", "穿", "有", "是", "要", "好", "能", "看", "吃", "喝", "想", "学", "说", "做", "买", "去", "来", "用", "在", "会", "喜欢"]);
+
 function pinyinZh(text) {
   const chars = [...text];
   const pys = pinyin(text, { type: "array", nonZh: "consecutive" });
@@ -405,12 +524,50 @@ function pinyinZh(text) {
       if (i === 0 || /\p{Script=Han}/u.test(chars[i - 1])) pi++;
     }
   }
-  for (let i = 1; i < chars.length; i++) {
-    if (hanPi[i] >= 0 && chars[i] === chars[i - 1] && chars[i - 2] !== chars[i] && chars[i + 1] !== chars[i]) {
-      if (isNeutralAA(chars[i - 1] + chars[i])) pys[hanPi[i]] = stripTone(pys[hanPi[i]]);
+  for (let i = 0; i < chars.length; i++) {
+    const pIdx = hanPi[i];
+    if (pIdx < 0) continue;
+    const ch = chars[i];
+    const prev = chars[i - 1] ?? "";
+    const next = chars[i + 1] ?? "";
+    // 睡...觉 -> jiào
+    if (ch === "觉" && /睡[^，。！？]{0,6}$/.test(chars.slice(0, i).join(""))) pys[pIdx] = "jiào";
+    // phó từ 只 -> zhǐ
+    if (ch === "只" && ZHI3_NEXT.has(next)) pys[pIdx] = "zhǐ";
+    // trợ từ kết cấu 地 / 得 -> de; trợ động từ 得 -> děi
+    if (ch === "地" && prev && /\p{Script=Han}/u.test(prev) && next && /\p{Script=Han}/u.test(next) && !["方", "铁", "图", "球", "面", "板", "址", "位", "区"].includes(next)) {
+      pys[pIdx] = "de";
+    }
+    if (ch === "得") {
+      if (["你", "我", "他", "她", "们", "还", "也", "就", "真"].includes(prev) && ["在", "去", "先", "把", "跟", "向", "给", "多", "快", "早"].includes(next)) {
+        pys[pIdx] = "děi";
+      } else if (prev && /\p{Script=Han}/u.test(prev) && !["获", "取", "赢", "所", "难", "不"].includes(prev)) {
+        pys[pIdx] = "de";
+      }
+    }
+    // chữ số 一 nói độc lập (vd 零在一前面) giữ nguyên yī
+    if (ch === "一" && prev === "在" && ["前", "后"].includes(next)) pys[pIdx] = "yī";
+    // từ láy AA thanh nhẹ
+    if (i >= 1 && ch === prev && chars[i - 2] !== ch && next !== ch && isNeutralAA(prev + ch)) {
+      pys[pIdx] = stripTone(pys[pIdx]);
+    }
+    // từ ghép 2 âm tiết có âm sau thanh nhẹ (东西, 早上, 包子, 没关系, 不客气...)
+    if (i >= 1 && NEUTRAL_SECOND_WORDS.has(prev + ch)) {
+      pys[pIdx] = stripTone(pys[pIdx]);
+    }
+    // 对不起 -> duì bu qǐ; 一下子 -> yí xià zi
+    if (ch === "不" && prev === "对" && next === "起") pys[pIdx] = "bu";
+    if (ch === "子" && chars[i - 2] === "一" && prev === "下") pys[pIdx] = "zi";
+    // cuốn lưỡi 儿 -> gộp r vào âm tiết trước
+    if (ch === "儿" && i >= 1 && hanPi[i - 1] >= 0) {
+      const twoBack = (chars[i - 2] ?? "") + prev;
+      if (ERHUA_BASES.has(twoBack) || ERHUA_BASES.has(prev)) {
+        pys[hanPi[i - 1]] = pys[hanPi[i - 1]].replace(/r$/, "") + "r";
+        pys[pIdx] = "";
+      }
     }
   }
-  return pys.join(" ");
+  return pys.filter(Boolean).join(" ");
 }
 
 // ---------- 5. Tatoeba câu ví dụ ----------
@@ -496,7 +653,7 @@ for (const [id, zh] of cmn) {
   } else {
     for (const c of chars) if (/\p{Script=Han}/u.test(c)) diff = Math.max(diff, charLevel.get(c) ?? 9);
   }
-  const s = { zh, vi, en, diff, len: hanCount };
+  const s = { zh, vi, en, diff, len: hanCount, segs };
   const idx = sentences.push(s) - 1;
   for (const c of new Set(chars)) {
     if (!charIndex.has(c)) charIndex.set(c, []);
@@ -505,24 +662,65 @@ for (const [id, zh] of cmn) {
 }
 log(`Câu ví dụ hợp lệ: ${sentences.length}`);
 
-// Câu ví dụ siêu chuẩn HSK 1 cho các từ nền tảng để người mới đọc hiểu được ngay ở những bài đầu tiên
+// Câu ví dụ siêu chuẩn theo đúng nghĩa giao tiếp cốt lõi cho Bài 1–10 HSK 1 và các từ dễ ghép sai chuỗi con
 const BEGINNER_EX_OVERRIDE = {
+  // Trọn bộ 10 từ HSK 1 · Bài 01 (Chào hỏi & Lịch sự) — ngắn gọn, lịch sự, dễ hiểu ngay từ ngày đầu
+  我: [{ zh: "你好，我姓王。", vi: "Xin chào, tôi họ Vương." }],
+  你: [{ zh: "你好，请问你叫什么名字？", vi: "Xin chào, xin hỏi bạn tên là gì?" }],
+  您: [{ zh: "老师，您好！请坐。", vi: "Em chào thầy/cô ạ! Mời thầy/cô ngồi." }],
+  好: [{ zh: "你好！今天你身体好吗？", vi: "Xin chào! Hôm nay bạn có khỏe không?" }],
+  谢谢: [{ zh: "谢谢你的帮忙！", vi: "Cảm ơn sự giúp đỡ của bạn!" }],
+  不客气: [{ zh: "谢谢你！— 不客气。", vi: "Cảm ơn bạn! — Không có gì đâu." }],
+  对不起: [{ zh: "对不起，我来晚了。", vi: "Xin lỗi, tôi đến muộn rồi." }],
+  没关系: [{ zh: "对不起！— 没关系。", vi: "Xin lỗi nhé! — Không sao đâu." }],
+  请: [{ zh: "请进，请坐，请喝茶！", vi: "Mời vào, mời ngồi, mời uống trà!" }],
+  再见: [{ zh: "老师，明天见，再见！", vi: "Thầy/cô ơi, hẹn mai gặp, tạm biệt ạ!" }],
+  // Các từ nền tảng HSK 1 Bài 2–29
   的: [{ zh: "他是我的老师。", vi: "Thầy ấy là giáo viên của tôi." }],
   了: [{ zh: "我吃了早饭。", vi: "Tôi đã ăn sáng rồi." }],
-  我: [{ zh: "我是学生，我学习汉语。", vi: "Tôi là học sinh, tôi học tiếng Trung." }],
   是: [{ zh: "她是中国人。", vi: "Cô ấy là người Trung Quốc." }],
-  你: [{ zh: "你好，你叫什么名字？", vi: "Xin chào, bạn tên là gì?" }],
   在: [{ zh: "爸爸在家喝茶。", vi: "Bố đang ở nhà uống trà." }],
   不: [{ zh: "我不喝茶，我喝水。", vi: "Tôi không uống trà, tôi uống nước." }],
   有: [{ zh: "我有两个好朋友。", vi: "Tôi có hai người bạn tốt." }],
   他: [{ zh: "他是我的同学。", vi: "Cậu ấy là bạn cùng lớp của tôi." }],
+  她: [{ zh: "她是我的汉语老师。", vi: "Cô ấy là giáo viên tiếng Trung của tôi." }],
   这: [{ zh: "这是我的书。", vi: "Đây là sách của tôi." }],
+  二: [{ zh: "一加一等于二。", vi: "Một cộng một bằng hai." }],
+  三: [{ zh: "我家有三口人。", vi: "Nhà tôi có ba người." }],
+  四: [{ zh: "一年有四个季节，十二个月。", vi: "Một năm có bốn mùa, mười hai tháng." }],
+  口: [{ zh: "你家有几口人？", vi: "Nhà bạn có mấy người?" }],
+  家: [{ zh: "我家在北京，欢迎你来我家。", vi: "Nhà tôi ở Bắc Kinh, chào mừng bạn đến nhà tôi." }],
+  姐姐: [{ zh: "我姐姐在大学学习中文。", vi: "Chị gái tôi học tiếng Trung ở trường đại học." }],
+  点: [{ zh: "现在早上八点十分。", vi: "Bây giờ là tám giờ mười phút sáng." }],
+  分: [{ zh: "我们八点三十分上课。", vi: "Chúng tôi vào học lúc tám giờ ba mươi phút." }],
+  来: [{ zh: "欢迎你来中国学习！", vi: "Chào mừng bạn đến Trung Quốc học tập!" }],
+  回: [{ zh: "我下午五点回家。", vi: "Chiều năm giờ tôi về nhà." }],
+  认识: [{ zh: "认识你我很高兴！", vi: "Rất vui được làm quen với bạn!" }],
+  喂: [{ zh: "喂，请问王老师在家吗？", vi: "A-lô, xin hỏi thầy Vương có ở nhà không ạ?" }],
+  那里: [{ zh: "我的学校就在那里。", vi: "Trường học của tôi ở ngay đằng kia." }],
+  下课: [{ zh: "我们上午十一点半下课。", vi: "Chúng tôi tan học lúc mười một giờ rưỡi trưa." }],
+  东西: [{ zh: "我去商店买一点儿东西。", vi: "Tôi đi cửa hàng mua một ít đồ." }],
+  玩: [{ zh: "周末我们去公园玩吧。", vi: "Cuối tuần chúng mình đi công viên chơi nhé." }],
+  // HSK 2–6: tránh ghép nhầm chuỗi con, xưng hô thô hoặc từ Đài Loan hiếm
+  告诉: [{ zh: "请把你的电话号码告诉我。", vi: "Xin hãy cho tôi biết số điện thoại của bạn." }],
+  地: [{ zh: "孩子们高兴地唱起歌来。", vi: "Các em nhỏ vui vẻ cất tiếng hát." }],
+  但是: [{ zh: "这道菜很辣，但是非常好吃。", vi: "Món này rất cay, nhưng vô cùng ngon." }],
+  下来: [{ zh: "楼上太热了，快下来喝杯水吧。", vi: "Trên lầu nóng quá, mau xuống đây uống cốc nước đi." }],
+  有时: [{ zh: "周末我有时在家看书，有时去运动。", vi: "Cuối tuần tôi đôi khi ở nhà đọc sách, đôi khi đi tập thể thao." }],
+  上去: [{ zh: "电梯来了，我们一起上去吧。", vi: "Thang máy đến rồi, chúng ta cùng đi lên nhé." }],
+  上来: [{ zh: "我在三楼等你，快上来吧。", vi: "Mình đợi bạn ở tầng ba, mau đi lên nhé." }],
+  过去: [{ zh: "三年很快过去了。", vi: "Ba năm nhanh chóng trôi qua rồi." }],
+  既然: [{ zh: "既然你已经准备好了，我们就出发吧。", vi: "Đã sẵn sàng rồi thì chúng ta xuất phát thôi." }],
+  乒乓球: [{ zh: "很多中国学生喜欢打乒乓球。", vi: "Rất nhiều học sinh Trung Quốc thích chơi bóng bàn." }],
+  热门: [{ zh: "人工智能是现在最热门的专业之一。", vi: "Trí tuệ nhân tạo là một trong những ngành học được quan tâm nhất hiện nay." }],
+  绝对: [{ zh: "只要坚持练习，你绝对能学好汉语。", vi: "Chỉ cần kiên trì luyện tập, bạn chắc chắn có thể học giỏi tiếng Trung." }],
+  幻觉: [{ zh: "太累的时候，人有时会产生幻觉。", vi: "Khi quá mệt mỏi, con người đôi lúc sẽ sinh ra ảo giác." }],
 };
 
 const usedCount = new Map();
 const byLevelFreq = [...words].sort((a, b) => a.lv - b.lv || (a.fq ?? 1e9) - (b.fq ?? 1e9));
 for (const w of byLevelFreq) {
-  if (w.lv === 1 && BEGINNER_EX_OVERRIDE[w.hz]) {
+  if (BEGINNER_EX_OVERRIDE[w.hz]) {
     w.ex = BEGINNER_EX_OVERRIDE[w.hz].map((c) => ({ zh: c.zh, py: pinyinZh(c.zh), vi: c.vi }));
     continue;
   }
@@ -537,8 +735,17 @@ for (const w of byLevelFreq) {
   for (const i of best) {
     const s = sentences[i];
     if (!s.zh.includes(w.hz)) continue;
-    const hasVi = !!(s.vi || exVi[s.zh]);
-    const score = Math.max(0, s.diff - w.lv) * 14 + (hasVi ? 0 : 50000) + Math.abs(s.len - (w.lv <= 2 ? 7 : 9)) * 0.5 + (usedCount.get(s.zh) ?? 0) * 8;
+    if (s.zh.includes("得标")) continue;
+    const viText = s.vi ?? exVi[s.zh] ?? "";
+    if (/(?<!lông\s)\bmày\b|\btao(?!\s+nhã)\b|\bcút đi\b/i.test(viText)) continue;
+    const hasVi = !!viText;
+    const tokenMatch = !s.segs || s.segs.includes(w.hz);
+    const score =
+      Math.max(0, s.diff - w.lv) * 180 +
+      (tokenMatch ? 0 : 22000) +
+      (hasVi ? 0 : 50000) +
+      Math.abs(s.len - (w.lv <= 2 ? 7 : 9)) * 0.5 +
+      (usedCount.get(s.zh) ?? 0) * 8;
     cand.push([score, s]);
   }
   cand.sort((a, b) => a[0] - b[0]);
@@ -632,12 +839,44 @@ for (let lv = 1; lv <= 7; lv++) {
 }
 await writeFile(path.join(SRC_DATA, "levels.json"), JSON.stringify(meta, null, 2));
 
-// ---------- 7. Thông tin chữ ----------
+// ---------- 7. Thông tin chữ (ưu tiên nghĩa hiện đại dễ hiểu cho người học trước từ điển cổ Thiều Chửu) ----------
+const MORPHEME_NV_OVERRIDE = {
+  没: "không có, chưa (没有, 没关系)",
+  谢: "cảm ơn, tạ ơn (谢谢)",
+  客: "khách, lịch sự (不客气)",
+  系: "hệ, mối liên hệ (没关系)",
+  语: "ngôn ngữ, tiếng (汉语)",
+  汉: "tiếng Hán, chữ Hán (汉语, 汉字)",
+  师: "thầy cô giáo, bậc thầy (老师)",
+  习: "học tập, thực hành (学习)",
+  喜: "vui mừng, yêu thích (喜欢)",
+  欢: "vui vẻ, thích (喜欢)",
+  饭: "cơm, bữa ăn (米饭, 吃饭)",
+  识: "biết, quen biết (认识)",
+  诉: "nói cho biết, kể (告诉)",
+  觉: "cảm thấy; giấc ngủ (觉得, 睡觉)",
+};
+const singleCharModernVi = new Map();
+for (const w of byLevelFreq) {
+  if ([...w.hz].length === 1 && !singleCharModernVi.has(w.hz) && w.vi?.length) {
+    singleCharModernVi.set(w.hz, smartTruncate(w.vi.slice(0, 2).join("; "), 95));
+  }
+}
 const chars = {};
 for (const c of charsUsed) {
   const m = mmah.get(c);
   const tr = [...(cvBySimp.get(c)?.[0]?.trad || c)][0];
-  const info = { hv: HV_OVERRIDE[c] || HV_OVERRIDE[tr] || hvMap.get(tr) || hvMap.get(c), nv: tcMeaning.get(tr) || tcMeaning.get(c) || NV_EXTRA[c] || NV_EXTRA[tr], rad: m?.radical, dec: m?.decomposition && m.decomposition !== "？" ? m.decomposition : undefined, ety: m?.etymology?.hint, def: m?.definition };
+  const cvDefs = cleanDefs((cvBySimp.get(c) ?? []).filter((x) => !/^[A-Z]/.test(x.pn)).flatMap((x) => x.defs), c);
+  const modernCv = cvDefs.find((d) => !/^dùng trong /i.test(d));
+  const modernNv = MORPHEME_NV_OVERRIDE[c] || NV_EXTRA[c] || singleCharModernVi.get(c) || NV_EXTRA[tr] || modernCv;
+  const info = {
+    hv: HV_OVERRIDE[c] || HV_OVERRIDE[tr] || hvMap.get(tr) || hvMap.get(c),
+    nv: modernNv || tcMeaning.get(tr) || tcMeaning.get(c),
+    rad: m?.radical,
+    dec: m?.decomposition && m.decomposition !== "？" ? m.decomposition : undefined,
+    ety: m?.etymology?.hint,
+    def: m?.definition,
+  };
   chars[c] = info;
 }
 await writeFile(path.join(OUT, "chars.json"), JSON.stringify(chars));
@@ -673,10 +912,29 @@ await writeFile(path.join(OUT, "syllables.json"), JSON.stringify(sylOut));
 log(`syllables.json: ${Object.keys(sylOut).length} âm tiết`);
 
 // ---------- 9. Từ điển ----------
-// ưu tiên từ HSK lên đầu để tra nhanh hơn, kèm cấp HSK
+// đồng bộ nghĩa chuẩn hóa HSK & gắn cấp HSK đúng theo cách đọc (tránh gắn HSK 1 cho 吗 [ma3] "morphin")
 const hskLevel = new Map(words.map((w) => [w.hz, w.lv]));
+const hskLevelByKey = new Map();
+for (const w of words) {
+  const k = `${w.hz}|${normPn(w.pn)}`;
+  hskLevelByKey.set(k, Math.min(hskLevelByKey.get(k) ?? 99, w.lv));
+}
+const hskMatchedHz = new Set();
+for (const e of dict) {
+  const k = `${e[0]}|${normPn(e[2])}`;
+  if (hskLevelByKey.has(k)) hskMatchedHz.add(e[0]);
+}
 const hskSet = new Set(hskLevel.keys());
-for (const e of dict) if (hskLevel.has(e[0])) e.push(hskLevel.get(e[0]));
+for (const e of dict) {
+  const k = `${e[0]}|${normPn(e[2])}`;
+  const exactLv = hskLevelByKey.get(k);
+  const fallbackLv = !hskMatchedHz.has(e[0]) && !/^[A-Z]/.test(e[2]) ? hskLevel.get(e[0]) : undefined;
+  const resolvedLv = exactLv ?? fallbackLv;
+  if (VI_OVERRIDE[e[0]] && resolvedLv !== undefined && !/^[A-Z]/.test(e[2])) {
+    e[3] = VI_OVERRIDE[e[0]].join(" / ");
+  }
+  if (resolvedLv !== undefined) e.push(resolvedLv);
+}
 dict.sort((a, b) => (hskSet.has(b[0]) - hskSet.has(a[0])) || a[0].length - b[0].length);
 const dictJson = JSON.stringify(dict);
 await writeFile(path.join(OUT, "dict.json"), dictJson);

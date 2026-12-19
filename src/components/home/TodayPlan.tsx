@@ -5,7 +5,7 @@ import { useProgress } from "@/store/progress";
 import { useMounted } from "@/lib/useMounted";
 import { isDue } from "@/lib/srs";
 import { todayKey } from "@/lib/date";
-import { lessonId } from "@/lib/levels";
+import { resolveNextHskTarget } from "@/lib/nextLesson";
 import { computeTodayPlan } from "@/lib/todayPlan";
 
 export function TodayPlan() {
@@ -20,9 +20,17 @@ export function TodayPlan() {
 
   const now = new Date();
   const dueNow = Object.values(cards).filter((c) => isDue(c, now)).length;
-  let next = last ?? { level: 1, lesson: 1 };
-  if (lessons[lessonId(next.level, next.lesson)]?.passed) next = { level: next.level, lesson: next.lesson + 1 };
-  const tasks = computeTodayPlan({ dueNow, totalCards: Object.keys(cards).length, today: activity[todayKey()], nextLesson: next, goal, beginnerMode, lessons });
+  const target = resolveNextHskTarget(lessons, last);
+  const tasks = computeTodayPlan({
+    dueNow,
+    totalCards: Object.keys(cards).length,
+    today: activity[todayKey()],
+    nextLesson: { level: target.level, lesson: target.lesson },
+    nextStep: target.step,
+    goal,
+    beginnerMode,
+    lessons,
+  });
   const done = tasks.filter((t) => t.done).length;
 
   return (

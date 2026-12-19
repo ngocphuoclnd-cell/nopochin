@@ -96,8 +96,8 @@ export function RadicalExplorer() {
 
       {tab === "browse" ? (
         <div className="space-y-4">
-          <div className="flex flex-col md:flex-row gap-3">
-            <div className="relative flex-1">
+          <div className="space-y-2.5">
+            <div className="relative">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" size={18} />
               <input
                 value={q}
@@ -106,7 +106,7 @@ export function RadicalExplorer() {
                 className="w-full rounded-2xl border border-border bg-surface pl-10 pr-4 py-2.5 text-sm outline-none focus:border-primary han-sans"
               />
             </div>
-            <div className="flex gap-1.5 overflow-x-auto scrollbar-thin pb-1">
+            <div className="flex flex-wrap gap-1.5">
               <button
                 onClick={() => setGroup("all")}
                 className={`pill shrink-0 !px-3 !py-1.5 ${group === "all" ? "bg-primary text-on-primary" : "bg-bg-soft"}`}

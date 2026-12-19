@@ -21,20 +21,41 @@ export function FloatingTools() {
     document.body.classList.toggle("zen", zen && show);
   }, [zen, show]);
 
+  useEffect(() => {
+    if (!open && !zen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        if (open) setOpen(false);
+        else if (zen) setZen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, zen]);
+
   if (!show) return null;
 
   return (
     <>
-      <div className="hidden lg:flex print:!hidden fixed lg:bottom-5 lg:left-4 z-40 gap-2">
-        <button onClick={() => setZen((z) => !z)} className="btn btn-ghost !px-2.5 !py-2 shadow-sm text-xs" title="Chế độ tập trung">
+      <div className="hidden lg:flex print:!hidden fixed lg:bottom-4 lg:right-4 z-40 gap-2">
+        <button
+          onClick={() => {
+            setZen((z) => {
+              if (!z) setOpen(false);
+              return !z;
+            });
+          }}
+          className="btn btn-ghost !bg-surface !px-2.5 !py-2 shadow-sm text-xs"
+          title="Chế độ tập trung (Esc để thoát)"
+        >
           {zen ? <Minimize2 size={14} /> : <Maximize2 size={14} />} <span className="hidden md:inline">Zen</span>
         </button>
-        <button onClick={() => setOpen((o) => !o)} className="btn btn-ghost !px-2.5 !py-2 shadow-sm text-xs hide-in-zen" title="Sổ tay">
+        <button onClick={() => setOpen((o) => !o)} className="btn btn-ghost !bg-surface !px-2.5 !py-2 shadow-sm text-xs hide-in-zen" title="Sổ tay ghi chú">
           <NotebookPen size={14} /> <span className="hidden md:inline">Sổ tay</span>
         </button>
       </div>
       {open && mounted && (
-        <div className="fixed left-4 bottom-36 md:bottom-20 z-50 w-[min(92vw,360px)] card shadow-2xl p-3 animate-pop">
+        <div className="fixed right-4 bottom-16 z-50 w-[min(92vw,340px)] card !bg-surface shadow-2xl p-3 animate-pop">
           <div className="flex items-center justify-between mb-2">
             <div className="font-bold text-sm">✎ Sổ tay của bạn</div>
             <button onClick={() => setOpen(false)} aria-label="Đóng"><X size={16} /></button>

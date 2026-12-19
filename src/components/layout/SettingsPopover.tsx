@@ -32,8 +32,13 @@ export function SettingsPopover() {
 
   useEffect(() => {
     const onDoc = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
     document.addEventListener("mousedown", onDoc);
-    return () => document.removeEventListener("mousedown", onDoc);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDoc);
+      document.removeEventListener("keydown", onKey);
+    };
   }, []);
 
   return (
@@ -42,7 +47,7 @@ export function SettingsPopover() {
         <Settings2 size={17} />
       </button>
       {open && mounted && (
-        <div className="absolute right-0 mt-2 w-[min(20rem,calc(100vw-2rem))] max-h-[80vh] overflow-y-auto card shadow-xl p-4 space-y-3 animate-pop z-50">
+        <div className="absolute right-0 mt-2 w-[min(20rem,calc(100vw-1.5rem))] max-h-[calc(100dvh-5.25rem)] lg:max-h-[82vh] overflow-y-auto card !bg-surface shadow-2xl p-4 space-y-3 animate-pop z-50">
           <div className="text-xs font-bold uppercase tracking-wider text-muted">Hiển thị</div>
           <Row label="Giao diện"><Seg value={settings.theme} onChange={set("theme")} options={[["light", "Sáng"], ["dark", "Tối"], ["system", "Theo máy"]]} /></Row>
           <Row label="Cỡ chữ"><Seg value={settings.font} onChange={set("font")} options={[["sm", "Nhỏ"], ["md", "Vừa"], ["lg", "Lớn"]]} /></Row>
@@ -108,7 +113,7 @@ function BackupRow({ onOpenAccount }: { onOpenAccount: () => void }) {
     setOfflineBusy(true);
     setMsg("Đang tải dữ liệu HSK 1–3…");
     try {
-      const cache = typeof caches !== "undefined" ? await caches.open("nopochin-v4") : null;
+      const cache = typeof caches !== "undefined" ? await caches.open("nopochin-v5") : null;
       let done = 0;
       for (const u of OFFLINE_URLS) {
         const res = await fetch(u);

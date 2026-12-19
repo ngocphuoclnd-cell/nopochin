@@ -33,8 +33,8 @@ export function Onboarding() {
   };
 
   return (
-    <div className="fixed inset-0 z-[60] bg-black/50 flex items-center justify-center p-3">
-      <div role="dialog" aria-modal="true" aria-label="Bắt đầu với NopoChin" className="card w-full max-w-lg p-6 shadow-2xl animate-pop">
+    <div className="fixed inset-0 z-[60] bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-3">
+      <div role="dialog" aria-modal="true" aria-label="Bắt đầu với NopoChin" className="card !bg-surface w-full max-w-lg p-6 shadow-2xl animate-pop">
         <div className="flex gap-1 mb-5">{[0, 1, 2, 3].map((i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= step ? "bg-primary" : "bg-bg-soft"}`} />)}</div>
         {step === 0 && (
           <>

@@ -23,10 +23,6 @@ interface Props {
   autoSpeak?: boolean;
 }
 
-function maskExample(zh: string, target: string) {
-  return zh.split(target).join("＿".repeat([...target].length));
-}
-
 export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props) {
   const [flipped, setFlipped] = useState(false);
   const [input, setInput] = useState("");
@@ -43,6 +39,14 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
   const inputRef = useRef<HTMLInputElement>(null);
   const zhFront = settings.frontSide === "zh";
   const text = hz(word);
+
+  const [prevZhFront, setPrevZhFront] = useState(zhFront);
+  if (prevZhFront !== zhFront) {
+    setPrevZhFront(zhFront);
+    setFlipped(false);
+    setResult(null);
+    setInput("");
+  }
 
   // phát âm khi hiện thẻ (component được remount bằng key mỗi khi đổi thẻ)
   useEffect(() => {
@@ -73,6 +77,10 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.isComposing || e.keyCode === 229) return;
+      if (e.key === "Escape") {
+        if (stroke) { e.preventDefault(); setStroke(false); return; }
+        if (zoom) { e.preventDefault(); setZoom(false); return; }
+      }
       const typing = (e.target as HTMLElement)?.tagName === "INPUT" || (e.target as HTMLElement)?.tagName === "TEXTAREA";
       if (e.key === "Enter" && typing) {
         if (!zhFront) return; // ChineseImeInput tự xử lý Enter khi gõ chữ Hán
@@ -104,25 +112,25 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
           {!flipped ? (
             <button
               onClick={flip}
-              className="w-full rounded-[28px] bg-primary text-on-primary pattern-cloud min-h-[340px] md:min-h-[380px] p-6 flex flex-col items-center justify-center relative text-center"
+              className="w-full rounded-[28px] bg-primary text-[#fffdf9] border border-gold/25 shadow-lg pattern-cloud min-h-[340px] md:min-h-[380px] p-6 flex flex-col items-center justify-center relative text-center"
             >
               <span className="absolute left-5 top-5 text-[11px] font-bold tracking-[0.18em] text-gold uppercase">
                 {badge ?? `${levelLabel(word.lv)}${word.old ? ` · HSK2.0 cấp ${word.old}` : ""}`}
               </span>
               {zhFront ? (
                 <>
-                  <span className="han text-7xl md:text-8xl font-bold leading-tight">{text}</span>
-                  {settings.showPinyin && <span className="text-2xl mt-2 text-on-primary/90">{word.py}</span>}
-                  {posLabel(word.pos) && <span className="pill border border-white/25 text-gold mt-4">{posLabel(word.pos)}</span>}
+                  <span className="han text-7xl md:text-8xl font-bold leading-tight text-[#fffdf9] drop-shadow-xs">{text}</span>
+                  {settings.showPinyin && <span className="text-2xl mt-2 text-[#fff8ef] font-medium">{word.py}</span>}
+                  {posLabel(word.pos) && <span className="pill border border-white/30 text-gold mt-4">{posLabel(word.pos)}</span>}
                 </>
               ) : (
                 <>
-                  <span className="text-3xl md:text-4xl font-extrabold leading-snug max-w-xl">{meaning.slice(0, 2).join("; ")}</span>
+                  <span className="text-3xl md:text-4xl font-extrabold leading-snug max-w-xl text-[#fffdf9]">{meaning.slice(0, 2).join("; ")}</span>
                   {word.hv && <span className="mt-3 text-gold font-semibold">Hán Việt: {word.hv}</span>}
-                  <span className="text-sm text-on-primary/70 mt-3">Nhớ lại chữ Hán & cách đọc</span>
+                  <span className="text-sm text-[#fff8ef]/80 mt-3">Nhớ lại chữ Hán & cách đọc</span>
                 </>
               )}
-              <span className="absolute bottom-4 text-xs text-on-primary/70 flex items-center gap-1"><RotateCw size={12} /> Lật thẻ<span className="hidden md:inline"> (Space)</span></span>
+              <span className="absolute bottom-4 text-xs text-[#fff8ef]/80 flex items-center gap-1"><RotateCw size={12} /> Lật thẻ<span className="hidden md:inline"> (Space)</span></span>
             </button>
           ) : (
             <div className="w-full rounded-[28px] bg-surface border border-border min-h-[340px] md:min-h-[380px] p-5 md:p-7 text-left">
@@ -215,26 +223,28 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
                 <div className="mt-4">
                   <div className="flex items-center justify-between mb-1">
                     <div className="text-[11px] font-bold tracking-[0.18em] text-muted uppercase">Ví dụ</div>
-                    {!revealed && settings.showPinyin && (
+                    {settings.showPinyin && (
                       <button
                         type="button"
                         onClick={() => setShowExPy((v) => !v)}
                         className="text-[11px] font-semibold text-primary hover:underline"
                       >
-                        {showExPy ? "Ẩn Pinyin ví dụ" : "Hiện Pinyin ví dụ"}
+                        {showExPy || revealed ? "Ẩn/Hiện Pinyin ví dụ" : "Hiện Pinyin ví dụ"}
                       </button>
                     )}
                   </div>
                   <button onClick={() => speak(ex.zh)} className="text-left w-full rounded-xl hover:bg-bg-soft p-2 -m-2 transition">
                     <div className="han-sans text-lg flex items-center gap-2">
                       <Volume2 size={15} className="text-primary shrink-0" />
-                      {revealed ? ex.zh.split(word.hz).map((part, i, arr) => (
-                        <span key={i}>{part}{i < arr.length - 1 && <b className="text-primary">{word.hz}</b>}</span>
-                      )) : maskExample(ex.zh, word.hz)}
+                      <span>
+                        {ex.zh.split(word.hz).map((part, i, arr) => (
+                          <span key={i}>{part}{i < arr.length - 1 && <b className="text-primary">{text}</b>}</span>
+                        ))}
+                      </span>
                     </div>
-                    {(revealed || showExPy) && settings.showPinyin && (
-                      <div className="text-xs text-muted mt-0.5">
-                        {revealed ? ex.py : maskExample(ex.py, word.py)}
+                    {(revealed || showExPy || settings.showPinyin) && (
+                      <div className={`text-xs text-muted mt-0.5 ${!showExPy && !revealed && !settings.showPinyin ? "hidden" : ""}`}>
+                        {ex.py}
                       </div>
                     )}
                     <div className="text-sm text-muted mt-0.5">{ex.vi ?? (ex.en ? `🇬🇧 ${ex.en}` : "")}</div>
@@ -242,12 +252,10 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
                 </div>
               )}
 
-              {revealed && (
-                <div className="mt-4">
-                  <div className="text-[11px] font-bold tracking-[0.18em] text-muted uppercase mb-1">Chiết tự</div>
-                  <CharBreakdown hz={word.hz} />
-                </div>
-              )}
+              <div className="mt-4">
+                <div className="text-[11px] font-bold tracking-[0.18em] text-muted uppercase mb-1">Chiết tự</div>
+                <CharBreakdown hz={text} />
+              </div>
               {grammarForWord(word.hz, word.lv).length > 0 && (
                 <div className="mt-4 rounded-2xl bg-primary-soft/40 border border-primary/20 p-3 space-y-1.5" data-testid="word-grammar-links">
                   <div className="text-[11px] font-bold tracking-[0.15em] text-primary uppercase flex items-center gap-1.5">
@@ -274,12 +282,12 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
 
       {/* thanh công cụ */}
       <div className="flex flex-wrap justify-center gap-2 mt-4">
-        <button onClick={() => speak(word.hz)} className="btn btn-ghost !py-2 text-xs"><Volume2 size={15} /> NGHE</button>
-        <button onClick={() => addToReview(itemId)} disabled={inReview} className="btn btn-ghost !py-2 text-xs">
+        <button onClick={(e) => { e.currentTarget.blur(); speak(word.hz); }} className="btn btn-ghost !py-2 text-xs"><Volume2 size={15} /> NGHE</button>
+        <button onClick={(e) => { e.currentTarget.blur(); addToReview(itemId); }} disabled={inReview} className="btn btn-ghost !py-2 text-xs">
           {inReview ? <Check size={15} /> : <Plus size={15} />} {inReview ? "ĐÃ CÓ TRONG ÔN TẬP" : "ÔN TẬP"}
         </button>
-        <button onClick={() => setStroke(true)} className="btn btn-ghost !py-2 text-xs"><PenTool size={15} /> VIẾT CHỮ</button>
-        <button onClick={() => setZoom((z) => !z)} className="btn btn-ghost !py-2 text-xs"><Maximize2 size={15} /> {zoom ? "THU NHỎ" : "PHÓNG TO"}</button>
+        <button onClick={(e) => { e.currentTarget.blur(); setStroke(true); }} className="btn btn-ghost !py-2 text-xs"><PenTool size={15} /> VIẾT CHỮ</button>
+        <button onClick={(e) => { e.currentTarget.blur(); setZoom((z) => !z); }} className="btn btn-ghost !py-2 text-xs"><Maximize2 size={15} /> {zoom ? "THU NHỎ" : "PHÓNG TO"}</button>
       </div>
 
       {/* nút chấm */}

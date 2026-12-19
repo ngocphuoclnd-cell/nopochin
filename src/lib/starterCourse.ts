@@ -399,12 +399,12 @@ export const STARTER_DAYS: StarterDay[] = [
       {
         q: "Tổng kết Pinyin: từ nào dưới đây phát âm SAI nếu đọc mặt chữ kiểu tiếng Việt?",
         options: [
-          "Tất cả các phương án dưới đây đều là bẫy phải nhớ!",
           "去 (qù) phải đọc tròn môi âm ü chứ không đọc “khu”",
           "爸 (bà) đọc âm môi không bật hơi như “pa” chứ không đọc “bà”",
           "十 (shí) cong lưỡi đọc âm đầu lưỡi “ư” chứ không đọc “si”",
+          "Cả 3 trường hợp ở trên đều là bẫy Pinyin phải nhớ!",
         ],
-        answer: 0,
+        answer: 3,
         explain: "Chúc mừng! Nhớ rõ 3 chiếc bẫy kinh điển (b/d/g bật hơi, j/q/x + ü ẩn chấm, z/zh + -i đọc “ư”) là bạn đã nắm trọn cốt lõi Pinyin!",
       },
     ],

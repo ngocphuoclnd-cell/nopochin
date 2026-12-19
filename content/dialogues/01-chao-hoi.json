@@ -12,6 +12,7 @@
   ],
   "phrases": [
     { "zh": "你好！", "vi": "Xin chào!" },
+    { "zh": "您好！", "vi": "Xin chào ngài / thầy cô!", "note": "Kính trọng với người lớn tuổi, thầy cô, cấp trên hoặc khách hàng" },
     { "zh": "早上好！", "vi": "Chào buổi sáng!", "note": "Thân mật có thể chỉ nói 早！" },
     { "zh": "好久不见！", "vi": "Lâu rồi không gặp!" },
     { "zh": "最近怎么样？", "vi": "Dạo này thế nào?" },

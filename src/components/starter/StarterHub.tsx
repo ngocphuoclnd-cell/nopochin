@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { CheckCircle2, Clock, ArrowRight, Sparkles, Volume2 } from "lucide-react";
-import { STARTER_DAYS, countCompletedStarterDays } from "@/lib/starterCourse";
+import { STARTER_DAYS, countCompletedStarterDays, getNextStarterDay } from "@/lib/starterCourse";
 import { useProgress } from "@/store/progress";
 import { useMounted } from "@/lib/useMounted";
 import { RoadmapTabs } from "@/components/roadmap/RoadmapTabs";
@@ -11,6 +11,7 @@ export function StarterHub() {
   const mounted = useMounted();
   const lessons = useProgress((s) => s.lessons);
   const doneCount = mounted ? countCompletedStarterDays(lessons) : 0;
+  const nextStarter = mounted ? getNextStarterDay(lessons) : STARTER_DAYS[0];
 
   return (
     <div className="mx-auto max-w-5xl px-4 pt-8 space-y-8">
@@ -33,19 +34,19 @@ export function StarterHub() {
             <Sparkles size={13} /> Tiến độ nhập môn: {doneCount}/7 ngày hoàn thành
           </span>
           <h2 className="text-2xl md:text-3xl font-extrabold">
-            {doneCount >= 7
+            {!nextStarter
               ? "Tuyệt vời! Bạn đã tốt nghiệp khóa Nhập môn 7 ngày 🎉"
-              : `Hôm nay học tiếp: Ngày ${Math.min(7, doneCount + 1)} — ${STARTER_DAYS[Math.min(6, doneCount)].title}`}
+              : `Hôm nay học tiếp: Ngày ${nextStarter.day} — ${nextStarter.title}`}
           </h2>
           <div className="h-2.5 rounded-full bg-white/15 overflow-hidden max-w-md">
             <div className="h-full bg-gold rounded-full transition-all" style={{ width: `${(doneCount / 7) * 100}%` }} />
           </div>
         </div>
         <Link
-          href={doneCount >= 7 ? "/lo-trinh/hsk/1/" : `/lo-trinh/nhap-mon/${Math.min(7, doneCount + 1)}/`}
+          href={!nextStarter ? "/lo-trinh/hsk/1/hoc/?bai=1" : `/lo-trinh/nhap-mon/${nextStarter.day}/`}
           className="btn btn-gold shrink-0"
         >
-          {doneCount >= 7 ? "Vào học HSK 1 · Bài 1" : `Bắt đầu Ngày ${Math.min(7, doneCount + 1)}`} <ArrowRight size={16} />
+          {!nextStarter ? "Vào học HSK 1 · Bài 1" : `Bắt đầu Ngày ${nextStarter.day}`} <ArrowRight size={16} />
         </Link>
       </section>
 

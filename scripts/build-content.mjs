@@ -47,13 +47,14 @@ for (const line of (await readFile(path.join(RAW, "CVDICT.u8"), "utf8")).split(/
   const first = defs
     .split("/")
     .map((d) => d.trim())
-    .find((d) => d && !/^(CL|LT|Lượng từ)\s*[:：]|^(biến thể|xem |họ )/i.test(d));
+    .find((d) => d && !/^(CL|LT|Lượng từ)\s*[:：]|^(biến thể|xem |họ )/i.test(d) && !/\((?:slang|tiếng lóng)\)/i.test(d));
   if (first && (!cv.has(simp) || (!isProper && cv.get(simp).proper))) {
     cv.set(simp, {
       vi: first
-        .replace(/(\p{Script=Han}+)\|(\p{Script=Han}+)\[[^\]]*\]/gu, "$2")
+        .replace(/([\p{Script=Han}A-Za-z0-9]+)\|([\p{Script=Han}A-Za-z0-9]+)(?:\[[^\]]*\])?/gu, "$2")
         .replace(/(\p{Script=Han}+)\[[^\]]*\]/gu, "$1")
         .replace(/\s*\((?:CL|LT|Lượng từ)\s*[:：][^)]*\)/gi, "")
+        .replace(/\s*\(?(?:cũng (?:đọc|phát âm)(?: là)?|tiếng Đài Loan (?:đọc|phát âm)(?: là)?|cách (?:đọc|phát âm) ở Đài Loan)\s*[:：]?[^);]*\)?/gi, "")
         .replace(/\[[^\]]+\]/g, "")
         .replace(/\s{2,}/g, " ")
         .trim(),
@@ -80,6 +81,76 @@ const MAXLEN = 6;
 const isHan = (c) => /\p{Script=Han}/u.test(c);
 const isNeutralAA = (w) => [...w].length === 2 && w[0] === w[1] && !AA_KEEP_TONE.has(w) && (aaNeutralSet.has(w) || verbChars.has(w[0]));
 
+// Chặn gộp nhầm các cụm chữ tình cờ trùng tiếng lóng mạng / ngày lễ / địa danh
+const NO_MERGE = new Set([
+  "几号", "我去", "真香", "小的", "天年", "商水", "五四", "三八", "二度", "三度", "一家", "天上",
+]);
+// Từ ghép ngữ cảnh & từ cuốn lưỡi 儿 thường gặp trong bài đọc / hội thoại
+const CONTEXT_WORDS = new Map([
+  ["第一天", { py: "dì yī tiān", vi: "ngày đầu tiên", lv: 2, hv: "đệ nhất thiên" }],
+  ["早上好", { py: "zǎo shang hǎo", vi: "chào buổi sáng", lv: 1, hv: "tảo thượng hảo" }],
+  ["一下子", { py: "yí xià zi", vi: "thoáng chốc, một loáng", lv: 3, hv: "nhất hạ tử" }],
+  ["有点儿", { py: "yǒu diǎnr", vi: "hơi, có chút", lv: 2, hv: "hữu điểm nhi" }],
+  ["一点儿", { py: "yì diǎnr", vi: "một chút, một ít", lv: 1, hv: "nhất điểm nhi" }],
+  ["一会儿", { py: "yí huìr", vi: "một lát, chốc nữa", lv: 2, hv: "nhất hội nhi" }],
+  ["好玩儿", { py: "hǎo wánr", vi: "vui, thú vị", lv: 1, hv: "hảo ngoạn nhi" }],
+  ["聊天儿", { py: "liáo tiānr", vi: "nói chuyện, tán gẫu", lv: 3, hv: "liêu thiên nhi" }],
+  ["面条儿", { py: "miàn tiáor", vi: "mì sợi", lv: 1, hv: "diện điều nhi" }],
+  ["哪儿", { py: "nǎr", vi: "ở đâu, đâu", lv: 1, hv: "na nhi" }],
+  ["这儿", { py: "zhèr", vi: "ở đây, chỗ này", lv: 1, hv: "giá nhi" }],
+  ["那儿", { py: "nàr", vi: "ở đó, đằng kia", lv: 1, hv: "ná nhi" }],
+  ["水电", { py: "shuǐ diàn", vi: "điện nước (sinh hoạt)", lv: 3, hv: "thủy điện" }],
+  ["签", { py: "qiān", vi: "ký (hợp đồng, tên)", lv: 4, hv: "thiêm" }],
+  ["龙井", { py: "lóng jǐng", vi: "trà Long Tỉnh (danh trà Hàng Châu)", lv: 5, hv: "long tỉnh" }],
+  ["刘洋", { py: "liú yáng", vi: "Lưu Dương (tên riêng)", hv: "lưu dương" }],
+  ["王明", { py: "wáng míng", vi: "Vương Minh (tên riêng)", hv: "vương minh" }],
+  ["阮兰", { py: "ruǎn lán", vi: "Nguyễn Lan (tên riêng)", hv: "nguyễn lan" }],
+  ["小明", { py: "xiǎo míng", vi: "Tiểu Minh (tên riêng)", hv: "tiểu minh" }],
+  ["小兰", { py: "xiǎo lán", vi: "Tiểu Lan (tên riêng)", hv: "tiểu lan" }],
+]);
+for (const k of NO_MERGE) {
+  hsk.delete(k);
+  cv.delete(k);
+}
+
+const NEUTRAL_SECOND_WORDS = new Set([
+  "东西", "先生", "朋友", "认识", "知道", "告诉", "意思", "喜欢", "漂亮", "衣服", "便宜",
+  "故事", "事情", "时候", "地方", "名字", "妻子", "桌子", "椅子", "杯子", "孩子", "儿子",
+  "包子", "饺子", "裤子", "本子", "早上", "晚上", "客气", "关系",
+]);
+const ERHUA_BASES = new Set(["一点", "有点", "一会", "好玩", "面条", "小孩", "哪", "这", "那", "聊天", "一块", "门", "花"]);
+const ZHI3_NEXT = new Set(["知", "穿", "有", "是", "要", "好", "能", "看", "吃", "喝", "想", "学", "说", "做", "买", "去", "来", "用", "在", "会"]);
+
+function fixContextCharPys(chars, hanPi, pys) {
+  for (let i = 0; i < chars.length; i++) {
+    const pIdx = hanPi[i];
+    if (pIdx < 0) continue;
+    const ch = chars[i];
+    const prev = chars[i - 1] ?? "";
+    const next = chars[i + 1] ?? "";
+    if (ch === "觉" && /睡[^，。！？]{0,6}$/.test(chars.slice(0, i).join(""))) pys[pIdx] = "jiào";
+    if (ch === "只" && ZHI3_NEXT.has(next)) pys[pIdx] = "zhǐ";
+    if (ch === "地" && prev && isHan(prev) && next && isHan(next) && !["方", "铁", "图", "球", "面", "板", "址", "位", "区"].includes(next)) {
+      pys[pIdx] = "de";
+    }
+    if (ch === "得") {
+      if (["你", "我", "他", "她", "们", "还", "也", "就", "真"].includes(prev) && ["在", "去", "先", "把", "跟", "向", "给", "多", "快", "早"].includes(next)) {
+        pys[pIdx] = "děi";
+      } else if (prev && isHan(prev) && !["获", "取", "赢", "所", "难", "不"].includes(prev)) {
+        pys[pIdx] = "de";
+      }
+    }
+    if (i >= 1 && ch === prev && chars[i - 2] !== ch && next !== ch && isNeutralAA(prev + ch)) {
+      pys[pIdx] = stripTone(pys[pIdx]);
+    }
+    if (i >= 1 && NEUTRAL_SECOND_WORDS.has(prev + ch)) {
+      pys[pIdx] = stripTone(pys[pIdx]);
+    }
+    if (ch === "不" && prev === "对" && next === "起") pys[pIdx] = "bu";
+    if (ch === "子" && chars[i - 2] === "一" && prev === "下") pys[pIdx] = "zi";
+  }
+}
+
 function pinyinZh(text) {
   const chars = [...text];
   const pys = pinyin(text, { type: "array", nonZh: "consecutive" });
@@ -92,16 +163,29 @@ function pinyinZh(text) {
       if (i === 0 || isHan(chars[i - 1])) pi++;
     }
   }
+  fixContextCharPys(chars, hanPi, pys);
   for (let i = 1; i < chars.length; i++) {
-    if (hanPi[i] >= 0 && chars[i] === chars[i - 1] && chars[i - 2] !== chars[i] && chars[i + 1] !== chars[i]) {
-      if (isNeutralAA(chars[i - 1] + chars[i])) pys[hanPi[i]] = stripTone(pys[hanPi[i]]);
+    if (chars[i] === "儿" && hanPi[i] >= 0 && hanPi[i - 1] >= 0) {
+      const twoBack = (chars[i - 2] ?? "") + chars[i - 1];
+      if (ERHUA_BASES.has(twoBack) || ERHUA_BASES.has(chars[i - 1])) {
+        pys[hanPi[i - 1]] = pys[hanPi[i - 1]].replace(/r$/, "") + "r";
+        pys[hanPi[i]] = "";
+      }
     }
   }
-  return pys.join(" ");
+  return pys.filter(Boolean).join(" ");
 }
 
-/** tách từ bằng quy hoạch động (ít từ nhất, ưu tiên từ HSK) + pinyin theo ngữ cảnh câu */
-const wordCost = (w) => ([...w].length === 1 ? 1 : hsk.has(w) ? 1 : isNeutralAA(w) ? 1.4 : cv.has(w) ? 1.6 : Infinity);
+/** tách từ bằng quy hoạch động (ít từ nhất, ưu tiên từ ngữ cảnh & HSK) + pinyin theo ngữ cảnh câu */
+const wordCost = (w) => {
+  if (NO_MERGE.has(w)) return Infinity;
+  if (CONTEXT_WORDS.has(w)) return 0.85;
+  if ([...w].length === 1) return 1;
+  if (hsk.has(w)) return 1;
+  if (isNeutralAA(w)) return 1.4;
+  if (cv.has(w)) return 1.6;
+  return Infinity;
+};
 function bestSplit(chars) {
   const n = chars.length;
   const cost = new Array(n + 1).fill(Infinity);
@@ -122,13 +206,21 @@ function segment(text, maxLv = 7) {
   const chars = [...text];
   const pys = pinyin(text, { type: "array", nonZh: "consecutive" });
   const charPy = [];
+  const hanPi = [];
   let pi = 0;
   for (let i = 0; i < chars.length; i++) {
-    if (isHan(chars[i])) charPy[i] = pys[pi++];
-    else {
+    if (isHan(chars[i])) {
+      hanPi[i] = pi;
+      charPy[i] = pys[pi++];
+    } else {
+      hanPi[i] = -1;
       charPy[i] = "";
       if (i === 0 || isHan(chars[i - 1])) pi++;
     }
+  }
+  fixContextCharPys(chars, hanPi, pys);
+  for (let i = 0; i < chars.length; i++) {
+    if (hanPi[i] >= 0) charPy[i] = pys[hanPi[i]];
   }
   const tokens = [];
   let i = 0;
@@ -144,12 +236,16 @@ function segment(text, maxLv = 7) {
     while (end < chars.length && isHan(chars[end])) end++;
     for (const len of bestSplit(chars.slice(i, end))) {
       const w = chars.slice(i, i + len).join("");
-      const info = hsk.get(w);
+      const ctxOverride = CONTEXT_WORDS.get(w);
+      const info = ctxOverride ?? hsk.get(w);
       const cvInfo = cv.get(w);
       let ctxPy = charPy.slice(i, i + len).join(" ");
-      if (w === "觉" && /睡[^，。！？]{0,4}$/.test(chars.slice(0, i).join(""))) ctxPy = "jiào";
-      let py = info?.py && info.py.split(" ").length === len && len > 1 ? info.py : ctxPy;
-      if (isNeutralAA(w)) {
+      let py = ctxOverride?.py
+        ? ctxOverride.py
+        : info?.py && (info.py.split(" ").length === len || w.endsWith("儿")) && len > 1
+          ? info.py
+          : ctxPy;
+      if (!ctxOverride && isNeutralAA(w)) {
         py = info?.py && info.py.split(" ").length === 2
           ? info.py
           : cvInfo?.py && cvInfo.py.split(" ").length === 2 && !/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(cvInfo.py.split(" ")[1])

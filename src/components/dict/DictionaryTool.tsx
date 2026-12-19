@@ -62,7 +62,7 @@ export function DictionaryTool() {
           autoFocus
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Tra từ: 学习 · xuexi · học tập"
+          placeholder="Tra từ: 学习 · xuexi / xuéxí / xue2xi2 · học tập · nhĩ hảo"
           className="w-full rounded-2xl border-2 border-border bg-surface pl-12 pr-12 py-4 text-lg outline-none focus:border-primary han-sans"
         />
         {loadingFull && <Loader2 className="absolute right-4 top-1/2 -translate-y-1/2 animate-spin text-muted" size={20} />}
@@ -89,7 +89,10 @@ export function DictionaryTool() {
               <button key={r.simp + r.pn + i} onClick={() => setSel(r)} className={`w-full text-left px-4 py-3 flex items-center gap-3 transition ${sel === r ? "bg-primary-soft/60" : "hover:bg-bg-soft"}`}>
                 <span className="han-sans text-2xl shrink-0">{r.simp}</span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold">{r.py}</span>
+                  <span className="flex items-center gap-2">
+                    <span className="text-sm font-semibold">{r.py}</span>
+                    {r.hv && <span className="text-[11px] uppercase text-muted font-medium">· {r.hv}</span>}
+                  </span>
                   <span className="block text-xs text-muted truncate">{r.vi.join("; ")}</span>
                 </span>
                 {r.lv && <span className="pill bg-gold-soft shrink-0 !text-[10px]">{levelLabel(r.lv)}</span>}

@@ -69,14 +69,30 @@ export function buildMockTest(level: number, words: Word[], src: MockSource, see
   const r = rng(seed);
   const cfg = MOCK_CONFIG[level] ?? MOCK_CONFIG[1];
   const lvWords = words.filter((w) => w.lv <= level);
-  const maxSentLen = level >= 5 ? 34 : 22;
+  const allowedChars = new Set<string>();
+  for (const w of lvWords) for (const ch of w.hz) allowedChars.add(ch);
+  const maxSentLen = level >= 5 ? 34 : level <= 2 ? 16 : 22;
   const sents: Sent[] = [];
-  for (const w of lvWords) for (const e of w.ex ?? []) if (e.vi && [...e.zh].length <= maxSentLen) sents.push({ zh: e.zh, vi: e.vi, tk: e.tk, word: w });
+  const seenSent = new Set<string>();
+  for (const w of lvWords) {
+    for (const e of w.ex ?? []) {
+      if (!e.vi || [...e.zh].length > maxSentLen || seenSent.has(e.zh)) continue;
+      // Ở HSK 1–2, loại bỏ câu có quá 2 chữ Hán nằm ngoài kho từ vựng của cấp thi để không lọt câu vượt cấp
+      if (level <= 2) {
+        const outOfLv = [...e.zh].filter((ch) => /\p{Script=Han}/u.test(ch) && !allowedChars.has(ch)).length;
+        if (outOfLv > 2) continue;
+      }
+      seenSent.add(e.zh);
+      sents.push({ zh: e.zh, vi: e.vi, tk: e.tk, word: w });
+    }
+  }
   // ưu tiên câu của đúng cấp
   const main = shuffle(sents.filter((s) => s.word.lv === level), r).concat(shuffle(sents.filter((s) => s.word.lv < level), r));
   const viPool = sents.map((s) => s.vi);
-  const pairs = src.dialogues.filter((d) => d.level <= Math.max(level, 2)).flatMap((d) => d.lines.slice(0, -1).map((l, i) => ({ q: l, a: d.lines[i + 1] })).filter((p) => p.q.role !== p.a.role));
-  const replyPool = src.dialogues.flatMap((d) => d.lines.map((l) => l.zh));
+  const lvDialogues = src.dialogues.filter((d) => d.level <= level);
+  const activeDialogues = lvDialogues.length >= 2 ? lvDialogues : src.dialogues.filter((d) => d.level <= Math.max(level, 2));
+  const pairs = activeDialogues.flatMap((d) => d.lines.slice(0, -1).map((l, i) => ({ q: l, a: d.lines[i + 1] })).filter((p) => p.q.role !== p.a.role));
+  const replyPool = activeDialogues.flatMap((d) => d.lines.map((l) => l.zh));
   const passages = src.passages.filter((p) => p.level <= level).length ? src.passages.filter((p) => p.level <= level) : src.passages;
   const used = new Set<string>();
   let n = 0;
@@ -136,7 +152,7 @@ export function buildMockTest(level: number, words: Word[], src: MockSource, see
         const distractors = pickDistinct(allPassageVi, p.vi, 3, r);
         if (distractors.length >= 3) {
           used.add(p.zh);
-          qs.push({ id: id(), section: "doc", kind, text: p.zh, answer: p.vi, options: shuffle([p.vi, ...distractors], r) });
+          qs.push({ id: id(), section: "doc", kind, text: p.zh, answer: p.vi, options: shuffle([p.vi, ...distractors], r), explain: p.vi });
           continue;
         }
       }

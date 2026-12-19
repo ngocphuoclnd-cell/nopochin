@@ -14,7 +14,8 @@ import { QuizResultCard } from "./QuizResultCard";
 
 export function LessonQuiz({ level }: { level: number }) {
   const params = useSearchParams();
-  const bai = Number(params.get("bai") || 1);
+  const rawBai = Number(params.get("bai"));
+  const bai = Number.isFinite(rawBai) && rawBai >= 1 ? Math.floor(rawBai) : 1;
   const dictation = params.get("mode") === "nghe";
   const [data, setData] = useState<LevelData | null>(null);
   const [lesson, setLesson] = useState<Lesson | null>(null);
@@ -22,6 +23,7 @@ export function LessonQuiz({ level }: { level: number }) {
   const [result, setResult] = useState<(QuizResult & { stars: number; passed: boolean; xp: number }) | null>(null);
   const [round, setRound] = useState(0);
   const recordQuiz = useProgress((s) => s.recordQuiz);
+  const markLearned = useProgress((s) => s.markLearned);
   const addXp = useProgress((s) => s.addXp);
   const reviewCard = useProgress((s) => s.reviewCard);
   const addToReview = useProgress((s) => s.addToReview);
@@ -30,15 +32,17 @@ export function LessonQuiz({ level }: { level: number }) {
   useEffect(() => {
     loadLevel(level).then((d) => {
       setData(d);
-      const l = d.lessons[bai - 1] ?? d.lessons[0];
+      const clampedIdx = Math.min(d.lessons.length, Math.max(1, bai));
+      const l = d.lessons[clampedIdx - 1] ?? d.lessons[0];
       setLesson(l);
-      // nhiễu lấy từ các bài lân cận
-      const from = Math.max(0, l.index - 4), to = Math.min(d.lessons.length, l.index + 3);
+      // Ở các bài đầu HSK 1 (Bài 1–3), chỉ lấy từ nhiễu trong các bài đã học tới bài hiện tại để không ném từ chưa học vào mặt người mới
+      const from = Math.max(0, l.index - 4);
+      const to = level === 1 && l.index <= 3 ? Math.max(1, l.index) : Math.min(d.lessons.length, l.index + 3);
       const pool = d.lessons.slice(from, to).flatMap((x) => x.words);
-      setQuestions(dictation ? buildDictation(l.words) : buildLessonQuiz(l.words, pool, Math.max(12, Math.round(l.words.length * 1.5))));
+      setQuestions(dictation ? buildDictation(l.words, pool) : buildLessonQuiz(l.words, pool, Math.max(12, Math.round(l.words.length * 1.5))));
       setResult(null);
+      setLastLesson(level, l.index);
     });
-    setLastLesson(level, bai);
   }, [level, bai, dictation, round, setLastLesson]);
 
   const onComplete = (r: QuizResult) => {
@@ -46,11 +50,19 @@ export function LessonQuiz({ level }: { level: number }) {
     const score = r.correct / r.total;
     let stars = 0, passed = score >= 0.8, bonus = 0;
     if (!dictation) {
+      const wasLearned = !!useProgress.getState().lessons[lesson.id]?.learned;
+      if (score >= 0.8 && !wasLearned) {
+        markLearned(lesson.id, lesson.words.map((w) => w.id));
+      }
       const res = recordQuiz(lesson.id, score);
       stars = res.stars;
       passed = res.passed;
       bonus = passed ? 10 + stars * 5 : 0;
       if (bonus) addXp(bonus);
+      if (passed && data) {
+        if (lesson.index < data.lessons.length) setLastLesson(level, lesson.index + 1);
+        else if (level < 7) setLastLesson(level + 1, 1);
+      }
     } else if (passed) { bonus = 5; addXp(5); }
     // từ sai: đưa vào ôn tập và đánh dấu "Again" để gặp lại sớm
     for (const w of r.wrong) { addToReview(`w:${w.id}`); reviewCard(`w:${w.id}`, Rating.Again); }

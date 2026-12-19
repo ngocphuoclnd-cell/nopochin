@@ -25,21 +25,21 @@ const TONE_SHORT_VI: Record<string, string> = {
   "5": "Thanh nhẹ (·)",
 };
 
-/** Hiển thị câu hoặc cụm chữ Hán kèm ruby Pinyin phía trên cho người mới (bỏ qua khoảng trống ＿＿) */
-function HanziWithRuby({ text, showPy }: { text: string; showPy: boolean }) {
+/** Hiển thị câu hoặc cụm chữ Hán kèm ruby Pinyin phía trên (ưu tiên câu đầy đủ trước khi đục lỗ để giữ đúng chữ đa âm & biến điệu) */
+function HanziWithRuby({ text, fullZh, showPy }: { text: string; fullZh?: string; showPy: boolean }) {
   if (!showPy) return <>{text}</>;
   const chars = [...text];
-  const pyArr = pinyin(text, { type: "array", nonZh: "spaced" });
-  // Đi từng ký tự để khớp chính xác từng chữ Hán với âm Pinyin
-  const hanOnly = chars.filter((c) => /\p{Script=Han}/u.test(c)).join("");
+  const refChars = fullZh && [...fullZh].length === chars.length ? [...fullZh] : chars;
+  const hanOnly = refChars.filter((c) => /\p{Script=Han}/u.test(c)).join("");
   const hanPy = hanOnly ? pinyin(hanOnly, { type: "array" }) : [];
-  void pyArr;
   let hi = 0;
   return (
     <span className="leading-[2.3]">
       {chars.map((ch, idx) => {
+        const refCh = refChars[idx];
+        const refIsHan = /\p{Script=Han}/u.test(refCh);
+        const py = refIsHan ? (hanPy[hi++] ?? "") : "";
         if (/\p{Script=Han}/u.test(ch)) {
-          const py = hanPy[hi++] ?? "";
           return (
             <ruby key={idx} className="mx-[0.5px]">
               {ch}
@@ -92,8 +92,16 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
 
   const submitTyped = (overrideVal?: string) => {
     const raw = overrideVal ?? typed;
-    if (status || !raw.trim()) return;
-    const v = q.type === "dictation" ? commitTrailingPinyin(raw, { targetWord: q.word, pool: q.pool ?? [q.word] }).trim() : raw.trim();
+    const trimmed = raw.trim();
+    if (status || !trimmed) return;
+    // Nếu người học gõ Pinyin kèm số thanh (vd "ni3 hao3") hoặc dấu thanh ở chế độ 英, chấm thẳng Pinyin để giữ chính xác phản hồi thanh điệu
+    const isExplicitPinyin =
+      !/\p{Script=Han}/u.test(trimmed) &&
+      (/[1-5]/.test(trimmed) || /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(trimmed));
+    const v =
+      q.type === "dictation" && !isExplicitPinyin
+        ? commitTrailingPinyin(trimmed, { pool: q.pool && q.pool.length > 1 ? q.pool : undefined }).trim()
+        : trimmed;
     if (v !== typed) setTyped(v);
     if (/\p{Script=Han}/u.test(v)) return finishAnswer(v === q.word.hz || v === q.word.tr);
     const r = checkPinyin(v, q.word.py);
@@ -184,8 +192,20 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
         </span>
       );
     }
-    const ow = opt === w.hz ? w : undefined;
-    return <span className="han-sans text-2xl">{ow ? hz(ow) : opt}</span>;
+    const ow = opt === w.hz ? w : q.pool?.find((x) => x.hz === opt);
+    const displayHz = ow ? hz(ow) : opt;
+    const showOptPyBefore = !status && q.type === "cloze" && effectivePy && ow;
+    return (
+      <span className="min-w-0 flex-1">
+        <span className="han-sans text-2xl block leading-snug">{displayHz}</span>
+        {showOptPyBefore && <span className="block text-xs text-muted">{ow.py}</span>}
+        {status && ow && (
+          <span className="block text-xs text-muted truncate">
+            {ow.py} · {meaningOf(ow)}
+          </span>
+        )}
+      </span>
+    );
   };
 
   return (
@@ -260,7 +280,7 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
           {q.type === "cloze" && (
             <>
               <div className="han-sans text-2xl md:text-3xl leading-relaxed">
-                <HanziWithRuby text={q.prompt ?? "＿＿"} showPy={effectivePy} />
+                <HanziWithRuby text={q.prompt ?? "＿＿"} fullZh={q.fullZh} showPy={effectivePy} />
               </div>
               <div className="text-sm text-muted mt-2">{w.ex?.[0]?.vi ?? w.ex?.[0]?.en ?? meaningOf(w)}</div>
             </>
@@ -347,11 +367,10 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
               commitFirstOnEnter
               enableChinesePunctuation={false}
               disabled={!!status}
-              targetWord={w}
-              pool={q.pool ?? [w]}
+              pool={q.pool && q.pool.length > 1 ? q.pool : undefined}
               onEnterSubmit={(v) => submitTyped(v)}
               inputTestId="dictation-ime-input"
-              placeholder="Gõ pinyin chọn chữ Hán (Shift: gõ số)"
+              placeholder="Gõ Pinyin chọn chữ Hán (hoặc bấm Shift gõ ni3 hao3)"
               className={`w-full rounded-2xl border-2 px-4 py-3 text-lg han-sans bg-surface outline-none ${status === "right" ? "border-jade" : status === "wrong" ? "border-danger" : status === "almost" ? "border-gold" : "border-border focus:border-primary"}`}
             />
             <button onClick={() => submitTyped()} disabled={!!status || !typed.trim()} className="btn btn-primary !py-3.5 shrink-0">Kiểm tra</button>

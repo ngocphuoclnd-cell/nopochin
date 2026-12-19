@@ -7,6 +7,7 @@ import { levelLabel } from "@/lib/levels";
 import { buildPlacement, type Question } from "@/lib/quiz";
 import type { LevelData } from "@/lib/types";
 import { useProgress } from "@/store/progress";
+import { Rating } from "@/lib/srs";
 import { QuizRunner, type QuizResult } from "./QuizRunner";
 import { QuizResultCard } from "./QuizResultCard";
 
@@ -20,6 +21,8 @@ export function PlacementTest({ level }: { level: number }) {
   const [round, setRound] = useState(0);
   const skipLevel = useProgress((s) => s.skipLevel);
   const addXp = useProgress((s) => s.addXp);
+  const addToReview = useProgress((s) => s.addToReview);
+  const reviewCard = useProgress((s) => s.reviewCard);
 
   useEffect(() => {
     loadLevel(level).then((d) => {
@@ -34,6 +37,10 @@ export function PlacementTest({ level }: { level: number }) {
     if (passed && data) {
       skipLevel(level, data.lessons.map((l) => l.id));
       addXp(50);
+    }
+    for (const w of r.wrong) {
+      addToReview(`w:${w.id}`);
+      reviewCard(`w:${w.id}`, Rating.Again);
     }
     setResult({ ...r, passed });
   };

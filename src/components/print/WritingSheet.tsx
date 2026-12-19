@@ -49,21 +49,44 @@ function StrokeSteps({ ch }: { ch: string }) {
 export function WritingSheet() {
   const params = useSearchParams();
   const raw = params.get("chu") ?? "你好我是学生";
+  const wordsParam = (params.get("tu") ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
   const title = params.get("ten") ?? "Vở luyện viết";
   const chars = [...new Set([...raw].filter((c) => /\p{Script=Han}/u.test(c)))].slice(0, 40);
   const [info, setInfo] = useState<Record<string, CharInfo>>({});
   const [py, setPy] = useState<Record<string, string>>({});
+  const [wordPys, setWordPys] = useState<Record<string, string>>({});
 
   useEffect(() => {
     loadChars().then(setInfo).catch(() => {});
-    import("pinyin-pro").then(({ pinyin }) => setPy(Object.fromEntries(chars.map((c) => [c, pinyin(c)]))));
+    import("pinyin-pro").then(({ pinyin }) => {
+      const charPyMap: Record<string, string> = {};
+      const wPyMap: Record<string, string> = {};
+      // Tính Pinyin theo từng từ ghép trước để chữ đa âm (了 le, 睡觉 jiào, 音乐 yuè, 银行 háng) đúng ngữ cảnh bài học
+      for (const word of wordsParam) {
+        const wChars = [...word].filter((c) => /\p{Script=Han}/u.test(c));
+        if (!wChars.length) continue;
+        const arr = wChars.length === 1 && wChars[0] === "了" ? ["le"] : pinyin(wChars.join(""), { type: "array" });
+        wPyMap[word] = arr.join(" ");
+        wChars.forEach((ch, idx) => {
+          if (!charPyMap[ch] && arr[idx]) charPyMap[ch] = arr[idx];
+        });
+      }
+      for (const c of chars) {
+        if (!charPyMap[c]) charPyMap[c] = c === "了" ? "le" : pinyin(c);
+      }
+      setPy(charPyMap);
+      setWordPys(wPyMap);
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [raw]);
+  }, [raw, params.get("tu")]);
 
   return (
     <div className="mx-auto max-w-[210mm] px-4 py-6 print:p-0 bg-white text-[#2a211c]">
       <div className="no-print flex items-center justify-between gap-3 mb-4">
-        <div className="text-sm text-muted">Mẹo: chọn khổ A4, lề mặc định. Có thể lưu thành PDF.</div>
+        <div className="text-sm text-[#5c4f45]">Mẹo: chọn khổ A4, lề mặc định. Có thể lưu thành PDF.</div>
         <button onClick={() => window.print()} className="btn btn-primary shrink-0 whitespace-nowrap"><Printer size={16} /> In / Lưu PDF</button>
       </div>
       <div className="flex items-end justify-between border-b-2 border-[#8e1f2b] pb-2 mb-3">
@@ -73,6 +96,16 @@ export function WritingSheet() {
         </div>
         <div className="text-right text-xs"><b className="text-[#8e1f2b]">NopoChin</b><br />nopochin · luyện viết chữ Hán</div>
       </div>
+      {wordsParam.length > 0 && (
+        <div className="mb-3 pb-2 border-b border-[#e6dccb] flex flex-wrap gap-x-4 gap-y-1 text-xs">
+          <b className="text-[#8e1f2b]">Từ vựng trong bài:</b>
+          {wordsParam.map((w) => (
+            <span key={w} className="han-sans">
+              <b>{w}</b> {wordPys[w] ? <span className="text-[#5c4f45]">({wordPys[w]})</span> : null}
+            </span>
+          ))}
+        </div>
+      )}
       <div className="space-y-3 overflow-x-auto print:overflow-visible">
         {chars.map((c) => (
           <div key={c} className="break-inside-avoid">

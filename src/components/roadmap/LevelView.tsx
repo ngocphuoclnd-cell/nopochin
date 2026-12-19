@@ -352,8 +352,19 @@ function LessonCard({ lesson, unlocked, progress, isCurrent }: { lesson: Lesson;
             <Link href={`${base}/hoc/?bai=${lesson.index}`} className="btn btn-primary !py-2"><BookOpen size={15} /> 1. Học thẻ</Link>
             <Link href={`${base}/bai-tap/?bai=${lesson.index}`} className={`btn !py-2 ${progress?.learned ? "btn-gold" : "btn-ghost"}`}><Zap size={15} /> 2. Bài tập</Link>
             <Link href={`${base}/bai-tap/?bai=${lesson.index}&mode=nghe`} className="btn btn-ghost !py-2"><Ear size={15} /> Nghe viết</Link>
-            <Link href={`/cong-cu/luyen-viet/?chu=${encodeURIComponent(lesson.words.map((w) => w.hz).join(""))}`} className="btn btn-ghost !py-2"><PenTool size={15} /> Viết chữ</Link>
-            <Link href={`/in/vo-luyen-viet/?chu=${encodeURIComponent(lesson.words.map((w) => w.hz).join(""))}&ten=${encodeURIComponent(`HSK ${lesson.level} · Bài ${lesson.index}`)}`} target="_blank" className="btn btn-ghost !py-2"><Printer size={15} /> In vở</Link>
+            <Link
+              href={`/cong-cu/luyen-viet/?chu=${encodeURIComponent(lesson.words.map((w) => hz(w)).join(""))}&tu=${encodeURIComponent(lesson.words.map((w) => hz(w)).join(","))}`}
+              className="btn btn-ghost !py-2"
+            >
+              <PenTool size={15} /> Viết chữ
+            </Link>
+            <Link
+              href={`/in/vo-luyen-viet/?chu=${encodeURIComponent(lesson.words.map((w) => hz(w)).join(""))}&tu=${encodeURIComponent(lesson.words.map((w) => hz(w)).join(","))}&ten=${encodeURIComponent(`HSK ${lesson.level} · Bài ${lesson.index}`)}`}
+              target="_blank"
+              className="btn btn-ghost !py-2"
+            >
+              <Printer size={15} /> In vở
+            </Link>
           </>
         ) : (
           <span className="text-xs text-muted">Hoàn thành bài trước (≥ 80%) hoặc thi vượt cấp để mở khóa.</span>

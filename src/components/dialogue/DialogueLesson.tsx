@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Volume2, Mic, Plus, Check, Play, Pause, Languages, Target, Lightbulb, MessageSquareQuote, Users, ClipboardCheck, Eye, EyeOff } from "lucide-react";
+import { ArrowLeft, ArrowRight, Volume2, Mic, Plus, Check, Play, Pause, Languages, Target, Lightbulb, MessageSquareQuote, Users, ClipboardCheck, Eye, EyeOff, Search, X } from "lucide-react";
 import { pinyin } from "pinyin-pro";
 import { speak, stopSpeaking } from "@/lib/tts";
 import { levelLabel } from "@/lib/levels";
@@ -26,13 +26,35 @@ export interface DialogueDoc {
 type Tab = "mau-cau" | "hoi-thoai" | "nhap-vai" | "bai-tap";
 const TABS: [Tab, string, typeof Target][] = [["mau-cau", "1. Mẫu câu", MessageSquareQuote], ["hoi-thoai", "2. Hội thoại", Languages], ["nhap-vai", "3. Nhập vai", Users], ["bai-tap", "4. Bài tập", ClipboardCheck]];
 
-function Tokens({ tokens, showPy }: { tokens: Token[]; showPy: boolean }) {
+function Tokens({
+  tokens,
+  showPy,
+  activeToken,
+  onPickToken,
+}: {
+  tokens: Token[];
+  showPy: boolean;
+  activeToken?: Token | null;
+  onPickToken?: (tk: Token) => void;
+}) {
   const toneColors = useProgress((s) => s.settings.toneColors);
   return (
     <span className={showPy ? "leading-[2.4]" : ""}>
       {groupTokens(tokens).map((g) => (
         <span key={g[0].i} className="whitespace-nowrap">
-          {g.map(({ tk, i }) => <TokenView key={i} tk={tk} showPy={showPy} toneColors={toneColors} active={false} onClick={() => speak(tk.t)} />)}
+          {g.map(({ tk, i }) => (
+            <TokenView
+              key={i}
+              tk={tk}
+              showPy={showPy}
+              toneColors={toneColors}
+              active={!!activeToken && activeToken === tk}
+              onClick={() => {
+                speak(tk.t);
+                if (tk.py) onPickToken?.(tk);
+              }}
+            />
+          ))}
         </span>
       ))}
     </span>
@@ -47,9 +69,19 @@ export function DialogueLesson({ doc, total = 24, next }: { doc: DialogueDoc; to
   const addToReview = useProgress((s) => s.addToReview);
   const [showVi, setShowVi] = useState(true);
   const [playing, setPlaying] = useState<number | null>(null);
+  const [selToken, setSelToken] = useState<Token | null>(null);
   const stopRef = useRef(false);
 
   useEffect(() => () => stopSpeaking(), []);
+
+  useEffect(() => {
+    if (!selToken) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelToken(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selToken]);
 
   const playAll = async () => {
     stopRef.current = false;
@@ -87,9 +119,9 @@ export function DialogueLesson({ doc, total = 24, next }: { doc: DialogueDoc; to
         </div>
       </section>
 
-      <div className="flex gap-1 p-1 rounded-2xl bg-surface border border-border overflow-x-auto scrollbar-none sticky top-[68px] z-30">
+      <div className="flex gap-1 p-1 rounded-2xl bg-surface border border-border overflow-x-auto scrollbar-none sticky top-[4.25rem] z-30">
         {TABS.map(([k, l, I]) => (
-          <button key={k} onClick={() => { stopRef.current = true; stopSpeaking(); setPlaying(null); setTab(k); }} className={`flex-1 shrink-0 whitespace-nowrap px-3 py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-1.5 transition ${tab === k ? "bg-primary text-on-primary" : "text-muted hover:text-ink"}`}>
+          <button key={k} onClick={() => { stopRef.current = true; stopSpeaking(); setPlaying(null); setSelToken(null); setTab(k); }} className={`flex-1 shrink-0 whitespace-nowrap px-3 py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-1.5 transition ${tab === k ? "bg-primary text-on-primary" : "text-muted hover:text-ink"}`}>
             <I size={15} /> {l}
           </button>
         ))}
@@ -102,14 +134,20 @@ export function DialogueLesson({ doc, total = 24, next }: { doc: DialogueDoc; to
             const saved = !!cards[id];
             return (
               <div key={k} className="card p-4">
-                <div className="han-sans text-2xl"><Tokens tokens={p.tokens} showPy={settings.showPinyin} /></div>
+                <div className="han-sans text-2xl"><Tokens tokens={p.tokens} showPy={settings.showPinyin} activeToken={selToken} onPickToken={setSelToken} /></div>
                 <div className="text-[15px] mt-1">{p.vi}</div>
                 {p.note && <div className="text-xs text-muted mt-1">💡 <span className="han-sans">{p.note}</span></div>}
                 <div className="flex flex-wrap gap-2 mt-3 text-xs">
                   <button onClick={() => speak(p.zh)} className="btn btn-ghost !py-1 !px-2.5"><Volume2 size={13} /> Nghe</button>
                   <button onClick={() => speak(p.zh, { rate: 0.6 })} className="btn btn-ghost !py-1 !px-2.5">🐢 Chậm</button>
                   <Link href={`/cong-cu/shadowing/?text=${encodeURIComponent(p.zh)}`} className="btn btn-ghost !py-1 !px-2.5"><Mic size={13} /> Nói theo</Link>
-                  <button disabled={saved} onClick={() => addToReview(id, { id, hz: p.zh, py: p.py, vi: p.vi })} className="btn btn-ghost !py-1 !px-2.5">{saved ? <Check size={13} /> : <Plus size={13} />} {saved ? "Đã lưu" : "Lưu ôn tập"}</button>
+                  <button
+                    disabled={saved}
+                    onClick={() => addToReview(id, { id, hz: p.zh, py: p.py, vi: p.vi })}
+                    className={`btn !py-1 !px-2.5 ${saved ? "bg-jade-soft text-jade border border-jade/40 !opacity-100" : "btn-ghost"}`}
+                  >
+                    {saved ? <Check size={13} /> : <Plus size={13} />} {saved ? "Đã lưu ôn tập" : "Lưu ôn tập"}
+                  </button>
                 </div>
               </div>
             );
@@ -131,7 +169,7 @@ export function DialogueLesson({ doc, total = 24, next }: { doc: DialogueDoc; to
               <div key={k} className={`flex ${l.role === 1 ? "justify-end" : "justify-start"}`}>
                 <div className={`max-w-[88%] rounded-2xl px-4 py-3 border transition ${playing === k ? "border-gold bg-gold-soft" : l.role === 1 ? "bg-primary-soft/60 border-primary/20" : "bg-surface border-border"}`}>
                   <div className="text-[11px] font-bold text-muted mb-0.5">{doc.dialogue.roles[l.role]}</div>
-                  <div className="han-sans text-xl"><Tokens tokens={l.tokens} showPy={settings.showPinyin} /></div>
+                  <div className="han-sans text-xl"><Tokens tokens={l.tokens} showPy={settings.showPinyin} activeToken={selToken} onPickToken={setSelToken} /></div>
                   {showVi && <div className="text-sm text-muted mt-0.5">{l.vi}</div>}
                   <button onClick={() => speak(l.zh)} className="text-xs text-primary mt-1 inline-flex items-center gap-1"><Volume2 size={12} /> Nghe</button>
                 </div>
@@ -156,6 +194,44 @@ export function DialogueLesson({ doc, total = 24, next }: { doc: DialogueDoc; to
       )}
 
       {tab === "bai-tap" && <Exercises doc={doc} next={next} />}
+
+      {selToken && (
+        <div className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] lg:bottom-6 z-50 px-3 animate-pop">
+          <div className="mx-auto max-w-md card shadow-2xl p-4">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <div className="flex items-baseline gap-3">
+                  <span className="han text-4xl font-bold">{selToken.t}</span>
+                  <span className="text-lg">{selToken.py}</span>
+                </div>
+                <div className="flex gap-2 mt-1">
+                  {selToken.lv && <span className="pill bg-primary text-on-primary">{levelLabel(selToken.lv)}</span>}
+                  {selToken.hv && <span className="pill bg-gold-soft uppercase">{selToken.hv}</span>}
+                </div>
+              </div>
+              <button onClick={() => setSelToken(null)} aria-label="Đóng chú giải từ"><X size={18} /></button>
+            </div>
+            <div className="text-sm mt-2">{selToken.vi ?? "—"}</div>
+            {(() => {
+              const tkId = `s:${selToken.t}|${selToken.py ?? ""}`;
+              const tkSaved = !!cards[tkId];
+              return (
+                <div className="flex flex-wrap gap-2 mt-3">
+                  <button onClick={() => speak(selToken.t)} className="btn btn-ghost !py-1.5 !px-3 text-xs"><Volume2 size={14} /> Nghe</button>
+                  <button
+                    disabled={tkSaved}
+                    onClick={() => addToReview(tkId, { id: tkId, hz: selToken.t, py: selToken.py ?? "", vi: selToken.vi ?? "", hv: selToken.hv })}
+                    className={`btn !py-1.5 !px-3 text-xs ${tkSaved ? "bg-jade-soft text-jade border border-jade/40 !opacity-100" : "btn-ghost"}`}
+                  >
+                    {tkSaved ? <Check size={14} /> : <Plus size={14} />} {tkSaved ? "Đã lưu" : "Ôn tập"}
+                  </button>
+                  <Link href={`/cong-cu/tu-dien/?q=${encodeURIComponent(selToken.t)}`} className="btn btn-ghost !py-1.5 !px-3 text-xs"><Search size={14} /> Từ điển</Link>
+                </div>
+              );
+            })()}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -232,41 +308,31 @@ function Exercises({ doc, next }: { doc: DialogueDoc; next?: { slug: string; tit
                     const oHan = extractHan(o);
                     const oPy = showPinyin ? inlinePinyinLine(o) : "";
                     return (
-                      <button
-                        key={oi}
-                        onClick={() => {
-                          if (a === null) {
-                            setAnswers((as) => as.map((x, k) => (k === qi ? oi : x)));
-                            if (oHan) speak(oHan);
-                          }
-                        }}
-                        className={`text-left rounded-xl border-2 px-3 py-2 han-sans transition flex items-center justify-between gap-2 ${cls}`}
-                      >
-                        <span className="min-w-0">
+                      <div key={oi} className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (a === null) {
+                              setAnswers((as) => as.map((x, k) => (k === qi ? oi : x)));
+                              if (oHan) speak(oHan);
+                            }
+                          }}
+                          className={`flex-1 min-w-0 text-left rounded-xl border-2 px-3 py-2 han-sans transition ${cls}`}
+                        >
                           <span className="block">{o}</span>
                           {oPy && <span className="block text-xs text-muted font-normal mt-0.5">{oPy}</span>}
-                        </span>
+                        </button>
                         {oHan && (
-                          <span
-                            role="button"
-                            tabIndex={0}
+                          <button
+                            type="button"
                             aria-label={`Nghe ${oHan}`}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              speak(oHan);
-                            }}
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter" || e.key === " ") {
-                                e.stopPropagation();
-                                speak(oHan);
-                              }
-                            }}
-                            className="p-1 rounded-md text-muted hover:text-primary shrink-0"
+                            onClick={() => speak(oHan)}
+                            className="p-2 rounded-xl border border-border bg-surface text-muted hover:text-primary hover:border-primary shrink-0 transition"
                           >
                             <Volume2 size={14} />
-                          </span>
+                          </button>
                         )}
-                      </button>
+                      </div>
                     );
                   })}
                 </div>

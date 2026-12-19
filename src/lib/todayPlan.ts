@@ -15,6 +15,7 @@ export interface PlanInput {
   totalCards: number;
   today?: Partial<DayActivity>;
   nextLesson: { level: number; lesson: number };
+  nextStep?: "study" | "quiz";
   goal?: "giao-tiep" | "hsk" | "ca-hai";
   beginnerMode?: boolean;
   lessons?: Record<string, LessonProgress>;
@@ -24,8 +25,12 @@ export interface PlanInput {
 export function computeTodayPlan(p: PlanInput): PlanTask[] {
   const t = p.today ?? {};
   const pronCount = (t.speak ?? 0) + (t.pron ?? 0);
-  const lvLabel = p.nextLesson.level === 7 ? "7–9" : String(p.nextLesson.level);
+  const safeLevel = Math.max(1, Math.min(7, Math.floor(p.nextLesson.level) || 1));
+  const safeLesson = Math.max(1, Math.floor(p.nextLesson.lesson) || 1);
+  const lvLabel = safeLevel === 7 ? "7–9" : String(safeLevel);
   const starterNext = p.beginnerMode && p.lessons ? getNextStarterDay(p.lessons) : null;
+  const learnedToday = (t.learn ?? 0) >= 1;
+  const isQuizStep = p.nextStep === "quiz";
   const tasks: PlanTask[] = [
     {
       id: "review",
@@ -38,16 +43,20 @@ export function computeTodayPlan(p: PlanInput): PlanTask[] {
       ? {
           id: "learn",
           title: `Nhập môn Ngày ${starterNext.day}/7 · ${starterNext.badge.split("·")[1]?.trim() ?? ""}`,
-          detail: starterNext.title,
+          detail: learnedToday ? `Đã hoàn thành bài mới hôm nay · bấm để học tiếp Ngày ${starterNext.day}` : starterNext.title,
           href: `/lo-trinh/nhap-mon/${starterNext.day}/`,
-          done: (t.learn ?? 0) >= 1,
+          done: learnedToday,
         }
       : {
           id: "learn",
-          title: `Học HSK ${lvLabel} · Bài ${p.nextLesson.lesson}`,
-          detail: "10 từ mới: học thẻ rồi làm bài tập",
-          href: `/lo-trinh/hsk/${p.nextLesson.level}/hoc/?bai=${p.nextLesson.lesson}`,
-          done: (t.learn ?? 0) >= 1,
+          title: isQuizStep ? `Làm bài tập HSK ${lvLabel} · Bài ${safeLesson}` : `Học HSK ${lvLabel} · Bài ${safeLesson}`,
+          detail: learnedToday
+            ? `Đã hoàn thành mục tiêu bài mới hôm nay · tiếp theo: Bài ${safeLesson}`
+            : isQuizStep
+              ? "Bạn đã học thẻ — đạt ≥ 80% bài tập để mở bài tiếp theo"
+              : "10 từ mới: học thẻ rồi làm bài tập",
+          href: `/lo-trinh/hsk/${safeLevel}/${isQuizStep ? "bai-tap" : "hoc"}/?bai=${safeLesson}`,
+          done: learnedToday,
         },
     {
       id: "talk",

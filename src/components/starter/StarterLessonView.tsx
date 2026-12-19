@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Volume2, Target, CheckCircle2, XCircle, PenTool, Sparkles } from "lucide-react";
-import type { StarterDay } from "@/lib/starterCourse";
+import { getNextStarterDay, type StarterDay } from "@/lib/starterCourse";
 import { playPinyinSyllable } from "@/lib/pinyinAudio";
 import { speak } from "@/lib/tts";
 import { MouthDiagram } from "./MouthDiagram";
@@ -19,7 +19,9 @@ export function StarterLessonView({ day }: { day: StarterDay }) {
   const addXp = useProgress((s) => s.addXp);
   const logActivity = useProgress((s) => s.logActivity);
   const logAnswer = useProgress((s) => s.logAnswer);
-  const alreadyPassed = useProgress((s) => !!s.lessons[day.id]?.passed);
+  const lessons = useProgress((s) => s.lessons);
+  const alreadyPassed = !!lessons[day.id]?.passed;
+  const nextRemainingDay = getNextStarterDay(lessons);
 
   const totalQ = day.quiz.length;
   const answeredCount = Object.keys(answers).length;
@@ -32,7 +34,7 @@ export function StarterLessonView({ day }: { day: StarterDay }) {
     setSubmitted(true);
     day.quiz.forEach((q, idx) => logAnswer(answers[idx] === q.answer));
     recordQuiz(day.id, score);
-    logActivity("learn", 1);
+    if (passed) logActivity("learn", 1);
     logActivity("pron", day.sounds.length ? 4 : 2);
     addXp(passed ? 25 : 10);
   };
@@ -278,9 +280,11 @@ export function StarterLessonView({ day }: { day: StarterDay }) {
                 </div>
                 <p className="text-sm text-muted mt-0.5">
                   {passed
-                    ? day.day < 7
-                      ? `Xuất sắc! Bạn đã hoàn thành Ngày ${day.day} và mở khóa Ngày ${day.day + 1}.`
-                      : "Chúc mừng bạn đã tốt nghiệp trọn khóa Nhập môn 7 ngày! Giờ bạn đã sẵn sàng chinh phục HSK 1 · Bài 1."
+                    ? !nextRemainingDay
+                      ? "Chúc mừng bạn đã tốt nghiệp trọn khóa Nhập môn 7 ngày! Giờ bạn đã sẵn sàng chinh phục HSK 1 · Bài 1."
+                      : day.day < 7
+                        ? `Xuất sắc! Bạn đã hoàn thành Ngày ${day.day} và mở khóa Ngày ${day.day + 1}.`
+                        : `Xuất sắc! Bạn đã hoàn thành Ngày 7. Hãy học nốt Ngày ${nextRemainingDay.day} để trọn vẹn cả 7 ngày nền tảng nhé!`
                     : "Cần đạt từ 80% để hoàn thành bài học. Xem lại lời giải phía trên rồi làm lại nhé!"}
                 </p>
               </div>
@@ -288,12 +292,30 @@ export function StarterLessonView({ day }: { day: StarterDay }) {
             <div className="flex flex-wrap gap-2">
               <button onClick={handleRetry} className="btn btn-ghost">Làm lại bài tập</button>
               {passed && (
-                <Link
-                  href={day.day < 7 ? `/lo-trinh/nhap-mon/${day.day + 1}/` : "/lo-trinh/hsk/1/hoc/?bai=1"}
-                  className="btn btn-primary"
-                >
-                  {day.day < 7 ? `Học tiếp Ngày ${day.day + 1}` : "Bắt đầu HSK 1 · Bài 1"} <ArrowRight size={16} />
-                </Link>
+                <>
+                  <Link
+                    href={
+                      !nextRemainingDay
+                        ? "/lo-trinh/hsk/1/hoc/?bai=1"
+                        : day.day < 7
+                          ? `/lo-trinh/nhap-mon/${day.day + 1}/`
+                          : `/lo-trinh/nhap-mon/${nextRemainingDay.day}/`
+                    }
+                    className="btn btn-primary"
+                  >
+                    {!nextRemainingDay
+                      ? "Bắt đầu HSK 1 · Bài 1"
+                      : day.day < 7
+                        ? `Học tiếp Ngày ${day.day + 1}`
+                        : `Hoàn tất Ngày ${nextRemainingDay.day}`}{" "}
+                    <ArrowRight size={16} />
+                  </Link>
+                  {nextRemainingDay && day.day === 7 && (
+                    <Link href="/lo-trinh/hsk/1/hoc/?bai=1" className="btn btn-ghost">
+                      Vào HSK 1 · Bài 1 <ArrowRight size={15} />
+                    </Link>
+                  )}
+                </>
               )}
             </div>
           </div>

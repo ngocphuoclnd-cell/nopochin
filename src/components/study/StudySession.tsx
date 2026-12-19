@@ -12,7 +12,8 @@ import { FrontToggle } from "./FrontToggle";
 
 export function StudySession({ level }: { level: number }) {
   const params = useSearchParams();
-  const bai = Number(params.get("bai") || 1);
+  const rawBai = Number(params.get("bai"));
+  const bai = Number.isFinite(rawBai) && rawBai >= 1 ? Math.floor(rawBai) : 1;
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [queue, setQueue] = useState<Word[]>([]);
   const [known, setKnown] = useState(0);
@@ -25,14 +26,15 @@ export function StudySession({ level }: { level: number }) {
 
   useEffect(() => {
     loadLevel(level).then((d) => {
-      const l = d.lessons[bai - 1] ?? d.lessons[0];
+      const clampedIdx = Math.min(d.lessons.length, Math.max(1, bai));
+      const l = d.lessons[clampedIdx - 1] ?? d.lessons[0];
       setLesson(l);
       setQueue(l.words);
       setKnown(0);
       setAgain({});
       setDone(false);
+      setLastLesson(level, l.index);
     });
-    setLastLesson(level, bai);
   }, [level, bai, setLastLesson]);
 
   const total = lesson?.words.length ?? 0;
