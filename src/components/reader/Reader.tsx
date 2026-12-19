@@ -6,6 +6,7 @@ import { speak, stopSpeaking } from "@/lib/tts";
 import { levelLabel } from "@/lib/levels";
 import { useProgress } from "@/store/progress";
 import { syllablesWithTones } from "@/lib/pinyin";
+import { lookupExact } from "@/lib/dict";
 
 export interface Token { t: string; py?: string; vi?: string; lv?: number; hv?: string }
 export interface ReadingDoc {
@@ -67,7 +68,23 @@ export function Reader({ doc, next }: { doc: ReadingDoc; next?: { slug: string; 
   const stop = () => { stopRef.current = true; stopSpeaking(); setPlaying(null); };
 
   const token = sel ? doc.paragraphs[sel.p].tokens[sel.i] : null;
+  const [dictVi, setDictVi] = useState<{ key: string; vi: string } | null>(null);
   const itemId = token ? `s:${token.t}|${token.py}` : "";
+
+  useEffect(() => {
+    if (!token || token.vi) return;
+    let active = true;
+    lookupExact(token.t)
+      .then((hits) => {
+        if (active && hits[0]?.vi?.length) setDictVi({ key: token.t, vi: hits[0].vi.slice(0, 3).join("; ") });
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [token]);
+
+  const shownVi = token?.vi ?? (token && dictVi?.key === token.t ? dictVi.vi : undefined);
 
   const finish = () => {
     if (!isRead) { markRead(`r:${doc.slug}`, 1); addXp(15); logActivity("read"); }
@@ -147,10 +164,10 @@ export function Reader({ doc, next }: { doc: ReadingDoc; next?: { slug: string; 
               </div>
               <button onClick={() => setSel(null)} aria-label="Đóng"><X size={18} /></button>
             </div>
-            <div className="text-sm mt-2">{token.vi ?? "—"}</div>
+            <div className="text-sm mt-2">{shownVi ?? "—"}</div>
             <div className="flex flex-wrap gap-2 mt-3">
               <button onClick={() => speak(token.t)} className="btn btn-ghost !py-1.5 !px-3 text-xs"><Volume2 size={14} /> Nghe</button>
-              <button disabled={!!cards[itemId]} onClick={() => addToReview(itemId, { id: itemId, hz: token.t, py: token.py ?? "", vi: token.vi ?? "", hv: token.hv })} className="btn btn-ghost !py-1.5 !px-3 text-xs">
+              <button disabled={!!cards[itemId]} onClick={() => addToReview(itemId, { id: itemId, hz: token.t, py: token.py ?? "", vi: shownVi ?? "", hv: token.hv })} className="btn btn-ghost !py-1.5 !px-3 text-xs">
                 {cards[itemId] ? <Check size={14} /> : <Plus size={14} />} {cards[itemId] ? "Đã lưu" : "Ôn tập"}
               </button>
               <Link href={`/cong-cu/tu-dien/?q=${encodeURIComponent(token.t)}`} className="btn btn-ghost !py-1.5 !px-3 text-xs"><Search size={14} /> Từ điển</Link>

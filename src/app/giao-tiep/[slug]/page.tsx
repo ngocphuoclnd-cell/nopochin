@@ -21,5 +21,5 @@ export default async function DialoguePage({ params }: { params: Promise<{ slug:
   if (i < 0) notFound();
   const doc = JSON.parse(await readFile(path.join(process.cwd(), "src/data/dialogues", `${slug}.json`), "utf8")) as DialogueDoc;
   const next = index[i + 1];
-  return <DialogueLesson doc={doc} next={next ? { slug: next.slug, title: next.title } : undefined} />;
+  return <DialogueLesson doc={doc} total={index.length} next={next ? { slug: next.slug, title: next.title } : undefined} />;
 }

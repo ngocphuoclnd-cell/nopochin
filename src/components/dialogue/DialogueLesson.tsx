@@ -38,7 +38,7 @@ function Tokens({ tokens, showPy }: { tokens: Token[]; showPy: boolean }) {
   );
 }
 
-export function DialogueLesson({ doc, next }: { doc: DialogueDoc; next?: { slug: string; title: string } }) {
+export function DialogueLesson({ doc, total = 24, next }: { doc: DialogueDoc; total?: number; next?: { slug: string; title: string } }) {
   const [tab, setTab] = useState<Tab>("mau-cau");
   const settings = useProgress((s) => s.settings);
   const setSettings = useProgress((s) => s.setSettings);
@@ -72,7 +72,7 @@ export function DialogueLesson({ doc, next }: { doc: DialogueDoc; next?: { slug:
       <div>
         <div className="flex gap-2 text-xs">
           <span className="pill bg-primary text-on-primary">{levelLabel(doc.level)}</span>
-          <span className="pill bg-bg-soft text-muted">Tình huống {doc.order}/16</span>
+          <span className="pill bg-bg-soft text-muted">Tình huống {doc.order}/{total}</span>
         </div>
         <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mt-3">{doc.title}</h1>
         <div className="han text-xl text-muted">{doc.titleZh}</div>
