@@ -268,7 +268,7 @@ function buildImeCacheFromEntries(entries: DictEntry[]): ImeDictCache {
   const exact = new Map<string, ImeEntry[]>();
   const initials = new Map<string, ImeEntry[]>();
   const prefix2 = new Map<string, ImeEntry[]>();
-  const seenPair = new Set<string>();
+  const bestByPair = new Map<string, ImeEntry>();
 
   for (let i = 0; i < entries.length; i++) {
     const [hz, , pnRaw, viRaw, lv] = entries[i];
@@ -281,39 +281,43 @@ function buildImeCacheFromEntries(entries: DictEntry[]): ImeDictCache {
       if (s) syllables.add(s);
     }
 
-    const dedupKey = `${hz}|${plain}`;
-    if (seenPair.has(dedupKey)) continue;
-    seenPair.add(dedupKey);
-
     const top = TOP_RANK.get(hz);
-    const isVariant = viRaw.startsWith("biến thể") || viRaw.startsWith("họ ");
+    const isVariant = viRaw.startsWith("biến thể") || (top === undefined && viRaw.startsWith("họ "));
     const levelRank = lv ? lv * 100 : 750;
     const rank = (top !== undefined ? top : 200 + levelRank + Math.min(80, [...hz].length * 8)) + (isVariant ? 900 : 0);
+
+    const dedupKey = `${hz}|${plain}`;
+    const prev = bestByPair.get(dedupKey);
+    if (prev && prev.rank <= rank) continue;
 
     const init = syllableInitials(pnRaw);
     const item: ImeEntry = {
       hz,
-      py: numStringToMarks(pnRaw),
+      py: numStringToMarks(pnRaw.toLowerCase()),
       plain,
       initials: init.short,
       initialsRetro: init.retro,
       sylCount: init.count || 1,
       rank,
     };
+    bestByPair.set(dedupKey, item);
+  }
 
+  for (const item of bestByPair.values()) {
+    const { plain } = item;
     const exList = exact.get(plain);
     if (exList) exList.push(item);
     else exact.set(plain, [item]);
 
-    if (init.short.length >= 2) {
-      const inList = initials.get(init.short);
+    if (item.initials.length >= 2) {
+      const inList = initials.get(item.initials);
       if (inList) inList.push(item);
-      else initials.set(init.short, [item]);
+      else initials.set(item.initials, [item]);
 
-      if (init.retro !== init.short) {
-        const rList = initials.get(init.retro);
+      if (item.initialsRetro !== item.initials) {
+        const rList = initials.get(item.initialsRetro);
         if (rList) rList.push(item);
-        else initials.set(init.retro, [item]);
+        else initials.set(item.initialsRetro, [item]);
       }
     }
 

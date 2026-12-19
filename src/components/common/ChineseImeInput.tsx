@@ -84,6 +84,19 @@ export function ChineseImeInput({
   const elRef = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
   const composingRef = useRef(false);
   const shiftTapRef = useRef(false);
+  const suppressCharRef = useRef<{
+    char: string;
+    expectedValue: string;
+    expectedCursor: number;
+  } | null>(null);
+
+  const armKeySuppression = (char: string, expectedValue: string, expectedCursor: number) => {
+    const entry = { char, expectedValue, expectedCursor };
+    suppressCharRef.current = entry;
+    setTimeout(() => {
+      if (suppressCharRef.current === entry) suppressCharRef.current = null;
+    }, 120);
+  };
 
   useEffect(() => {
     let active = true;
@@ -138,7 +151,7 @@ export function ChineseImeInput({
     });
   };
 
-  const applyCandidate = (cand: ImeCandidate, submitAfter = false) => {
+  const applyCandidate = (cand: ImeCandidate, submitAfter = false, triggerKey?: string) => {
     if (!trailing) return;
     const consumed = Math.min(trailing.token.length, Math.max(1, cand.consumeLen));
     const nextValue =
@@ -147,6 +160,7 @@ export function ChineseImeInput({
       value.slice(trailing.start + consumed);
     // Đặt con trỏ ở cuối phần Pinyin còn lại để chuỗi chưa chốt (局部上屏) tiếp tục hiện ứng viên ngay lập tức
     const nextCursor = trailing.end - consumed + cand.hanzi.length;
+    if (triggerKey) armKeySuppression(triggerKey, nextValue, nextCursor);
     onChange(nextValue);
     onPickCandidate?.(cand, nextValue);
     setPageState({ token: "", page: 0 });
@@ -192,7 +206,7 @@ export function ChineseImeInput({
         if (pageCandidates[idx]) {
           e.preventDefault();
           e.stopPropagation();
-          applyCandidate(pageCandidates[idx]);
+          applyCandidate(pageCandidates[idx], false, e.key);
           return;
         }
       }
@@ -200,13 +214,14 @@ export function ChineseImeInput({
       if (e.key === " " && pageCandidates.length > 0) {
         e.preventDefault();
         e.stopPropagation();
-        applyCandidate(pageCandidates[0]);
+        applyCandidate(pageCandidates[0], false, " ");
         return;
       }
 
       if ((e.key === "=" || e.key === "PageDown" || (!multiline && e.key === "ArrowDown")) && totalPages > 1) {
         e.preventDefault();
         e.stopPropagation();
+        if (e.key === "=") armKeySuppression("=", value, effectiveCursor);
         flipPage(1);
         return;
       }
@@ -214,6 +229,7 @@ export function ChineseImeInput({
       if ((e.key === "-" || e.key === "PageUp" || (!multiline && e.key === "ArrowUp")) && totalPages > 1) {
         e.preventDefault();
         e.stopPropagation();
+        if (e.key === "-") armKeySuppression("-", value, effectiveCursor);
         flipPage(-1);
         return;
       }
@@ -260,8 +276,10 @@ export function ChineseImeInput({
       if (zhPunct) {
         e.preventDefault();
         const nextVal = value.slice(0, selStart) + zhPunct + value.slice(selEnd);
+        const nextCur = selStart + zhPunct.length;
+        armKeySuppression(e.key, nextVal, nextCur);
         onChange(nextVal);
-        moveFocusCursor(selStart + zhPunct.length);
+        moveFocusCursor(nextCur);
         return;
       }
     }
@@ -305,8 +323,33 @@ export function ChineseImeInput({
       setIsComposing(false);
       syncCursorFromDom(e.currentTarget);
     },
+    onBeforeInput: (e: React.FormEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      const sup = suppressCharRef.current;
+      const data = (e.nativeEvent as InputEvent).data;
+      if (sup && data === sup.char) {
+        e.preventDefault();
+      }
+    },
     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      onChange(e.target.value);
+      const rawVal = e.target.value;
+      const sup = suppressCharRef.current;
+      if (sup) {
+        suppressCharRef.current = null;
+        const selPos = (e.target.selectionStart ?? rawVal.length) - sup.char.length;
+        const stripAt = (pos: number) =>
+          pos >= 0 && rawVal.slice(pos, pos + sup.char.length) === sup.char
+            ? rawVal.slice(0, pos) + rawVal.slice(pos + sup.char.length)
+            : null;
+        if (
+          rawVal.length === sup.expectedValue.length + sup.char.length &&
+          (stripAt(selPos) === sup.expectedValue || stripAt(sup.expectedCursor) === sup.expectedValue)
+        ) {
+          e.target.value = sup.expectedValue;
+          moveFocusCursor(sup.expectedCursor);
+          return;
+        }
+      }
+      onChange(rawVal);
       syncCursorFromDom(e.currentTarget);
     },
     onClick: (e: React.MouseEvent<HTMLInputElement | HTMLTextAreaElement>) => syncCursorFromDom(e.currentTarget),

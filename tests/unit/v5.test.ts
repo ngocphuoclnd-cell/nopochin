@@ -296,6 +296,7 @@ describe("Bộ gõ Pinyin Chuẩn Bản Xứ Thống Nhất (Native Chinese IME 
     // 2. Xếp hạng tần suất chữ đồng âm chuẩn bản xứ + đủ ứng viên để lật nhiều trang (5 chữ/trang)
     const shi = queryIme("shi");
     expect(shi.candidates[0]?.hanzi).toBe("是");
+    expect(shi.candidates.slice(0, 5).map((c) => c.hanzi)).toEqual(expect.arrayContaining(["是", "时", "事", "十", "试"]));
     expect(shi.candidates.length).toBeGreaterThanOrEqual(20);
 
     const de = queryIme("de");
