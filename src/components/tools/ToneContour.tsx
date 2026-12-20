@@ -12,7 +12,7 @@ export function ToneContour({ tones, width = 120, height = 70, highlight }: { to
   const segW = (width - pad * 2) / Math.max(1, tones.length);
   const y = (v: number) => pad + ((5 - v) / 4) * (height - pad * 2);
   return (
-    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden>
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="max-w-full h-auto mx-auto" aria-hidden>
       {[1, 2, 3, 4, 5].map((v) => (
         <line key={v} x1={pad} x2={width - pad} y1={y(v)} y2={y(v)} stroke="var(--border)" strokeDasharray="3 3" />
       ))}

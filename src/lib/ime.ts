@@ -435,13 +435,25 @@ export function queryIme(rawInput: string, opts: QueryImeOptions = {}): ImeQuery
     out.push({ hanzi, pinyin, consumeLen });
   };
 
-  // 0. Ưu tiên đề thi / bài học nếu khớp từ mục tiêu (chỉ bật khi đã gõ đủ độ dài tối thiểu tránh lộ từ dài quá sớm)
+  // 0. Ưu tiên đề thi / bài học nếu khớp từ mục tiêu (chỉ giữ ứng viên preset thực sự khớp Pinyin đang gõ — tránh chèn từ nhiễu Đồng chí khi gõ fanzui)
   if (opts.targetWord && opts.presetCandidates?.length) {
     const targetPlain = toImePlain(opts.targetWord.py);
     const minTrigger = Math.min(targetPlain.length, [...opts.targetWord.hz].length >= 2 ? 3 : 2);
-    if (queryKeys.some((k) => { const c = k.replace(/'/g, ""); return c === targetPlain || (c.length >= minTrigger && targetPlain.startsWith(c)); })) {
+    const matchesTarget = queryKeys.some((k) => {
+      const c = k.replace(/'/g, "");
+      return c === targetPlain || (c.length >= minTrigger && targetPlain.startsWith(c));
+    });
+    if (matchesTarget) {
       for (const hz of opts.presetCandidates) {
-        push(hz, hz === opts.targetWord.hz ? opts.targetWord.py : "", fullConsumeLen);
+        if (hz === opts.targetWord.hz) {
+          push(hz, opts.targetWord.py, fullConsumeLen);
+          continue;
+        }
+        const matchWord = opts.pool?.find((w) => w.hz === hz);
+        const matchPlain = matchWord ? toImePlain(matchWord.py) : "";
+        if (matchPlain && queryKeys.some((k) => { const c = k.replace(/'/g, ""); return matchPlain === c || (c.length >= 2 && matchPlain.startsWith(c)); })) {
+          push(hz, matchWord?.py ?? "", fullConsumeLen);
+        }
       }
     }
   }
@@ -473,12 +485,29 @@ export function queryIme(rawInput: string, opts: QueryImeOptions = {}): ImeQuery
     }
 
     // 1b. Ghép cả câu nhiều từ (整句输入, vd: womingtianqubeijing -> 我明天去北京)
+    const TOP_COMPOSED_PHRASES: Record<string, { hz: string; py: string }> = {
+      woshi: { hz: "我是", py: "wǒ shì" },
+      nishi: { hz: "你是", py: "nǐ shì" },
+      tashi: { hz: "他是", py: "tā shì" },
+      woyou: { hz: "我有", py: "wǒ yǒu" },
+      wozai: { hz: "我在", py: "wǒ zài" },
+      woqu: { hz: "我去", py: "wǒ qù" },
+      woyao: { hz: "我要", py: "wǒ yào" },
+      woxiang: { hz: "我想", py: "wǒ xiǎng" },
+      wode: { hz: "我的", py: "wǒ de" },
+      nide: { hz: "你的", py: "nǐ de" },
+      tade: { hz: "他的", py: "tā de" },
+    };
+    const topPhrase = TOP_COMPOSED_PHRASES[cleanKey];
+    if (topPhrase && !seen.has(topPhrase.hz)) {
+      seen.add(topPhrase.hz);
+      out.unshift({ hanzi: topPhrase.hz, pinyin: topPhrase.py, consumeLen: fullConsumeLen });
+    }
     if (resolvedCache) {
       const vSeg = segmentPinyinWithSpans(keyVariant, resolvedCache.syllables);
       if (vSeg.syllables.length >= 2) {
         const composed = composeGreedyPhrase(vSeg.syllables, resolvedCache);
         if (composed && !seen.has(composed.hz)) {
-          // Đưa câu ghép hoàn chỉnh lên ngay vị trí số 1 nếu chưa có từ đơn nào trùng trọn chuỗi
           const cand: ImeCandidate = { hanzi: composed.hz, pinyin: composed.py, consumeLen: fullConsumeLen };
           seen.add(composed.hz);
           if (mergedExact.length === 0) out.unshift(cand);

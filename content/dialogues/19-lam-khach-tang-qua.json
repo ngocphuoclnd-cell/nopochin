@@ -11,39 +11,155 @@
     "Mời rượu và nói lời chúc sức khỏe, thành công"
   ],
   "phrases": [
-    { "zh": "打扰你们了，真不好意思！", "vi": "Làm phiền mọi người rồi, ngại quá!" },
-    { "zh": "一点儿小意思，请收下吧。", "vi": "Chút quà mọn, xin hãy nhận lấy nhé.", "note": "一点儿小意思 = chút tấm lòng/quà nhỏ (cách nói khiêm tốn)" },
-    { "zh": "人来就好，还带什么礼物啊！", "vi": "Người đến là vui rồi, còn mang quà cáp gì nữa!" },
-    { "zh": "今天做了这么多菜，太丰盛了！", "vi": "Hôm nay làm nhiều món thế này, thịnh soạn quá!", "note": "丰盛 = thịnh soạn, phong phú" },
-    { "zh": "大家别客气，多吃点儿菜。", "vi": "Mọi người đừng khách sáo, ăn nhiều vào nhé." },
-    { "zh": "这道菜真香，是怎么做的？", "vi": "Món này thơm ngon quá, làm thế nào vậy?" },
-    { "zh": "来，我敬大家一杯！", "vi": "Nào, tôi xin kính mọi người một ly!", "note": "敬酒 = kính rượu/mời rượu" },
-    { "zh": "祝叔叔阿姨身体健康，万事如意！", "vi": "Chúc cô chú sức khỏe dồi dào, vạn sự như ý!" },
-    { "zh": "我酒量不好，以茶代酒行吗？", "vi": "Tửu lượng tôi không tốt, lấy trà thay rượu được không?", "note": "以茶代酒 = lấy trà thay rượu" }
+    {
+      "zh": "打扰你们了，真不好意思！",
+      "vi": "Làm phiền mọi người rồi, ngại quá!"
+    },
+    {
+      "zh": "一点儿小意思，请收下吧。",
+      "vi": "Chút quà mọn, xin hãy nhận lấy nhé.",
+      "note": "一点儿小意思 = chút tấm lòng/quà nhỏ (cách nói khiêm tốn)"
+    },
+    {
+      "zh": "人来就好，还带什么礼物啊！",
+      "vi": "Người đến là vui rồi, còn mang quà cáp gì nữa!"
+    },
+    {
+      "zh": "今天做了这么多菜，太丰盛了！",
+      "vi": "Hôm nay làm nhiều món thế này, thịnh soạn quá!",
+      "note": "丰盛 = thịnh soạn, phong phú"
+    },
+    {
+      "zh": "大家别客气，多吃点儿菜。",
+      "vi": "Mọi người đừng khách sáo, ăn nhiều vào nhé."
+    },
+    {
+      "zh": "这道菜真香，是怎么做的？",
+      "vi": "Món này thơm ngon quá, làm thế nào vậy?"
+    },
+    {
+      "zh": "来，我敬大家一杯！",
+      "vi": "Nào, tôi xin kính mọi người một ly!",
+      "note": "敬酒 = kính rượu/mời rượu"
+    },
+    {
+      "zh": "祝叔叔阿姨身体健康，万事如意！",
+      "vi": "Chúc cô chú sức khỏe dồi dào, vạn sự như ý!"
+    },
+    {
+      "zh": "我酒量不好，以茶代酒行吗？",
+      "vi": "Tửu lượng tôi không tốt, lấy trà thay rượu được không?",
+      "note": "以茶代酒 = lấy trà thay rượu"
+    }
   ],
   "dialogue": {
     "context": "Bạn đến nhà đồng nghiệp người Trung Quốc ăn cơm tối cùng bố mẹ cậu ấy, mang theo quà quê Việt Nam và cùng nâng ly trên bàn ăn.",
-    "roles": ["Khách", "Chủ nhà"],
+    "roles": [
+      "Khách",
+      "Chủ nhà"
+    ],
     "lines": [
-      { "role": 0, "zh": "打扰你们了！这是我从越南带的特产，一点儿小意思。", "vi": "Làm phiền mọi người rồi! Đây là đặc sản tôi mang từ Việt Nam sang, chút tấm lòng thôi ạ." },
-      { "role": 1, "zh": "太客气了！人来就好，还带什么礼物啊，快请进。", "vi": "Khách sáo quá! Người đến là vui rồi, còn mang quà gì nữa, mau vào nhà đi." },
-      { "role": 0, "zh": "叔叔阿姨好！你们家真温馨。", "vi": "Cháu chào chú, chào cô ạ! Nhà mình ấm cúng quá." },
-      { "role": 1, "zh": "快坐下休息会儿，菜马上就齐了。", "vi": "Mau ngồi nghỉ chút đi, đồ ăn sắp lên đủ rồi." },
-      { "role": 0, "zh": "哇，做了这么多菜，太丰盛了！", "vi": "Ôi, làm nhiều món thế này, thịnh soạn quá!" },
-      { "role": 1, "zh": "都是家常菜，不知道合不合你的口味，别客气啊。", "vi": "Đều là cơm nhà thôi, không biết có hợp khẩu vị của bạn không, đừng khách sáo nhé." },
-      { "role": 0, "zh": "这道红烧鱼真香，我特别爱吃！", "vi": "Món cá kho này thơm quá, tôi cực kỳ thích ăn!" },
-      { "role": 1, "zh": "喜欢就多吃点儿。来，今天难得聚在一起，倒上酒吧。", "vi": "Thích thì ăn nhiều vào. Nào, hôm nay hiếm khi tụ họp, rót rượu thôi." },
-      { "role": 0, "zh": "那我先敬叔叔阿姨和大家一杯！", "vi": "Vậy cháu xin kính chú, cô và mọi người một ly trước!" },
-      { "role": 1, "zh": "干杯！感谢你平时在公司对我的照顾。", "vi": "Cạn ly! Cảm ơn bạn bình thường ở công ty đã giúp đỡ mình." },
-      { "role": 0, "zh": "哪里哪里！祝叔叔阿姨身体健康，大家工作顺利！", "vi": "Đâu có đâu! Chúc cô chú mạnh khỏe, chúc mọi người công việc thuận lợi!" },
-      { "role": 1, "zh": "好，大家吃好喝好，就像在自己家一样！", "vi": "Hay quá, mọi người ăn uống thoải mái nhé, cứ tự nhiên như ở nhà mình!" }
+      {
+        "role": 0,
+        "zh": "打扰你们了！这是我从越南带的特产，一点儿小意思。",
+        "vi": "Làm phiền mọi người rồi! Đây là đặc sản tôi mang từ Việt Nam sang, chút tấm lòng thôi ạ."
+      },
+      {
+        "role": 1,
+        "zh": "太客气了！人来就好，还带什么礼物啊，快请进。",
+        "vi": "Khách sáo quá! Người đến là vui rồi, còn mang quà gì nữa, mau vào nhà đi."
+      },
+      {
+        "role": 0,
+        "zh": "叔叔阿姨好！你们家真温馨。",
+        "vi": "Cháu chào chú, chào cô ạ! Nhà mình ấm cúng quá."
+      },
+      {
+        "role": 1,
+        "zh": "快坐下休息会儿，菜马上就齐了。",
+        "vi": "Mau ngồi nghỉ chút đi, đồ ăn sắp lên đủ rồi."
+      },
+      {
+        "role": 0,
+        "zh": "哇，做了这么多菜，太丰盛了！",
+        "vi": "Ôi, làm nhiều món thế này, thịnh soạn quá!"
+      },
+      {
+        "role": 1,
+        "zh": "都是家常菜，不知道合不合你的口味，别客气啊。",
+        "vi": "Đều là cơm nhà thôi, không biết có hợp khẩu vị của bạn không, đừng khách sáo nhé."
+      },
+      {
+        "role": 0,
+        "zh": "这道红烧鱼真香，我特别爱吃！",
+        "vi": "Món cá kho này thơm quá, tôi cực kỳ thích ăn!"
+      },
+      {
+        "role": 1,
+        "zh": "喜欢就多吃点儿。来，今天难得聚在一起，倒上酒吧。",
+        "vi": "Thích thì ăn nhiều vào. Nào, hôm nay hiếm khi tụ họp, rót rượu thôi."
+      },
+      {
+        "role": 0,
+        "zh": "那我先敬叔叔阿姨和大家一杯！",
+        "vi": "Vậy cháu xin kính chú, cô và mọi người một ly trước!"
+      },
+      {
+        "role": 1,
+        "zh": "干杯！感谢你平时在公司对我的照顾。",
+        "vi": "Cạn ly! Cảm ơn bạn bình thường ở công ty đã giúp đỡ mình."
+      },
+      {
+        "role": 0,
+        "zh": "哪里哪里！祝叔叔阿姨身体健康，大家工作顺利！",
+        "vi": "Đâu có đâu! Chúc cô chú mạnh khỏe, chúc mọi người công việc thuận lợi!"
+      },
+      {
+        "role": 1,
+        "zh": "好，大家吃好喝好，就像在自己家一样！",
+        "vi": "Hay quá, mọi người ăn uống thoải mái nhé, cứ tự nhiên như ở nhà mình!"
+      }
     ]
   },
   "culture": "Khi đến nhà người Trung Quốc làm khách, mang theo một món quà nhỏ như trái cây, trà hoặc đặc sản quê hương là phép lịch sự, nhưng cần tránh tặng đồng hồ (送钟 đồng âm với 送终 - đưa tang), lê (梨 đồng âm với 离 - chia ly) hay ô dù (伞 - tán). Trên bàn rượu (酒桌文化), khi cụng ly với người lớn tuổi hoặc cấp trên, bạn nên đặt miệng ly của mình thấp hơn ly của đối phương để tỏ lòng kính trọng.",
   "quiz": [
-    { "q": "Khi tặng quà cho chủ nhà, câu nói khiêm tốn nào tự nhiên nhất?", "options": ["这个礼物很贵，请收下。", "一点儿小意思，请收下吧。", "我酒量不好，不喝了。"], "answer": 1, "explain": "一点儿小意思 nghĩa là chút quà nhỏ/tấm lòng mọn, dùng rất phổ biến khi tặng quà." },
-    { "q": "Món quà nào nên TRÁNH tặng khi đến nhà người Trung Quốc?", "options": ["Trà ngon hoặc bánh kẹo", "Đặc sản trái cây địa phương", "Đồng hồ treo tường hoặc quả lê"], "answer": 2, "explain": "送钟 (tặng đồng hồ) đồng âm với 送终 (đưa tang), còn 梨 (lê) đồng âm với 离 (chia ly)." },
-    { "q": "Khi cụng ly với người lớn tuổi trên bàn ăn, bạn nên làm gì?", "options": ["Đặt miệng ly mình thấp hơn ly của họ", "Nâng ly cao hơn hẳn để thể hiện nhiệt tình", "Chỉ uống một mình không cần chạm ly"], "answer": 0, "explain": "Hạ miệng ly thấp hơn người lớn tuổi hoặc cấp trên là phép lịch sự truyền thống trên bàn tiệc Trung Quốc." }
+    {
+      "q": "Khi tặng quà cho chủ nhà, câu nói khiêm tốn nào tự nhiên nhất?",
+      "options": [
+        "这个礼物很贵，请收下。",
+        "一点儿小意思，请收下吧。",
+        "我酒量不好，不喝了。"
+      ],
+      "answer": 1,
+      "explain": "一点儿小意思 nghĩa là chút quà nhỏ/tấm lòng mọn, dùng rất phổ biến khi tặng quà."
+    },
+    {
+      "q": "Món quà nào nên TRÁNH tặng khi đến nhà người Trung Quốc?",
+      "options": [
+        "Trà ngon hoặc bánh kẹo",
+        "Đặc sản trái cây địa phương",
+        "Đồng hồ treo tường hoặc quả lê"
+      ],
+      "answer": 2,
+      "explain": "送钟 (tặng đồng hồ) đồng âm với 送终 (đưa tang), còn 梨 (lê) đồng âm với 离 (chia ly)."
+    },
+    {
+      "q": "Khi cụng ly với người lớn tuổi trên bàn ăn, bạn nên làm gì?",
+      "options": [
+        "Đặt miệng ly mình thấp hơn ly của họ",
+        "Nâng ly cao hơn hẳn để thể hiện nhiệt tình",
+        "Chỉ uống một mình không cần chạm ly"
+      ],
+      "answer": 0,
+      "explain": "Hạ miệng ly thấp hơn người lớn tuổi hoặc cấp trên là phép lịch sự truyền thống trên bàn tiệc Trung Quốc."
+    }
   ],
-  "order_tasks": ["一点儿小意思请收下吧", "大家别客气多吃点儿菜", "我先敬大家一杯"]
+  "order_tasks": [
+    "一点儿小意思请收下吧",
+    "大家别客气多吃点儿菜",
+    {
+      "zh": "我先敬大家一杯",
+      "vi": "Tôi xin mời cả nhà một ly trước."
+    }
+  ]
 }

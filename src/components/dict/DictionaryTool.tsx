@@ -4,11 +4,19 @@ import { useSearchParams } from "next/navigation";
 import { Search, Loader2 } from "lucide-react";
 import { isFullDictReady, searchCoreDict, searchDict, type DictHit } from "@/lib/dict";
 import { levelLabel } from "@/lib/levels";
+import { useDisplayZh } from "@/components/common/Tone";
 import { WordDetail } from "./WordDetail";
 
 export function DictionaryTool() {
   const params = useSearchParams();
-  const [q, setQ] = useState(params.get("q") ?? "");
+  const urlQ = params.get("q") ?? "";
+  const [q, setQ] = useState(urlQ);
+  const [prevUrlQ, setPrevUrlQ] = useState(urlQ);
+  if (prevUrlQ !== urlQ) {
+    setPrevUrlQ(urlQ);
+    setQ(urlQ);
+  }
+  const dzh = useDisplayZh();
   const [loadingFull, setLoadingFull] = useState(false);
   const [pct, setPct] = useState(0);
   const [searched, setSearched] = useState(false);
@@ -87,7 +95,7 @@ export function DictionaryTool() {
           <div className="card divide-y divide-border overflow-hidden">
             {results.map((r, i) => (
               <button key={r.simp + r.pn + i} onClick={() => setSel(r)} className={`w-full text-left px-4 py-3 flex items-center gap-3 transition ${sel === r ? "bg-primary-soft/60" : "hover:bg-bg-soft"}`}>
-                <span className="han-sans text-2xl shrink-0">{r.simp}</span>
+                <span className="han-sans text-2xl shrink-0">{dzh(r.simp) === r.simp ? r.simp : (r.trad || dzh(r.simp))}</span>
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-2">
                     <span className="text-sm font-semibold">{r.py}</span>

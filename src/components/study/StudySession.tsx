@@ -8,6 +8,7 @@ import { levelLabel } from "@/lib/levels";
 import type { Lesson, Word } from "@/lib/types";
 import { useProgress } from "@/store/progress";
 import { Flashcard } from "@/components/flashcard/Flashcard";
+import { useHz } from "@/components/common/Tone";
 import { FrontToggle } from "./FrontToggle";
 
 export function StudySession({ level }: { level: number }) {
@@ -23,6 +24,7 @@ export function StudySession({ level }: { level: number }) {
   const markLearned = useProgress((s) => s.markLearned);
   const addXp = useProgress((s) => s.addXp);
   const setLastLesson = useProgress((s) => s.setLastLesson);
+  const hz = useHz();
 
   useEffect(() => {
     loadLevel(level).then((d) => {
@@ -93,7 +95,7 @@ export function StudySession({ level }: { level: number }) {
               <div className="flex flex-wrap justify-center gap-2">
                 {hardest.map(([id, n]) => {
                   const w = lesson.words.find((x) => x.id === id)!;
-                  return <span key={id} className="pill bg-danger-soft text-danger han-sans text-sm">{w.hz} · {w.py} ×{n}</span>;
+                  return <span key={id} className="pill bg-danger-soft text-danger han-sans text-sm">{hz(w)} · {w.py} ×{n}</span>;
                 })}
               </div>
             </div>

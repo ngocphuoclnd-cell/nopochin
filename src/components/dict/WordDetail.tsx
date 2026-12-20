@@ -59,7 +59,7 @@ export function WordDetail({ hit, compact = false }: { hit: DictHit; compact?: b
         <button onClick={() => speak(hit.simp)} className="btn btn-ghost !py-1.5 !px-3 text-xs"><Volume2 size={14} /> Nghe</button>
         <button
           disabled={saved}
-          onClick={() => addToReview(itemId, { id: itemId, hz: hit.simp, py: hit.py, vi: hit.vi.slice(0, 3).join("; "), hv })}
+          onClick={() => addToReview(itemId, { id: itemId, hz: hit.simp, tr: hit.trad !== hit.simp ? hit.trad : undefined, py: hit.py, vi: hit.vi.slice(0, 3).join("; "), hv })}
           className="btn btn-ghost !py-1.5 !px-3 text-xs"
         >
           {saved ? <Check size={14} /> : <Plus size={14} />} {saved ? "Đã lưu" : "Ôn tập"}
@@ -87,10 +87,10 @@ export function WordDetail({ hit, compact = false }: { hit: DictHit; compact?: b
       {!compact && (
         <div>
           <div className="text-[11px] font-bold tracking-[0.18em] text-muted uppercase mb-1">Chiết tự</div>
-          <CharBreakdown hz={hit.simp} />
+          <CharBreakdown hz={shown} />
         </div>
       )}
-      {stroke && <StrokePractice chars={hit.simp} onClose={() => setStroke(false)} />}
+      {stroke && <StrokePractice chars={shown} onClose={() => setStroke(false)} />}
     </div>
   );
 }

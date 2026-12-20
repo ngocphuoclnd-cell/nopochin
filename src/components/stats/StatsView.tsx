@@ -10,6 +10,7 @@ import { todayKey } from "@/lib/date";
 import type { Word } from "@/lib/types";
 import { resolveItems } from "@/components/review/resolve";
 import { meaningOf } from "@/lib/quiz";
+import { useHz } from "@/components/common/Tone";
 
 function level(xp: number) {
   if (!xp) return "bg-bg-soft";
@@ -22,13 +23,18 @@ function level(xp: number) {
 export function StatsView() {
   const mounted = useMounted();
   const s = useProgress();
+  const hz = useHz();
   const [hardWords, setHardWords] = useState<Map<string, Word>>(new Map());
   const hard = useMemo(() => hardItems(s.cards, 3), [s.cards]);
+  const [resolvedDone, setResolvedDone] = useState(false);
 
   useEffect(() => {
     if (!mounted || !hard.length) return;
     const st = useProgress.getState();
-    resolveItems(hard, st.saved, st.decks).then(setHardWords);
+    resolveItems(hard, st.saved, st.decks).then((map) => {
+      setHardWords(map);
+      setResolvedDone(true);
+    });
   }, [mounted, hard]);
 
   if (!mounted) return <div className="card h-80 animate-pulse" />;
@@ -39,8 +45,11 @@ export function StatsView() {
   let correct = 0, answered = 0;
   for (let i = 0; i < 7; i++) { const d = s.activity[shiftDay(todayKey(), -i)]; correct += d?.correct ?? 0; answered += d?.answered ?? 0; }
   const passedLessons = Object.entries(s.lessons).filter(([k, v]) => /^h\d-l/.test(k) && v.passed).length;
+  const starterDays = Object.entries(s.lessons).filter(([k, v]) => k.startsWith("starter-") && v.passed).length;
+  const grammarDone = Object.entries(s.lessons).filter(([k, v]) => k.startsWith("g:") && v.passed).length;
   const chapters = Object.entries(s.lessons).filter(([k, v]) => k.startsWith("c:") && v.passed).length;
   const reads = Object.entries(s.lessons).filter(([k, v]) => (k.startsWith("r:") || k.startsWith("d:")) && v.passed).length;
+  const visibleHard = resolvedDone ? hard.filter((id) => hardWords.has(id)) : hard;
   const grid = heatmapDays(15);
   const studyDays = Object.values(s.xpByDay).filter((v) => v > 0).length;
   const mockHistory = Object.entries(s.lessons)
@@ -62,6 +71,8 @@ export function StatsView() {
           [Brain, "Thẻ nhớ lâu", mature, "text-primary"],
           [Target, "Chính xác 7 ngày", answered ? `${Math.round((correct / answered) * 100)}%` : "–", "text-jade"],
           [BookCheck, "Bài HSK đã qua", passedLessons, "text-ink"],
+          [BookCheck, "Nhập môn 7 ngày", `${starterDays}/7`, "text-jade"],
+          [BookCheck, "Ngữ pháp đã học", `${grammarDone}/95`, "text-gold"],
           [BookCheck, "Chặng đã đạt", chapters, "text-ink"],
           [BookCheck, "Bài đọc / giao tiếp", reads, "text-ink"],
         ].map(([Icon, label, val, cls]) => {
@@ -115,18 +126,18 @@ export function StatsView() {
 
       <section className="card p-5">
         <div className="flex items-center justify-between gap-3 mb-3">
-          <h2 className="text-xl font-extrabold flex items-center gap-2"><AlertTriangle size={18} className="text-danger" /> Từ khó ({hard.length})</h2>
-          {hard.length > 0 && <Link href="/on-tap/?kho=1" className="btn btn-primary !py-2"><Play size={15} /> Ôn riêng từ khó</Link>}
+          <h2 className="text-xl font-extrabold flex items-center gap-2"><AlertTriangle size={18} className="text-danger" /> Từ khó ({visibleHard.length})</h2>
+          {visibleHard.length > 0 && <Link href="/on-tap/?kho=1" className="btn btn-primary !py-2"><Play size={15} /> Ôn riêng từ khó</Link>}
         </div>
-        {hard.length === 0 ? (
+        {visibleHard.length === 0 ? (
           <p className="text-sm text-muted">Chưa có từ nào bị quên từ 3 lần trở lên. Tiếp tục ôn tập đều đặn nhé!</p>
         ) : (
           <div className="grid sm:grid-cols-2 gap-2">
-            {hard.map((id) => {
+            {visibleHard.map((id) => {
               const w = hardWords.get(id);
               return (
                 <div key={id} className="flex items-center gap-3 rounded-xl border border-border px-3 py-2">
-                  <span className="han text-2xl">{w?.hz ?? "…"}</span>
+                  <span className="han text-2xl">{w ? hz(w) : "…"}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-semibold">{w?.py}</span>
                     <span className="block text-xs text-muted truncate">{w ? meaningOf(w) : ""}</span>

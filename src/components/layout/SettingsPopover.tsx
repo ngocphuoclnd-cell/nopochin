@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Settings2, Download, Upload, Trash2, WifiOff, Cloud, Compass } from "lucide-react";
-import { useProgress, makeBackup, type Settings } from "@/store/progress";
+import { useProgress, makeBackup, snapshot, type Settings } from "@/store/progress";
 import { useAuth } from "@/store/auth";
 import { todayKey } from "@/lib/date";
 import { useMounted } from "@/lib/useMounted";
@@ -65,7 +65,7 @@ export function SettingsPopover() {
             type="button"
             onClick={() => {
               setOpen(false);
-              useProgress.setState({ onboarded: false });
+              useProgress.getState().openOnboarding();
             }}
             className="btn btn-ghost !px-2.5 !py-1.5 text-xs w-full justify-center"
           >
@@ -89,15 +89,24 @@ const OFFLINE_URLS = [
   "/data/mock-src.json",
   "/data/dict-core.json",
   "/",
-  "/lo-trinh",
-  "/lo-trinh/nhap-mon",
-  "/giao-tiep",
-  "/on-tap",
-  "/doc",
-  "/thi-thu",
-  "/cong-cu",
-  "/cong-cu/bo-thu",
-  "/cong-cu/tro-ly-ai",
+  "/lo-trinh/",
+  "/lo-trinh/nhap-mon/",
+  "/lo-trinh/hsk/1/",
+  "/lo-trinh/hsk/1/hoc/",
+  "/lo-trinh/hsk/1/bai-tap/",
+  "/lo-trinh/hsk/2/",
+  "/lo-trinh/hsk/2/hoc/",
+  "/lo-trinh/hsk/2/bai-tap/",
+  "/lo-trinh/hsk/3/",
+  "/lo-trinh/hsk/3/hoc/",
+  "/lo-trinh/hsk/3/bai-tap/",
+  "/giao-tiep/",
+  "/on-tap/",
+  "/doc/",
+  "/thi-thu/",
+  "/cong-cu/",
+  "/cong-cu/bo-thu/",
+  "/cong-cu/tro-ly-ai/",
 ];
 
 function BackupRow({ onOpenAccount }: { onOpenAccount: () => void }) {
@@ -113,11 +122,11 @@ function BackupRow({ onOpenAccount }: { onOpenAccount: () => void }) {
     setOfflineBusy(true);
     setMsg("Đang tải dữ liệu HSK 1–3…");
     try {
-      const cache = typeof caches !== "undefined" ? await caches.open("nopochin-v6") : null;
+      const cache = typeof caches !== "undefined" ? await caches.open("nopochin-v7") : null;
       let done = 0;
       for (const u of OFFLINE_URLS) {
-        const res = await fetch(u);
-        if (res.ok && cache) await cache.put(u, res.clone());
+        const res = await fetch(u, { redirect: "follow" });
+        if (res.ok && !res.redirected && cache) await cache.put(u, res.clone());
         done++;
         setMsg(`Đang tải dữ liệu offline… ${Math.round((done / OFFLINE_URLS.length) * 100)}%`);
       }
@@ -144,7 +153,11 @@ function BackupRow({ onOpenAccount }: { onOpenAccount: () => void }) {
     try {
       const json = JSON.parse(await f.text());
       if (!confirm("Khôi phục sẽ thay thế toàn bộ tiến độ hiện tại. Tiếp tục?")) return;
-      setMsg(importBackup(json) ? "✓ Đã khôi phục tiến độ." : "File không phải bản sao lưu NopoChin hợp lệ.");
+      const ok = importBackup(json);
+      if (ok && useAuth.getState().user) {
+        void useAuth.getState().overwriteCloudState(snapshot(useProgress.getState()));
+      }
+      setMsg(ok ? "✓ Đã khôi phục tiến độ." : "File không phải bản sao lưu NopoChin hợp lệ.");
     } catch {
       setMsg("Không đọc được file.");
     }
@@ -167,7 +180,15 @@ function BackupRow({ onOpenAccount }: { onOpenAccount: () => void }) {
           <WifiOff size={13} /> {offlineBusy ? "Đang tải offline…" : "Tải dữ liệu học offline (HSK 1–3)"}
         </button>
         <button
-          onClick={() => { if (confirm("Xóa toàn bộ tiến độ học?") && confirm("Chắc chắn chứ? Không thể hoàn tác.")) { resetAll(); setMsg("Đã xóa tiến độ."); } }}
+          onClick={() => {
+            if (confirm("Xóa toàn bộ tiến độ học?") && confirm("Chắc chắn chứ? Không thể hoàn tác.")) {
+              resetAll();
+              if (useAuth.getState().user) {
+                void useAuth.getState().overwriteCloudState(snapshot(useProgress.getState()));
+              }
+              setMsg("Đã xóa tiến độ.");
+            }
+          }}
           className="btn btn-ghost !px-2 !py-1.5 text-xs !text-danger"
         >
           <Trash2 size={13} /> Xóa toàn bộ tiến độ

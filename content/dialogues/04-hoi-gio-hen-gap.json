@@ -11,54 +11,154 @@
     "Xác nhận lịch hẹn bằng các câu tự nhiên như 不见不散"
   ],
   "phrases": [
-    { "zh": "现在几点了？", "vi": "Bây giờ mấy giờ rồi?" },
-    { "zh": "现在三点半。", "vi": "Bây giờ là ba giờ rưỡi." },
-    { "zh": "八点一刻。", "vi": "Tám giờ mười lăm.", "note": "一刻 = 15 phút, 三刻 = 45 phút" },
-    { "zh": "差五分十点。", "vi": "Mười giờ kém năm phút.", "note": "差 + số phút + giờ = kém" },
-    { "zh": "你明天有空吗？", "vi": "Ngày mai bạn có rảnh không?" },
-    { "zh": "我们几点见？", "vi": "Mình gặp nhau lúc mấy giờ?" },
-    { "zh": "在哪儿见面？", "vi": "Gặp nhau ở đâu?" },
-    { "zh": "不见不散！", "vi": "Không gặp không về!", "note": "Câu chốt hẹn rất phổ biến" },
-    { "zh": "我可能晚到一会儿。", "vi": "Mình có thể đến muộn một chút." }
+    {
+      "zh": "现在几点了？",
+      "vi": "Bây giờ mấy giờ rồi?"
+    },
+    {
+      "zh": "现在三点半。",
+      "vi": "Bây giờ là ba giờ rưỡi."
+    },
+    {
+      "zh": "八点一刻。",
+      "vi": "Tám giờ mười lăm.",
+      "note": "一刻 = 15 phút, 三刻 = 45 phút"
+    },
+    {
+      "zh": "差五分十点。",
+      "vi": "Mười giờ kém năm phút.",
+      "note": "差 + số phút + giờ = kém"
+    },
+    {
+      "zh": "你明天有空吗？",
+      "vi": "Ngày mai bạn có rảnh không?"
+    },
+    {
+      "zh": "我们几点见？",
+      "vi": "Mình gặp nhau lúc mấy giờ?"
+    },
+    {
+      "zh": "在哪儿见面？",
+      "vi": "Gặp nhau ở đâu?"
+    },
+    {
+      "zh": "不见不散！",
+      "vi": "Không gặp không về!",
+      "note": "Câu chốt hẹn rất phổ biến"
+    },
+    {
+      "zh": "我可能晚到一会儿。",
+      "vi": "Mình có thể đến muộn một chút."
+    }
   ],
   "dialogue": {
     "context": "Hai người bạn gọi điện rủ nhau đi xem phim cuối tuần.",
-    "roles": ["Hoa", "Lưu Dương"],
+    "roles": [
+      "Hoa",
+      "Lưu Dương"
+    ],
     "lines": [
-      { "role": 0, "zh": "喂，刘洋，你星期六有空吗？", "vi": "Alo, Lưu Dương, thứ Bảy cậu có rảnh không?" },
-      { "role": 1, "zh": "有空，怎么了？", "vi": "Rảnh, sao thế?" },
-      { "role": 0, "zh": "我们一起去看电影吧！", "vi": "Mình cùng đi xem phim nhé!" },
-      { "role": 1, "zh": "好啊！电影几点开始？", "vi": "Được đấy! Phim mấy giờ chiếu?" },
-      { "role": 0, "zh": "下午两点一刻。", "vi": "Hai giờ mười lăm chiều." },
-      { "role": 1, "zh": "那我们几点见？", "vi": "Vậy mình gặp nhau lúc mấy giờ?" },
-      { "role": 0, "zh": "差十分两点，行吗？", "vi": "Hai giờ kém mười, được không?" },
-      { "role": 1, "zh": "行。在哪儿见面？", "vi": "Được. Gặp nhau ở đâu?" },
-      { "role": 0, "zh": "就在电影院门口吧。", "vi": "Ngay ở cửa rạp chiếu phim nhé." },
-      { "role": 1, "zh": "好，我要是晚到就给你打电话。", "vi": "Ừ, nếu mình đến muộn thì sẽ gọi cho cậu." },
-      { "role": 0, "zh": "别迟到啊！不见不散！", "vi": "Đừng đến muộn đấy! Không gặp không về!" },
-      { "role": 1, "zh": "不见不散！", "vi": "Không gặp không về!" }
+      {
+        "role": 0,
+        "zh": "喂，刘洋，你星期六有空吗？",
+        "vi": "Alo, Lưu Dương, thứ Bảy cậu có rảnh không?"
+      },
+      {
+        "role": 1,
+        "zh": "有空，怎么了？",
+        "vi": "Rảnh, sao thế?"
+      },
+      {
+        "role": 0,
+        "zh": "我们一起去看电影吧！",
+        "vi": "Mình cùng đi xem phim nhé!"
+      },
+      {
+        "role": 1,
+        "zh": "好啊！电影几点开始？",
+        "vi": "Được đấy! Phim mấy giờ chiếu?"
+      },
+      {
+        "role": 0,
+        "zh": "下午两点一刻。",
+        "vi": "Hai giờ mười lăm chiều."
+      },
+      {
+        "role": 1,
+        "zh": "那我们几点见？",
+        "vi": "Vậy mình gặp nhau lúc mấy giờ?"
+      },
+      {
+        "role": 0,
+        "zh": "差十分两点，行吗？",
+        "vi": "Hai giờ kém mười, được không?"
+      },
+      {
+        "role": 1,
+        "zh": "行。在哪儿见面？",
+        "vi": "Được. Gặp nhau ở đâu?"
+      },
+      {
+        "role": 0,
+        "zh": "就在电影院门口吧。",
+        "vi": "Ngay ở cửa rạp chiếu phim nhé."
+      },
+      {
+        "role": 1,
+        "zh": "好，我要是晚到就给你打电话。",
+        "vi": "Ừ, nếu mình đến muộn thì sẽ gọi cho cậu."
+      },
+      {
+        "role": 0,
+        "zh": "别迟到啊！不见不散！",
+        "vi": "Đừng đến muộn đấy! Không gặp không về!"
+      },
+      {
+        "role": 1,
+        "zh": "不见不散！",
+        "vi": "Không gặp không về!"
+      }
     ]
   },
   "culture": "Khi nói giờ, 两点 (không phải 二点) dùng cho 2 giờ. Trong đời sống, người trẻ hay nói thẳng số phút như 两点十五 thay cho 两点一刻; còn 不见不散 là câu chốt hẹn thân thiện, thể hiện \"nhất định sẽ chờ\".",
   "quiz": [
     {
       "q": "差五分八点 là mấy giờ?",
-      "options": ["8:05", "7:55", "8:15"],
+      "options": [
+        "8:05",
+        "7:55",
+        "8:15"
+      ],
       "answer": 1,
       "explain": "差五分八点 = tám giờ kém năm phút = 7:55."
     },
     {
       "q": "两点一刻 là mấy giờ?",
-      "options": ["2:15", "2:30", "1:45"],
+      "options": [
+        "2:15",
+        "2:30",
+        "1:45"
+      ],
       "answer": 0,
       "explain": "一刻 = 15 phút, nên 两点一刻 = 2:15."
     },
     {
       "q": "Câu nào dùng để chốt lời hẹn, nghĩa là \"không gặp không về\"?",
-      "options": ["回头见", "不见不散", "好久不见"],
+      "options": [
+        "回头见",
+        "不见不散",
+        "好久不见"
+      ],
       "answer": 1,
       "explain": "不见不散 = nhất định gặp, không gặp thì không đi."
     }
   ],
-  "order_tasks": ["我们一起去看电影吧", "电影几点开始", "就在电影院门口吧"]
+  "order_tasks": [
+    "我们一起去看电影吧",
+    {
+      "zh": "电影几点开始",
+      "vi": "Bộ phim mấy giờ bắt đầu?"
+    },
+    "就在电影院门口吧"
+  ]
 }

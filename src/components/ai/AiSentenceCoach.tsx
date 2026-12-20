@@ -45,9 +45,10 @@ export function AiSentenceCoach({
   const [result, setResult] = useState<SentenceCheckOutput | null>(null);
   const [showKeyBox, setShowKeyBox] = useState(false);
   const [byokInput, setByokInput] = useState(() => getLocalGeminiKey());
+  const [savedByok, setSavedByok] = useState(() => getLocalGeminiKey());
   const [keySavedMsg, setKeySavedMsg] = useState("");
+  const [errorMsg, setErrorMsg] = useState("");
   const addXp = useProgress((s) => s.addXp);
-  const logActivity = useProgress((s) => s.logActivity);
 
   const handleGrade = async () => {
     const clean = commitTrailingPinyin(sentence).trim();
@@ -57,6 +58,7 @@ export function AiSentenceCoach({
     if (!fixedTarget && cleanTarget !== target) setTarget(cleanTarget);
     setBusy(true);
     setResult(null);
+    setErrorMsg("");
 
     try {
       const headers: Record<string, string> = { "Content-Type": "application/json" };
@@ -81,11 +83,17 @@ export function AiSentenceCoach({
           level,
         }),
       });
-      if (!res.ok) throw new Error("http_error");
+      if (!res.ok) {
+        const errData = (await res.json().catch(() => ({}))) as { error?: string };
+        if (res.status === 401 && errData.error) {
+          setErrorMsg(errData.error);
+          return;
+        }
+        throw new Error("http_error");
+      }
       const json = (await res.json()) as SentenceCheckOutput;
       setResult(json);
       addXp(json.score >= 80 ? 5 : 2);
-      logActivity("learn", 0);
     } catch {
       const fb = checkSentenceOffline({
         sentence: clean,
@@ -113,8 +121,11 @@ export function AiSentenceCoach({
   };
 
   const saveByok = () => {
-    setLocalGeminiKey(byokInput);
-    setKeySavedMsg(byokInput.trim() ? "✓ Đã lưu khóa Gemini cá nhân trên trình duyệt này." : "Đã xóa khóa cá nhân.");
+    const clean = byokInput.trim();
+    setLocalGeminiKey(clean);
+    setSavedByok(clean);
+    setErrorMsg("");
+    setKeySavedMsg(clean ? "✓ Đã lưu khóa Gemini cá nhân trên trình duyệt này." : "Đã xóa khóa cá nhân.");
   };
 
   return (
@@ -135,7 +146,7 @@ export function AiSentenceCoach({
           onClick={() => { setShowKeyBox((v) => !v); setKeySavedMsg(""); }}
           className="btn btn-ghost !py-1.5 !px-3 text-xs"
         >
-          <KeyRound size={13} /> {mounted && byokInput.trim() ? "Khóa riêng: Đang bật" : "Khóa Gemini riêng (tùy chọn)"}
+          <KeyRound size={13} /> {mounted && savedByok ? "Khóa riêng: Đang bật" : "Khóa Gemini riêng (tùy chọn)"}
         </button>
       </div>
 
@@ -215,7 +226,9 @@ export function AiSentenceCoach({
           modeToggleTestId="ai-sentence-ime-mode"
           placeholder={
             fixedTarget
-              ? `Gõ Pinyin không dấu (vd: qingbamen...) hoặc chữ Hán có dùng “${fixedTarget}”…`
+              ? fixedTarget.includes("把")
+                ? `Gõ Pinyin không dấu (vd: qingbashufangzaizhuozishang) hoặc chữ Hán có “${fixedTarget}”…`
+                : `Gõ Pinyin không dấu hoặc chữ Hán có dùng “${fixedTarget}”…`
               : "Gõ Pinyin không dấu (vd: womingtianqubeijing + Space) hoặc chữ Hán…"
           }
           className="w-full rounded-2xl border-2 border-border focus:border-primary bg-surface p-3.5 text-lg han-sans outline-none resize-none"
@@ -249,6 +262,12 @@ export function AiSentenceCoach({
           </button>
         </div>
       </div>
+
+      {errorMsg && (
+        <div className="rounded-xl bg-danger/10 border border-danger/30 px-3.5 py-2.5 text-sm text-danger font-medium">
+          {errorMsg}
+        </div>
+      )}
 
       {/* Kết quả chấm */}
       {result && (

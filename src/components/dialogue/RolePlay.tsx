@@ -5,6 +5,7 @@ import { speak, stopSpeaking } from "@/lib/tts";
 import { canRecognize, canRecord, compareHanzi, recordOnce } from "@/lib/speech";
 import { useProgress } from "@/store/progress";
 import { useMounted } from "@/lib/useMounted";
+import { useDisplayZh } from "@/components/common/Tone";
 
 export interface RoleLine { role: number; zh: string; vi: string; py: string }
 
@@ -19,6 +20,7 @@ export function RolePlay({ roles, lines }: { roles: string[]; lines: RoleLine[] 
   const [audio, setAudio] = useState<Record<number, string>>({});
   const stopRef = useRef<() => void>(() => {});
   const showPinyin = useProgress((s) => s.settings.showPinyin);
+  const dzh = useDisplayZh();
   const logActivity = useProgress((s) => s.logActivity);
   const addXp = useProgress((s) => s.addXp);
   const done = i >= lines.length;
@@ -97,7 +99,7 @@ export function RolePlay({ roles, lines }: { roles: string[]; lines: RoleLine[] 
         {lines.slice(0, i).map((l, k) => (
           <div key={k} className={`flex ${l.role === me ? "justify-end" : "justify-start"}`}>
             <div className={`max-w-[85%] rounded-2xl px-4 py-2 text-left ${l.role === me ? "bg-primary text-on-primary" : "bg-bg-soft"}`}>
-              <div className="han-sans text-lg">{l.zh}</div>
+              <div className="han-sans text-lg">{dzh(l.zh)}</div>
               {scores[k] !== undefined && <div className="text-[11px] opacity-80">Độ khớp {Math.round(scores[k] * 100)}%</div>}
             </div>
           </div>
@@ -116,7 +118,7 @@ export function RolePlay({ roles, lines }: { roles: string[]; lines: RoleLine[] 
             {reveal && (
               <div className="mt-3 rounded-xl bg-bg p-3 animate-pop">
                 <div className="han-sans text-2xl">
-                  {heard[i] ? (() => { const m = compareHanzi(line.zh, heard[i]).matched; let h = -1; return [...line.zh].map((c, k) => { const han = /\p{Script=Han}/u.test(c); if (han) h++; return <span key={k} className={han ? (m[h] ? "text-jade" : "text-danger") : ""}>{c}</span>; }); })() : line.zh}
+                  {heard[i] ? (() => { const m = compareHanzi(line.zh, heard[i]).matched; let h = -1; return [...dzh(line.zh)].map((c, k) => { const han = /\p{Script=Han}/u.test(c); if (han) h++; return <span key={k} className={han ? (m[h] ? "text-jade" : "text-danger") : ""}>{c}</span>; }); })() : dzh(line.zh)}
                 </div>
                 {showPinyin && <div className="text-sm text-muted">{line.py}</div>}
                 {heard[i] && <div className="text-xs text-muted mt-1">Máy nghe được: <span className="han-sans text-ink">{heard[i]}</span> · {Math.round((scores[i] ?? 0) * 100)}%</div>}
@@ -137,7 +139,7 @@ export function RolePlay({ roles, lines }: { roles: string[]; lines: RoleLine[] 
           </>
         ) : (
           <>
-            <div className="han-sans text-2xl mt-3">{line.zh}</div>
+            <div className="han-sans text-2xl mt-3">{dzh(line.zh)}</div>
             {showPinyin && <div className="text-sm text-muted">{line.py}</div>}
             <div className="text-sm mt-1">{line.vi}</div>
             <button onClick={() => { stopSpeaking(); setI((x) => x + 1); }} className="btn btn-ghost !py-1.5 text-xs mt-3">Bỏ qua <ArrowRight size={14} /></button>

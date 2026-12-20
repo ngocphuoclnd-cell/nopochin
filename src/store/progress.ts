@@ -16,7 +16,7 @@ export interface LessonProgress {
 export interface CustomCard { id: string; front: string; back: string; pinyin?: string; note?: string }
 export interface CustomDeck { id: string; name: string; createdAt: string; cards: CustomCard[] }
 
-export interface SavedWord { id: string; hz: string; py: string; vi: string; hv?: string }
+export interface SavedWord { id: string; hz: string; tr?: string; py: string; vi: string; hv?: string }
 
 export interface Settings {
   showPinyin: boolean;
@@ -59,6 +59,7 @@ export interface ProgressState {
   lastLesson?: { level: number; lesson: number };
   activity: Record<string, DayActivity>;
   onboarded: boolean;
+  onboardingOpen?: boolean;
   goal?: LearnGoal;
 
   // Siêu dữ liệu phục vụ đồng bộ đa thiết bị (v3)
@@ -73,12 +74,15 @@ export interface ProgressState {
   logActivity: (k: ActivityKey, n?: number) => void;
   logAnswer: (correct: boolean) => void;
   completeOnboarding: (goal: LearnGoal, dailyGoal: number, beginnerMode?: boolean) => void;
+  openOnboarding: () => void;
+  closeOnboarding: () => void;
   importBackup: (data: unknown) => boolean;
   markLearned: (lessonId: string, wordIds: string[]) => void;
   recordQuiz: (lessonId: string, score: number) => { stars: number; passed: boolean };
   skipLevel: (level: number, lessonIds: string[]) => void;
   addToReview: (itemId: string, word?: SavedWord) => void;
   removeFromReview: (itemId: string) => void;
+  removeSavedWord: (itemId: string) => void;
   reviewCard: (itemId: string, grade: Grade) => void;
   setSettings: (s: Partial<Settings>) => void;
   setNotebook: (t: string) => void;
@@ -106,6 +110,7 @@ export const INITIAL_PROGRESS_DATA = {
   version: 3,
   activity: {} as Record<string, DayActivity>,
   onboarded: false,
+  onboardingOpen: false,
   goal: undefined as LearnGoal | undefined,
   lessons: {} as Record<string, LessonProgress>,
   skipped: {} as Record<string, boolean>,
@@ -164,12 +169,16 @@ export const useProgress = create<ProgressState>()(
         const t = nowIso();
         set((s) => ({
           onboarded: true,
+          onboardingOpen: false,
           goal,
           settings: { ...s.settings, dailyGoal, beginnerMode },
           settingsUpdatedAt: t,
           updatedAt: t,
         }));
       },
+
+      openOnboarding: () => set({ onboardingOpen: true }),
+      closeOnboarding: () => set({ onboardingOpen: false }),
 
       importBackup: (data) => {
         const parsed = parseBackup(data);
@@ -249,6 +258,15 @@ export const useProgress = create<ProgressState>()(
       }),
 
       removeFromReview: (itemId) => set((s) => {
+        const t = nowIso();
+        const cards = { ...s.cards };
+        delete cards[itemId];
+        const saved = { ...s.saved };
+        delete saved[itemId];
+        return { cards, saved, deletedCards: { ...(s.deletedCards ?? {}), [itemId]: t }, updatedAt: t };
+      }),
+
+      removeSavedWord: (itemId) => set((s) => {
         const t = nowIso();
         const cards = { ...s.cards };
         delete cards[itemId];
@@ -380,7 +398,7 @@ export type DataState = Omit<ProgressState, { [K in keyof ProgressState]-?: Prog
 
 /** Lấy phần dữ liệu (bỏ hàm) để lưu / sao lưu / đồng bộ đám mây */
 export function snapshot(s: ProgressState | DataState): DataState {
-  return Object.fromEntries(Object.entries(s).filter(([, v]) => typeof v !== "function")) as DataState;
+  return Object.fromEntries(Object.entries(s).filter(([k, v]) => typeof v !== "function" && k !== "onboardingOpen")) as DataState;
 }
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);

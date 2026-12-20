@@ -248,6 +248,8 @@ const cleanDefs = (defs, selfSimp = "") => {
   for (let d of defs) {
     d = cleanRef(d, selfSimp);
     if (!d || /^(biến thể|variant|xem |dùng trong |cũng (?:đọc|phát âm)|tiếng Đài Loan|cách (?:đọc|phát âm))/i.test(d)) continue;
+    // Loại bỏ nghĩa tiếng lóng nhạy cảm / tục tĩu không phù hợp môi trường học tập
+    if (/(?:gái|nam) mại dâm|tinh hoàn|dương vật|\(câu chửi\) chết tiệt|\(tiếng lóng\) đồng tính|\b(?:slang|tiếng lóng)\b.*(?:tình dục|mại dâm|đồng tính|bộ phận)/i.test(d)) continue;
     const isBound = /^\((?:hình thức|dạng|hình thái) (?:kết hợp|hạn chế)\)\s*/i.test(d);
     if (/^họ(\s|$|,|;)/i.test(d) || /^(tên riêng|tên cũ|tên khác|tên gọi tắt|viết tắt)/i.test(d) || /\((?:slang|tiếng lóng)\)/i.test(d)) {
       later.push(smartTruncate(d, 105));
@@ -368,8 +370,27 @@ const VI_OVERRIDE = {
   机场: ["sân bay, phi trường"],
   绿茶: ["trà xanh"],
   帅: ["đẹp trai, bảnh bao", "tổng tư lệnh, chủ soái"],
+  // Pillar 5 v3.5: chuẩn hóa nghĩa chính vi[0] & loại bỏ tiếng lóng nhạy cảm
+  应: ["nên, cần phải, phải", "đáp lại, đồng ý"],
+  牌: ["tấm biển, biển hiệu, nhãn hiệu", "lá bài, quân cờ"],
+  鲜: ["tươi, tươi mới", "ngon, đậm đà"],
+  鸡: ["gà, gia cầm"],
+  老: ["già, lớn tuổi", "lâu năm, có kinh nghiệm", "luôn luôn (văn nói)"],
+  得: ["được (trợ từ bổ ngữ kết quả/mức độ)", "phải, cần phải (děi)", "nhận được, đạt được (dé)"],
+  以为: ["tưởng rằng, cho rằng (thường trái với thực tế)"],
+  整: ["toàn bộ, cả, nguyên", "ngăn nắp, chỉnh tề; sửa chữa"],
+  厉害: ["lợi hại, giỏi giang, xuất sắc", "dữ dội, nghiêm trọng"],
+  上课: ["lên lớp, vào tiết học", "đi học (vào giờ học)"],
+  上学: ["đi học, đến trường", "theo học (cấp học)"],
+  与: ["cùng với, và (văn viết)", "giao lưu, cho"],
+  而: ["mà, còn, nhưng (liên từ đối chiếu / nối tiếp)", "và"],
+  小姐: ["cô, tiểu thư, chị (xưng hô lịch sự)"],
+  鸭子: ["con vịt"],
+  同志: ["đồng chí, bạn cùng chí hướng"],
+  烟花: ["pháo hoa"],
+  卵: ["trứng, noãn (trứng động vật)"],
 };
-// Ghi đè Pinyin hiển thị chuẩn thanh nhẹ / cuốn lưỡi cho từ vựng cốt lõi
+// Ghi đè Pinyin hiển thị chuẩn thanh nhẹ / cuốn lưỡi / tách khoảng trắng cho từ vựng cốt lõi
 const DISPLAY_PY_OVERRIDE = {
   东西: "dōng xi",
   没关系: "méi guān xi",
@@ -389,6 +410,54 @@ const DISPLAY_PY_OVERRIDE = {
   哪儿: "nǎr",
   这儿: "zhèr",
   那儿: "nàr",
+  电动车: "diàn dòng chē",
+  没法儿: "méi fǎr",
+  小偷儿: "xiǎo tōur",
+  致力于: "zhì lì yú",
+  不予: "bù yǔ",
+};
+// Ghi đè chữ Phồn thể chuẩn thông dụng Đài Loan/Hồng Kông (tránh dị thể cổ trong CC-CEDICT như 旹, 乹)
+const TRAD_CHAR_OVERRIDE = {
+  时: "時", 从: "從", 里: "裡", 后: "後", 干: "乾", 发: "發", 面: "麵",
+  台: "臺", 为: "為", 云: "雲", 余: "餘", 准: "準", 脏: "髒", 钟: "鐘",
+  致: "致", 布: "布", 丑: "醜", 划: "劃", 获: "獲", 困: "困", 曲: "曲",
+  松: "鬆", 表: "錶", 冲: "衝", 板: "板", 须: "須", 复: "複", 历: "歷",
+  谷: "穀", 克: "克", 米: "米", 注: "註", 祝: "祝", 制: "製", 系: "係",
+  只: "只", 卷: "捲",
+};
+const TRAD_WORD_OVERRIDE = {
+  时: "時", 时间: "時間", 时候: "時候", 小时: "小時", 平时: "平時", 有时: "有時",
+  从: "從", 从来: "從來", 从此: "從此", 从事: "從事", 自从: "自從",
+  里: "裡", 里面: "裡面", 这里: "這裡", 那里: "那裡", 哪里: "哪裡", 家里: "家裡",
+  公里: "公里", 英里: "英里", 邻里: "鄰里",
+  后: "後", 以后: "以後", 后来: "後來", 然后: "然後", 后面: "後面", 最后: "最後", 皇后: "皇后",
+  头发: "頭髮", 理发: "理髮", 发现: "發現", 发展: "發展", 出发: "出發", 发财: "發財",
+  干净: "乾淨", 饼干: "餅乾", 干脆: "乾脆", 干部: "幹部", 干活: "幹活", 干杯: "乾杯",
+  干干净净: "乾乾淨淨", 干: "幹",
+  方便面: "方便麵", 面条: "麵條", 面条儿: "麵條兒", 面包: "麵包", 下面: "下面", 上面: "上面", 前面: "前面", 外面: "外面", 面: "麵",
+  台风: "颱風", 台湾: "台灣", 舞台: "舞臺", 一台: "一台", 柜台: "櫃檯",
+  关系: "關係", 联系: "聯繫", 系鞋带: "繫鞋帶",
+  一只: "一隻", 两只: "兩隻", 只有: "只有", 只是: "只是",
+  心脏: "心臟", 肝脏: "肝臟", 肾脏: "腎臟", 内脏: "內臟", 脏: "髒",
+  分钟: "分鐘", 点钟: "點鐘", 闹钟: "鬧鐘", 钟表: "鐘錶",
+  手表: "手錶", 表现: "表現", 表达: "表達", 表示: "表示",
+  准备: "準備", 标准: "標準", 批准: "批准",
+  困难: "困難", 困: "睏",
+  轻松: "輕鬆", 松树: "松樹",
+  丑陋: "醜陋", 小丑: "小丑",
+  历史: "歷史", 日历: "日曆", 经历: "經歷",
+  公布: "公佈", 宣布: "宣布", 布料: "布料",
+  复制: "複製", 复杂: "複雜", 复习: "複習", 重复: "重複", 恢复: "恢復",
+  多余: "多餘", 其余: "其餘",
+  乌云: "烏雲", 白云: "白雲", 云: "雲",
+  注意: "注意", 注解: "註解", 备注: "備註",
+  制作: "製作", 制造: "製造", 制度: "制度",
+  细致: "細緻", 一致: "一致", 导致: "導致",
+  胡须: "鬍鬚", 必须: "必須",
+  山谷: "山谷", 谷子: "穀子",
+  计划: "計劃", 划船: "划船",
+  收获: "收穫", 获得: "獲得",
+  歌曲: "歌曲", 弯曲: "彎曲",
 };
 // Các từ đa âm trong danh sách HSK gốc bị xếp thứ tự chữ cái vào nghĩa cổ/hiếm -> khóa đúng cách đọc chuẩn HSK
 const WORD_PY_OVERRIDE = {
@@ -467,13 +536,15 @@ for (const w of hsk) {
     .replace(/u:ě/g, "üě")
     .replace(/u:è/g, "üè")
     .replace(/u:/g, "ü");
-  const trad = form.traditional !== w.simplified ? form.traditional : undefined;
+  const rawTrad = TRAD_WORD_OVERRIDE[w.simplified] ?? form.traditional;
+  const fixedTrad = rawTrad === "旹" ? "時" : rawTrad;
+  const trad = fixedTrad !== w.simplified ? fixedTrad : undefined;
   words.push({
     hz: w.simplified,
     tr: trad,
     py: cleanPinyin,
     pn: form.transcriptions.numeric,
-    hv: hanViet(w.simplified, form.traditional, form.transcriptions.numeric),
+    hv: hanViet(w.simplified, fixedTrad, form.transcriptions.numeric),
     vi,
     en: form.meanings.slice(0, 4),
     pos: w.pos?.length ? w.pos : ["不客气", "对不起", "没关系"].includes(w.simplified) ? ["l"] : undefined,
@@ -715,6 +786,19 @@ const BEGINNER_EX_OVERRIDE = {
   热门: [{ zh: "人工智能是现在最热门的专业之一。", vi: "Trí tuệ nhân tạo là một trong những ngành học được quan tâm nhất hiện nay." }],
   绝对: [{ zh: "只要坚持练习，你绝对能学好汉语。", vi: "Chỉ cần kiên trì luyện tập, bạn chắc chắn có thể học giỏi tiếng Trung." }],
   幻觉: [{ zh: "太累的时候，人有时会产生幻觉。", vi: "Khi quá mệt mỏi, con người đôi lúc sẽ sinh ra ảo giác." }],
+  // Sửa câu ví dụ cắt giữa từ ghép / nhạy cảm / không tự nhiên (Pillar 5 v3.5)
+  几: [{ zh: "你家有几口人？", vi: "Nhà bạn có mấy người?" }, { zh: "我想买几本书。", vi: "Tôi muốn mua vài quyển sách." }],
+  面: [{ zh: "我今天中午吃了一碗面。", vi: "Trưa nay tôi đã ăn một bát mì." }, { zh: "桌子上面有一杯茶。", vi: "Trên mặt bàn có một cốc trà." }],
+  抱: [{ zh: "妈妈轻轻地抱着小宝宝。", vi: "Mẹ nhẹ nhàng ôm bé con." }, { zh: "他很想抱一下好朋友。", vi: "Cậu ấy rất muốn ôm bạn thân một cái." }],
+  困: [{ zh: "我昨天没睡好，今天很困。", vi: "Hôm qua tôi ngủ không ngon, hôm nay rất buồn ngủ." }],
+  国: [{ zh: "每个国都有自己的文化和历史。", vi: "Mỗi quốc gia đều có văn hóa và lịch sử riêng." }],
+  百: [{ zh: "这本书有一百五十页。", vi: "Quyển sách này có một trăm năm mươi trang." }],
+  报: [{ zh: "爸爸每天早上都看报。", vi: "Bố tôi sáng nào cũng đọc báo." }, { zh: "请把最新情况报给我。", vi: "Xin hãy báo cho tôi biết tình hình mới nhất." }],
+  文: [{ zh: "这篇文章写得非常好。", vi: "Bài văn này viết rất hay." }],
+  鸡: [{ zh: "奶奶在院子里养了几只鸡。", vi: "Bà nội nuôi vài con gà ở trong sân." }],
+  鸭子: [{ zh: "几只鸭子在河里游来游去。", vi: "Mấy con vịt đang bơi lội tung tăng dưới sông." }],
+  没法儿: [{ zh: "路上太堵了，我也没法儿准时到。", vi: "Đường tắc quá, tôi cũng chẳng có cách nào đến đúng giờ." }],
+  小偷儿: [{ zh: "人多的时候要注意防小偷儿。", vi: "Chỗ đông người cần chú ý đề phòng kẻ trộm." }],
 };
 
 const usedCount = new Map();
@@ -801,6 +885,7 @@ for (let lv = 1; lv <= 7; lv++) {
   byFreq.forEach((w, i) => {
     w.id = `h${lv}-${String(i + 1).padStart(4, "0")}`;
     for (const c of w.hz) charsUsed.add(c);
+    if (w.tr) for (const c of w.tr) charsUsed.add(c);
   });
 
   const lessons = [];
@@ -863,15 +948,66 @@ for (const w of byLevelFreq) {
   }
 }
 const chars = {};
+// Bảng ánh xạ Phồn -> Giản để các chữ Phồn thể trong chars.json kế thừa nghĩa hiện đại, bộ thủ, Hán Việt từ chữ Giản thể gốc
+const t2sChar = new Map();
+const s2tCharObj = {};
+for (const w of words) {
+  if (!w.tr) continue;
+  const sc = [...w.hz];
+  const tc = [...w.tr];
+  if (sc.length === tc.length) {
+    sc.forEach((sCh, i) => {
+      const tCh = tc[i];
+      if (sCh !== tCh && /\p{Script=Han}/u.test(sCh) && /\p{Script=Han}/u.test(tCh)) {
+        if (!t2sChar.has(tCh)) t2sChar.set(tCh, sCh);
+        if (!s2tCharObj[sCh]) s2tCharObj[sCh] = tCh;
+      }
+    });
+  }
+}
+for (const [sCh, tCh] of Object.entries(TRAD_CHAR_OVERRIDE)) {
+  if (sCh !== tCh) {
+    s2tCharObj[sCh] = tCh;
+    if (!t2sChar.has(tCh)) t2sChar.set(tCh, sCh);
+  }
+}
+// Bổ sung thêm cặp chữ đơn từ CVDICT (bỏ dị thể cổ)
+for (const [simp, es] of cvBySimp) {
+  if ([...simp].length !== 1 || !/\p{Script=Han}/u.test(simp) || s2tCharObj[simp]) continue;
+  const pick = es.find((e) => !/^[A-Z]/.test(e.pn) && e.trad !== simp && [...e.trad].length === 1 && e.trad !== "旹");
+  if (pick) {
+    s2tCharObj[simp] = pick.trad;
+    if (!t2sChar.has(pick.trad)) t2sChar.set(pick.trad, simp);
+  }
+}
+// Tạo bảng cụm từ đa tự ưu tiên trước (xử lý chính xác chữ 1-nhiều như 发/干/面/里/后/时/从)
+const s2tPhraseObj = {};
+for (const [k, v] of Object.entries(TRAD_WORD_OVERRIDE)) {
+  if ([...k].length >= 2 && k !== v) s2tPhraseObj[k] = v;
+}
+for (const w of words) {
+  if (!w.tr || [...w.hz].length < 2) continue;
+  const naive = [...w.hz].map((c) => s2tCharObj[c] ?? c).join("");
+  if (naive !== w.tr && !s2tPhraseObj[w.hz]) {
+    s2tPhraseObj[w.hz] = w.tr;
+  }
+}
+const s2tData = { phrases: s2tPhraseObj, chars: s2tCharObj };
+await writeFile(path.join(OUT, "s2t.json"), JSON.stringify(s2tData));
+await writeFile(path.join(SRC_DATA, "s2t.json"), JSON.stringify(s2tData));
+log(`s2t.json: ${Object.keys(s2tPhraseObj).length} cụm ưu tiên, ${Object.keys(s2tCharObj).length} chữ đơn`);
+
 for (const c of charsUsed) {
-  const m = mmah.get(c);
-  const tr = [...(cvBySimp.get(c)?.[0]?.trad || c)][0];
-  const cvDefs = cleanDefs((cvBySimp.get(c) ?? []).filter((x) => !/^[A-Z]/.test(x.pn)).flatMap((x) => x.defs), c);
+  if (!/\p{Script=Han}/u.test(c)) continue;
+  const baseSimp = t2sChar.get(c) ?? c;
+  const m = mmah.get(c) ?? mmah.get(baseSimp);
+  const tr = TRAD_CHAR_OVERRIDE[c] || [...(cvBySimp.get(c)?.[0]?.trad || c)][0];
+  const cvDefs = cleanDefs((cvBySimp.get(baseSimp) ?? cvBySimp.get(c) ?? []).filter((x) => !/^[A-Z]/.test(x.pn)).flatMap((x) => x.defs), baseSimp);
   const modernCv = cvDefs.find((d) => !/^dùng trong /i.test(d));
-  const modernNv = MORPHEME_NV_OVERRIDE[c] || NV_EXTRA[c] || singleCharModernVi.get(c) || NV_EXTRA[tr] || modernCv;
+  const modernNv = MORPHEME_NV_OVERRIDE[baseSimp] || NV_EXTRA[baseSimp] || singleCharModernVi.get(baseSimp) || NV_EXTRA[tr] || modernCv;
   const info = {
-    hv: HV_OVERRIDE[c] || HV_OVERRIDE[tr] || hvMap.get(tr) || hvMap.get(c),
-    nv: modernNv || tcMeaning.get(tr) || tcMeaning.get(c),
+    hv: HV_OVERRIDE[baseSimp] || HV_OVERRIDE[c] || HV_OVERRIDE[tr] || hvMap.get(tr) || hvMap.get(c) || hvMap.get(baseSimp),
+    nv: modernNv || tcMeaning.get(c) || tcMeaning.get(tr) || tcMeaning.get(baseSimp),
     rad: m?.radical,
     dec: m?.decomposition && m.decomposition !== "？" ? m.decomposition : undefined,
     ety: m?.etymology?.hint,
@@ -906,7 +1042,8 @@ for (const w of words) {
 for (const [simp, es] of cvBySimp) if ([...simp].length === 1 && /\p{Script=Han}/u.test(simp)) for (const e of es) addSyl(e.pn, simp, 1e9);
 const sylOut = {};
 for (const [s, tones] of Object.entries(syl)) {
-  sylOut[s] = Object.fromEntries(Object.entries(tones).map(([t, [hz]]) => [t, hz]));
+  if (s === "xx" || s === "r") continue;
+  sylOut[s] = Object.fromEntries(Object.entries(tones).filter(([, [hz]]) => /\p{Script=Han}/u.test(hz)).map(([t, [hz]]) => [t, hz]));
 }
 await writeFile(path.join(OUT, "syllables.json"), JSON.stringify(sylOut));
 log(`syllables.json: ${Object.keys(sylOut).length} âm tiết`);

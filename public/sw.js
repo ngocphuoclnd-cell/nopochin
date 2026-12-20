@@ -1,15 +1,15 @@
-// Service Worker NopoChin v4 — hỗ trợ học offline khi mất mạng, tự làm mới dữ liệu bài học HSK, bỏ qua xác thực Supabase & API động.
-const CACHE = "nopochin-v6";
+// Service Worker NopoChin v7 — hỗ trợ học offline khi mất mạng (trailingSlash chuẩn), Network-First cho mọi /data/, bỏ qua Supabase & API động.
+const CACHE = "nopochin-v7";
 const PRECACHE = [
   "/",
-  "/lo-trinh",
-  "/lo-trinh/nhap-mon",
-  "/giao-tiep",
-  "/on-tap",
-  "/doc",
-  "/thi-thu",
-  "/cong-cu",
-  "/thong-ke",
+  "/lo-trinh/",
+  "/lo-trinh/nhap-mon/",
+  "/giao-tiep/",
+  "/on-tap/",
+  "/doc/",
+  "/thi-thu/",
+  "/cong-cu/",
+  "/thong-ke/",
   "/manifest.webmanifest",
   "/icon.svg",
 ];
@@ -18,7 +18,14 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => Promise.allSettled(PRECACHE.map((u) => cache.add(u))))
+      .then((cache) =>
+        Promise.allSettled(
+          PRECACHE.map(async (u) => {
+            const res = await fetch(u, { redirect: "follow" });
+            if (res.ok && !res.redirected) await cache.put(u, res.clone());
+          }),
+        ),
+      )
       .then(() => self.skipWaiting()),
   );
 });
@@ -34,10 +41,9 @@ self.addEventListener("activate", (event) => {
 
 function isCacheFirst(url) {
   if (url.origin === self.location.origin) {
-    // Riêng dữ liệu bài học /data/hsk/ đi theo nhánh ưu tiên mạng (có lưu đệm offline) để cập nhật giáo trình tức thì
-    if (url.pathname.startsWith("/data/hsk/")) return false;
+    // Mọi tệp dữ liệu /data/*.json đi theo nhánh Network-First (dự phòng cache khi offline) để cập nhật học liệu tức thì
+    if (url.pathname.startsWith("/data/")) return false;
     return (
-      url.pathname.startsWith("/data/") ||
       url.pathname.startsWith("/_next/static/") ||
       url.pathname === "/icon.svg" ||
       url.pathname === "/manifest.webmanifest" ||
@@ -64,19 +70,21 @@ self.addEventListener("fetch", (event) => {
         const hit = await cache.match(req);
         if (hit) return hit;
         const res = await fetch(req);
-        if (res && (res.ok || res.type === "opaque")) cache.put(req, res.clone());
+        if (res && (res.ok || res.type === "opaque") && !res.redirected) cache.put(req, res.clone());
         return res;
       }),
     );
     return;
   }
 
-  // Trang HTML và payload điều hướng Next.js: ưu tiên mạng, mất mạng thì dùng bản đã lưu
+  const isRsc = req.headers.get("RSC") === "1" || url.searchParams.has("_rsc");
+
+  // Trang HTML, RSC payload và /data/*.json: ưu tiên mạng, mất mạng thì dùng bản đã lưu
   if (url.origin === self.location.origin) {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res && res.ok) {
+          if (res && res.ok && !res.redirected) {
             const copy = res.clone();
             caches.open(CACHE).then((c) => c.put(req, copy));
           }
@@ -86,16 +94,23 @@ self.addEventListener("fetch", (event) => {
           const cache = await caches.open(CACHE);
           const exact = await cache.match(req);
           if (exact) return exact;
-          const byPath = await cache.match(url.pathname) || await cache.match(url.pathname.replace(/\/$/, "") || "/");
+          if (isRsc) return Response.error();
+
+          const normSlash = url.pathname.endsWith("/") ? url.pathname : `${url.pathname}/`;
+          const noSlash = url.pathname.replace(/\/$/, "") || "/";
+          const byPath =
+            (await cache.match(normSlash, { ignoreSearch: true })) ||
+            (await cache.match(url.pathname, { ignoreSearch: true })) ||
+            (await cache.match(noSlash, { ignoreSearch: true }));
           if (byPath) return byPath;
-          if (req.mode === "navigate") {
-            const home = await cache.match("/");
-            if (home) return home;
-          }
-          return new Response("Không có kết nối mạng và trang này chưa được lưu offline.", {
-            status: 503,
-            headers: { "Content-Type": "text/plain; charset=utf-8" },
-          });
+
+          return new Response(
+            "<!doctype html><html lang=\"vi\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Offline · NopoChin</title></head><body style=\"font-family:system-ui,sans-serif;padding:3rem 1.5rem;max-width:480px;margin:auto;text-align:center\"><h1>Đang ngoại tuyến</h1><p>Không có kết nối mạng và trang này chưa được tải sẵn offline. Hãy mở Cài đặt → Tải dữ liệu học offline khi có mạng.</p><a href=\"/\" style=\"display:inline-block;margin-top:1rem;padding:.6rem 1.2rem;background:#8e1f2b;color:#fff;border-radius:999px;text-decoration:none\">Về trang chủ</a></body></html>",
+            {
+              status: 503,
+              headers: { "Content-Type": "text/html; charset=utf-8" },
+            },
+          );
         }),
     );
   }

@@ -11,39 +11,158 @@
     "Liên kết thẻ ngân hàng với WeChat Pay và Alipay"
   ],
   "phrases": [
-    { "zh": "我想办一张银行卡。", "vi": "Tôi muốn làm một cái thẻ ngân hàng.", "note": "办卡 = làm thẻ" },
-    { "zh": "请出示您的护照和签证。", "vi": "Vui lòng xuất trình hộ chiếu và visa của anh/chị." },
-    { "zh": "需要填一下这张申请表。", "vi": "Cần điền vào tờ đơn đăng ký này." },
-    { "zh": "请您输入六位数的密码。", "vi": "Mời anh/chị nhập mật khẩu sáu chữ số." },
-    { "zh": "这张卡可以绑定微信和支付宝吗？", "vi": "Thẻ này có thể liên kết với WeChat và Alipay không?", "note": "绑定 = liên kết tài khoản/thẻ" },
-    { "zh": "您需要先开通手机银行。", "vi": "Anh/chị cần kích hoạt ngân hàng trên điện thoại trước." },
-    { "zh": "我的手机号已经实名认证了。", "vi": "Số điện thoại của tôi đã xác thực chính chủ rồi.", "note": "实名认证 = xác thực danh tính thật" },
-    { "zh": "在微信钱包里添加银行卡就行。", "vi": "Trong ví WeChat chỉ cần thêm thẻ ngân hàng vào là được." },
-    { "zh": "每天的转账限额是多少？", "vi": "Hạn mức chuyển khoản mỗi ngày là bao nhiêu?", "note": "限额 = hạn mức" }
+    {
+      "zh": "我想办一张银行卡。",
+      "vi": "Tôi muốn làm một cái thẻ ngân hàng.",
+      "note": "办卡 = làm thẻ"
+    },
+    {
+      "zh": "请出示您的护照和签证。",
+      "vi": "Vui lòng xuất trình hộ chiếu và visa của anh/chị."
+    },
+    {
+      "zh": "需要填一下这张申请表。",
+      "vi": "Cần điền vào tờ đơn đăng ký này."
+    },
+    {
+      "zh": "请您输入六位数的密码。",
+      "vi": "Mời anh/chị nhập mật khẩu sáu chữ số."
+    },
+    {
+      "zh": "这张卡可以绑定微信和支付宝吗？",
+      "vi": "Thẻ này có thể liên kết với WeChat và Alipay không?",
+      "note": "绑定 = liên kết tài khoản/thẻ"
+    },
+    {
+      "zh": "您需要先开通手机银行。",
+      "vi": "Anh/chị cần kích hoạt ngân hàng trên điện thoại trước."
+    },
+    {
+      "zh": "我的手机号已经实名认证了。",
+      "vi": "Số điện thoại của tôi đã xác thực chính chủ rồi.",
+      "note": "实名认证 = xác thực danh tính thật"
+    },
+    {
+      "zh": "在微信钱包里添加银行卡就行。",
+      "vi": "Trong ví WeChat chỉ cần thêm thẻ ngân hàng vào là được."
+    },
+    {
+      "zh": "每天的转账限额是多少？",
+      "vi": "Hạn mức chuyển khoản mỗi ngày là bao nhiêu?",
+      "note": "限额 = hạn mức"
+    }
   ],
   "dialogue": {
     "context": "Bạn đến quầy giao dịch ngân hàng ở Trung Quốc để mở thẻ ghi nợ và nhờ nhân viên hướng dẫn liên kết với WeChat Pay và Alipay.",
-    "roles": ["Khách hàng", "Nhân viên ngân hàng"],
+    "roles": [
+      "Khách hàng",
+      "Nhân viên ngân hàng"
+    ],
     "lines": [
-      { "role": 0, "zh": "你好，我想办一张储蓄卡。", "vi": "Chào bạn, tôi muốn làm một thẻ ghi nợ." },
-      { "role": 1, "zh": "好的，请出示您的护照、签证，还有中国手机号。", "vi": "Vâng, mời anh/chị xuất trình hộ chiếu, visa và số điện thoại Trung Quốc." },
-      { "role": 0, "zh": "都在这儿，我的手机号已经实名认证了。", "vi": "Đều ở đây cả, số điện thoại của tôi đã xác thực chính chủ rồi." },
-      { "role": 1, "zh": "请先扫这个二维码填一下信息，再签个名。", "vi": "Anh/chị quét mã QR này điền thông tin trước, rồi ký tên ạ." },
-      { "role": 0, "zh": "填好了。请问这张卡可以绑定微信和支付宝吗？", "vi": "Điền xong rồi. Xin hỏi thẻ này có liên kết được WeChat và Alipay không?" },
-      { "role": 1, "zh": "可以的，不过得确保护照名字和微信实名一致。", "vi": "Được ạ, nhưng phải đảm bảo tên trên hộ chiếu khớp với tên xác thực trên WeChat." },
-      { "role": 0, "zh": "每天转账有限额吗？", "vi": "Chuyển khoản mỗi ngày có giới hạn hạn mức không?" },
-      { "role": 1, "zh": "新开的卡每天限额一万块，以后可以再调高。", "vi": "Thẻ mới mở hạn mức mỗi ngày là mười nghìn tệ, sau này có thể nâng lên." },
-      { "role": 0, "zh": "明白。我现在要设置密码吗？", "vi": "Hiểu rồi. Bây giờ tôi cần đặt mật khẩu phải không?" },
-      { "role": 1, "zh": "对，请在小键盘上输入两次六位数的密码。", "vi": "Đúng rồi, mời anh/chị nhập hai lần mật khẩu sáu số trên bàn phím nhỏ." },
-      { "role": 0, "zh": "设置好了，怎么在手机上绑定呢？", "vi": "Đặt xong rồi, liên kết trên điện thoại thế nào ạ?" },
-      { "role": 1, "zh": "在微信钱包里点银行卡，输入卡号和验证码就行。", "vi": "Trong ví WeChat bấm vào Thẻ ngân hàng, nhập số thẻ và mã xác nhận là xong." }
+      {
+        "role": 0,
+        "zh": "你好，我想办一张储蓄卡。",
+        "vi": "Chào bạn, tôi muốn làm một thẻ ghi nợ."
+      },
+      {
+        "role": 1,
+        "zh": "好的，请出示您的护照、签证，还有中国手机号。",
+        "vi": "Vâng, mời anh/chị xuất trình hộ chiếu, visa và số điện thoại Trung Quốc."
+      },
+      {
+        "role": 0,
+        "zh": "都在这儿，我的手机号已经实名认证了。",
+        "vi": "Đều ở đây cả, số điện thoại của tôi đã xác thực chính chủ rồi."
+      },
+      {
+        "role": 1,
+        "zh": "请先扫这个二维码填一下信息，再签个名。",
+        "vi": "Anh/chị quét mã QR này điền thông tin trước, rồi ký tên ạ."
+      },
+      {
+        "role": 0,
+        "zh": "填好了。请问这张卡可以绑定微信和支付宝吗？",
+        "vi": "Điền xong rồi. Xin hỏi thẻ này có liên kết được WeChat và Alipay không?"
+      },
+      {
+        "role": 1,
+        "zh": "可以的，不过得确保护照名字和微信实名一致。",
+        "vi": "Được ạ, nhưng phải đảm bảo tên trên hộ chiếu khớp với tên xác thực trên WeChat."
+      },
+      {
+        "role": 0,
+        "zh": "每天转账有限额吗？",
+        "vi": "Chuyển khoản mỗi ngày có giới hạn hạn mức không?"
+      },
+      {
+        "role": 1,
+        "zh": "新开的卡每天限额一万块，以后可以再调高。",
+        "vi": "Thẻ mới mở hạn mức mỗi ngày là mười nghìn tệ, sau này có thể nâng lên."
+      },
+      {
+        "role": 0,
+        "zh": "明白。我现在要设置密码吗？",
+        "vi": "Hiểu rồi. Bây giờ tôi cần đặt mật khẩu phải không?"
+      },
+      {
+        "role": 1,
+        "zh": "对，请在小键盘上输入两次六位数的密码。",
+        "vi": "Đúng rồi, mời anh/chị nhập hai lần mật khẩu sáu số trên bàn phím nhỏ."
+      },
+      {
+        "role": 0,
+        "zh": "设置好了，怎么在手机上绑定呢？",
+        "vi": "Đặt xong rồi, liên kết trên điện thoại thế nào ạ?"
+      },
+      {
+        "role": 1,
+        "zh": "在微信钱包里点银行卡，输入卡号和验证码就行。",
+        "vi": "Trong ví WeChat bấm vào Thẻ ngân hàng, nhập số thẻ và mã xác nhận là xong."
+      }
     ]
   },
   "culture": "Tại Trung Quốc, hầu hết mọi giao dịch hàng ngày đều qua WeChat Pay (微信支付) hoặc Alipay (支付宝). Người nước ngoài muốn mở thẻ ngân hàng (储蓄卡) bắt buộc phải có số điện thoại Trung Quốc đã xác thực chính chủ (实名认证), hộ chiếu và visa hợp lệ (hoặc thẻ cư trú). Lưu ý kiểm tra kỹ thứ tự họ tên tiếng Anh viết hoa ở ngân hàng phải trùng khớp hoàn toàn với thông tin xác thực trên ví điện tử thì mới liên kết thành công.",
   "quiz": [
-    { "q": "Động từ \"绑定\" trong giao dịch ví điện tử nghĩa là gì?", "options": ["Khóa thẻ tạm thời", "Liên kết tài khoản hoặc thẻ", "Rút tiền mặt tại quầy"], "answer": 1, "explain": "绑定 = liên kết, ràng buộc (ví dụ: 绑定银行卡 = liên kết thẻ ngân hàng)." },
-    { "q": "Để mở thẻ ngân hàng ở Trung Quốc, số điện thoại của bạn cần phải làm gì?", "options": ["实名认证 (xác thực chính chủ)", "开通漫游 (mở chuyển vùng)", "取消密码 (hủy mật khẩu)"], "answer": 0, "explain": "Ngân hàng yêu cầu số điện thoại đã đăng ký chính chủ (实名认证) để đối chiếu danh tính và nhận mã OTP." },
-    { "q": "Muốn hỏi hạn mức chuyển khoản mỗi ngày, bạn nói:", "options": ["需要填一下这张申请表。", "每天的转账限额是多少？", "请您输入六位数的密码。"], "answer": 1, "explain": "转账 = chuyển khoản; 限额 = hạn mức." }
+    {
+      "q": "Động từ \"绑定\" trong giao dịch ví điện tử nghĩa là gì?",
+      "options": [
+        "Khóa thẻ tạm thời",
+        "Liên kết tài khoản hoặc thẻ",
+        "Rút tiền mặt tại quầy"
+      ],
+      "answer": 1,
+      "explain": "绑定 = liên kết, ràng buộc (ví dụ: 绑定银行卡 = liên kết thẻ ngân hàng)."
+    },
+    {
+      "q": "Để mở thẻ ngân hàng ở Trung Quốc, số điện thoại của bạn cần phải làm gì?",
+      "options": [
+        "实名认证 (xác thực chính chủ)",
+        "开通漫游 (mở chuyển vùng)",
+        "取消密码 (hủy mật khẩu)"
+      ],
+      "answer": 0,
+      "explain": "Ngân hàng yêu cầu số điện thoại đã đăng ký chính chủ (实名认证) để đối chiếu danh tính và nhận mã OTP."
+    },
+    {
+      "q": "Muốn hỏi hạn mức chuyển khoản mỗi ngày, bạn nói:",
+      "options": [
+        "需要填一下这张申请表。",
+        "每天的转账限额是多少？",
+        "请您输入六位数的密码。"
+      ],
+      "answer": 1,
+      "explain": "转账 = chuyển khoản; 限额 = hạn mức."
+    }
   ],
-  "order_tasks": ["我想办一张银行卡", "这张卡可以绑定微信吗", "在微信钱包里添加银行卡"]
+  "order_tasks": [
+    "我想办一张银行卡",
+    {
+      "zh": "这张卡可以绑定微信吗",
+      "vi": "Thẻ này có liên kết với WeChat được không?"
+    },
+    {
+      "zh": "在微信钱包里添加银行卡",
+      "vi": "Thêm thẻ ngân hàng trong ví WeChat."
+    }
+  ]
 }

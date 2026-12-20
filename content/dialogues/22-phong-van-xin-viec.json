@@ -11,43 +11,159 @@
     "Trao đổi mức lương mong muốn, thời gian thử việc và đãi ngộ"
   ],
   "phrases": [
-    { "zh": "请先简单介绍一下你自己吧。", "vi": "Trước tiên bạn hãy giới thiệu ngắn gọn về bản thân nhé." },
-    { "zh": "我以前在一家贸易公司做过两年。", "vi": "Trước đây tôi từng làm 2 năm ở một công ty thương mại." },
-    { "zh": "我主要负责跟单和客户沟通。", "vi": "Tôi chủ yếu phụ trách theo dõi đơn hàng và trao đổi với khách hàng.", "note": "跟单 = theo dõi đơn hàng (merchandiser)" },
-    { "zh": "你为什么想应聘我们这个岗位？", "vi": "Tại sao bạn muốn ứng tuyển vào vị trí này của bên chúng tôi?", "note": "应聘 = ứng tuyển" },
-    { "zh": "我觉得自己的汉语和业务经验很匹配。", "vi": "Tôi thấy tiếng Trung và kinh nghiệm nghiệp vụ của mình rất phù hợp.", "note": "匹配 = phù hợp, khớp với yêu cầu" },
-    { "zh": "请问试用期是几个月？", "vi": "Xin hỏi thời gian thử việc là mấy tháng ạ?", "note": "试用期 = thời gian thử việc" },
-    { "zh": "你的期望薪资是多少？", "vi": "Mức lương mong muốn của bạn là bao nhiêu?", "note": "期望薪资 = mức lương kỳ vọng" },
-    { "zh": "公司除了底薪，还有绩效奖金吗？", "vi": "Ngoài lương cứng, công ty còn có thưởng hiệu suất không?" },
-    { "zh": "大概什么时候能收到面试结果？", "vi": "Khoảng bao giờ thì có thể nhận được kết quả phỏng vấn ạ?" }
+    {
+      "zh": "请先简单介绍一下你自己吧。",
+      "vi": "Trước tiên bạn hãy giới thiệu ngắn gọn về bản thân nhé."
+    },
+    {
+      "zh": "我以前在一家贸易公司做过两年。",
+      "vi": "Trước đây tôi từng làm 2 năm ở một công ty thương mại."
+    },
+    {
+      "zh": "我主要负责跟单和客户沟通。",
+      "vi": "Tôi chủ yếu phụ trách theo dõi đơn hàng và trao đổi với khách hàng.",
+      "note": "跟单 = theo dõi đơn hàng (merchandiser)"
+    },
+    {
+      "zh": "你为什么想应聘我们这个岗位？",
+      "vi": "Tại sao bạn muốn ứng tuyển vào vị trí này của bên chúng tôi?",
+      "note": "应聘 = ứng tuyển"
+    },
+    {
+      "zh": "我觉得自己的汉语和业务经验很匹配。",
+      "vi": "Tôi thấy tiếng Trung và kinh nghiệm nghiệp vụ của mình rất phù hợp.",
+      "note": "匹配 = phù hợp, khớp với yêu cầu"
+    },
+    {
+      "zh": "请问试用期是几个月？",
+      "vi": "Xin hỏi thời gian thử việc là mấy tháng ạ?",
+      "note": "试用期 = thời gian thử việc"
+    },
+    {
+      "zh": "你的期望薪资是多少？",
+      "vi": "Mức lương mong muốn của bạn là bao nhiêu?",
+      "note": "期望薪资 = mức lương kỳ vọng"
+    },
+    {
+      "zh": "公司除了底薪，还有绩效奖金吗？",
+      "vi": "Ngoài lương cứng, công ty còn có thưởng hiệu suất không?"
+    },
+    {
+      "zh": "大概什么时候能收到面试结果？",
+      "vi": "Khoảng bao giờ thì có thể nhận được kết quả phỏng vấn ạ?"
+    }
   ],
   "dialogue": {
     "context": "Bạn đang phỏng vấn trực tiếp cho vị trí nhân viên theo dõi đơn hàng tại chi nhánh công ty Trung Quốc ở Bình Dương.",
-    "roles": ["Ứng viên", "Nhà tuyển dụng"],
+    "roles": [
+      "Ứng viên",
+      "Nhà tuyển dụng"
+    ],
     "lines": [
-      { "role": 1, "zh": "你好，请坐。先简单介绍一下你自己吧。", "vi": "Chào bạn, mời ngồi. Trước tiên hãy giới thiệu ngắn gọn về bản thân nhé." },
-      { "role": 0, "zh": "您好！我叫阿明，大学学的是汉语，毕业后在供应链公司工作了三年。", "vi": "Chào anh/chị! Em tên là Minh, đại học học tiếng Trung, sau khi tốt nghiệp đã làm ở công ty chuỗi cung ứng 3 năm." },
-      { "role": 1, "zh": "你之前在公司主要负责哪一块？", "vi": "Trước đây ở công ty bạn chủ yếu phụ trách mảng nào?" },
-      { "role": 0, "zh": "我主要负责对接中国供应商、跟进订单进度，还有处理报关资料。", "vi": "Em chủ yếu phụ trách làm việc với nhà cung cấp Trung Quốc, theo dõi tiến độ đơn hàng và xử lý hồ sơ hải quan." },
-      { "role": 1, "zh": "挺符合我们的需求。那你对这个岗位有什么了解或问题吗？", "vi": "Khá phù hợp với nhu cầu của bên tôi. Vậy bạn có tìm hiểu hay thắc mắc gì về vị trí này không?" },
-      { "role": 0, "zh": "请问这个岗位平时需要经常去工厂出差吗？", "vi": "Xin hỏi vị trí này bình thường có cần đi công tác xuống nhà máy nhiều không ạ?" },
-      { "role": 1, "zh": "每周大概去一两次，公司有班车接送。你的期望薪资是多少？", "vi": "Mỗi tuần đi khoảng 1-2 lần, công ty có xe đưa đón. Mức lương mong muốn của bạn là bao nhiêu?" },
-      { "role": 0, "zh": "我希望税后能拿到两千万越南盾左右，具体可以按能力面议。", "vi": "Em mong muốn lương sau thuế khoảng 20 triệu đồng, cụ thể có thể trao đổi thêm theo năng lực." },
-      { "role": 1, "zh": "可以。我们试用期两个月，期间发百分之八十五的工资，转正后有社保和绩效奖金。", "vi": "Được. Bên tôi thử việc 2 tháng, hưởng 85% lương, sau khi chính thức có bảo hiểm xã hội và thưởng hiệu suất." },
-      { "role": 0, "zh": "明白了，这个待遇我完全接受。", "vi": "Em hiểu rồi, chế độ đãi ngộ này em hoàn toàn đồng ý." },
-      { "role": 1, "zh": "好的，我们这周五前会给你答复，保持电话畅通。", "vi": "Được rồi, trước thứ Sáu tuần này bên tôi sẽ phản hồi cho bạn, nhớ giữ điện thoại liên lạc nhé." },
-      { "role": 0, "zh": "谢谢您，期待有机会加入团队！", "vi": "Cảm ơn anh/chị, rất mong có cơ hội gia nhập đội ngũ!" }
+      {
+        "role": 1,
+        "zh": "你好，请坐。先简单介绍一下你自己吧。",
+        "vi": "Chào bạn, mời ngồi. Trước tiên hãy giới thiệu ngắn gọn về bản thân nhé."
+      },
+      {
+        "role": 0,
+        "zh": "您好！我叫阿明，大学学的是汉语，毕业后在供应链公司工作了三年。",
+        "vi": "Chào anh/chị! Em tên là Minh, đại học học tiếng Trung, sau khi tốt nghiệp đã làm ở công ty chuỗi cung ứng 3 năm."
+      },
+      {
+        "role": 1,
+        "zh": "你之前在公司主要负责哪一块？",
+        "vi": "Trước đây ở công ty bạn chủ yếu phụ trách mảng nào?"
+      },
+      {
+        "role": 0,
+        "zh": "我主要负责对接中国供应商、跟进订单进度，还有处理报关资料。",
+        "vi": "Em chủ yếu phụ trách làm việc với nhà cung cấp Trung Quốc, theo dõi tiến độ đơn hàng và xử lý hồ sơ hải quan."
+      },
+      {
+        "role": 1,
+        "zh": "挺符合我们的需求。那你对这个岗位有什么了解或问题吗？",
+        "vi": "Khá phù hợp với nhu cầu của bên tôi. Vậy bạn có tìm hiểu hay thắc mắc gì về vị trí này không?"
+      },
+      {
+        "role": 0,
+        "zh": "请问这个岗位平时需要经常去工厂出差吗？",
+        "vi": "Xin hỏi vị trí này bình thường có cần đi công tác xuống nhà máy nhiều không ạ?"
+      },
+      {
+        "role": 1,
+        "zh": "每周大概去一两次，公司有班车接送。你的期望薪资是多少？",
+        "vi": "Mỗi tuần đi khoảng 1-2 lần, công ty có xe đưa đón. Mức lương mong muốn của bạn là bao nhiêu?"
+      },
+      {
+        "role": 0,
+        "zh": "我希望税后能拿到两千万越南盾左右，具体可以按能力面议。",
+        "vi": "Em mong muốn lương sau thuế khoảng 20 triệu đồng, cụ thể có thể trao đổi thêm theo năng lực."
+      },
+      {
+        "role": 1,
+        "zh": "可以。我们试用期两个月，期间发百分之八十五的工资，转正后有社保和绩效奖金。",
+        "vi": "Được. Bên tôi thử việc 2 tháng, hưởng 85% lương, sau khi chính thức có bảo hiểm xã hội và thưởng hiệu suất."
+      },
+      {
+        "role": 0,
+        "zh": "明白了，这个待遇我完全接受。",
+        "vi": "Em hiểu rồi, chế độ đãi ngộ này em hoàn toàn đồng ý."
+      },
+      {
+        "role": 1,
+        "zh": "好的，我们这周五前会给你答复，保持电话畅通。",
+        "vi": "Được rồi, trước thứ Sáu tuần này bên tôi sẽ phản hồi cho bạn, nhớ giữ điện thoại liên lạc nhé."
+      },
+      {
+        "role": 0,
+        "zh": "谢谢您，期待有机会加入团队！",
+        "vi": "Cảm ơn anh/chị, rất mong có cơ hội gia nhập đội ngũ!"
+      }
     ]
   },
   "culture": "Trong phỏng vấn ở công ty Trung Quốc, nhà tuyển dụng đánh giá cao sự chủ động, thẳng thắn về con số (thời gian làm việc, thành tích cụ thể) và thái độ sẵn sàng phối hợp tăng ca hoặc đi xưởng khi cần. Khi đề cập lương, cần nói rõ là trước thuế (税前) hay sau thuế (税后), và hỏi thêm về trợ cấp ăn ở (包吃住 hoặc 餐补).",
   "quiz": [
-    { "q": "\"试用期\" trong phỏng vấn xin việc nghĩa là gì?", "options": ["Thời gian thử việc", "Ngày nghỉ phép năm", "Lương tháng 13"], "answer": 0, "explain": "试用期 là thời gian thử việc, thường kéo dài 1–2 tháng trước khi 转正 (lên chính thức)." },
-    { "q": "Khi muốn nói mình phụ trách theo dõi đơn hàng và làm việc với đối tác, bạn dùng cụm nào?", "options": ["负责休息和请假", "负责跟单和对接", "负责退货和投诉"], "answer": 1, "explain": "跟单 = theo dõi đơn hàng; 对接 = làm việc trực tiếp/kết nối hai bên." },
-    { "q": "Nhà tuyển dụng hỏi \"你的期望薪资是多少？\", họ đang hỏi về:", "options": ["Số năm kinh nghiệm", "Mức lương mong muốn", "Địa chỉ nhà ở hiện tại"], "answer": 1, "explain": "期望薪资 là mức lương kỳ vọng/mong muốn của ứng viên." }
+    {
+      "q": "\"试用期\" trong phỏng vấn xin việc nghĩa là gì?",
+      "options": [
+        "Thời gian thử việc",
+        "Ngày nghỉ phép năm",
+        "Lương tháng 13"
+      ],
+      "answer": 0,
+      "explain": "试用期 là thời gian thử việc, thường kéo dài 1–2 tháng trước khi 转正 (lên chính thức)."
+    },
+    {
+      "q": "Khi muốn nói mình phụ trách theo dõi đơn hàng và làm việc với đối tác, bạn dùng cụm nào?",
+      "options": [
+        "负责休息和请假",
+        "负责跟单和对接",
+        "负责退货和投诉"
+      ],
+      "answer": 1,
+      "explain": "跟单 = theo dõi đơn hàng; 对接 = làm việc trực tiếp/kết nối hai bên."
+    },
+    {
+      "q": "Nhà tuyển dụng hỏi \"你的期望薪资是多少？\", họ đang hỏi về:",
+      "options": [
+        "Số năm kinh nghiệm",
+        "Mức lương mong muốn",
+        "Địa chỉ nhà ở hiện tại"
+      ],
+      "answer": 1,
+      "explain": "期望薪资 là mức lương kỳ vọng/mong muốn của ứng viên."
+    }
   ],
   "order_tasks": [
-    "请先介绍一下你自己",
-    "我负责跟进订单进度",
+    {
+      "zh": "请先介绍一下你自己",
+      "vi": "Mời bạn giới thiệu sơ qua về bản thân trước."
+    },
+    {
+      "zh": "我负责跟进订单进度",
+      "vi": "Tôi phụ trách theo dõi tiến độ đơn hàng."
+    },
     "请问试用期是几个月"
   ]
 }

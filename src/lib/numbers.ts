@@ -45,14 +45,23 @@ export function toChinese(n: number, colloquial = true): string {
     if ((yi || wan) && rest < 1000 && !out.endsWith("零")) out += "零";
     out += section(rest, colloquial);
   }
-  // 一十 ở đầu -> 十 (10–19)
-  if (n >= 10 && n < 20) out = out.replace(/^一十/, "十");
+  // 一十 ở đầu -> 十 (cho mọi bậc số: 10->十, 12->十二, 120000->十二万)
+  out = out.replace(/^一十/, "十");
   return out;
 }
 
-/** Các cách đọc được chấp nhận (二/两 đều đúng) */
+/** Các cách đọc được chấp nhận (chấp nhận cả tổ hợp trộn 二/两 trước 百, 千, 万) */
 export function acceptedReadings(n: number): string[] {
-  return [...new Set([toChinese(n, true), toChinese(n, false)])];
+  const base = [...new Set([toChinese(n, true), toChinese(n, false)])];
+  const expanded = new Set<string>(base);
+  for (const r of base) {
+    expanded.add(r.replace(/两([百千万亿])/g, "二$1"));
+    expanded.add(r.replace(/二([百千万亿])/g, "两$1"));
+    // Hỗ trợ giữ 1 vị trí 两 + 1 vị trí 二 (vd 两千二百)
+    if (r.includes("两千两百")) expanded.add(r.replace("两千两百", "两千二百"));
+    if (r.includes("二千二百")) expanded.add(r.replace("二千二百", "两千二百"));
+  }
+  return [...expanded];
 }
 
 /** Số điện thoại: đọc từng chữ số, 1 đọc 幺 (yāo) */
@@ -64,12 +73,14 @@ export function phoneToPinyin(phone: string): string {
   return phone.replace(/\D/g, "").split("").map((c) => (c === "1" ? "yāo" : PY_DIGITS[Number(c)])).join(" ");
 }
 
-/** Giá tiền khẩu ngữ: 12.5 -> 十二块五, 0.8 -> 八毛, 30 -> 三十块 */
+/** Giá tiền khẩu ngữ: 12.5 -> 十二块五, 2.5 -> 两块五, 0.8 -> 八毛, 9.99 -> 十块 */
 export function priceToChinese(amount: number): string {
-  const yuan = Math.floor(amount + 1e-9);
-  const jiao = Math.round((amount - yuan) * 10);
+  const totalJiao = Math.round(amount * 10);
+  const yuan = Math.floor(totalJiao / 10);
+  const jiao = totalJiao % 10;
   if (!yuan) return `${toChinese(jiao)}毛`;
-  return `${toChinese(yuan)}块${jiao ? toChinese(jiao) : ""}`;
+  const yuanStr = yuan === 2 ? "两" : toChinese(yuan);
+  return `${yuanStr}块${jiao ? toChinese(jiao) : ""}`;
 }
 
 /** Giờ: 2:30 -> 两点半, 8:15 -> 八点一刻, 9:05 -> 九点零五分, 14:45 -> 下午两点四十五(分) */
@@ -95,17 +106,36 @@ export function dateToChinese(d: Date, withWeekday = true): string {
   return withWeekday ? `${s}，星期${WEEK[d.getDay()]}` : s;
 }
 
-/** Chuyển cách đọc chữ Hán về số (để chấm khi người học gõ chữ Hán) */
+/** Chuyển cách đọc chữ Hán về số (hỗ trợ cả khẩu ngữ rút gọn: "一百二" -> 120, "两千五" -> 2500, "三万六" -> 36000) */
 export function chineseToNumber(s: string): number | null {
+  const clean = s.trim();
+  if (!clean) return null;
   const map: Record<string, number> = { 零: 0, 〇: 0, 一: 1, 幺: 1, 二: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
   const unit: Record<string, number> = { 十: 10, 百: 100, 千: 1000 };
   const big: Record<string, number> = { 万: 1e4, 亿: 1e8 };
   let total = 0, sectionVal = 0, num = 0;
-  for (const c of s) {
-    if (c in map) num = map[c];
-    else if (c in unit) { sectionVal += (num || 1) * unit[c]; num = 0; }
-    else if (c in big) { total += (sectionVal + num) * big[c]; sectionVal = 0; num = 0; }
-    else return null;
+  let lastUnit = 0;
+  let sawZero = false;
+  for (const c of clean) {
+    if (c in map) {
+      if (map[c] === 0) sawZero = true;
+      num = map[c];
+    } else if (c in unit) {
+      sectionVal += (num || 1) * unit[c];
+      lastUnit = unit[c];
+      num = 0;
+      sawZero = false;
+    } else if (c in big) {
+      total += (sectionVal + num) * big[c];
+      lastUnit = big[c];
+      sectionVal = 0;
+      num = 0;
+      sawZero = false;
+    } else return null;
+  }
+  // Nói tắt khẩu ngữ: chữ số cuối ngay sau 百/千/万/亿 (không có 零 đứng trước) -> nhân 1/10 đơn vị đó
+  if (num > 0 && !sawZero && lastUnit >= 100) {
+    return total + sectionVal + num * (lastUnit / 10);
   }
   return total + sectionVal + num;
 }

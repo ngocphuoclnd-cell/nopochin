@@ -50,20 +50,28 @@ export function LessonQuiz({ level }: { level: number }) {
     const score = r.correct / r.total;
     let stars = 0, passed = score >= 0.8, bonus = 0;
     if (!dictation) {
-      const wasLearned = !!useProgress.getState().lessons[lesson.id]?.learned;
+      const prevEntry = useProgress.getState().lessons[lesson.id];
+      const wasLearned = !!prevEntry?.learned;
+      const wasPassed = !!prevEntry?.passed;
+      const prevStars = prevEntry?.stars ?? 0;
       if (score >= 0.8 && !wasLearned) {
         markLearned(lesson.id, lesson.words.map((w) => w.id));
       }
       const res = recordQuiz(lesson.id, score);
       stars = res.stars;
       passed = res.passed;
-      bonus = passed ? 10 + stars * 5 : 0;
+      const passBonus = score >= 0.8 && !wasPassed ? 10 : 0;
+      const starDelta = Math.max(0, starsFor(score) - prevStars);
+      bonus = passBonus + starDelta * 5;
       if (bonus) addXp(bonus);
       if (passed && data) {
         if (lesson.index < data.lessons.length) setLastLesson(level, lesson.index + 1);
         else if (level < 7) setLastLesson(level + 1, 1);
       }
-    } else if (passed) { bonus = 5; addXp(5); }
+    } else if (passed) {
+      bonus = 5;
+      addXp(5);
+    }
     // từ sai: đưa vào ôn tập và đánh dấu "Again" để gặp lại sớm
     for (const w of r.wrong) { addToReview(`w:${w.id}`); reviewCard(`w:${w.id}`, Rating.Again); }
     setResult({ ...r, stars: dictation ? 0 : stars || starsFor(score), passed, xp: r.correct * 2 + bonus });

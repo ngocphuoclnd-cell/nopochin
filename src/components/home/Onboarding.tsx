@@ -1,6 +1,7 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Sprout, BookOpen, MessagesSquare, GraduationCap, Layers, Clock } from "lucide-react";
 import { useProgress, type LearnGoal } from "@/store/progress";
 import { useMounted } from "@/lib/useMounted";
@@ -18,14 +19,39 @@ function Opt({ active, onClick, icon, title, desc }: { active: boolean; onClick:
 
 /** Hướng dẫn lần đầu: chọn trình độ, mục tiêu, thời gian mỗi ngày */
 export function Onboarding() {
+  const pathname = usePathname();
   const mounted = useMounted();
   const onboarded = useProgress((s) => s.onboarded);
+  const onboardingOpen = useProgress((s) => s.onboardingOpen);
   const complete = useProgress((s) => s.completeOnboarding);
+  const closeOnboarding = useProgress((s) => s.closeOnboarding);
   const [step, setStep] = useState(0);
   const [beginner, setBeginner] = useState<boolean | null>(null);
   const [goal, setGoal] = useState<LearnGoal | null>(null);
   const [daily, setDaily] = useState(50);
-  if (!mounted || onboarded) return null;
+
+  const visible = mounted && (!!onboardingOpen || (pathname === "/" && !onboarded));
+
+  useEffect(() => {
+    if (!visible) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        if (onboarded) closeOnboarding();
+        else complete(goal ?? "ca-hai", daily, beginner === true);
+        setStep(0);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [visible, onboarded, closeOnboarding, complete, goal, daily, beginner]);
+
+  if (!visible) return null;
+
+  const dismiss = () => {
+    if (onboarded) closeOnboarding();
+    else complete(goal ?? "ca-hai", daily, beginner === true);
+    setStep(0);
+  };
 
   const finish = () => {
     complete(goal ?? "ca-hai", daily, beginner === true);
@@ -93,7 +119,7 @@ export function Onboarding() {
         )}
         {step < 3 && (
           <div className="flex justify-between mt-6">
-            <button onClick={() => (step === 0 ? finish() : setStep(step - 1))} className="text-sm text-muted hover:text-ink">{step === 0 ? "Bỏ qua" : "← Quay lại"}</button>
+            <button onClick={() => (step === 0 ? dismiss() : setStep(step - 1))} className="text-sm text-muted hover:text-ink">{step === 0 ? "Bỏ qua" : "← Quay lại"}</button>
             <button disabled={(step === 0 && beginner === null) || (step === 1 && !goal)} onClick={() => setStep(step + 1)} className="btn btn-primary">Tiếp tục</button>
           </div>
         )}

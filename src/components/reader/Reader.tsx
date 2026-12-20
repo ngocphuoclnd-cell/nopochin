@@ -5,8 +5,10 @@ import { ArrowLeft, ArrowRight, Eye, EyeOff, Languages, Mic, Pause, Play, Plus, 
 import { speak, stopSpeaking } from "@/lib/tts";
 import { levelLabel } from "@/lib/levels";
 import { useProgress } from "@/store/progress";
+import { useMounted } from "@/lib/useMounted";
 import { syllablesWithTones } from "@/lib/pinyin";
 import { lookupExact } from "@/lib/dict";
+import { useDisplayZh } from "@/components/common/Tone";
 
 export interface Token { t: string; py?: string; vi?: string; lv?: number; hv?: string }
 export interface ReadingDoc {
@@ -15,8 +17,10 @@ export interface ReadingDoc {
 }
 
 export function TokenView({ tk, showPy, toneColors, active, onClick }: { tk: Token; showPy: boolean; toneColors: boolean; active: boolean; onClick: () => void }) {
-  if (!tk.py) return <span>{tk.t}</span>;
-  const chars = [...tk.t];
+  const dzh = useDisplayZh();
+  if (!tk.py) return <span>{dzh(tk.t)}</span>;
+  const shown = dzh(tk.t);
+  const chars = [...shown];
   const syl = syllablesWithTones(tk.py);
   // Gộp âm cuốn lưỡi 儿 vào cùng ruby với chữ liền trước (vd 点儿 -> diǎnr) tránh hiện "点 diǎnr 儿" thừa
   const isErhuaMerged = chars.length >= 2 && chars.length === syl.length + 1 && chars[chars.length - 1] === "儿" && syl[syl.length - 1]?.s.endsWith("r");
@@ -64,19 +68,26 @@ const FALLBACK_DISTRACTORS_VI = [
   "thực đơn nhà hàng",
 ];
 
+/** Tách đúng 1 câu văn đầu tiên (dùng cho bài đọc dài HSK 6–9 thay vì đổ cả đoạn 150 chữ vào phương án trắc nghiệm) */
+function firstSentence(s: string): string {
+  const clean = s.replace(/^[^：:]{1,8}[：:]\s*/, "").trim();
+  const m = clean.match(/^.*?[。！？!?]/);
+  return m ? m[0].trim() : clean;
+}
+
 /** Tự động sinh 2 câu hỏi kiểm tra đọc hiểu bám sát câu văn & từ vựng xuất hiện thực tế trong bài */
 function buildReadingComprehension(doc: ReadingDoc): ReadingCheckQ[] {
-  const cleanSent = (s: string) => s.replace(/^[^：:]{1,8}[：:]\s*/, "").trim();
-  const validParas = doc.paragraphs.filter((p) => cleanSent(p.zh).length >= 4 && p.vi.trim().length >= 6);
+  const validParas = doc.paragraphs.filter((p) => firstSentence(p.zh).length >= 4 && firstSentence(p.vi).length >= 6);
   const out: ReadingCheckQ[] = [];
 
   if (validParas.length >= 2) {
     const targetIdx = Math.min(1, validParas.length - 1);
     const target = validParas[targetIdx];
-    const rightVi = cleanSent(target.vi);
+    const targetZh = firstSentence(target.zh);
+    const rightVi = firstSentence(target.vi).replace(/^[“"]|[”"]$/g, "").trim();
     const others = validParas
       .filter((_, idx) => idx !== targetIdx)
-      .map((p) => cleanSent(p.vi))
+      .map((p) => firstSentence(p.vi).replace(/^[“"]|[”"]$/g, "").trim())
       .filter((v) => v && v !== rightVi);
     for (const fb of FALLBACK_DISTRACTORS_VI.slice(0, 3)) {
       if (others.length < 3 && !others.includes(fb)) others.push(fb);
@@ -86,8 +97,8 @@ function buildReadingComprehension(doc: ReadingDoc): ReadingCheckQ[] {
     const shift = doc.slug.length % rawOpts.length;
     const rotated = rawOpts.map((_, idx) => rawOpts[(idx + shift) % rawOpts.length]);
     out.push({
-      prompt: `Câu “${cleanSent(target.zh)}” trong bài có ý nghĩa là gì?`,
-      zhRef: cleanSent(target.zh),
+      prompt: `Câu “${targetZh}” trong bài có ý nghĩa là gì?`,
+      zhRef: targetZh,
       options: rotated,
       answerIdx: rotated.indexOf(rightVi),
     });
@@ -139,8 +150,11 @@ function buildReadingComprehension(doc: ReadingDoc): ReadingCheckQ[] {
 }
 
 export function Reader({ doc, next }: { doc: ReadingDoc; next?: { slug: string; title: string; titleVi: string } }) {
+  const mounted = useMounted();
   const settings = useProgress((s) => s.settings);
   const setSettings = useProgress((s) => s.setSettings);
+  const showPy = mounted && settings.showPinyin;
+  const dzh = useDisplayZh();
   const markRead = useProgress((s) => s.recordQuiz);
   const isRead = useProgress((s) => !!s.lessons[`r:${doc.slug}`]?.passed);
   const addXp = useProgress((s) => s.addXp);
@@ -196,8 +210,8 @@ export function Reader({ doc, next }: { doc: ReadingDoc; next?: { slug: string; 
       <div className="flex items-center justify-between gap-3 mb-5">
         <Link href="/doc" className="btn btn-ghost !py-1.5 !px-3 text-xs"><ArrowLeft size={14} /> Danh sách bài</Link>
         <div className="flex gap-2">
-          <button onClick={() => setSettings({ showPinyin: !settings.showPinyin })} className={`btn !py-1.5 !px-3 text-xs ${settings.showPinyin ? "btn-primary" : "btn-ghost"}`}>
-            {settings.showPinyin ? <Eye size={14} /> : <EyeOff size={14} />} Pinyin
+          <button onClick={() => setSettings({ showPinyin: !settings.showPinyin })} className={`btn !py-1.5 !px-3 text-xs ${showPy ? "btn-primary" : "btn-ghost"}`}>
+            {showPy ? <Eye size={14} /> : <EyeOff size={14} />} Pinyin
           </button>
           <button onClick={() => setShowVi((v) => !v)} className={`btn !py-1.5 !px-3 text-xs ${showVi ? "btn-primary" : "btn-ghost"}`}><Languages size={14} /> Dịch</button>
         </div>
@@ -209,7 +223,7 @@ export function Reader({ doc, next }: { doc: ReadingDoc; next?: { slug: string; 
           <span className="pill bg-bg-soft text-muted">{doc.topic}</span>
           <span className="text-muted">{doc.charCount} chữ</span>
         </div>
-        <h1 className="han text-4xl font-bold mt-3">{doc.title}</h1>
+        <h1 className="han text-4xl font-bold mt-3">{dzh(doc.title)}</h1>
         <div className="text-lg font-semibold text-muted">{doc.titleVi}</div>
         <div className="flex gap-2 mt-4">
           {playing === null ? (
@@ -222,11 +236,11 @@ export function Reader({ doc, next }: { doc: ReadingDoc; next?: { slug: string; 
         <div className="mt-6 space-y-5">
           {doc.paragraphs.map((p, pi) => (
             <div key={pi} className={`group rounded-2xl p-3 -mx-3 transition ${playing === pi ? "bg-gold-soft" : ""}`}>
-              <div className={`han-sans text-2xl ${settings.showPinyin ? "leading-[2.6]" : "leading-[1.9]"}`}>
+              <div className={`han-sans text-2xl ${showPy ? "leading-[2.6]" : "leading-[1.9]"}`}>
                 {groupTokens(p.tokens).map((grp) => (
                   <span key={grp[0].i} className="whitespace-nowrap">
                     {grp.map(({ tk, i: ti }) => (
-                      <TokenView key={ti} tk={tk} showPy={settings.showPinyin} toneColors={settings.toneColors} active={sel?.p === pi && sel.i === ti} onClick={() => { setSel({ p: pi, i: ti }); speak(tk.t); }} />
+                      <TokenView key={ti} tk={tk} showPy={showPy} toneColors={settings.toneColors} active={sel?.p === pi && sel.i === ti} onClick={() => { setSel({ p: pi, i: ti }); speak(tk.t); }} />
                     ))}
                   </span>
                 ))}
@@ -235,7 +249,7 @@ export function Reader({ doc, next }: { doc: ReadingDoc; next?: { slug: string; 
               <div className="flex gap-3 mt-1 text-xs text-muted opacity-70 group-hover:opacity-100 transition">
                 <button onClick={() => speak(p.zh.replace(/^[^：:]{1,6}[：:]/, ""))} className="inline-flex items-center gap-1 hover:text-primary"><Volume2 size={13} /> Nghe câu</button>
                 <button onClick={() => speak(p.zh.replace(/^[^：:]{1,6}[：:]/, ""), { rate: 0.6 })} className="hover:text-primary">🐢 Chậm</button>
-                <Link href={`/cong-cu/shadowing/?text=${encodeURIComponent(p.zh.replace(/^[^：:]{1,6}[：:]/, ""))}`} className="inline-flex items-center gap-1 hover:text-primary"><Mic size={13} /> Shadowing</Link>
+                <Link href={`/cong-cu/shadowing/?text=${encodeURIComponent(p.zh.replace(/^[^：:]{1,6}[：:]/, ""))}&vi=${encodeURIComponent(p.vi.replace(/^[^：:]{1,8}[：:]\s*/, ""))}`} className="inline-flex items-center gap-1 hover:text-primary"><Mic size={13} /> Shadowing</Link>
                 {!showVi && <details className="inline"><summary className="cursor-pointer hover:text-primary list-none">Xem dịch</summary><span className="block text-muted mt-1">{p.vi}</span></details>}
               </div>
             </div>
@@ -252,7 +266,7 @@ export function Reader({ doc, next }: { doc: ReadingDoc; next?: { slug: string; 
               return (
                 <div key={qi} className="rounded-2xl bg-bg border border-border p-4 space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
-                    <div className="font-semibold text-sm han-sans">{qi + 1}. {cq.prompt}</div>
+                    <div className="font-semibold text-sm han-sans">{qi + 1}. {dzh(cq.prompt)}</div>
                     {cq.zhRef && (
                       <button
                         type="button"
@@ -306,7 +320,7 @@ export function Reader({ doc, next }: { doc: ReadingDoc; next?: { slug: string; 
 
         <div className="mt-6 flex flex-wrap gap-3 justify-between items-center border-t border-border pt-5">
           <button onClick={finish} disabled={isRead} className="btn btn-primary">{isRead ? <><Check size={16} /> Đã đọc xong</> : "Đánh dấu đã đọc (+15 XP)"}</button>
-          {next && <Link href={`/doc/${next.slug}`} className="btn btn-ghost">Bài tiếp: <span className="han">{next.title}</span> <ArrowRight size={16} /></Link>}
+          {next && <Link href={`/doc/${next.slug}`} className="btn btn-ghost">Bài tiếp: <span className="han">{dzh(next.title)}</span> <ArrowRight size={16} /></Link>}
         </div>
       </div>
 
@@ -317,7 +331,7 @@ export function Reader({ doc, next }: { doc: ReadingDoc; next?: { slug: string; 
             <div className="flex items-start justify-between gap-3">
               <div>
                 <div className="flex items-baseline gap-3">
-                  <span className="han text-4xl font-bold">{token.t}</span>
+                  <span className="han text-4xl font-bold">{dzh(token.t)}</span>
                   <span className="text-lg">{token.py}</span>
                 </div>
                 <div className="flex gap-2 mt-1">
@@ -330,7 +344,7 @@ export function Reader({ doc, next }: { doc: ReadingDoc; next?: { slug: string; 
             <div className="text-sm mt-2">{shownVi ?? "—"}</div>
             <div className="flex flex-wrap gap-2 mt-3">
               <button onClick={() => speak(token.t)} className="btn btn-ghost !py-1.5 !px-3 text-xs"><Volume2 size={14} /> Nghe</button>
-              <button disabled={!!cards[itemId]} onClick={() => addToReview(itemId, { id: itemId, hz: token.t, py: token.py ?? "", vi: shownVi ?? "", hv: token.hv })} className="btn btn-ghost !py-1.5 !px-3 text-xs">
+              <button disabled={!!cards[itemId]} onClick={() => addToReview(itemId, { id: itemId, hz: token.t, tr: dzh(token.t) !== token.t ? dzh(token.t) : undefined, py: token.py ?? "", vi: shownVi ?? "", hv: token.hv })} className="btn btn-ghost !py-1.5 !px-3 text-xs">
                 {cards[itemId] ? <Check size={14} /> : <Plus size={14} />} {cards[itemId] ? "Đã lưu" : "Ôn tập"}
               </button>
               <Link href={`/cong-cu/tu-dien/?q=${encodeURIComponent(token.t)}`} className="btn btn-ghost !py-1.5 !px-3 text-xs"><Search size={14} /> Từ điển</Link>

@@ -3,7 +3,6 @@ import { ArrowRight, Ear, Brain, BookOpenText, PenTool, Languages, Mic, Search, 
 import levels from "@/data/levels.json";
 import { HomeProgress, ContinueButton } from "@/components/home/HomeProgress";
 import { TodayPlan } from "@/components/home/TodayPlan";
-import { Onboarding } from "@/components/home/Onboarding";
 
 export default function HomePage() {
   const total16 = levels.filter((l) => l.level <= 6).reduce((a, l) => a + l.wordCount, 0);
@@ -34,12 +33,12 @@ export default function HomePage() {
           </div>
           <div className="grid grid-cols-2 gap-3 self-end">
             {[
-              [total16.toLocaleString("vi-VN"), "từ vựng HSK 1–6"],
-              [totalAll.toLocaleString("vi-VN"), "từ tới HSK 7–9"],
+              [total16.toLocaleString("vi-VN"), <>từ vựng <span className="whitespace-nowrap">HSK 1–6</span></>],
+              [totalAll.toLocaleString("vi-VN"), <>từ tới <span className="whitespace-nowrap">HSK 7–9</span></>],
               ["122.000+", "mục từ điển Trung–Việt"],
               ["99%", "từ có âm Hán Việt"],
             ].map(([n, l]) => (
-              <div key={l} className="rounded-2xl bg-white/8 border border-white/10 p-4">
+              <div key={typeof l === "string" ? l : String(n)} className="rounded-2xl bg-white/8 border border-white/10 p-4">
                 <div className="text-2xl font-extrabold text-gold">{n}</div>
                 <div className="text-xs text-on-primary/70">{l}</div>
               </div>
@@ -48,7 +47,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Onboarding />
       <TodayPlan />
 
       <HomeProgress />

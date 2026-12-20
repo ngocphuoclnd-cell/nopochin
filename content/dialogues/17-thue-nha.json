@@ -11,39 +11,158 @@
     "Thương lượng điều khoản và ký hợp đồng thuê nhà"
   ],
   "phrases": [
-    { "zh": "请问这套房子一个月多少钱？", "vi": "Xin hỏi căn nhà này một tháng bao nhiêu tiền?", "note": "这套房子 = căn hộ/căn nhà này" },
-    { "zh": "房租包水电和物业费吗？", "vi": "Tiền thuê có bao gồm điện nước và phí quản lý không?", "note": "物业费 = phí quản lý chung cư" },
-    { "zh": "一般是押一付三。", "vi": "Thông thường là cọc 1 tháng, trả 3 tháng một lần.", "note": "押一付三 = đặt cọc 1 tháng, đóng tiền nhà 3 tháng/lần" },
-    { "zh": "家具和家电都齐全吗？", "vi": "Nội thất và đồ điện gia dụng đều đầy đủ chứ?" },
-    { "zh": "房租能便宜一点儿吗？", "vi": "Tiền thuê có thể bớt một chút được không?" },
-    { "zh": "民水民电还是商水商电？", "vi": "Điện nước giá dân hay giá thương mại?", "note": "民水民电 có đơn giá rẻ hơn 商水商电 nhiều" },
-    { "zh": "合同最少要签一年吗？", "vi": "Hợp đồng ít nhất phải ký một năm à?" },
-    { "zh": "如果提前退租，押金怎么算？", "vi": "Nếu trả phòng trước hạn thì tiền cọc tính thế nào?" },
-    { "zh": "没问题，我们今天就能签合同。", "vi": "Không vấn đề gì, hôm nay chúng ta có thể ký hợp đồng luôn." }
+    {
+      "zh": "请问这套房子一个月多少钱？",
+      "vi": "Xin hỏi căn nhà này một tháng bao nhiêu tiền?",
+      "note": "这套房子 = căn hộ/căn nhà này"
+    },
+    {
+      "zh": "房租包水电和物业费吗？",
+      "vi": "Tiền thuê có bao gồm điện nước và phí quản lý không?",
+      "note": "物业费 = phí quản lý chung cư"
+    },
+    {
+      "zh": "一般是押一付三。",
+      "vi": "Thông thường là cọc 1 tháng, trả 3 tháng một lần.",
+      "note": "押一付三 = đặt cọc 1 tháng, đóng tiền nhà 3 tháng/lần"
+    },
+    {
+      "zh": "家具和家电都齐全吗？",
+      "vi": "Nội thất và đồ điện gia dụng đều đầy đủ chứ?"
+    },
+    {
+      "zh": "房租能便宜一点儿吗？",
+      "vi": "Tiền thuê có thể bớt một chút được không?"
+    },
+    {
+      "zh": "民水民电还是商水商电？",
+      "vi": "Điện nước giá dân hay giá thương mại?",
+      "note": "民水民电 có đơn giá rẻ hơn 商水商电 nhiều"
+    },
+    {
+      "zh": "合同最少要签一年吗？",
+      "vi": "Hợp đồng ít nhất phải ký một năm à?"
+    },
+    {
+      "zh": "如果提前退租，押金怎么算？",
+      "vi": "Nếu trả phòng trước hạn thì tiền cọc tính thế nào?"
+    },
+    {
+      "zh": "没问题，我们今天就能签合同。",
+      "vi": "Không vấn đề gì, hôm nay chúng ta có thể ký hợp đồng luôn."
+    }
   ],
   "dialogue": {
     "context": "Bạn đến xem một căn hộ một phòng ngủ cùng môi giới nhà đất và hỏi rõ các khoản phí trước khi ký hợp đồng.",
-    "roles": ["Người thuê", "Môi giới"],
+    "roles": [
+      "Người thuê",
+      "Môi giới"
+    ],
     "lines": [
-      { "role": 1, "zh": "这套一室一厅朝南，采光特别好，您看看。", "vi": "Căn một ngủ một khách này hướng Nam, ánh sáng rất tốt, anh/chị xem thử đi." },
-      { "role": 0, "zh": "看起来挺不错的。请问一个月房租多少钱？", "vi": "Trông khá ổn đấy. Xin hỏi tiền thuê một tháng bao nhiêu?" },
-      { "role": 1, "zh": "一个月四千五，押一付三。", "vi": "Một tháng bốn nghìn năm trăm tệ, cọc một trả ba." },
-      { "role": 0, "zh": "房租包水电和物业费吗？", "vi": "Tiền thuê có bao gồm điện nước và phí quản lý không?" },
-      { "role": 1, "zh": "物业费房东出，水电费和网费需要自己交。", "vi": "Phí quản lý chủ nhà chịu, tiền điện nước và mạng cần tự đóng." },
-      { "role": 0, "zh": "这里是民水民电还是商水商电？", "vi": "Ở đây là điện nước giá dân hay giá thương mại?" },
-      { "role": 1, "zh": "是民水民电，很划算的。家具家电也都齐全。", "vi": "Là điện nước giá dân, rất tiết kiệm. Nội thất và đồ điện cũng đầy đủ cả." },
-      { "role": 0, "zh": "如果我一次付半年，房租能便宜一点儿吗？", "vi": "Nếu tôi trả một lần nửa năm thì tiền thuê có bớt chút được không?" },
-      { "role": 1, "zh": "我帮您跟房东沟通一下，大概能少两百块。", "vi": "Để tôi trao đổi với chủ nhà giúp anh/chị, chắc giảm được khoảng hai trăm tệ." },
-      { "role": 0, "zh": "好，那合同最少要签一年吗？", "vi": "Được, thế hợp đồng ít nhất phải ký một năm à?" },
-      { "role": 1, "zh": "对，一年起租。如果没问题，今天就能签合同。", "vi": "Đúng rồi, thuê từ một năm trở lên. Nếu không có vấn đề gì, hôm nay ký hợp đồng được luôn." },
-      { "role": 0, "zh": "行，我先仔细看一下合同条款。", "vi": "Được, để tôi xem kỹ các điều khoản hợp đồng trước đã." }
+      {
+        "role": 1,
+        "zh": "这套一室一厅朝南，采光特别好，您看看。",
+        "vi": "Căn một ngủ một khách này hướng Nam, ánh sáng rất tốt, anh/chị xem thử đi."
+      },
+      {
+        "role": 0,
+        "zh": "看起来挺不错的。请问一个月房租多少钱？",
+        "vi": "Trông khá ổn đấy. Xin hỏi tiền thuê một tháng bao nhiêu?"
+      },
+      {
+        "role": 1,
+        "zh": "一个月四千五，押一付三。",
+        "vi": "Một tháng bốn nghìn năm trăm tệ, cọc một trả ba."
+      },
+      {
+        "role": 0,
+        "zh": "房租包水电和物业费吗？",
+        "vi": "Tiền thuê có bao gồm điện nước và phí quản lý không?"
+      },
+      {
+        "role": 1,
+        "zh": "物业费房东出，水电费和网费需要自己交。",
+        "vi": "Phí quản lý chủ nhà chịu, tiền điện nước và mạng cần tự đóng."
+      },
+      {
+        "role": 0,
+        "zh": "这里是民水民电还是商水商电？",
+        "vi": "Ở đây là điện nước giá dân hay giá thương mại?"
+      },
+      {
+        "role": 1,
+        "zh": "是民水民电，很划算的。家具家电也都齐全。",
+        "vi": "Là điện nước giá dân, rất tiết kiệm. Nội thất và đồ điện cũng đầy đủ cả."
+      },
+      {
+        "role": 0,
+        "zh": "如果我一次付半年，房租能便宜一点儿吗？",
+        "vi": "Nếu tôi trả một lần nửa năm thì tiền thuê có bớt chút được không?"
+      },
+      {
+        "role": 1,
+        "zh": "我帮您跟房东沟通一下，大概能少两百块。",
+        "vi": "Để tôi trao đổi với chủ nhà giúp anh/chị, chắc giảm được khoảng hai trăm tệ."
+      },
+      {
+        "role": 0,
+        "zh": "好，那合同最少要签一年吗？",
+        "vi": "Được, thế hợp đồng ít nhất phải ký một năm à?"
+      },
+      {
+        "role": 1,
+        "zh": "对，一年起租。如果没问题，今天就能签合同。",
+        "vi": "Đúng rồi, thuê từ một năm trở lên. Nếu không có vấn đề gì, hôm nay ký hợp đồng được luôn."
+      },
+      {
+        "role": 0,
+        "zh": "行，我先仔细看一下合同条款。",
+        "vi": "Được, để tôi xem kỹ các điều khoản hợp đồng trước đã."
+      }
     ]
   },
   "culture": "Khi thuê nhà ở Trung Quốc, hình thức thanh toán phổ biến nhất là \"押一付三\" (đặt cọc 1 tháng, trả trước 3 tháng tiền nhà). Ngoài ra bạn cần hỏi rõ là \"民水民电\" (điện nước giá sinh hoạt) hay \"商水商电\" (giá thương mại, thường đắt gấp đôi) và kiểm tra kỹ tình trạng đồ đạc, chụp ảnh lại trước khi nhận nhà để tránh tranh chấp tiền cọc khi trả phòng.",
   "quiz": [
-    { "q": "\"押一付三\" có nghĩa là gì?", "options": ["Cọc 3 tháng, trả 1 tháng", "Cọc 1 tháng, trả 3 tháng một lần", "Thuê tối thiểu 1 năm, trả 3 lần"], "answer": 1, "explain": "押 (đặt cọc) 1 tháng, 付 (thanh toán) 3 tháng tiền nhà một lần." },
-    { "q": "Muốn hỏi tiền thuê đã gồm phí quản lý chưa, bạn nói:", "options": ["房租包水电和物业费吗？", "合同最少要签一年吗？", "家具和家电都齐全吗？"], "answer": 0, "explain": "物业费 = phí quản lý chung cư; 包 = bao gồm." },
-    { "q": "Loại điện nước nào có giá sinh hoạt rẻ hơn?", "options": ["商水商电", "物业水电", "民水民电"], "answer": 2, "explain": "民水民电 là điện nước dân dụng, rẻ hơn nhiều so với 商水商电 (thương mại)." }
+    {
+      "q": "\"押一付三\" có nghĩa là gì?",
+      "options": [
+        "Cọc 3 tháng, trả 1 tháng",
+        "Cọc 1 tháng, trả 3 tháng một lần",
+        "Thuê tối thiểu 1 năm, trả 3 lần"
+      ],
+      "answer": 1,
+      "explain": "押 (đặt cọc) 1 tháng, 付 (thanh toán) 3 tháng tiền nhà một lần."
+    },
+    {
+      "q": "Muốn hỏi tiền thuê đã gồm phí quản lý chưa, bạn nói:",
+      "options": [
+        "房租包水电和物业费吗？",
+        "合同最少要签一年吗？",
+        "家具和家电都齐全吗？"
+      ],
+      "answer": 0,
+      "explain": "物业费 = phí quản lý chung cư; 包 = bao gồm."
+    },
+    {
+      "q": "Loại điện nước nào có giá sinh hoạt rẻ hơn?",
+      "options": [
+        "商水商电",
+        "物业水电",
+        "民水民电"
+      ],
+      "answer": 2,
+      "explain": "民水民电 là điện nước dân dụng, rẻ hơn nhiều so với 商水商电 (thương mại)."
+    }
   ],
-  "order_tasks": ["这套房子一个月多少钱", "房租包水电和物业费吗", "我们今天就能签合同"]
+  "order_tasks": [
+    {
+      "zh": "这套房子一个月多少钱",
+      "vi": "Căn nhà này một tháng bao nhiêu tiền?"
+    },
+    "房租包水电和物业费吗",
+    {
+      "zh": "我们今天就能签合同",
+      "vi": "Hôm nay chúng ta có thể ký hợp đồng luôn."
+    }
+  ]
 }

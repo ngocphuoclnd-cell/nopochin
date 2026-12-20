@@ -18,10 +18,10 @@ export function AccountButton() {
         onClick={() => setModalOpen(true)}
         aria-label="Đăng nhập đồng bộ"
         title="Đăng nhập để đồng bộ tiến độ giữa máy tính và điện thoại"
-        className="w-8 h-8 sm:w-auto sm:h-9 sm:px-3 inline-flex items-center justify-center gap-1.5 rounded-full border border-border bg-surface hover:bg-bg-soft text-xs font-bold transition shrink-0"
+        className="w-8 h-8 sm:w-auto sm:h-9 sm:px-3 lg:w-9 lg:px-0 xl:w-auto xl:px-3 inline-flex items-center justify-center gap-1.5 rounded-full border border-border bg-surface hover:bg-bg-soft text-xs font-bold transition shrink-0"
       >
         <User size={15} className="text-primary" />
-        <span className="hidden sm:inline">Đăng nhập</span>
+        <span className="hidden sm:inline lg:sr-only xl:not-sr-only">Đăng nhập</span>
       </button>
     );
   }
@@ -54,7 +54,7 @@ export function AccountButton() {
       <span className="w-5 h-5 rounded-full bg-primary text-gold text-[11px] font-extrabold grid place-items-center">
         {initial}
       </span>
-      <span className="hidden md:inline max-w-[110px] truncate">{user.name ?? user.email?.split("@")[0]}</span>
+      <span className="hidden xl:inline max-w-[110px] truncate">{user.name ?? user.email?.split("@")[0]}</span>
       {syncStatus === "syncing" ? (
         <Loader2 size={13} className="animate-spin text-gold hidden sm:inline" />
       ) : syncStatus === "offline" ? (

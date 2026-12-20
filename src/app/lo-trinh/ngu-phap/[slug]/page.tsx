@@ -2,11 +2,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Target, Sigma, Lightbulb, AlertTriangle, Quote, Search } from "lucide-react";
-import { pinyin } from "pinyin-pro";
+import { GrammarQuiz } from "@/components/grammar/GrammarQuiz";
+import { GrammarExamples, GrammarMistakes } from "@/components/grammar/GrammarDisplay";
 import grammar from "@/data/grammar.json";
 import { levelLabel } from "@/lib/levels";
-import { SpeakButton } from "@/components/common/SpeakButton";
-import { GrammarQuiz } from "@/components/grammar/GrammarQuiz";
 import { keywordsForGrammar } from "@/lib/crossLinks";
 import { AiSentenceCoach } from "@/components/ai/AiSentenceCoach";
 
@@ -63,43 +62,13 @@ export default async function GrammarPage({ params }: { params: Promise<{ slug: 
 
       <section className="card p-5">
         <div className="text-xs font-bold uppercase tracking-wider text-muted flex items-center gap-2"><Quote size={15} /> Ví dụ</div>
-        <div className="mt-3 divide-y divide-border">
-          {g.examples.map((e, i) => (
-            <div key={i} className="py-3 flex gap-3 items-start">
-              <SpeakButton text={e.zh} />
-              <div>
-                <div className="han-sans text-xl">{e.zh}</div>
-                <div className="text-xs text-muted">{e.py}</div>
-                <div className="text-sm mt-0.5">{e.vi}</div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <GrammarExamples examples={g.examples} />
       </section>
 
       {g.mistakes.length > 0 && (
         <section className="card p-5">
           <div className="text-xs font-bold uppercase tracking-wider text-muted flex items-center gap-2"><AlertTriangle size={15} /> Lỗi người Việt hay mắc</div>
-          <div className="mt-3 space-y-3">
-            {g.mistakes.map((m, i) => (
-              <div key={i} className="grid sm:grid-cols-2 gap-2">
-                <div className="rounded-xl bg-danger-soft p-3">
-                  <div className="text-xs font-bold text-danger">✗ Sai</div>
-                  <div className="han-sans text-lg line-through decoration-danger/50">{m.wrong}</div>
-                  <div className="text-xs text-muted mt-0.5">{pinyin(m.wrong)}</div>
-                </div>
-                <div className="rounded-xl bg-jade-soft p-3 flex items-start justify-between gap-2">
-                  <div>
-                    <div className="text-xs font-bold text-jade">✓ Đúng</div>
-                    <div className="han-sans text-lg">{m.right}</div>
-                    <div className="text-xs text-muted mt-0.5">{pinyin(m.right)}</div>
-                  </div>
-                  <SpeakButton text={m.right} />
-                </div>
-                <div className="sm:col-span-2 text-sm text-muted">→ {m.note}</div>
-              </div>
-            ))}
-          </div>
+          <GrammarMistakes mistakes={g.mistakes} />
         </section>
       )}
 
@@ -125,8 +94,8 @@ export default async function GrammarPage({ params }: { params: Promise<{ slug: 
       <AiSentenceCoach fixedTarget={primaryPattern} grammarTitle={g.title} defaultLevel={g.level} compact />
 
       <div className="flex justify-between gap-3 pt-2">
-        {prev ? <Link href={`/lo-trinh/ngu-phap/${prev.slug}`} className="btn btn-ghost"><ArrowLeft size={16} /> {prev.title.slice(0, 28)}</Link> : <span />}
-        {next && <Link href={`/lo-trinh/ngu-phap/${next.slug}`} className="btn btn-primary">{next.title.slice(0, 28)} <ArrowRight size={16} /></Link>}
+        {prev ? <Link href={`/lo-trinh/ngu-phap/${prev.slug}`} className="btn btn-ghost min-w-0 max-w-[48%]"><ArrowLeft size={16} className="shrink-0" /><span className="truncate">{prev.title}</span></Link> : <span />}
+        {next && <Link href={`/lo-trinh/ngu-phap/${next.slug}`} className="btn btn-primary min-w-0 max-w-[48%]"><span className="truncate">{next.title}</span><ArrowRight size={16} className="shrink-0" /></Link>}
       </div>
     </div>
   );

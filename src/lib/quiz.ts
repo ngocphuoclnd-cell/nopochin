@@ -109,12 +109,18 @@ function pickDistractors(word: Word, pool: Word[], key: (w: Word) => string, n =
 const toneKey = (py: string) => tonesOf(py).join("-");
 
 function toneOptions(word: Word): string[] {
-  const correct = toneKey(word.py);
-  const n = tonesOf(word.py).length;
+  const targetTones = tonesOf(word.py);
+  const correct = targetTones.join("-");
+  const n = targetTones.length;
+  const hasNeutral = targetTones.includes(5);
   const set = new Set([correct]);
   let guard = 0;
   while (set.size < 4 && guard++ < 50) {
-    const t = Array.from({ length: n }, () => 1 + Math.floor(Math.random() * 4));
+    const t = Array.from({ length: n }, (_, idx) => {
+      if (hasNeutral && idx > 0 && Math.random() < 0.35) return 5;
+      if (hasNeutral && n === 1 && Math.random() < 0.35) return 5;
+      return 1 + Math.floor(Math.random() * 4);
+    });
     set.add(t.join("-"));
   }
   return shuffle([...set]);

@@ -9,6 +9,7 @@ import { FloatingTools } from "@/components/layout/FloatingTools";
 import { SwRegister } from "@/components/layout/SwRegister";
 import { CloudSyncEffects } from "@/components/auth/CloudSyncEffects";
 import { AccountModal } from "@/components/auth/AccountModal";
+import { Onboarding } from "@/components/home/Onboarding";
 import { SITE_URL } from "@/lib/site";
 
 const vn = Be_Vietnam_Pro({ subsets: ["latin", "vietnamese"], weight: ["400", "500", "600", "700", "800"], variable: "--font-vn", display: "swap" });
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <FloatingTools />
         <MobileNav />
         <AccountModal />
+        <Onboarding />
       </body>
     </html>
   );

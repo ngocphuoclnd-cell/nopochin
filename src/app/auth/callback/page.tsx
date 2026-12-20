@@ -21,11 +21,16 @@ export default function AuthCallbackPage() {
       try {
         const params = new URLSearchParams(window.location.search);
         const code = params.get("code");
-        if (code) {
+        let { data } = await sb.auth.getSession();
+        if (code && !data.session?.user) {
           const { error } = await sb.auth.exchangeCodeForSession(code);
-          if (error) throw error;
+          const recheck = await sb.auth.getSession();
+          if (recheck.data.session?.user) {
+            data = recheck.data;
+          } else if (error) {
+            throw error;
+          }
         }
-        const { data } = await sb.auth.getSession();
         if (cancelled) return;
         if (data.session?.user) {
           useAuth.getState().setUserFromSupabase(data.session.user);

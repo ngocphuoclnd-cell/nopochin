@@ -5,6 +5,7 @@ import { BookOpen, ChevronDown, Lock, PenLine, Ear, Star, Trophy, Zap, ShieldChe
 import { loadLevel } from "@/lib/data";
 import { dialoguesForLevel, readingsForLevel } from "@/lib/crossLinks";
 import { speak } from "@/lib/tts";
+import { useHz } from "@/components/common/Tone";
 import { stripTones } from "@/lib/pinyin";
 import { LEVELS, LEVEL_COLORS, LEVEL_TEXT_COLORS, levelLabel, chapterKey } from "@/lib/levels";
 import type { LevelData, LevelMeta, Lesson } from "@/lib/types";
@@ -12,7 +13,6 @@ import { useProgress, type LessonProgress } from "@/store/progress";
 import { useMounted } from "@/lib/useMounted";
 import { useLevelStats } from "./LevelOverview";
 import { RoadmapTabs } from "./RoadmapTabs";
-import { useHz } from "@/components/common/Tone";
 
 const CHAPTER = 10;
 
@@ -46,6 +46,7 @@ function SidebarItem({ meta, active }: { meta: LevelMeta; active: boolean }) {
 }
 
 export function LevelView({ meta }: { meta: LevelMeta }) {
+  const hz = useHz();
   const [data, setData] = useState<LevelData | null>(null);
   const [error, setError] = useState(false);
   const mounted = useMounted();
@@ -199,7 +200,7 @@ export function LevelView({ meta }: { meta: LevelMeta }) {
                   {filteredWords.slice(0, 60).map(({ lessonIndex, unlocked, word }) => (
                     <div key={word.id} className="rounded-xl border border-border bg-surface p-2.5 flex items-center gap-2.5">
                       <button onClick={() => speak(word.hz)} className="han text-2xl font-bold hover:text-primary shrink-0" title="Nghe phát âm">
-                        {word.hz}
+                        {hz(word)}
                       </button>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5 text-xs">

@@ -8,7 +8,8 @@ import { speak } from "@/lib/tts";
 import { checkPinyin } from "@/lib/pinyin";
 import { posLabel, levelLabel } from "@/lib/levels";
 import { useProgress } from "@/store/progress";
-import { ToneHanzi, TonePinyin, useHz } from "@/components/common/Tone";
+import { ToneHanzi, TonePinyin, useDisplayZh, useHz } from "@/components/common/Tone";
+import { equivHanzi } from "@/lib/trad";
 import { CharBreakdown } from "./CharBreakdown";
 import { StrokePractice } from "@/components/hanzi/StrokePractice";
 import { commitTrailingPinyin } from "@/lib/ime";
@@ -31,14 +32,24 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
   const [stroke, setStroke] = useState(false);
   const [zoom, setZoom] = useState(false);
   const [showExPy, setShowExPy] = useState(false);
+  const [showBackPy, setShowBackPy] = useState(false);
   const settings = useProgress((s) => s.settings);
   const itemId = word.id.includes(":") ? word.id : `w:${word.id}`;
   const inReview = useProgress((s) => !!s.cards[itemId]);
   const addToReview = useProgress((s) => s.addToReview);
+  const removeFromReview = useProgress((s) => s.removeFromReview);
   const hz = useHz();
+  const dzh = useDisplayZh();
   const inputRef = useRef<HTMLInputElement>(null);
   const zhFront = settings.frontSide === "zh";
   const text = hz(word);
+
+  const [prevWordId, setPrevWordId] = useState(word.id);
+  if (prevWordId !== word.id) {
+    setPrevWordId(word.id);
+    setShowBackPy(false);
+    setShowExPy(false);
+  }
 
   const [prevZhFront, setPrevZhFront] = useState(zhFront);
   if (prevZhFront !== zhFront) {
@@ -69,7 +80,7 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
     if (!committed) return;
     if (committed !== input) setInput(committed);
     const isHan = /\p{Script=Han}/u.test(committed);
-    const r = isHan ? (committed === word.hz || committed === word.tr ? "exact" : "wrong") : checkPinyin(committed, word.py);
+    const r = isHan ? (equivHanzi(committed, word.hz) || (word.tr ? equivHanzi(committed, word.tr) : false) ? "exact" : "wrong") : checkPinyin(committed, word.py);
     setResult(r);
     speak(word.hz);
   };
@@ -137,7 +148,17 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <ToneHanzi hz={text} py={word.py} className="han text-6xl font-bold leading-tight" />
-                  <div className="text-xl mt-1"><TonePinyin py={word.py} /></div>
+                  {settings.showPinyin || showBackPy ? (
+                    <div className="text-xl mt-1"><TonePinyin py={word.py} /></div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setShowBackPy(true)}
+                      className="mt-2 pill bg-bg-soft hover:bg-primary-soft text-xs font-semibold text-primary inline-flex items-center gap-1"
+                    >
+                      <Eye size={12} /> Hiện gợi ý Pinyin
+                    </button>
+                  )}
                 </div>
                 <div className="flex flex-col items-end gap-1.5">
                   {word.hv && <span className="pill bg-gold-soft text-ink uppercase">Hán Việt · {word.hv}</span>}
@@ -224,13 +245,13 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
                 <div className="mt-4">
                   <div className="flex items-center justify-between mb-1">
                     <div className="text-[11px] font-bold tracking-[0.18em] text-muted uppercase">Ví dụ</div>
-                    {settings.showPinyin && (
+                    {!settings.showPinyin && (
                       <button
                         type="button"
                         onClick={() => setShowExPy((v) => !v)}
                         className="text-[11px] font-semibold text-primary hover:underline"
                       >
-                        {showExPy || revealed ? "Ẩn/Hiện Pinyin ví dụ" : "Hiện Pinyin ví dụ"}
+                        {showExPy || revealed ? "Ẩn Pinyin ví dụ" : "Hiện Pinyin ví dụ"}
                       </button>
                     )}
                   </div>
@@ -239,14 +260,12 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
                       <Volume2 size={15} className="text-primary shrink-0" />
                       <span>
                         {ex.zh.split(word.hz).map((part, i, arr) => (
-                          <span key={i}>{part}{i < arr.length - 1 && <b className="text-primary">{text}</b>}</span>
+                          <span key={i}>{dzh(part)}{i < arr.length - 1 && <b className="text-primary">{text}</b>}</span>
                         ))}
                       </span>
                     </div>
                     {(revealed || showExPy || settings.showPinyin) && (
-                      <div className={`text-xs text-muted mt-0.5 ${!showExPy && !revealed && !settings.showPinyin ? "hidden" : ""}`}>
-                        {ex.py}
-                      </div>
+                      <div className="text-xs text-muted mt-0.5">{ex.py}</div>
                     )}
                     <div className="text-sm text-muted mt-0.5">{ex.vi ?? (ex.en ? `🇬🇧 ${ex.en}` : "")}</div>
                   </button>
@@ -284,8 +303,16 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
       {/* thanh công cụ */}
       <div className="flex flex-wrap justify-center gap-2 mt-4">
         <button onClick={(e) => { e.currentTarget.blur(); speak(word.hz); }} className="btn btn-ghost !bg-surface !text-ink !py-2 text-xs"><Volume2 size={15} /> NGHE</button>
-        <button onClick={(e) => { e.currentTarget.blur(); addToReview(itemId); }} disabled={inReview} className="btn btn-ghost !bg-surface !text-ink !py-2 text-xs">
-          {inReview ? <Check size={15} /> : <Plus size={15} />} {inReview ? "ĐÃ CÓ TRONG ÔN TẬP" : "ÔN TẬP"}
+        <button
+          onClick={(e) => {
+            e.currentTarget.blur();
+            if (inReview) removeFromReview(itemId);
+            else addToReview(itemId);
+          }}
+          title={inReview ? "Bấm để gỡ khỏi kho Ôn tập" : "Thêm từ vào kho Ôn tập FSRS"}
+          className={`btn !py-2 text-xs ${inReview ? "bg-jade-soft text-jade border border-jade/40" : "btn-ghost !bg-surface !text-ink"}`}
+        >
+          {inReview ? <Check size={15} /> : <Plus size={15} />} {inReview ? "ĐÃ LƯU ÔN TẬP" : "ÔN TẬP"}
         </button>
         <button onClick={(e) => { e.currentTarget.blur(); setStroke(true); }} className="btn btn-ghost !bg-surface !text-ink !py-2 text-xs"><PenLine size={15} /> VIẾT CHỮ</button>
         <button onClick={(e) => { e.currentTarget.blur(); setZoom((z) => !z); }} className="btn btn-ghost !bg-surface !text-ink !py-2 text-xs"><Maximize2 size={15} /> {zoom ? "THU NHỎ" : "PHÓNG TO"}</button>
@@ -309,7 +336,7 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
         <span><span className="kbd">Enter</span> Kiểm tra</span>
         {rateButtons.map((b) => <span key={b.key}><span className="kbd">{b.key}</span> {b.label}</span>)}
       </div>
-      {stroke && <StrokePractice chars={word.hz} onClose={() => setStroke(false)} />}
+      {stroke && <StrokePractice chars={text} onClose={() => setStroke(false)} />}
     </div>
   );
 }

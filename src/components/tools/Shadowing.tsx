@@ -1,13 +1,15 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Play, Mic, Square, ChevronLeft, ChevronRight, Repeat2, Headphones } from "lucide-react";
+import { ArrowLeft, Play, Mic, Square, ChevronLeft, ChevronRight, Repeat2, Headphones } from "lucide-react";
 import { loadSyllables } from "@/lib/data";
 import type { Sentence } from "@/lib/types";
 import { speak } from "@/lib/tts";
 import { canRecognize, canRecord, compareHanzi, recordOnce, type Recording } from "@/lib/speech";
 import { useProgress } from "@/store/progress";
 import { useMounted } from "@/lib/useMounted";
+import { useDisplayZh } from "@/components/common/Tone";
 
 async function loadSentences(): Promise<Record<string, Sentence[]>> {
   const r = await fetch("/data/sentences.json");
@@ -17,7 +19,9 @@ async function loadSentences(): Promise<Record<string, Sentence[]>> {
 export function Shadowing() {
   const params = useSearchParams();
   const custom = params.get("text");
+  const customViParam = params.get("vi") ?? "";
   const mounted = useMounted();
+  const dzh = useDisplayZh();
   const [level, setLevel] = useState(1);
   const [all, setAll] = useState<Record<string, Sentence[]>>({});
   const [i, setI] = useState(0);
@@ -25,11 +29,24 @@ export function Shadowing() {
   const [recording, setRecording] = useState(false);
   const [rec, setRec] = useState<Recording | null>(null);
   const [error, setError] = useState("");
+  const [prevCustom, setPrevCustom] = useState(custom);
+  if (prevCustom !== custom) {
+    setPrevCustom(custom);
+    setRec(null);
+    setError("");
+  }
   const stopRef = useRef<() => void>(() => {});
   const audioRef = useRef<HTMLAudioElement>(null);
+  const prevUrlRef = useRef<string | null>(null);
   const showPinyin = useProgress((s) => s.settings.showPinyin);
   const addXp = useProgress((s) => s.addXp);
   const logActivity = useProgress((s) => s.logActivity);
+
+  useEffect(() => {
+    return () => {
+      if (prevUrlRef.current) URL.revokeObjectURL(prevUrlRef.current);
+    };
+  }, []);
 
   useEffect(() => { loadSentences().then(setAll); loadSyllables(); }, []);
   const [customPy, setCustomPy] = useState("");
@@ -37,10 +54,18 @@ export function Shadowing() {
     if (custom) import("pinyin-pro").then(({ pinyin }) => setCustomPy(pinyin(custom)));
   }, [custom]);
 
-  const list: Sentence[] = custom ? [{ zh: custom, py: customPy }] : all[level] ?? [];
+  const fallbackMatched = custom
+    ? Object.values(all).flat().find((x) => x.zh === custom || x.zh.replace(/[，。！？、\s]/g, "") === custom.replace(/[，。！？、\s]/g, ""))
+    : undefined;
+  const list: Sentence[] = custom
+    ? [{ zh: custom, py: fallbackMatched?.py ?? customPy, vi: customViParam || fallbackMatched?.vi }]
+    : all[level] ?? [];
   const s = list[i % Math.max(1, list.length)];
 
-  const goTo = (nextI: number, nextLevel = level) => { setRec(null); setError(""); setI(nextI); setLevel(nextLevel); };
+  const goTo = (nextI: number, nextLevel = level) => {
+    if (prevUrlRef.current) { URL.revokeObjectURL(prevUrlRef.current); prevUrlRef.current = null; }
+    setRec(null); setError(""); setI(nextI); setLevel(nextLevel);
+  };
 
   const playModel = () => s && speak(s.zh, { rate });
   const startRec = async () => {
@@ -50,6 +75,8 @@ export function Shadowing() {
       const { stop, result } = await recordOnce(Math.max(4000, [...(s?.zh ?? "")].length * 700), () => setRecording(false));
       stopRef.current = stop;
       const r = await result;
+      if (prevUrlRef.current) URL.revokeObjectURL(prevUrlRef.current);
+      prevUrlRef.current = r.url;
       setRec(r);
       addXp(2);
       logActivity("speak");
@@ -62,12 +89,18 @@ export function Shadowing() {
   const playBoth = async () => { if (!s) return; await speak(s.zh, { rate }); setTimeout(() => audioRef.current?.play(), 300); };
 
   const cmp = rec?.transcript && s ? compareHanzi(s.zh, rec.transcript) : null;
-  const hanChars = s ? [...s.zh] : [];
+  const hanChars = s ? [...dzh(s.zh)] : [];
   let hanIdx = -1;
 
   return (
     <div className="space-y-4">
-      {!custom && (
+      {custom ? (
+        <div className="flex items-center justify-between gap-2">
+          <Link href="/cong-cu/shadowing/" className="btn btn-ghost !py-1.5 !px-3 text-xs">
+            <ArrowLeft size={14} /> Về kho 360 câu mẫu HSK 1–6
+          </Link>
+        </div>
+      ) : (
         <div className="card p-3 flex flex-wrap gap-2 items-center justify-between">
           <div className="flex gap-1 flex-wrap">
             {[1, 2, 3, 4, 5, 6].map((lv) => (

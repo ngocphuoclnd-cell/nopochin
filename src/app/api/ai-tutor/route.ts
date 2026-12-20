@@ -5,6 +5,7 @@ import { metric } from "@vercel/functions";
 import { z } from "zod";
 import { pinyin } from "pinyin-pro";
 import {
+  ROLEPLAY_SCENARIOS,
   checkSentenceOffline,
   replyRoleplayOffline,
   type RoleplayInput,
@@ -44,14 +45,31 @@ async function resolveActor(req: Request): Promise<{ actorKey: string; limit: nu
   return { actorKey: `ip:${forwarded}`, limit: QUOTA_GUEST_PER_DAY };
 }
 
-function consumeQuota(actorKey: string, limit: number): { allowed: boolean; remaining: number } {
+function peekQuota(actorKey: string, limit: number): { allowed: boolean; remaining: number } {
   const day = todayUtc();
   if (quotaMap.size > 5000) quotaMap.clear();
   const cur = quotaMap.get(actorKey);
   const used = cur && cur.day === day ? cur.count : 0;
   if (used >= limit) return { allowed: false, remaining: 0 };
-  quotaMap.set(actorKey, { day, count: used + 1 });
-  return { allowed: true, remaining: Math.max(0, limit - (used + 1)) };
+  return { allowed: true, remaining: Math.max(0, limit - used) };
+}
+
+function consumeQuota(actorKey: string, limit: number): number {
+  const day = todayUtc();
+  const cur = quotaMap.get(actorKey);
+  const used = cur && cur.day === day ? cur.count : 0;
+  const next = used + 1;
+  quotaMap.set(actorKey, { day, count: next });
+  return Math.max(0, limit - next);
+}
+
+function isAuthKeyError(err: unknown): boolean {
+  if (!err || typeof err !== "object") return false;
+  const rec = err as Record<string, unknown>;
+  const status = typeof rec.statusCode === "number" ? rec.statusCode : typeof rec.status === "number" ? rec.status : 0;
+  if (status === 400 || status === 401 || status === 403) return true;
+  const msg = String(rec.message ?? "");
+  return /api.?key|permission|unauthorized|unauthenticated|forbidden|invalid.*key/i.test(msg);
 }
 
 const sentenceSchema = z.object({
@@ -90,7 +108,7 @@ export async function POST(request: Request) {
       const sentence = typeof body.sentence === "string" ? body.sentence.trim().slice(0, 300) : "";
       const target = typeof body.target === "string" ? body.target.trim().slice(0, 80) : undefined;
       const grammarTitle = typeof body.grammarTitle === "string" ? body.grammarTitle.trim().slice(0, 120) : undefined;
-      const level = Number(body.level) || 2;
+      const level = Math.min(7, Math.max(1, Number(body.level) || 2));
       if (!sentence) {
         return Response.json({ error: "Vui lòng nhập câu tiếng Trung cần chấm." }, { status: 400 });
       }
@@ -101,10 +119,10 @@ export async function POST(request: Request) {
         return Response.json(checkSentenceOffline(input));
       }
 
-      let remaining: number | undefined;
+      let actor: { actorKey: string; limit: number } | undefined;
       if (!byokKey) {
-        const actor = await resolveActor(request);
-        const q = consumeQuota(actor.actorKey, actor.limit);
+        actor = await resolveActor(request);
+        const q = peekQuota(actor.actorKey, actor.limit);
         if (!q.allowed) {
           metric("ai_tutor.requests", 1, { mode, outcome: "quota_exceeded" });
           const fb = checkSentenceOffline(input);
@@ -117,7 +135,6 @@ export async function POST(request: Request) {
                 : "Bạn đã dùng hết 30 lượt AI miễn phí hôm nay — hệ thống tự chuyển sang chấm cấu trúc nhanh Offline.",
           });
         }
-        remaining = q.remaining;
       }
 
       const google = createGoogleGenerativeAI({ apiKey });
@@ -136,6 +153,7 @@ export async function POST(request: Request) {
         .filter(Boolean)
         .join("\n");
 
+      let byokInvalid = false;
       for (const modelId of CANDIDATE_MODELS) {
         try {
           const { output } = await generateText({
@@ -144,7 +162,9 @@ export async function POST(request: Request) {
             prompt,
             maxOutputTokens: 1024,
             temperature: 0.25,
+            abortSignal: AbortSignal.timeout(9000),
           });
+          const remaining = actor ? consumeQuota(actor.actorKey, actor.limit) : undefined;
           metric("ai_tutor.requests", 1, { mode, outcome: "gemini_ok" });
           return Response.json({
             source: "gemini",
@@ -154,9 +174,18 @@ export async function POST(request: Request) {
             alternativePy: output.alternativeZh ? pinyin(output.alternativeZh) : undefined,
             quotaRemaining: remaining,
           });
-        } catch {
+        } catch (err) {
+          if (byokKey && isAuthKeyError(err)) {
+            byokInvalid = true;
+            break;
+          }
           // thử model dự phòng tiếp theo
         }
+      }
+
+      if (byokInvalid) {
+        metric("ai_tutor.requests", 1, { mode, outcome: "byok_invalid" });
+        return Response.json({ error: "Khóa Gemini cá nhân không hợp lệ hoặc đã hết hạn." }, { status: 401 });
       }
 
       metric("ai_tutor.requests", 1, { mode, outcome: "gemini_fallback_offline" });
@@ -166,9 +195,10 @@ export async function POST(request: Request) {
     // ---------- CHẾ ĐỘ HỘI THOẠI NHẬP VAI ----------
     const userMessage = typeof body.userMessage === "string" ? body.userMessage.trim().slice(0, 300) : "";
     const scenarioId = typeof body.scenarioId === "string" ? body.scenarioId : "ket-ban";
-    const scenarioTitle = typeof body.scenarioTitle === "string" ? body.scenarioTitle.slice(0, 100) : "Giao tiếp";
-    const aiPersona = typeof body.aiPersona === "string" ? body.aiPersona.slice(0, 120) : "Người bạn Trung Quốc";
-    const level = Math.min(6, Math.max(1, Number(body.level) || 2));
+    const matchedScenario = ROLEPLAY_SCENARIOS.find((s) => s.id === scenarioId) ?? ROLEPLAY_SCENARIOS[0];
+    const scenarioTitle = matchedScenario.title;
+    const aiPersona = matchedScenario.aiPersona;
+    const level = Math.min(7, Math.max(1, Number(body.level) || matchedScenario.level));
     const history: { role: "user" | "assistant"; zh: string }[] = Array.isArray(body.history)
       ? (body.history as unknown[])
           .slice(-6)
@@ -190,10 +220,10 @@ export async function POST(request: Request) {
       return Response.json(replyRoleplayOffline(rpInput));
     }
 
-    let remaining: number | undefined;
+    let rpActor: { actorKey: string; limit: number } | undefined;
     if (!byokKey) {
-      const actor = await resolveActor(request);
-      const q = consumeQuota(actor.actorKey, actor.limit);
+      rpActor = await resolveActor(request);
+      const q = peekQuota(rpActor.actorKey, rpActor.limit);
       if (!q.allowed) {
         metric("ai_tutor.requests", 1, { mode, outcome: "quota_exceeded" });
         const fb = replyRoleplayOffline(rpInput);
@@ -203,7 +233,6 @@ export async function POST(request: Request) {
           noteVi: "Đã hết lượt AI miễn phí trong ngày — đang phản hồi ở chế độ Offline.",
         });
       }
-      remaining = q.remaining;
     }
 
     const google = createGoogleGenerativeAI({ apiKey });
@@ -221,6 +250,7 @@ export async function POST(request: Request) {
       .filter(Boolean)
       .join("\n");
 
+    let rpByokInvalid = false;
     for (const modelId of CANDIDATE_MODELS) {
       try {
         const { output } = await generateText({
@@ -229,7 +259,9 @@ export async function POST(request: Request) {
           prompt,
           maxOutputTokens: 900,
           temperature: 0.45,
+          abortSignal: AbortSignal.timeout(9000),
         });
+        const remaining = rpActor ? consumeQuota(rpActor.actorKey, rpActor.limit) : undefined;
         metric("ai_tutor.requests", 1, { mode, outcome: "gemini_ok" });
         return Response.json({
           source: "gemini",
@@ -240,9 +272,18 @@ export async function POST(request: Request) {
           correctionVi: output.correctionVi || undefined,
           quotaRemaining: remaining,
         });
-      } catch {
+      } catch (err) {
+        if (byokKey && isAuthKeyError(err)) {
+          rpByokInvalid = true;
+          break;
+        }
         // thử model dự phòng tiếp theo
       }
+    }
+
+    if (rpByokInvalid) {
+      metric("ai_tutor.requests", 1, { mode, outcome: "byok_invalid" });
+      return Response.json({ error: "Khóa Gemini cá nhân không hợp lệ hoặc đã hết hạn." }, { status: 401 });
     }
 
     metric("ai_tutor.requests", 1, { mode, outcome: "gemini_fallback_offline" });

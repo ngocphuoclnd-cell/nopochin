@@ -11,6 +11,7 @@ import { ImeCandidateInput } from "@/components/quiz/ImeCandidateInput";
 import { useProgress } from "@/store/progress";
 import { Rating } from "@/lib/srs";
 import { useMounted } from "@/lib/useMounted";
+import { useDisplayZh } from "@/components/common/Tone";
 import type { Word } from "@/lib/types";
 
 const SECTIONS: MockSection[] = ["nghe", "doc", "viet"];
@@ -24,6 +25,7 @@ function fmt(sec: number) {
 
 export function MockTest() {
   const mounted = useMounted();
+  const dzh = useDisplayZh();
   const lessons = useProgress((s) => s.lessons);
   const recordQuiz = useProgress((s) => s.recordQuiz);
   const addXp = useProgress((s) => s.addXp);
@@ -211,21 +213,21 @@ export function MockTest() {
                   <div className="flex items-center gap-2 font-semibold">{ok ? <Check size={15} className="text-jade" /> : <X size={15} className="text-danger" />} Câu {k + 1} · {KIND_LABEL[q.kind]}</div>
                   {q.audio && (
                     <div className="mt-1">
-                      <button onClick={() => speak(q.audio!)} className="han-sans text-base inline-flex items-center gap-1"><Volume2 size={14} className="text-primary" /> {q.audio}</button>
+                      <button onClick={() => speak(q.audio!)} className="han-sans text-base inline-flex items-center gap-1"><Volume2 size={14} className="text-primary" /> {dzh(q.audio)}</button>
                       {audioPy && <div className="text-xs text-muted">{audioPy}</div>}
                     </div>
                   )}
                   {q.text && (
                     <div className="mt-1">
-                      <div className="han-sans">{q.text}</div>
+                      <div className="han-sans">{dzh(q.text)}</div>
                       {textPy && <div className="text-xs text-muted">{textPy}</div>}
                     </div>
                   )}
                   <div className="mt-1">
-                    Bạn chọn: <b className="han-sans">{answers[q.id] || "—"}</b> · Đáp án: <b className="han-sans text-jade">{q.answer}</b>
+                    Bạn chọn: <b className="han-sans">{answers[q.id] ? dzh(answers[q.id]) : "—"}</b> · Đáp án: <b className="han-sans text-jade">{dzh(q.answer)}</b>
                     {ansPy && <span className="text-xs text-muted ml-1">({ansPy})</span>}
                   </div>
-                  {q.explain && <div className="text-xs text-muted mt-0.5 han-sans">{q.explain}</div>}
+                  {q.explain && <div className="text-xs text-muted mt-0.5 han-sans">{dzh(q.explain)}</div>}
                 </div>
               );
             })}
@@ -282,7 +284,7 @@ export function MockTest() {
             </div>
           )}
           {q.kind === "write-hanzi" && <div className="text-3xl font-bold">{q.hint}</div>}
-          {q.text && <div className={`${q.kind === "read-passage" ? "text-left han-sans text-lg leading-relaxed" : q.kind.startsWith("listen") || q.kind.startsWith("write") ? "text-xl font-semibold" : "han-sans text-2xl"}`}>{q.text}</div>}
+          {q.text && <div className={`${q.kind === "read-passage" ? "text-left han-sans text-lg leading-relaxed" : q.kind.startsWith("listen") || q.kind.startsWith("write") ? "text-xl font-semibold" : "han-sans text-2xl"}`}>{q.kind === "listen-tf" || q.kind === "write-order" || q.kind === "write-hanzi" ? q.text : dzh(q.text)}</div>}
         </div>
 
         {q.options && (
@@ -290,7 +292,7 @@ export function MockTest() {
             {q.options.map((o, k) => (
               <button key={o + k} onClick={() => setAns(o)} className={`rounded-2xl border-2 px-4 py-3 text-left transition flex gap-3 items-center ${answers[q.id] === o ? "border-primary bg-primary-soft/60" : "border-border hover:border-primary/50"}`}>
                 <span className="kbd shrink-0">{String.fromCharCode(65 + k)}</span>
-                <span className={/\p{Script=Han}/u.test(o) ? "han-sans text-lg" : "text-[15px]"}>{o}</span>
+                <span className={/\p{Script=Han}/u.test(o) ? "han-sans text-lg" : "text-[15px]"}>{/\p{Script=Han}/u.test(o) ? dzh(o) : o}</span>
               </button>
             ))}
           </div>
@@ -299,10 +301,10 @@ export function MockTest() {
         {q.kind === "write-order" && q.tokens && (
           <div className="space-y-3">
             <div className="min-h-[60px] rounded-2xl border-2 border-dashed border-border p-3 flex flex-wrap gap-2">
-              {b.map((k, j) => <button key={j} onClick={() => { const nb = b.filter((_, x) => x !== j); setBuilt((m) => ({ ...m, [q.id]: nb })); setAns(nb.map((x) => q.tokens![x]).join("")); }} className="han-sans text-xl px-3 py-1.5 rounded-xl bg-primary text-on-primary">{q.tokens![k]}</button>)}
+              {b.map((k, j) => <button key={j} onClick={() => { const nb = b.filter((_, x) => x !== j); setBuilt((m) => ({ ...m, [q.id]: nb })); setAns(nb.map((x) => q.tokens![x]).join("")); }} className="han-sans text-xl px-3 py-1.5 rounded-xl bg-primary text-on-primary">{dzh(q.tokens![k])}</button>)}
             </div>
             <div className="flex flex-wrap gap-2 justify-center">
-              {q.tokens.map((t, k) => <button key={k} disabled={b.includes(k)} onClick={() => { const nb = [...b, k]; setBuilt((m) => ({ ...m, [q.id]: nb })); setAns(nb.map((x) => q.tokens![x]).join("")); }} className="han-sans text-xl px-3 py-1.5 rounded-xl border-2 border-border bg-surface hover:border-primary disabled:opacity-25" data-testid="mock-token">{t}</button>)}
+              {q.tokens.map((t, k) => <button key={k} disabled={b.includes(k)} onClick={() => { const nb = [...b, k]; setBuilt((m) => ({ ...m, [q.id]: nb })); setAns(nb.map((x) => q.tokens![x]).join("")); }} className="han-sans text-xl px-3 py-1.5 rounded-xl border-2 border-border bg-surface hover:border-primary disabled:opacity-25" data-testid="mock-token">{dzh(t)}</button>)}
             </div>
           </div>
         )}

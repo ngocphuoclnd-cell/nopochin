@@ -2,6 +2,28 @@
 // Phát âm tiếng Trung bằng Web Speech API (miễn phí, chạy trong trình duyệt).
 
 let cachedVoice: SpeechSynthesisVoice | null | undefined;
+let activeUtterance: SpeechSynthesisUtterance | null = null;
+const externalStops = new Set<() => void>();
+
+export function registerExternalAudioStop(fn: () => void): void {
+  externalStops.add(fn);
+}
+
+function readStoredRate(): number {
+  try {
+    const raw = localStorage.getItem("nopochin-progress");
+    if (raw) {
+      const parsed = JSON.parse(raw) as { state?: { settings?: { rate?: unknown } } };
+      const r = Number(parsed?.state?.settings?.rate);
+      if (Number.isFinite(r) && r >= 0.5 && r <= 1.5) return r;
+    }
+    const legacy = Number(localStorage.getItem("nopochin-rate"));
+    if (Number.isFinite(legacy) && legacy >= 0.5 && legacy <= 1.5) return legacy;
+  } catch {
+    // ignore storage parse error
+  }
+  return 0.9;
+}
 
 function scoreVoice(v: SpeechSynthesisVoice): number {
   const lang = v.lang.toLowerCase().replace("_", "-");
@@ -43,21 +65,32 @@ export interface SpeakOptions { rate?: number; onEnd?: () => void }
 
 export async function speak(text: string, opts: SpeakOptions = {}): Promise<void> {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+  externalStops.forEach((fn) => fn());
+  const voice = await getChineseVoice();
   const synth = window.speechSynthesis;
   synth.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  const voice = await getChineseVoice();
+  activeUtterance = u;
   if (voice) u.voice = voice;
   u.lang = voice?.lang ?? "zh-CN";
-  const stored = Number(localStorage.getItem("nopochin-rate") || "0.9");
-  u.rate = opts.rate ?? stored;
+  const baseRate = readStoredRate();
+  u.rate = opts.rate !== undefined ? Math.min(1.4, Math.max(0.5, opts.rate * (baseRate / 0.9))) : baseRate;
   return new Promise((resolve) => {
-    u.onend = () => { opts.onEnd?.(); resolve(); };
-    u.onerror = () => resolve();
+    u.onend = () => {
+      if (activeUtterance === u) activeUtterance = null;
+      opts.onEnd?.();
+      resolve();
+    };
+    u.onerror = () => {
+      if (activeUtterance === u) activeUtterance = null;
+      resolve();
+    };
     synth.speak(u);
   });
 }
 
 export function stopSpeaking() {
+  externalStops.forEach((fn) => fn());
+  activeUtterance = null;
   if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
 }

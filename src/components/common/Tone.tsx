@@ -1,11 +1,17 @@
 "use client";
 import { useProgress } from "@/store/progress";
 import { syllablesWithTones } from "@/lib/pinyin";
+import { displayZh, toTraditional } from "@/lib/trad";
 import type { Word } from "@/lib/types";
 
 export function useHz() {
   const trad = useProgress((s) => s.settings.traditional);
-  return (w: Pick<Word, "hz" | "tr">) => (trad && w.tr ? w.tr : w.hz);
+  return (w: Pick<Word, "hz" | "tr">) => (trad ? (w.tr ?? toTraditional(w.hz)) : w.hz);
+}
+
+export function useDisplayZh() {
+  const trad = useProgress((s) => s.settings.traditional);
+  return (text: string) => displayZh(text, trad);
 }
 
 /** Chữ Hán tô màu theo thanh điệu của từng âm tiết */

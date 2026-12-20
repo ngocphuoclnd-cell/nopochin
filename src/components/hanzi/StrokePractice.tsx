@@ -15,7 +15,25 @@ export function StrokePractice({ chars, onClose, size = 260, inline = false }: P
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const writerRef = useRef<any>(null);
   const theme = useProgress((s) => s.settings.theme);
-  const ch = list[idx];
+  const safeIdx = Math.min(Math.max(0, idx), Math.max(0, list.length - 1));
+  const ch = list[safeIdx];
+
+  useEffect(() => {
+    if (inline || !onClose) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [inline, onClose]);
+
+  const startQuiz = (writer: { quiz: (opts: Record<string, unknown>) => void }) => {
+    writer.quiz({
+      onMistake: () => setMsg("Sai nét — thử lại theo gợi ý nhé"),
+      onCorrectStroke: (d: { strokesRemaining: number }) => setMsg(d.strokesRemaining ? `Đúng! Còn ${d.strokesRemaining} nét` : ""),
+      onComplete: (d: { totalMistakes: number }) => setMsg(d.totalMistakes === 0 ? "Tuyệt vời! Không sai nét nào 🎉" : `Hoàn thành · sai ${d.totalMistakes} lần`),
+    });
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -46,28 +64,35 @@ export function StrokePractice({ chars, onClose, size = 260, inline = false }: P
           : css.getPropertyValue("--jade").trim() || "#3e8e7e",
         strokeAnimationSpeed: 1.2,
         delayBetweenStrokes: 180,
-        onLoadCharDataError: () => setMsg("Chưa có dữ liệu nét cho chữ này."),
+        onLoadCharDataError: () =>
+          setMsg(
+            typeof navigator !== "undefined" && !navigator.onLine
+              ? "Đang ngoại tuyến — chưa tải được dữ liệu thứ tự nét cho chữ này."
+              : "Chưa có dữ liệu nét cho chữ này.",
+          ),
       });
       writerRef.current = writer;
       if (mode === "watch") writer.animateCharacter();
-      else {
-        writer.quiz({
-          onMistake: () => setMsg("Sai nét — thử lại theo gợi ý nhé"),
-          onCorrectStroke: (d: { strokesRemaining: number }) => setMsg(d.strokesRemaining ? `Đúng! Còn ${d.strokesRemaining} nét` : ""),
-          onComplete: (d: { totalMistakes: number }) => setMsg(d.totalMistakes === 0 ? "Tuyệt vời! Không sai nét nào 🎉" : `Hoàn thành · sai ${d.totalMistakes} lần`),
-        });
-      }
+      else startQuiz(writer);
     });
     return () => { cancelled = true; };
   }, [ch, mode, size, theme]);
 
   if (!list.length) return null;
 
+  const replay = () => {
+    setMsg("");
+    const w = writerRef.current;
+    if (!w) return;
+    if (mode === "watch") w.animateCharacter();
+    else startQuiz(w);
+  };
+
   const body = (
     <div className="flex flex-col items-center gap-3">
       <div className="flex flex-wrap justify-center gap-1.5 max-w-sm">
         {list.map((c, i) => (
-          <button key={c + i} onClick={() => setIdx(i)} className={`han-sans w-9 h-9 rounded-lg border text-lg ${i === idx ? "bg-primary text-on-primary border-primary" : "bg-bg border-border"}`}>{c}</button>
+          <button key={c + i} onClick={() => setIdx(i)} className={`han-sans w-9 h-9 rounded-lg border text-lg ${i === safeIdx ? "bg-primary text-on-primary border-primary" : "bg-bg border-border"}`}>{c}</button>
         ))}
       </div>
       <div className="relative rounded-2xl border border-border bg-surface" style={{ width: size, height: size }}>
@@ -83,15 +108,15 @@ export function StrokePractice({ chars, onClose, size = 260, inline = false }: P
       <div className="flex gap-2">
         <button onClick={() => { setMode("watch"); writerRef.current?.animateCharacter(); }} className={`btn !py-2 ${mode === "watch" ? "btn-primary" : "btn-ghost"}`}><Play size={15} /> Xem nét</button>
         <button onClick={() => setMode("quiz")} className={`btn !py-2 ${mode === "quiz" ? "btn-primary" : "btn-ghost"}`}><Eye size={15} /> Tự viết</button>
-        <button onClick={() => { const m = mode; setMode(m === "watch" ? "quiz" : "watch"); setTimeout(() => setMode(m), 0); }} className="btn btn-ghost !py-2" aria-label="Làm lại"><RotateCcw size={15} /></button>
+        <button onClick={replay} className="btn btn-ghost !py-2" aria-label="Làm lại"><RotateCcw size={15} /></button>
       </div>
     </div>
   );
 
   if (inline) return body;
   return (
-    <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-label="Luyện viết chữ" className="card p-5 shadow-2xl animate-pop relative" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-4" onClick={onClose}>
+      <div role="dialog" aria-modal="true" aria-label="Luyện viết chữ" className="card !bg-surface p-5 shadow-2xl animate-pop relative" onClick={(e) => e.stopPropagation()}>
         <button onClick={onClose} className="absolute right-3 top-3" aria-label="Đóng"><X size={18} /></button>
         <div className="font-bold mb-3">Luyện viết chữ</div>
         {body}

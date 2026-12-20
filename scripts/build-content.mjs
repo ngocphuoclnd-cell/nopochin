@@ -83,7 +83,7 @@ const isNeutralAA = (w) => [...w].length === 2 && w[0] === w[1] && !AA_KEEP_TONE
 
 // Chặn gộp nhầm các cụm chữ tình cờ trùng tiếng lóng mạng / ngày lễ / địa danh
 const NO_MERGE = new Set([
-  "几号", "我去", "真香", "小的", "天年", "商水", "五四", "三八", "二度", "三度", "一家", "天上",
+  "几号", "我去", "真香", "小的", "天年", "商水", "五四", "三八", "二度", "三度", "一家", "天上", "都会", "穿着",
 ]);
 // Từ ghép ngữ cảnh & từ cuốn lưỡi 儿 thường gặp trong bài đọc / hội thoại
 const CONTEXT_WORDS = new Map([
@@ -107,6 +107,18 @@ const CONTEXT_WORDS = new Map([
   ["阮兰", { py: "ruǎn lán", vi: "Nguyễn Lan (tên riêng)", hv: "nguyễn lan" }],
   ["小明", { py: "xiǎo míng", vi: "Tiểu Minh (tên riêng)", hv: "tiểu minh" }],
   ["小兰", { py: "xiǎo lán", vi: "Tiểu Lan (tên riêng)", hv: "tiểu lan" }],
+  ["阿明", { py: "ā míng", vi: "A Minh (tên riêng)", hv: "a minh" }],
+  ["柜", { py: "guì", vi: "tủ; quầy; thùng công-ten-nơ", lv: 5, hv: "quỹ" }],
+  ["当地", { py: "dāng dì", vi: "địa phương, nơi đó", lv: 4, hv: "đương địa" }],
+  ["外地", { py: "wài dì", vi: "nơi khác, tỉnh khác", lv: 4, hv: "ngoại địa" }],
+  ["地点", { py: "dì diǎn", vi: "địa điểm, nơi chốn", lv: 3, hv: "địa điểm" }],
+  ["产地", { py: "chǎn dì", vi: "nơi sản xuất, xuất xứ", lv: 5, hv: "sản địa" }],
+  ["工地", { py: "gōng dì", vi: "công trường", lv: 5, hv: "công địa" }],
+  ["基地", { py: "jī dì", vi: "căn cứ, cơ sở", lv: 5, hv: "cơ địa" }],
+  ["目的地", { py: "mù dì dì", vi: "điểm đến, nơi đến", lv: 4, hv: "mục đích địa" }],
+  ["得以", { py: "dé yǐ", vi: "nhờ vậy mà có thể", lv: 6, hv: "đắc dĩ" }],
+  ["快点儿", { py: "kuài diǎnr", vi: "nhanh lên chút", lv: 1, hv: "khoái điểm nhi" }],
+  ["下刀子", { py: "xià dāo zi", vi: "mưa dao (ẩn dụ mưa rất to)", lv: 5, hv: "hạ đao tử" }],
 ]);
 for (const k of NO_MERGE) {
   hsk.delete(k);
@@ -130,11 +142,16 @@ function fixContextCharPys(chars, hanPi, pys) {
     const next = chars[i + 1] ?? "";
     if (ch === "觉" && /睡[^，。！？]{0,6}$/.test(chars.slice(0, i).join(""))) pys[pIdx] = "jiào";
     if (ch === "只" && ZHI3_NEXT.has(next)) pys[pIdx] = "zhǐ";
-    if (ch === "地" && prev && isHan(prev) && next && isHan(next) && !["方", "铁", "图", "球", "面", "板", "址", "位", "区"].includes(next)) {
+    if (ch === "地" && prev && isHan(prev) && next && isHan(next) && !["方", "铁", "图", "球", "面", "板", "址", "位", "区", "点"].includes(next) && !["当", "外", "产", "工", "基", "的"].includes(prev)) {
       pys[pIdx] = "de";
     }
+    if (ch === "地" && (["当", "外", "产", "工", "基"].includes(prev) || next === "点" || (prev === "的" && chars[i - 2] === "目"))) {
+      pys[pIdx] = "dì";
+    }
     if (ch === "得") {
-      if (["你", "我", "他", "她", "们", "还", "也", "就", "真"].includes(prev) && ["在", "去", "先", "把", "跟", "向", "给", "多", "快", "早"].includes(next)) {
+      if (next === "以") {
+        pys[pIdx] = "dé";
+      } else if (["你", "我", "他", "她", "们", "还", "也", "就", "真"].includes(prev) && ["在", "去", "先", "把", "跟", "向", "给", "多", "快", "早"].includes(next)) {
         pys[pIdx] = "děi";
       } else if (prev && isHan(prev) && !["获", "取", "赢", "所", "难", "不"].includes(prev)) {
         pys[pIdx] = "de";
@@ -147,7 +164,7 @@ function fixContextCharPys(chars, hanPi, pys) {
       pys[pIdx] = stripTone(pys[pIdx]);
     }
     if (ch === "不" && prev === "对" && next === "起") pys[pIdx] = "bu";
-    if (ch === "子" && chars[i - 2] === "一" && prev === "下") pys[pIdx] = "zi";
+    if (ch === "子" && ((chars[i - 2] === "一" && prev === "下") || (chars[i - 2] === "下" && prev === "刀"))) pys[pIdx] = "zi";
   }
 }
 
@@ -311,7 +328,11 @@ for (const f of (await readdir(dDir)).filter((f) => f.endsWith(".json")).sort())
     ...d,
     phrases: d.phrases.map(withTokens),
     dialogue: { ...d.dialogue, lines: d.dialogue.lines.map(withTokens) },
-    order_tasks: (d.order_tasks ?? []).map((zh) => ({ zh, tokens: segment(zh).filter((t) => t.py).map((t) => t.t) })),
+    order_tasks: (d.order_tasks ?? []).map((item) => {
+      const zh = typeof item === "string" ? item : item.zh;
+      const vi = typeof item === "string" ? undefined : item.vi;
+      return { zh, vi, tokens: segment(zh).filter((t) => t.py).map((t) => t.t) };
+    }),
   };
   await writeFile(path.join(OUT, "dialogues", `${d.slug}.json`), strip(out));
   dIndex.push({ slug: d.slug, order: d.order, level: d.level, title: d.title, titleZh: d.titleZh, summary: d.summary, phraseCount: d.phrases.length, lineCount: d.dialogue.lines.length });

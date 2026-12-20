@@ -122,7 +122,7 @@ test("đăng nhập đồng bộ đám mây: gộp tiến độ khách + mây, �
   expect(mergedLocal.lessons["h1-l002"]?.passed).toBe(true);
   expect(mergedLocal.notebook).toContain("Ghi chú từ máy tính");
   expect(mergedLocal.notebook).toContain("Ghi chú từ điện thoại");
-  expect((cloudRow?.state as { xp?: number })?.xp).toBe(130);
+  await expect.poll(() => (cloudRow?.state as { xp?: number })?.xp).toBe(130);
 
   // 3. Mở lại hộp thoại tài khoản -> chọn xóa tiến độ cục bộ (chế độ máy công cộng) -> Đăng xuất
   await page.getByRole("button", { name: "Tài khoản & trạng thái đồng bộ" }).click();

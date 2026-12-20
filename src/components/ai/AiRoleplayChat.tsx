@@ -42,6 +42,9 @@ export function AiRoleplayChat() {
   ]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
+  const [quotaRemaining, setQuotaRemaining] = useState<number | undefined>(undefined);
+  const [noteVi, setNoteVi] = useState<string | undefined>(undefined);
+  const [errorMsg, setErrorMsg] = useState("");
   const [recording, setRecording] = useState(false);
   const [stopFn, setStopFn] = useState<(() => void) | null>(null);
   const addXp = useProgress((s) => s.addXp);
@@ -52,6 +55,8 @@ export function AiRoleplayChat() {
     setScenIdx(idx);
     setLevel(s.level);
     setInput("");
+    setErrorMsg("");
+    setNoteVi(undefined);
     setMessages([{ role: "assistant", zh: s.openingZh, py: pinyin(s.openingZh), vi: s.openingVi }]);
   };
 
@@ -62,6 +67,7 @@ export function AiRoleplayChat() {
     const nextHistory = [...messages, userTurn];
     setMessages(nextHistory);
     setInput("");
+    setErrorMsg("");
     setBusy(true);
 
     try {
@@ -80,15 +86,22 @@ export function AiRoleplayChat() {
         body: JSON.stringify({
           mode: "roleplay",
           scenarioId: scenario.id,
-          scenarioTitle: scenario.title,
-          aiPersona: scenario.aiPersona,
           level,
           history: messages.map((m) => ({ role: m.role, zh: m.zh })),
           userMessage: text,
         }),
       });
-      if (!res.ok) throw new Error("http_error");
+      if (!res.ok) {
+        const errData = (await res.json().catch(() => ({}))) as { error?: string };
+        if (res.status === 401 && errData.error) {
+          setErrorMsg(errData.error);
+          return;
+        }
+        throw new Error("http_error");
+      }
       const out = (await res.json()) as RoleplayOutput;
+      setQuotaRemaining(out.quotaRemaining);
+      setNoteVi(out.noteVi);
       setMessages((cur) => {
         const updated = [...cur];
         const lastUser = updated[updated.length - 1];
@@ -120,10 +133,26 @@ export function AiRoleplayChat() {
         history: messages.map((m) => ({ role: m.role, zh: m.zh })),
         userMessage: text,
       });
-      setMessages((cur) => [
-        ...cur,
-        { role: "assistant", zh: fb.replyZh, py: fb.replyPy, vi: fb.replyVi, source: "offline" },
-      ]);
+      setNoteVi(fb.noteVi);
+      setMessages((cur) => {
+        const updated = [...cur];
+        const lastUser = updated[updated.length - 1];
+        if (lastUser && lastUser.role === "user" && (fb.correctionZh || fb.correctionVi)) {
+          updated[updated.length - 1] = {
+            ...lastUser,
+            correctionZh: fb.correctionZh,
+            correctionVi: fb.correctionVi,
+          };
+        }
+        updated.push({
+          role: "assistant",
+          zh: fb.replyZh,
+          py: fb.replyPy,
+          vi: fb.replyVi,
+          source: "offline",
+        });
+        return updated;
+      });
     } finally {
       setBusy(false);
     }
@@ -170,7 +199,7 @@ export function AiRoleplayChat() {
       </div>
 
       {/* Chọn bối cảnh */}
-      <div className="flex gap-1.5 overflow-x-auto scrollbar-thin pb-1">
+      <div className="flex flex-wrap gap-1.5">
         {ROLEPLAY_SCENARIOS.map((s, idx) => (
           <button
             key={s.id}
@@ -255,6 +284,13 @@ export function AiRoleplayChat() {
           <Send size={16} /> Gửi
         </button>
       </div>
+      {(quotaRemaining !== undefined || noteVi || errorMsg) && (
+        <div className="space-y-1 text-[11px]">
+          {errorMsg && <div className="text-danger font-semibold">{errorMsg}</div>}
+          {quotaRemaining !== undefined && <div className="text-muted">Còn {quotaRemaining} lượt AI hôm nay</div>}
+          {noteVi && <div className="text-muted">{noteVi}</div>}
+        </div>
+      )}
     </section>
   );
 }

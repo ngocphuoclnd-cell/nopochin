@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { Star, RotateCcw, ArrowRight, Trophy } from "lucide-react";
 import type { Word } from "@/lib/types";
-import { ToneHanzi } from "@/components/common/Tone";
+import { ToneHanzi, useHz } from "@/components/common/Tone";
 import { meaningOf } from "@/lib/quiz";
 
 interface Props {
@@ -22,6 +22,7 @@ interface Props {
 }
 
 export function QuizResultCard(p: Props) {
+  const hz = useHz();
   return (
     <div className="card p-6 md:p-10 text-center animate-pop">
       <Trophy className={`mx-auto ${p.passed ? "text-gold" : "text-muted"}`} size={48} />
@@ -44,7 +45,7 @@ export function QuizResultCard(p: Props) {
           <div className="grid gap-2">
             {p.wrong.slice(0, 10).map((w) => (
               <div key={w.id} className="flex items-center gap-3 rounded-xl bg-bg border border-border px-3 py-2">
-                <ToneHanzi hz={w.hz} py={w.py} className="han text-2xl font-bold" />
+                <ToneHanzi hz={hz(w)} py={w.py} className="han text-2xl font-bold" />
                 <div className="min-w-0">
                   <div className="text-sm font-semibold">{w.py}{w.hv && <span className="text-xs text-muted uppercase"> · {w.hv}</span>}</div>
                   <div className="text-xs text-muted truncate">{meaningOf(w)}</div>

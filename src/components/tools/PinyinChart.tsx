@@ -81,8 +81,8 @@ export function PinyinChart() {
           </button>
         </div>
         {dlState && !dlBusy && <div className="text-[11px] text-jade">{dlState}</div>}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          {["1", "2", "3", "4"].map((t) => {
+        <div className={`grid grid-cols-2 ${selTones?.["5"] ? "sm:grid-cols-5" : "sm:grid-cols-4"} gap-2.5`}>
+          {(selTones?.["5"] ? ["1", "2", "3", "4", "5"] : ["1", "2", "3", "4"]).map((t) => {
             const ch = selTones?.[t];
             return (
               <button
@@ -92,13 +92,13 @@ export function PinyinChart() {
                 className="rounded-2xl border border-border bg-bg p-3 text-left hover:border-primary disabled:opacity-30 transition flex items-center justify-between gap-2"
               >
                 <div>
-                  <div className={`text-2xl font-extrabold t${t}`}>{sel ? numToMark(sel.key + t) : ""}</div>
+                  <div className={`text-2xl font-extrabold t${t}`}>{sel ? (t === "5" ? `${sel.label} ·` : numToMark(sel.key + t)) : ""}</div>
                   <div className="flex items-center gap-1.5 mt-0.5 text-muted">
                     <span className="han-sans text-lg text-ink">{ch ?? "—"}</span>
                     <Volume2 size={14} className="text-primary" />
                   </div>
                 </div>
-                <ToneContour tones={[Number(t)]} width={74} height={32} />
+                <ToneContour tones={[Number(t)]} width={64} height={30} />
               </button>
             );
           })}

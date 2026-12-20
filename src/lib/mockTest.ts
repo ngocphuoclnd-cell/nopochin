@@ -1,5 +1,6 @@
 // Sinh đề thi thử mô phỏng dạng bài HSK 3.0 từ dữ liệu NopoChin (không phải đề chính thức).
 import type { Word } from "@/lib/types";
+import { equivHanzi } from "@/lib/trad";
 
 export type MockSection = "nghe" | "doc" | "viet";
 export type MockKind = "listen-meaning" | "listen-tf" | "listen-reply" | "read-fill" | "read-reply" | "read-passage" | "write-order" | "write-hanzi";
@@ -201,11 +202,15 @@ export function buildMockTest(level: number, words: Word[], src: MockSource, see
   return qs;
 }
 
-/** chấm một câu */
+/** chấm một câu (chấp nhận cả chữ Giản thể lẫn Phồn thể tương đương cho câu chữ Hán) */
 export function isCorrect(q: MockQ, given: string | undefined): boolean {
   if (!given) return false;
   const norm = (s: string) => s.replace(/[\s，。！？,.!?（）()　]/g, "");
-  return norm(given) === norm(q.answer);
+  if (norm(given) === norm(q.answer)) return true;
+  if (/\p{Script=Han}/u.test(q.answer) && /\p{Script=Han}/u.test(given)) {
+    return equivHanzi(given, q.answer);
+  }
+  return false;
 }
 
 export interface MockScore { sections: Record<MockSection, { correct: number; total: number; score: number }>; total: number; max: number; percent: number; passed: boolean }

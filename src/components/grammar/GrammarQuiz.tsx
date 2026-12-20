@@ -32,13 +32,18 @@ export function GrammarQuiz({ slug, quiz }: { slug: string; quiz: Q[] }) {
     if (answers[qi] !== null) return;
     const next = answers.map((a, i) => (i === qi ? oi : a));
     setAnswers(next);
-    const chosenHan = extractHan(quiz[qi].options[quiz[qi].answer]);
-    if (chosenHan) speak(chosenHan);
-    if (next.every((a) => a !== null) && !rewarded) {
+    const isAskIncorrect = /\bSAI\b/i.test(quiz[qi].q);
+    if (!isAskIncorrect) {
+      const chosenHan = extractHan(quiz[qi].options[quiz[qi].answer]);
+      if (chosenHan) speak(chosenHan);
+    }
+    if (next.every((a) => a !== null)) {
       const score = next.filter((a, i) => a === quiz[i].answer).length / quiz.length;
       recordQuiz(`g:${slug}`, score);
-      addXp(5 + Math.round(score * 5));
-      setRewarded(true);
+      if (!rewarded) {
+        addXp(5 + Math.round(score * 5));
+        setRewarded(true);
+      }
     }
   };
 

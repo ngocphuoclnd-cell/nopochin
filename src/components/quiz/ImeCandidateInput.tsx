@@ -3,6 +3,7 @@ import { Keyboard } from "lucide-react";
 import type { Word } from "@/lib/types";
 import { commitTrailingPinyin } from "@/lib/ime";
 import { ChineseImeInput } from "@/components/common/ChineseImeInput";
+import { useDisplayZh } from "@/components/common/Tone";
 
 export interface ImeCandidateInputProps {
   pool: Word[];
@@ -30,6 +31,7 @@ export function ImeCandidateInput({
   disabled,
   placeholder = "Gõ pinyin không dấu (vd: xue xi, zai) hoặc Gõ chữ Hán…",
 }: ImeCandidateInputProps) {
+  const dzh = useDisplayZh();
   const committedHanzi = [...value].filter((c) => /\p{Script=Han}/u.test(c)).join("");
 
   const handleCheck = (valToCheck?: string) => {
@@ -57,7 +59,7 @@ export function ImeCandidateInput({
           inputTestId="ime-pinyin-input"
           candidatesTestId="ime-candidates"
           candTestIdPrefix="ime-cand-"
-          className="w-full rounded-2xl border-2 border-border focus:border-primary px-4 py-2.5 text-lg han-sans bg-surface outline-none"
+          className="w-full rounded-2xl border-2 border-border focus:border-primary px-4 !pr-16 py-2.5 text-lg han-sans bg-surface outline-none"
         />
         {onSubmit && !disabled && (
           <button
@@ -80,7 +82,7 @@ export function ImeCandidateInput({
             <span>
               Chữ Hán đã chọn:{" "}
               <b className="han text-lg font-bold text-ink ml-1" data-testid="ime-selected">
-                {committedHanzi}
+                {dzh(committedHanzi)}
               </b>
             </span>
           ) : (

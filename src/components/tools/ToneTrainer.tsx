@@ -8,6 +8,7 @@ import { useProgress } from "@/store/progress";
 import type { Word } from "@/lib/types";
 import { ToneContour } from "./ToneContour";
 import { meaningOf } from "@/lib/quiz";
+import { useHz } from "@/components/common/Tone";
 
 type Mode = 1 | 2;
 
@@ -22,6 +23,7 @@ export function ToneTrainer() {
   const addXp = useProgress((s) => s.addXp);
   const logActivity = useProgress((s) => s.logActivity);
   const logAnswer = useProgress((s) => s.logAnswer);
+  const hz = useHz();
 
   const pickWord = useCallback((p: Word[]) => {
     if (!p.length) return;
@@ -38,8 +40,11 @@ export function ToneTrainer() {
       const p = words.filter((w) => {
         const t = tonesOf(w.py);
         // bỏ các từ có biến điệu (3+3, 不, 一) để âm nghe được khớp với thanh gốc
+        // Đơn âm: chỉ thanh 1..4 (khớp 4 nút thanh điệu 1–4); Cặp thanh: âm 1 thuộc 1..4, âm 2 cho phép thanh nhẹ 5 (20 cặp thanh!)
         const sandhi = mode === 2 && ((t[0] === 3 && t[1] === 3) || /[不一]/.test(w.hz));
-        return !sandhi && [...w.hz].length === mode && t.length === mode && (mode === 1 || !t.includes(5));
+        if (sandhi || [...w.hz].length !== mode || t.length !== mode) return false;
+        if (mode === 1) return t[0] >= 1 && t[0] <= 4;
+        return t[0] >= 1 && t[0] <= 4 && t[1] >= 1 && t[1] <= 5;
       });
       setPool(p);
       pickWord(p);
@@ -69,7 +74,8 @@ export function ToneTrainer() {
       if (e.isComposing || e.keyCode === 229) return;
       if (["1", "2", "3", "4", "5"].includes(e.key)) {
         const num = Number(e.key);
-        if (mode === 2 && num === 5) return;
+        if (mode === 1 && num === 5) return;
+        if (mode === 2 && answer.length === 0 && num === 5) return;
         pick(num);
       } else if (e.key === "Enter" && checked) next();
       else if (e.key.toLowerCase() === "a" && word) speak(word.hz, { rate: 0.8 });
@@ -79,7 +85,9 @@ export function ToneTrainer() {
   });
 
   const ok = checked && answer.every((x, i) => x === truth[i]);
-  const toneBtns = mode === 1 ? [1, 2, 3, 4, 5] : [1, 2, 3, 4];
+  const toneBtns = mode === 1 ? [1, 2, 3, 4] : [1, 2, 3, 4, 5];
+  const mText = word ? meaningOf(word) : "";
+  const showHv = !!(word?.hv && word.hv.trim().toLowerCase() !== mText.trim().toLowerCase());
 
   return (
     <div className="space-y-4">
@@ -130,25 +138,30 @@ export function ToneTrainer() {
         {checked && word && (
           <div className="mt-6 animate-pop">
             <div className={`font-extrabold ${ok ? "text-jade" : "text-danger"}`}>{ok ? "Chính xác!" : `Đáp án: ${truth.join(" – ")}`}</div>
-            <div className="han text-5xl font-bold mt-2">{[...word.hz].map((c, i) => <span key={i} className={`t${truth[i]}`}>{c}</span>)}</div>
+            <div className="han text-5xl font-bold mt-2">{[...hz(word)].map((c, i) => <span key={i} className={`t${truth[i]}`}>{c}</span>)}</div>
             <div className="text-xl mt-1">{word.py}</div>
-            <div className="text-sm text-muted">{meaningOf(word)}{word.hv && ` · ${word.hv}`}</div>
+            <div className="text-sm text-muted">{mText}{showHv ? ` · ${word.hv}` : ""}</div>
             <div className="flex justify-center mt-3"><ToneContour tones={truth} width={60 + truth.length * 70} height={70} highlight /></div>
             <button onClick={next} className="btn btn-primary mt-4"><RefreshCw size={16} /> Từ tiếp theo (Enter)</button>
           </div>
         )}
 
         {!checked && (
-          <div className="grid gap-2 mt-6 max-w-md mx-auto" style={{ gridTemplateColumns: `repeat(${toneBtns.length}, 1fr)` }}>
+          <div className={`grid gap-2 mt-6 max-w-md mx-auto ${toneBtns.length === 4 ? "grid-cols-4" : "grid-cols-5"}`}>
             {toneBtns.map((t) => (
-              <button key={t} onClick={() => pick(t)} className="rounded-2xl border-2 border-border hover:border-primary p-2 transition">
-                <div className={`text-xl font-extrabold t${t}`}>{t === 5 ? "nhẹ" : t}</div>
-                <ToneContour tones={[t]} width={56} height={30} />
+              <button
+                key={t}
+                disabled={mode === 2 && answer.length === 0 && t === 5}
+                onClick={() => pick(t)}
+                className="rounded-2xl border-2 border-border hover:border-primary disabled:opacity-30 p-1.5 sm:p-2 transition min-w-0"
+              >
+                <div className={`text-lg sm:text-xl font-extrabold t${t}`}>{t === 5 ? "nhẹ" : t}</div>
+                <ToneContour tones={[t]} width={52} height={28} />
               </button>
             ))}
           </div>
         )}
-        <div className="hidden md:block text-xs text-muted mt-4">Phím tắt: <span className="kbd">1</span>–<span className="kbd">{mode === 1 ? 5 : 4}</span> chọn thanh · <span className="kbd">A</span> nghe lại · <span className="kbd">Enter</span> tiếp</div>
+        <div className="hidden md:block text-xs text-muted mt-4">Phím tắt: <span className="kbd">1</span>–<span className="kbd">{mode === 1 ? 4 : 5}</span> chọn thanh · <span className="kbd">A</span> nghe lại · <span className="kbd">Enter</span> tiếp</div>
       </div>
     </div>
   );

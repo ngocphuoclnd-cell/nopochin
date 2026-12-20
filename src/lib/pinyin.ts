@@ -44,9 +44,49 @@ export function numStringToMarks(s: string): string {
   return s.split(/\s+/).map(numToMark).join(" ");
 }
 
-/** "nǐ hǎo" -> [3, 3]; "ni3 hao3" -> [3,3] */
+/** Tách chuỗi pinyin viết liền (vd "nǐhǎo", "ni3hao3", "xuéxí") thành mảng âm tiết */
+const UNSPACED_SYL_RE = /(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(?:[āáǎàaēéěèeīíǐìiōóǒòoūúǔùuǖǘǚǜüv:]+(?:ng|n|r)?|[1-5])/gi;
+
+function splitRawSyllables(py: string): string[] {
+  const parts = py.trim().split(/\s+/).filter(Boolean);
+  const out: string[] = [];
+  for (const part of parts) {
+    // Nếu có số thanh dính liền ("ni3hao3")
+    if (/[1-5]/.test(part) && !/[1-5]$/.test(part)) {
+      const sp = part.replace(/([a-züv:][1-5])/gi, "$1 ").trim().split(/\s+/);
+      out.push(...sp);
+      continue;
+    }
+    // Đếm số dấu thanh Unicode — nếu > 1 nghĩa là nhiều âm tiết bị dính liền
+    let markCount = 0;
+    for (const ch of part.toLowerCase()) {
+      if (MARKED_TO_BASE[ch]) markCount++;
+    }
+    if (markCount > 1) {
+      // Tách bằng quy tắc âm tiết tiếng Trung (ưu tiên dấu thanh nằm trong âm tiết)
+      const matched: string[] = [];
+      let rest = part;
+      const re = /^((?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(?:i|u|ü|v)?[āáǎàaēéěèeīíǐìiōóǒòoūúǔùuǖǘǚǜü]+(?:(?:ng)(?![āáǎàaēéěèeīíǐìiōóǒòoūúǔùuǖǘǚǜü])|(?:n)(?![āáǎàaēéěèeīíǐìiōóǒòoūúǔùuǖǘǚǜü])|(?:r)(?![āáǎàaēéěèeīíǐìiōóǒòoūúǔùuǖǘǚǜü]))?)/i;
+      while (rest.length > 0) {
+        const m = rest.match(re);
+        if (!m || !m[1]) {
+          matched.push(rest);
+          break;
+        }
+        matched.push(m[1]);
+        rest = rest.slice(m[1].length);
+      }
+      out.push(...matched);
+      continue;
+    }
+    out.push(part);
+  }
+  return out;
+}
+
+/** "nǐ hǎo" -> [3, 3]; "ni3 hao3" -> [3,3]; "nǐhǎo" -> [3, 3] */
 export function tonesOf(py: string): number[] {
-  return py.trim().split(/\s+/).filter(Boolean).map((syl) => {
+  return splitRawSyllables(py).map((syl) => {
     const n = syl.match(/([1-5])$/);
     if (n) return Number(n[1]);
     for (const ch of syl.toLowerCase()) {
@@ -70,9 +110,7 @@ export function stripTones(py: string): string {
 
 /** chuẩn hóa để so sánh: chữ thường, ü->v, bỏ khoảng trắng và dấu câu, giữ số thanh */
 export function toNumeric(py: string): string {
-  return py
-    .trim()
-    .split(/\s+/)
+  return splitRawSyllables(py)
     .map((syl) => {
       if (/[1-5]$/.test(syl)) return syl;
       const t = tonesOf(syl)[0];
@@ -104,8 +142,10 @@ export function checkPinyin(input: string, answerPy: string): PinyinCheck {
 
 /** tách pinyin có dấu thành mảng âm tiết kèm thanh để tô màu */
 export function syllablesWithTones(py: string): { s: string; t: number }[] {
-  return py.trim().split(/\s+/).filter(Boolean).map((s) => ({ s, t: tonesOf(s)[0] }));
+  return splitRawSyllables(py).map((s) => ({ s, t: tonesOf(s)[0] }));
 }
+
+export { UNSPACED_SYL_RE };
 
 export const TONE_NAMES = ["", "Thanh 1 (ngang)", "Thanh 2 (sắc)", "Thanh 3 (hỏi)", "Thanh 4 (huyền-nặng)", "Thanh nhẹ"];
 

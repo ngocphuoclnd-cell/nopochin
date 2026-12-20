@@ -1,30 +1,41 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Brain, Clock, Layers, Plus, Play, Trash2, Pencil, Sprout, Trees, BookCopy } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Brain, Clock, Layers, Plus, Play, Trash2, Pencil, Sprout, Trees, BookCopy, Bookmark } from "lucide-react";
 import { useProgress, type CustomDeck } from "@/store/progress";
 import { useMounted } from "@/lib/useMounted";
 import { isDue, State } from "@/lib/srs";
 import { todayKey } from "@/lib/date";
 import { ReviewSession } from "./ReviewSession";
 import { DeckEditor } from "./DeckEditor";
-import { useSearchParams } from "next/navigation";
 import { hardItems } from "@/lib/stats";
+import { useDisplayZh } from "@/components/common/Tone";
 
 export function ReviewHub() {
+  const router = useRouter();
   const params = useSearchParams();
   const mounted = useMounted();
+  const dzh = useDisplayZh();
   const cards = useProgress((s) => s.cards);
+  const saved = useProgress((s) => s.saved);
   const decks = useProgress((s) => s.decks);
   const reviewsByDay = useProgress((s) => s.reviewsByDay);
   const deleteDeck = useProgress((s) => s.deleteDeck);
+  const removeSavedWord = useProgress((s) => s.removeSavedWord);
   const addToReview = useProgress((s) => s.addToReview);
-  const [session, setSession] = useState<{ ids: string[]; title: string } | null>(() => {
-    // /on-tap?kho=1 -> ôn riêng từ khó (trang này render phía client vì dùng useSearchParams)
-    if (typeof window === "undefined" || params.get("kho") !== "1") return null;
-    const ids = hardItems(useProgress.getState().cards, 3);
-    return ids.length ? { ids, title: "Ôn từ khó" } : null;
-  });
+  const [session, setSession] = useState<{ ids: string[]; title: string } | null>(null);
+  const [khoDismissed, setKhoDismissed] = useState(false);
   const [editing, setEditing] = useState<CustomDeck | "new" | null>(null);
+
+  const khoParam = params.get("kho") === "1";
+  const autoKhoSession = useMemo(() => {
+    if (!mounted || !khoParam || khoDismissed) return null;
+    const ids = hardItems(cards, 3);
+    return ids.length ? { ids, title: "Ôn từ khó" } : null;
+  }, [mounted, khoParam, khoDismissed, cards]);
+
+  const activeSession = session ?? autoKhoSession;
+  const savedList = useMemo(() => Object.values(saved), [saved]);
 
   const stats = useMemo(() => {
     const now = new Date();
@@ -42,8 +53,20 @@ export function ReviewHub() {
     };
   }, [cards]);
 
-  if (session) {
-    return <ReviewSession ids={session.ids} title={session.title} onExit={() => setSession(null)} />;
+  if (activeSession) {
+    return (
+      <ReviewSession
+        ids={activeSession.ids}
+        title={activeSession.title}
+        onExit={() => {
+          setSession(null);
+          if (khoParam) {
+            setKhoDismissed(true);
+            router.replace("/on-tap/");
+          }
+        }}
+      />
+    );
   }
 
   const startDeck = (d: CustomDeck) => {
@@ -133,8 +156,8 @@ export function ReviewHub() {
                     <div className="text-xs text-muted">{d.cards.length} thẻ · {due} cần học</div>
                   </div>
                   <div className="flex gap-1">
-                    <button onClick={() => setEditing(d)} className="p-1.5 rounded-lg hover:bg-bg-soft" aria-label="Sửa"><Pencil size={15} /></button>
-                    <button onClick={() => { if (confirm(`Xóa bộ thẻ “${d.name}”?`)) deleteDeck(d.id); }} className="p-1.5 rounded-lg hover:bg-danger-soft text-danger" aria-label="Xóa"><Trash2 size={15} /></button>
+                    <button onClick={() => setEditing(d)} className="p-1.5 rounded-lg hover:bg-bg-soft" aria-label={`Sửa bộ thẻ ${d.name}`}><Pencil size={15} /></button>
+                    <button onClick={() => { if (confirm(`Xóa bộ thẻ “${d.name}”?`)) deleteDeck(d.id); }} className="p-1.5 rounded-lg hover:bg-danger-soft text-danger" aria-label={`Xóa bộ thẻ ${d.name}`}><Trash2 size={15} /></button>
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-1">
@@ -146,6 +169,48 @@ export function ReviewHub() {
           })}
         </div>
       </section>
+
+      {mounted && savedList.length > 0 && (
+        <section className="space-y-4" data-testid="saved-words-section">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-2xl font-extrabold flex items-center gap-2">
+                <Bookmark size={20} className="text-primary" /> Từ đã lưu ({savedList.length})
+              </h2>
+              <p className="text-sm text-muted">Các từ & mẫu câu bạn bấm lưu từ Từ điển, Bài đọc hoặc Giao tiếp.</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSession({ ids: savedList.map((w) => w.id), title: "Ôn từ đã lưu" })}
+              className="btn btn-primary shrink-0"
+            >
+              <Play size={15} /> Ôn từ đã lưu
+            </button>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            {savedList.map((w) => (
+              <div key={w.id} className="card p-3 flex items-center justify-between gap-2.5">
+                <div className="min-w-0">
+                  <div className="flex items-baseline gap-2">
+                    <span className="han text-xl font-bold truncate">{w.tr ? dzh(w.hz) : dzh(w.hz)}</span>
+                    {w.py && <span className="text-xs text-muted truncate">{w.py}</span>}
+                  </div>
+                  <div className="text-xs text-muted truncate">{w.vi}</div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => removeSavedWord(w.id)}
+                  aria-label={`Gỡ từ đã lưu ${w.hz}`}
+                  title="Gỡ khỏi danh sách lưu & kho ôn tập"
+                  className="p-1.5 rounded-lg hover:bg-danger-soft text-danger shrink-0"
+                >
+                  <Trash2 size={14} />
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {editing && <DeckEditor deck={editing === "new" ? null : editing} onClose={() => setEditing(null)} />}
     </div>

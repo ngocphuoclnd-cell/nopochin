@@ -21,8 +21,12 @@ function makeQ(mode: Mode, range: number): Q {
     const near = new Set<number>([n]);
     while (near.size < 4) near.add(Math.max(0, n + rnd(-Math.max(3, Math.round(n * 0.2)), Math.max(3, Math.round(n * 0.2)))));
     return {
-      zh: toChinese(n), display: n.toLocaleString("vi-VN"), hint: "Gõ chữ số (vd: 42)",
-      check: (v) => Number(v.replace(/[.,\s]/g, "")) === n || acceptedReadings(n).includes(v.trim()),
+      zh: toChinese(n), display: n.toLocaleString("vi-VN"), hint: "VD: 42",
+      check: (v) => {
+        const cleaned = v.replace(/[.,\s]/g, "");
+        if (/\d/.test(cleaned) && Number(cleaned) === n) return true;
+        return acceptedReadings(n).includes(v.trim());
+      },
       options: shuffle([...near]).map((x) => ({ label: toChinese(x), zh: toChinese(x) })),
     };
   }
@@ -32,7 +36,10 @@ function makeQ(mode: Mode, range: number): Q {
     while (near.size < 4) near.add(Math.max(0.1, Math.round((amt + rnd(-20, 20) / 2) * 10) / 10));
     return {
       zh: priceToChinese(amt), display: `${amt.toLocaleString("vi-VN")} tệ`, hint: "VD: 12,5 hoặc 12.5",
-      check: (v) => Math.abs(Number(v.replace(",", ".")) - amt) < 0.01,
+      check: (v) => {
+        const cleaned = v.replace(",", ".").trim();
+        return /\d/.test(cleaned) && Math.abs(Number(cleaned) - amt) < 0.01;
+      },
       options: shuffle([...near]).map((x) => ({ label: priceToChinese(x), zh: priceToChinese(x) })),
     };
   }
@@ -54,7 +61,13 @@ function makeQ(mode: Mode, range: number): Q {
     const label = (s: string) => { const [a, b] = s.split(":").map(Number); return timeToChinese(a, b, true); };
     return {
       zh: timeToChinese(h, m, true), display: `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`, hint: "Giờ 24h (vd 14:30)",
-      check: (v) => { const [a, b = "0"] = v.split(/[:hg. ]/); return Number(a) % 24 === h && Number(b) === m; },
+      check: (v) => {
+        const parts = v.trim().split(/[:hg.\s]+/);
+        if (!parts[0] || !/^\d+$/.test(parts[0])) return false;
+        const b = parts[1] ?? "0";
+        if (!/^\d+$/.test(b)) return false;
+        return Number(parts[0]) % 24 === h && Number(b) === m;
+      },
       options: shuffle([...opts]).map((s) => ({ label: label(s), zh: label(s) })),
     };
   }
@@ -63,9 +76,14 @@ function makeQ(mode: Mode, range: number): Q {
   const opts = new Set([d.getTime()]);
   while (opts.size < 4) opts.add(new Date(d.getFullYear(), rnd(0, 11), rnd(1, 28)).getTime());
   return {
-    zh: dateToChinese(d), display: `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`, hint: "VD: 19/12/2026",
-    check: (v) => { const [a, b, c] = v.split(/[\/\-. ]/).map(Number); return a === d.getDate() && b === d.getMonth() + 1 && (!c || c === d.getFullYear()); },
-    options: shuffle([...opts]).map((t) => ({ label: dateToChinese(new Date(t)), zh: dateToChinese(new Date(t)) })),
+    zh: dateToChinese(d, false), display: `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`, hint: "VD: 19/12/2026",
+    check: (v) => {
+      const parts = v.trim().split(/[\/\-. ]+/).filter(Boolean).map(Number);
+      const [a, b, c] = parts;
+      if (Number.isNaN(a) || Number.isNaN(b)) return false;
+      return a === d.getDate() && b === d.getMonth() + 1 && (c === undefined || (!Number.isNaN(c) && c === d.getFullYear()));
+    },
+    options: shuffle([...opts]).map((t) => ({ label: dateToChinese(new Date(t), false), zh: dateToChinese(new Date(t), false) })),
   };
 }
 
@@ -109,7 +127,7 @@ export function NumberTrainer() {
   return (
     <div className="space-y-4">
       <div className="card p-3 space-y-3">
-        <div className="flex gap-1 overflow-x-auto scrollbar-none">
+        <div className="flex flex-wrap gap-1.5">
           {MODES.map(([m, l]) => (
             <button key={m} onClick={() => { setMode(m); next(m, range, dir); }} className={`pill shrink-0 !px-3 !py-1.5 ${mode === m ? "bg-primary text-on-primary" : "bg-bg-soft"}`}>{l}</button>
           ))}
@@ -121,7 +139,7 @@ export function NumberTrainer() {
             ))}
           </div>
           {mode === "so" && (
-            <div className="flex gap-1 text-xs">
+            <div className="flex flex-wrap gap-1 text-xs">
               {["0–10", "11–99", "100–999", "đến 10 vạn", "đến 1 tỷ"].map((l, i) => (
                 <button key={l} onClick={() => { setRange(i); next(mode, i, dir); }} className={`pill ${range === i ? "bg-gold text-[#2a211c]" : "bg-bg-soft"}`}>{l}</button>
               ))}

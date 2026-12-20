@@ -6,7 +6,9 @@ import { pinyin } from "pinyin-pro";
 import { speak, stopSpeaking } from "@/lib/tts";
 import { levelLabel } from "@/lib/levels";
 import { useProgress } from "@/store/progress";
+import { useMounted } from "@/lib/useMounted";
 import { TokenView, groupTokens, type Token } from "@/components/reader/Reader";
+import { useDisplayZh } from "@/components/common/Tone";
 import { RolePlay } from "./RolePlay";
 import { QuizRunner, type QuizResult } from "@/components/quiz/QuizRunner";
 import { orderQuestion, type Question } from "@/lib/quiz";
@@ -20,7 +22,7 @@ export interface DialogueDoc {
   dialogue: { context?: string; roles: string[]; lines: Line[] };
   culture?: string;
   quiz: { q: string; options: string[]; answer: number; explain: string }[];
-  order_tasks: { zh: string; tokens: string[] }[];
+  order_tasks: { zh: string; vi?: string; tokens: string[] }[];
 }
 
 type Tab = "mau-cau" | "hoi-thoai" | "nhap-vai" | "bai-tap";
@@ -62,9 +64,12 @@ function Tokens({
 }
 
 export function DialogueLesson({ doc, total = 24, next }: { doc: DialogueDoc; total?: number; next?: { slug: string; title: string } }) {
+  const mounted = useMounted();
+  const dzh = useDisplayZh();
   const [tab, setTab] = useState<Tab>("mau-cau");
   const settings = useProgress((s) => s.settings);
   const setSettings = useProgress((s) => s.setSettings);
+  const showPy = mounted && settings.showPinyin;
   const cards = useProgress((s) => s.cards);
   const addToReview = useProgress((s) => s.addToReview);
   const [showVi, setShowVi] = useState(true);
@@ -97,8 +102,8 @@ export function DialogueLesson({ doc, total = 24, next }: { doc: DialogueDoc; to
     <div className="mx-auto max-w-3xl px-4 pt-6 pb-10 space-y-5">
       <div className="flex items-center justify-between gap-3">
         <Link href="/giao-tiep" className="btn btn-ghost !py-1.5 !px-3 text-xs"><ArrowLeft size={14} /> Tất cả tình huống</Link>
-        <button onClick={() => setSettings({ showPinyin: !settings.showPinyin })} className={`btn !py-1.5 !px-3 text-xs ${settings.showPinyin ? "btn-primary" : "btn-ghost"}`}>
-          {settings.showPinyin ? <Eye size={14} /> : <EyeOff size={14} />} Pinyin
+        <button onClick={() => setSettings({ showPinyin: !settings.showPinyin })} className={`btn !py-1.5 !px-3 text-xs ${showPy ? "btn-primary" : "btn-ghost"}`}>
+          {showPy ? <Eye size={14} /> : <EyeOff size={14} />} Pinyin
         </button>
       </div>
 
@@ -108,7 +113,7 @@ export function DialogueLesson({ doc, total = 24, next }: { doc: DialogueDoc; to
           <span className="pill bg-bg-soft text-muted">Tình huống {doc.order}/{total}</span>
         </div>
         <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mt-3">{doc.title}</h1>
-        <div className="han text-xl text-muted">{doc.titleZh}</div>
+        <div className="han text-xl text-muted">{dzh(doc.titleZh)}</div>
       </div>
 
       <section className="rounded-2xl bg-gold-soft border border-gold/40 p-4 flex gap-3">
@@ -134,16 +139,16 @@ export function DialogueLesson({ doc, total = 24, next }: { doc: DialogueDoc; to
             const saved = !!cards[id];
             return (
               <div key={k} className="card p-4">
-                <div className="han-sans text-2xl"><Tokens tokens={p.tokens} showPy={settings.showPinyin} activeToken={selToken} onPickToken={setSelToken} /></div>
+                <div className="han-sans text-2xl"><Tokens tokens={p.tokens} showPy={showPy} activeToken={selToken} onPickToken={setSelToken} /></div>
                 <div className="text-[15px] mt-1">{p.vi}</div>
                 {p.note && <div className="text-xs text-muted mt-1">💡 <span className="han-sans">{p.note}</span></div>}
                 <div className="flex flex-wrap gap-2 mt-3 text-xs">
                   <button onClick={() => speak(p.zh)} className="btn btn-ghost !py-1 !px-2.5"><Volume2 size={13} /> Nghe</button>
                   <button onClick={() => speak(p.zh, { rate: 0.6 })} className="btn btn-ghost !py-1 !px-2.5">🐢 Chậm</button>
-                  <Link href={`/cong-cu/shadowing/?text=${encodeURIComponent(p.zh)}`} className="btn btn-ghost !py-1 !px-2.5"><Mic size={13} /> Nói theo</Link>
+                  <Link href={`/cong-cu/shadowing/?text=${encodeURIComponent(p.zh)}&vi=${encodeURIComponent(p.vi)}`} className="btn btn-ghost !py-1 !px-2.5"><Mic size={13} /> Nói theo</Link>
                   <button
                     disabled={saved}
-                    onClick={() => addToReview(id, { id, hz: p.zh, py: p.py, vi: p.vi })}
+                    onClick={() => addToReview(id, { id, hz: p.zh, tr: dzh(p.zh) !== p.zh ? dzh(p.zh) : undefined, py: p.py, vi: p.vi })}
                     className={`btn !py-1 !px-2.5 ${saved ? "bg-jade-soft text-jade border border-jade/40 !opacity-100" : "btn-ghost"}`}
                   >
                     {saved ? <Check size={13} /> : <Plus size={13} />} {saved ? "Đã lưu ôn tập" : "Lưu ôn tập"}
@@ -169,7 +174,7 @@ export function DialogueLesson({ doc, total = 24, next }: { doc: DialogueDoc; to
               <div key={k} className={`flex ${l.role === 1 ? "justify-end" : "justify-start"}`}>
                 <div className={`max-w-[88%] rounded-2xl px-4 py-3 border transition ${playing === k ? "border-gold bg-gold-soft" : l.role === 1 ? "bg-primary-soft/60 border-primary/20" : "bg-surface border-border"}`}>
                   <div className="text-[11px] font-bold text-muted mb-0.5">{doc.dialogue.roles[l.role]}</div>
-                  <div className="han-sans text-xl"><Tokens tokens={l.tokens} showPy={settings.showPinyin} activeToken={selToken} onPickToken={setSelToken} /></div>
+                  <div className="han-sans text-xl"><Tokens tokens={l.tokens} showPy={showPy} activeToken={selToken} onPickToken={setSelToken} /></div>
                   {showVi && <div className="text-sm text-muted mt-0.5">{l.vi}</div>}
                   <button onClick={() => speak(l.zh)} className="text-xs text-primary mt-1 inline-flex items-center gap-1"><Volume2 size={12} /> Nghe</button>
                 </div>
@@ -201,7 +206,7 @@ export function DialogueLesson({ doc, total = 24, next }: { doc: DialogueDoc; to
             <div className="flex items-start justify-between gap-3">
               <div>
                 <div className="flex items-baseline gap-3">
-                  <span className="han text-4xl font-bold">{selToken.t}</span>
+                  <span className="han text-4xl font-bold">{dzh(selToken.t)}</span>
                   <span className="text-lg">{selToken.py}</span>
                 </div>
                 <div className="flex gap-2 mt-1">
@@ -220,7 +225,7 @@ export function DialogueLesson({ doc, total = 24, next }: { doc: DialogueDoc; to
                   <button onClick={() => speak(selToken.t)} className="btn btn-ghost !py-1.5 !px-3 text-xs"><Volume2 size={14} /> Nghe</button>
                   <button
                     disabled={tkSaved}
-                    onClick={() => addToReview(tkId, { id: tkId, hz: selToken.t, py: selToken.py ?? "", vi: selToken.vi ?? "", hv: selToken.hv })}
+                    onClick={() => addToReview(tkId, { id: tkId, hz: selToken.t, tr: dzh(selToken.t) !== selToken.t ? dzh(selToken.t) : undefined, py: selToken.py ?? "", vi: selToken.vi ?? "", hv: selToken.hv })}
                     className={`btn !py-1.5 !px-3 text-xs ${tkSaved ? "bg-jade-soft text-jade border border-jade/40 !opacity-100" : "btn-ghost"}`}
                   >
                     {tkSaved ? <Check size={14} /> : <Plus size={14} />} {tkSaved ? "Đã lưu" : "Ôn tập"}
@@ -259,7 +264,7 @@ function Exercises({ doc, next }: { doc: DialogueDoc; next?: { slug: string; tit
 
   const questions: Question[] = useMemo(() => doc.order_tasks.map((t, k) => {
     const pseudo: Word = { id: `${doc.slug}-o${k}`, hz: t.zh, py: "", pn: "", vi: [], en: [], lv: doc.level };
-    const meaning = [...doc.phrases, ...doc.dialogue.lines].find((s) => s.zh.replace(/[，。！？、\s]/g, "") === t.zh)?.vi ?? "";
+    const meaning = t.vi || ([...doc.phrases, ...doc.dialogue.lines].find((s) => s.zh.replace(/[，。！？、\s]/g, "") === t.zh)?.vi ?? "");
     return orderQuestion(pseudo.id + "-" + round, pseudo, t.tokens, meaning);
   }), [doc, round]);
 

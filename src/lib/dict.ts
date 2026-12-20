@@ -226,12 +226,18 @@ export function searchDictIndex(idx: DictIdx, rawQuery: string, limit = 60): Dic
   const out: { i: number; score: number }[] = [];
 
   if (/\p{Script=Han}/u.test(query)) {
+    const hanSensePenalty = (e: DictEntry) => {
+      let p = 0;
+      if (/^\(?dùng trong\b/i.test(e[3]) || /^\(?biến thể\b/i.test(e[3])) p += 3.5;
+      if (/^[A-Z]/.test(e[2].trim())) p += 1.8;
+      return p;
+    };
     const exact = idx.bySimp.get(query);
     const exactSet = new Set(exact ?? []);
     if (exact) {
       for (const i of exact) {
         const e = idx.entries[i];
-        out.push({ i, score: hskPriorityBonus(e[4], e[2]) });
+        out.push({ i, score: hskPriorityBonus(e[4], e[2]) + hanSensePenalty(e) });
       }
     }
     for (let i = 0; i < idx.entries.length; i++) {
@@ -239,7 +245,7 @@ export function searchDictIndex(idx: DictIdx, rawQuery: string, limit = 60): Dic
       const e = idx.entries[i];
       const s = e[0];
       const t = e[1];
-      const bonus = hskPriorityBonus(e[4], e[2]);
+      const bonus = hskPriorityBonus(e[4], e[2]) + hanSensePenalty(e);
       if (t === query) out.push({ i, score: bonus });
       else if (s.startsWith(query)) out.push({ i, score: 2 + s.length / 10 + bonus * 0.5 });
       else if (s.includes(query) && out.length < 2000) out.push({ i, score: 4 + s.length / 10 + bonus * 0.5 });

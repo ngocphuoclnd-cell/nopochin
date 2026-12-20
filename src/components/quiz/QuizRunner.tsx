@@ -7,7 +7,8 @@ import { QTYPE_LABEL, meaningOf, checkOrder } from "@/lib/quiz";
 import { checkPinyin, redupNeutralPinyin, stripTones } from "@/lib/pinyin";
 import { speak } from "@/lib/tts";
 import { useProgress } from "@/store/progress";
-import { TonePinyin, ToneHanzi, useHz } from "@/components/common/Tone";
+import { TonePinyin, ToneHanzi, useDisplayZh, useHz } from "@/components/common/Tone";
+import { equivHanzi } from "@/lib/trad";
 import { ToneContour } from "@/components/tools/ToneContour";
 import { ChineseImeInput } from "@/components/common/ChineseImeInput";
 import { commitTrailingPinyin } from "@/lib/ime";
@@ -116,6 +117,7 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
   const addXp = useProgress((s) => s.addXp);
   const logAnswer = useProgress((s) => s.logAnswer);
   const hz = useHz();
+  const dzh = useDisplayZh();
   const q = questions[i];
 
   useEffect(() => {
@@ -151,7 +153,7 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
         ? commitTrailingPinyin(trimmed, { pool: q.pool && q.pool.length > 1 ? q.pool : undefined }).trim()
         : trimmed;
     if (v !== typed) setTyped(v);
-    if (/\p{Script=Han}/u.test(v)) return finishAnswer(v === q.word.hz || v === q.word.tr);
+    if (/\p{Script=Han}/u.test(v)) return finishAnswer(equivHanzi(v, q.word.hz) || (q.word.tr ? equivHanzi(v, q.word.tr) : false));
     const r = checkPinyin(v, q.word.py);
     finishAnswer(r === "exact", r === "tone-wrong");
   };
@@ -160,7 +162,7 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
     const val = (finalHanzi ?? typed).trim();
     if (status || !val) return;
     setTyped(val);
-    finishAnswer(val === q.word.hz || val === q.word.tr);
+    finishAnswer(equivHanzi(val, q.word.hz) || (q.word.tr ? equivHanzi(val, q.word.tr) : false));
   };
 
   const submitOrder = () => {
@@ -328,7 +330,7 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
           {q.type === "cloze" && (
             <>
               <div className="han-sans text-2xl md:text-3xl leading-relaxed">
-                <HanziWithRuby text={q.prompt ?? "＿＿"} fullZh={q.fullZh} showPy={effectivePy} />
+                <HanziWithRuby text={dzh(q.prompt ?? "＿＿")} fullZh={q.fullZh ? dzh(q.fullZh) : undefined} showPy={effectivePy} />
               </div>
               <div className="text-sm text-muted mt-2">{w.ex?.[0]?.vi ?? w.ex?.[0]?.en ?? meaningOf(w)}</div>
             </>
@@ -348,7 +350,7 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
               {built.length === 0 && <span className="text-sm text-muted">Câu của bạn sẽ hiện ở đây</span>}
               {built.map((k, j) => (
                 <button key={j} disabled={!!status} onClick={() => setBuilt((b) => b.filter((_, x) => x !== j))} className="han-sans text-xl px-3 py-1.5 rounded-xl bg-primary text-on-primary">
-                  {q.tokens![k]}
+                  {dzh(q.tokens![k])}
                 </button>
               ))}
             </div>
@@ -364,7 +366,7 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
                   className="han-sans text-xl px-3 py-1.5 rounded-xl border-2 border-border bg-surface hover:border-primary disabled:opacity-25 transition"
                   data-testid="order-token"
                 >
-                  <HanziWithRuby text={t} showPy={effectivePy} />
+                  <HanziWithRuby text={dzh(t)} showPy={effectivePy} />
                 </button>
               ))}
             </div>
@@ -473,7 +475,7 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
                 {status === "right" ? "Chính xác! +2 XP" : status === "almost" ? "Gần đúng — sai thanh điệu" : "Chưa đúng"}
               </div>
               {q.type === "order" ? (
-                <div className="han-sans text-2xl mt-1"><HanziWithRuby text={q.answer} showPy={effectivePy} /></div>
+                <div className="han-sans text-2xl mt-1"><HanziWithRuby text={dzh(q.answer)} showPy={effectivePy} /></div>
               ) : (
                 <div className="flex items-baseline gap-3 flex-wrap mt-1">
                   <ToneHanzi hz={hz(w)} py={w.py} className="han text-3xl font-bold" />

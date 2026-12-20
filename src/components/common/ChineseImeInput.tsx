@@ -9,6 +9,7 @@ import {
   warmImeIndex,
   type ImeCandidate,
 } from "@/lib/ime";
+import { useDisplayZh } from "@/components/common/Tone";
 
 const PAGE_SIZE = 5;
 
@@ -77,6 +78,7 @@ export function ChineseImeInput({
   candTestIdPrefix = "ime-cand-",
   modeToggleTestId = "ime-mode-toggle",
 }: ChineseImeInputProps) {
+  const dzh = useDisplayZh();
   const [mode, setMode] = useState<"zh" | "en">(defaultMode);
   const [cursor, setCursor] = useState<number>(value.length);
   const [isComposing, setIsComposing] = useState(false);
@@ -156,15 +158,16 @@ export function ChineseImeInput({
   const applyCandidate = (cand: ImeCandidate, submitAfter = false, triggerKey?: string) => {
     if (!trailing) return;
     const consumed = Math.min(trailing.token.length, Math.max(1, cand.consumeLen));
+    const chosenHz = dzh(cand.hanzi);
     const nextValue =
       value.slice(0, trailing.start) +
-      cand.hanzi +
+      chosenHz +
       value.slice(trailing.start + consumed);
     // Đặt con trỏ ở cuối phần Pinyin còn lại để chuỗi chưa chốt (局部上屏) tiếp tục hiện ứng viên ngay lập tức
-    const nextCursor = trailing.end - consumed + cand.hanzi.length;
+    const nextCursor = trailing.end - consumed + chosenHz.length;
     if (triggerKey) armKeySuppression(triggerKey, nextValue, nextCursor);
     onChange(nextValue);
-    onPickCandidate?.(cand, nextValue);
+    onPickCandidate?.({ ...cand, hanzi: chosenHz }, nextValue);
     setPageState({ token: "", page: 0 });
 
     const stillTrailing = extractTrailingPinyinAtCursor(nextValue, nextCursor);
@@ -360,7 +363,7 @@ export function ChineseImeInput({
     onKeyUp: handleKeyUp,
   };
 
-  const padRight = showModeToggle ? "!pr-14" : "";
+  const padRight = showModeToggle ? "!pr-16" : "";
 
   return (
     <div className={`space-y-2 min-w-0 ${wrapperClassName}`}>
@@ -463,7 +466,7 @@ export function ChineseImeInput({
                   }`}
                 >
                   <span className="kbd !text-[11px] !h-5 !min-w-[1.3rem]">{idx + 1}</span>
-                  <span className="han text-lg sm:text-xl font-bold leading-none">{cand.hanzi}</span>
+                  <span className="han text-lg sm:text-xl font-bold leading-none">{dzh(cand.hanzi)}</span>
                 </button>
               ))}
             </div>

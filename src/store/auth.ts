@@ -3,7 +3,7 @@ import { create } from "zustand";
 import type { User } from "@supabase/supabase-js";
 import { getSupabase, isSupabaseConfigured } from "@/lib/supabase";
 import { mergeProgress } from "@/lib/syncMerge";
-import { parseBackup, snapshot, useProgress, type DataState } from "@/store/progress";
+import { DEFAULT_SETTINGS, parseBackup, snapshot, useProgress, type DataState } from "@/store/progress";
 
 export type SyncStatus = "idle" | "syncing" | "synced" | "offline" | "error";
 
@@ -32,6 +32,7 @@ export interface AuthState {
   verifyEmailOtp: (email: string, token: string) => Promise<{ ok: boolean; error?: string }>;
   signInWithOAuth: (provider: "google" | "github") => Promise<{ ok: boolean; error?: string }>;
   syncNow: () => Promise<boolean>;
+  overwriteCloudState: (snap: DataState) => Promise<boolean>;
   signOut: (opts?: { wipeLocal?: boolean }) => Promise<void>;
   deleteCloudData: () => Promise<{ ok: boolean; error?: string }>;
 }
@@ -210,7 +211,11 @@ export const useAuth = create<AuthState>()((set, get) => ({
           if (remoteParsed) {
             const merged = mergeProgress(localSnap, remoteParsed, { baseNotebook: lastBaseNotebook });
             const mergedFp = stateFingerprint(merged);
-            const remoteFp = stateFingerprint({ ...merged, ...remoteParsed, settings: merged.settings } as DataState);
+            const remoteFp = stateFingerprint({
+              ...merged,
+              ...remoteParsed,
+              settings: { ...DEFAULT_SETTINGS, ...(remoteParsed.settings ?? {}) },
+            } as DataState);
 
             if (mergedFp !== localFp) {
               useProgress.getState().applyMergedState(merged);
@@ -255,6 +260,42 @@ export const useAuth = create<AuthState>()((set, get) => ({
       }
     })();
     return syncInFlight;
+  },
+
+  overwriteCloudState: async (snap) => {
+    const sb = getSupabase();
+    if (!sb || !get().user) return false;
+    if (typeof navigator !== "undefined" && !navigator.onLine) {
+      set({ syncStatus: "offline" });
+      return false;
+    }
+    const { data: sessData } = await sb.auth.getSession();
+    const sessionUser = sessData.session?.user;
+    if (!sessionUser) return false;
+    if (syncInFlight) {
+      await syncInFlight.catch(() => {});
+    }
+    set({ syncStatus: "syncing", errorMsg: undefined });
+    try {
+      const { data: row } = await sb
+        .from("user_progress")
+        .select("revision")
+        .eq("user_id", sessionUser.id)
+        .maybeSingle();
+      const nextRev = Number(row?.revision ?? 0) + 1;
+      const { error: upErr } = await sb
+        .from("user_progress")
+        .upsert({ user_id: sessionUser.id, state: snap, revision: nextRev }, { onConflict: "user_id" });
+      if (upErr) throw upErr;
+      lastSyncedFingerprint = stateFingerprint(snap);
+      lastBaseNotebook = snap.notebook;
+      set({ syncStatus: "synced", lastSyncedAt: new Date().toISOString(), errorMsg: undefined });
+      return true;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Lỗi đồng bộ dữ liệu";
+      set({ syncStatus: "error", errorMsg: translateAuthError(msg) });
+      return false;
+    }
   },
 
   signOut: async (opts) => {

@@ -11,38 +11,148 @@
     "Xử lý khi không quét được mã hoặc muốn trả tiền mặt"
   ],
   "phrases": [
-    { "zh": "我想换钱。", "vi": "Tôi muốn đổi tiền." },
-    { "zh": "今天的汇率是多少？", "vi": "Tỷ giá hôm nay là bao nhiêu?", "note": "汇率 = tỷ giá hối đoái" },
-    { "zh": "我想把美元换成人民币。", "vi": "Tôi muốn đổi đô la Mỹ sang nhân dân tệ.", "note": "把 A 换成 B = đổi A thành B" },
-    { "zh": "需要手续费吗？", "vi": "Có mất phí không?" },
-    { "zh": "可以用微信吗？", "vi": "Trả bằng WeChat được không?" },
-    { "zh": "我扫你还是你扫我？", "vi": "Tôi quét mã của anh hay anh quét mã của tôi?" },
-    { "zh": "付款码在这儿，你扫吧。", "vi": "Mã thanh toán đây, anh quét đi." },
-    { "zh": "不好意思，我只有现金。", "vi": "Xin lỗi, tôi chỉ có tiền mặt." },
-    { "zh": "好像没付成功，我再试一下。", "vi": "Hình như thanh toán chưa thành công, để tôi thử lại." }
+    {
+      "zh": "我想换钱。",
+      "vi": "Tôi muốn đổi tiền."
+    },
+    {
+      "zh": "今天的汇率是多少？",
+      "vi": "Tỷ giá hôm nay là bao nhiêu?",
+      "note": "汇率 = tỷ giá hối đoái"
+    },
+    {
+      "zh": "我想把美元换成人民币。",
+      "vi": "Tôi muốn đổi đô la Mỹ sang nhân dân tệ.",
+      "note": "把 A 换成 B = đổi A thành B"
+    },
+    {
+      "zh": "需要手续费吗？",
+      "vi": "Có mất phí không?"
+    },
+    {
+      "zh": "可以用微信吗？",
+      "vi": "Trả bằng WeChat được không?"
+    },
+    {
+      "zh": "我扫你还是你扫我？",
+      "vi": "Tôi quét mã của anh hay anh quét mã của tôi?"
+    },
+    {
+      "zh": "付款码在这儿，你扫吧。",
+      "vi": "Mã thanh toán đây, anh quét đi."
+    },
+    {
+      "zh": "不好意思，我只有现金。",
+      "vi": "Xin lỗi, tôi chỉ có tiền mặt."
+    },
+    {
+      "zh": "好像没付成功，我再试一下。",
+      "vi": "Hình như thanh toán chưa thành công, để tôi thử lại."
+    }
   ],
   "dialogue": {
     "context": "Mới đến Trung Quốc, bạn ra ngân hàng đổi tiền, rồi ghé cửa hàng tiện lợi mua đồ.",
-    "roles": ["Khách", "Nhân viên"],
+    "roles": [
+      "Khách",
+      "Nhân viên"
+    ],
     "lines": [
-      { "role": 0, "zh": "您好，我想把美元换成人民币。", "vi": "Chào chị, tôi muốn đổi đô la Mỹ sang nhân dân tệ." },
-      { "role": 1, "zh": "好的，请出示一下护照。", "vi": "Vâng, vui lòng cho xem hộ chiếu." },
-      { "role": 0, "zh": "给您。今天的汇率是多少？", "vi": "Gửi chị. Tỷ giá hôm nay là bao nhiêu?" },
-      { "role": 1, "zh": "一美元换七块一毛。", "vi": "Một đô đổi được bảy tệ một hào." },
-      { "role": 0, "zh": "需要手续费吗？", "vi": "Có mất phí không?" },
-      { "role": 1, "zh": "不需要。您换多少？", "vi": "Không mất ạ. Anh đổi bao nhiêu?" },
-      { "role": 0, "zh": "换三百美元。", "vi": "Đổi ba trăm đô." },
-      { "role": 1, "zh": "这是两千一百三十块，请点一下。", "vi": "Đây là hai nghìn một trăm ba mươi tệ, anh đếm lại nhé." },
-      { "role": 0, "zh": "没问题。对了，这里能用支付宝吗？", "vi": "Không vấn đề gì. À, ở đây có dùng được Alipay không?" },
-      { "role": 1, "zh": "能，外国人也可以绑定银行卡。", "vi": "Được, người nước ngoài cũng có thể liên kết thẻ ngân hàng." },
-      { "role": 0, "zh": "太好了，谢谢您！", "vi": "Tốt quá, cảm ơn chị!" }
+      {
+        "role": 0,
+        "zh": "您好，我想把美元换成人民币。",
+        "vi": "Chào chị, tôi muốn đổi đô la Mỹ sang nhân dân tệ."
+      },
+      {
+        "role": 1,
+        "zh": "好的，请出示一下护照。",
+        "vi": "Vâng, vui lòng cho xem hộ chiếu."
+      },
+      {
+        "role": 0,
+        "zh": "给您。今天的汇率是多少？",
+        "vi": "Gửi chị. Tỷ giá hôm nay là bao nhiêu?"
+      },
+      {
+        "role": 1,
+        "zh": "一美元换七块一毛。",
+        "vi": "Một đô đổi được bảy tệ một hào."
+      },
+      {
+        "role": 0,
+        "zh": "需要手续费吗？",
+        "vi": "Có mất phí không?"
+      },
+      {
+        "role": 1,
+        "zh": "不需要。您换多少？",
+        "vi": "Không mất ạ. Anh đổi bao nhiêu?"
+      },
+      {
+        "role": 0,
+        "zh": "换三百美元。",
+        "vi": "Đổi ba trăm đô."
+      },
+      {
+        "role": 1,
+        "zh": "这是两千一百三十块，请点一下。",
+        "vi": "Đây là hai nghìn một trăm ba mươi tệ, anh đếm lại nhé."
+      },
+      {
+        "role": 0,
+        "zh": "没问题。对了，这里能用支付宝吗？",
+        "vi": "Không vấn đề gì. À, ở đây có dùng được Alipay không?"
+      },
+      {
+        "role": 1,
+        "zh": "能，外国人也可以绑定银行卡。",
+        "vi": "Được, người nước ngoài cũng có thể liên kết thẻ ngân hàng."
+      },
+      {
+        "role": 0,
+        "zh": "太好了，谢谢您！",
+        "vi": "Tốt quá, cảm ơn chị!"
+      }
     ]
   },
   "culture": "Ở Trung Quốc gần như mọi nơi đều thanh toán bằng WeChat Pay (微信) hoặc Alipay (支付宝), kể cả quầy hàng rong. Người nước ngoài có thể liên kết thẻ Visa/Mastercard vào hai ứng dụng này, nhưng vẫn nên mang một ít tiền mặt phòng khi mạng yếu.",
   "quiz": [
-    { "q": "\"汇率\" nghĩa là gì?", "options": ["Phí dịch vụ", "Tỷ giá hối đoái", "Tiền mặt"], "answer": 1, "explain": "汇率 = tỷ giá; 手续费 = phí; 现金 = tiền mặt." },
-    { "q": "Muốn đổi đô la sang nhân dân tệ, câu nào đúng?", "options": ["我想把美元换成人民币。", "我想把人民币换成美元。", "我想换美元人民币成。"], "answer": 0, "explain": "Cấu trúc 把 A 换成 B: đổi A thành B." },
-    { "q": "\"我扫你还是你扫我？\" dùng khi nào?", "options": ["Khi hỏi tỷ giá", "Khi đếm tiền", "Khi thanh toán bằng mã QR"], "answer": 2, "explain": "Câu này hỏi ai quét mã của ai khi trả tiền bằng điện thoại." }
+    {
+      "q": "\"汇率\" nghĩa là gì?",
+      "options": [
+        "Phí dịch vụ",
+        "Tỷ giá hối đoái",
+        "Tiền mặt"
+      ],
+      "answer": 1,
+      "explain": "汇率 = tỷ giá; 手续费 = phí; 现金 = tiền mặt."
+    },
+    {
+      "q": "Muốn đổi đô la sang nhân dân tệ, câu nào đúng?",
+      "options": [
+        "我想把美元换成人民币。",
+        "我想把人民币换成美元。",
+        "我想换美元人民币成。"
+      ],
+      "answer": 0,
+      "explain": "Cấu trúc 把 A 换成 B: đổi A thành B."
+    },
+    {
+      "q": "\"我扫你还是你扫我？\" dùng khi nào?",
+      "options": [
+        "Khi hỏi tỷ giá",
+        "Khi đếm tiền",
+        "Khi thanh toán bằng mã QR"
+      ],
+      "answer": 2,
+      "explain": "Câu này hỏi ai quét mã của ai khi trả tiền bằng điện thoại."
+    }
   ],
-  "order_tasks": ["今天的汇率是多少", "我想把美元换成人民币", "这里能用支付宝吗"]
+  "order_tasks": [
+    "今天的汇率是多少",
+    "我想把美元换成人民币",
+    {
+      "zh": "这里能用支付宝吗",
+      "vi": "Ở đây có dùng Alipay được không?"
+    }
+  ]
 }

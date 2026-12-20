@@ -7,7 +7,7 @@ const STEPS = [
   ["Chặng 0 — 7 Ngày Nhập Môn (cho người mới từ số 0)", "Mỗi ngày 10 phút cầm tay chỉ việc: 4 thanh điệu + đo sóng âm giọng thật, âm bật hơi, sơ đồ vị trí lưỡi z/zh/j, 7 quy tắc bút thuận và 8 câu mở lời đầu tiên."],
   ["Mỗi ngày: 1 bài mới + ôn tập FSRS", "Học 1 bài (10 từ) theo thứ tự Học thẻ → Bài tập (có thanh bộ gõ Pinyin chọn chữ đồng âm), rồi ôn hết thẻ đến hạn. 10 từ/ngày ≈ 3.600 từ/năm."],
   ["Mỗi tuần: ngữ pháp + đặt câu với Trợ lý AI", "Học 2–3 điểm ngữ pháp, tự đặt câu ngay dưới bài để Trợ lý AI sửa lỗi dịch từng chữ Việt → Trung, và đọc 1–2 bài đọc cùng cấp."],
-  ["Nói mỗi ngày", "Shadowing & Đối thoại nhập vai AI theo trần từ vựng HSK: nghe mẫu → nhại → đo cao độ thanh điệu."],
+  ["Nói mỗi ngày", "Shadowing & Đối thoại nhập vai AI theo trần từ vựng HSK: nghe mẫu → nhại theo; đo cao độ thanh điệu F0 bằng micro trực tiếp tại công cụ Luyện thanh điệu (/cong-cu/luyen-thanh-dieu)."],
   ["Kiểm tra cấp độ & Thi thử HSK 1–6", "Cuối mỗi chặng làm kiểm tra định kỳ; hết cấp làm bài Thi thử HSK có đồng hồ đếm ngược 3 kỹ năng Nghe – Đọc – Viết."],
 ];
 

@@ -4334,7 +4334,7 @@
    {
     "zh": "哪怕下刀子，今天我也得去把这件事办完。",
     "vi": "Dù trời có mưa dao rơi búa đi nữa, hôm nay tôi cũng phải đi lo xong việc này.",
-    "py": "nǎ pà xià dāo zǐ ， jīn tiān wǒ yě děi qù bǎ zhè jiàn shì bàn wán 。"
+    "py": "nǎ pà xià dāo zi ， jīn tiān wǒ yě děi qù bǎ zhè jiàn shì bàn wán 。"
    }
   ],
   "mistakes": [
@@ -5346,7 +5346,7 @@
    {
     "zh": "连当地人都经常在这条老街迷路，何况我们这些刚来的游客呢？",
     "vi": "Ngay cả người địa phương cũng hay bị lạc ở con phố cổ này, huống hồ những du khách mới tới như chúng ta?",
-    "py": "lián dāng de rén dōu jīng cháng zài zhè tiáo lǎo jiē mí lù ， hé kuàng wǒ men zhè xiē gāng lái de yóu kè ne ？"
+    "py": "lián dāng dì rén dōu jīng cháng zài zhè tiáo lǎo jiē mí lù ， hé kuàng wǒ men zhè xiē gāng lái de yóu kè ne ？"
    },
    {
     "zh": "大人都觉得这份工作压力很大，更何况是一个刚毕业的年轻人。",
@@ -5430,7 +5430,7 @@
    {
     "zh": "一个人在外地过春节，心里不免感到有些孤单。",
     "vi": "Một thân một mình đón Tết ở nơi đất khách, trong lòng không khỏi cảm thấy hơi cô đơn.",
-    "py": "yí gè rén zài wài de guò chūn jié ， xīn lǐ bù miǎn gǎn dào yǒu xiē gū dān 。"
+    "py": "yí gè rén zài wài dì guò chūn jié ， xīn lǐ bù miǎn gǎn dào yǒu xiē gū dān 。"
    },
    {
     "zh": "刚开始学开车时紧张是在所难免的，多练几次就好了。",
@@ -6140,7 +6140,7 @@
    {
     "zh": "时间地点都定好了，至于邀请哪些嘉宾，还需要再讨论一下。",
     "vi": "Thời gian địa điểm đều chốt rồi, còn về việc mời những khách mời nào thì vẫn cần bàn thêm chút.",
-    "py": "shí jiān de diǎn dōu dìng hǎo le ， zhì yú yāo qǐng nǎ xiē jiā bīn ， hái xū yào zài tǎo lùn yí xià 。"
+    "py": "shí jiān dì diǎn dōu dìng hǎo le ， zhì yú yāo qǐng nǎ xiē jiā bīn ， hái xū yào zài tǎo lùn yí xià 。"
    },
    {
     "zh": "这本小说情节太吸引人了，他甚至熬夜一口气看完了。",
@@ -6170,8 +6170,8 @@
     "wrong": "她中文说得很好，甚至连当地人听不出来她是外国人。",
     "right": "她中文说得很好，甚至连当地人都听不出来她是外国人。",
     "note": "Khi dùng 甚至连 để nhấn mạnh cực điểm, phía sau phải có 都 hoặc 也 đi kèm.",
-    "wrongPy": "tā zhōng wén shuō de hěn hǎo ， shèn zhì lián dāng de rén tīng bù chū lái tā shì wài guó rén 。",
-    "rightPy": "tā zhōng wén shuō de hěn hǎo ， shèn zhì lián dāng de rén dōu tīng bù chū lái tā shì wài guó rén 。"
+    "wrongPy": "tā zhōng wén shuō de hěn hǎo ， shèn zhì lián dāng dì rén tīng bù chū lái tā shì wài guó rén 。",
+    "rightPy": "tā zhōng wén shuō de hěn hǎo ， shèn zhì lián dāng dì rén dōu tīng bù chū lái tā shì wài guó rén 。"
    }
   ],
   "quiz": [
@@ -7083,7 +7083,7 @@
    {
     "zh": "得益于当地政府的大力扶持，这项濒临失传的民间手工艺才得以完整保留下来。",
     "vi": "Nhờ sự hỗ trợ mạnh mẽ của chính quyền địa phương, nghề thủ công dân gian đứng trước nguy cơ thất truyền này mới có thể được bảo tồn nguyên vẹn.",
-    "py": "dé yì yú dāng de zhèng fǔ de dà lì fú chí ， zhè xiàng bīn lín shī chuán de mín jiān shǒu gōng yì cái de yǐ wán zhěng bǎo liú xià lái 。"
+    "py": "dé yì yú dāng dì zhèng fǔ de dà lì fú chí ， zhè xiàng bīn lín shī chuán de mín jiān shǒu gōng yì cái dé yǐ wán zhěng bǎo liú xià lái 。"
    },
    {
     "zh": "对于在科研攻关中作出突出贡献的青年学者，学校决定予以破格晋升和专项奖励。",
@@ -7098,7 +7098,7 @@
    {
     "zh": "只有不断优化营商环境，中小微企业的创新活力才能得以充分释放，经济才能实现可持续发展。",
     "vi": "Chỉ khi không ngừng tối ưu hóa môi trường kinh doanh thì sức sống đổi mới của các doanh nghiệp vừa, nhỏ và siêu nhỏ mới có thể được giải phóng đầy đủ, giúp kinh tế phát triển bền vững.",
-    "py": "zhǐ yǒu bú duàn yōu huà yíng shāng huán jìng ， zhōng xiǎo wēi qǐ yè de chuàng xīn huó lì cái néng de yǐ chōng fèn shì fàng ， jīng jì cái néng shí xiàn kě chí xù fā zhǎn 。"
+    "py": "zhǐ yǒu bú duàn yōu huà yíng shāng huán jìng ， zhōng xiǎo wēi qǐ yè de chuàng xīn huó lì cái néng dé yǐ chōng fèn shì fàng ， jīng jì cái néng shí xiàn kě chí xù fā zhǎn 。"
    }
   ],
   "mistakes": [
@@ -7106,8 +7106,8 @@
     "wrong": "多亏了大家的努力，我们得以解决了这个棘手的难题。",
     "right": "多亏了大家的努力，这个棘手的难题才得以解决。",
     "note": "Động từ sau 得以 không mang tân ngữ trực tiếp phía sau; đối tượng được giải quyết (难题) phải làm chủ ngữ hoặc kết hợp với 使…得以….",
-    "wrongPy": "duō kuī le dà jiā de nǔ lì ， wǒ men de yǐ jiě jué le zhè ge jí shǒu de nán tí 。",
-    "rightPy": "duō kuī le dà jiā de nǔ lì ， zhè ge jí shǒu de nán tí cái de yǐ jiě jué 。"
+    "wrongPy": "duō kuī le dà jiā de nǔ lì ， wǒ men dé yǐ jiě jué le zhè ge jí shǒu de nán tí 。",
+    "rightPy": "duō kuī le dà jiā de nǔ lì ， zhè ge jí shǒu de nán tí cái dé yǐ jiě jué 。"
    },
    {
     "wrong": "对于这份申请，相关部门已经予以了批准。",
@@ -7350,7 +7350,7 @@
     "right": "虽然最近销量下降了，但公司还不至于走到倒闭的地步。",
     "note": "不至于 không kết hợp trực tiếp với danh từ trần (倒闭的结果), cần đi với động từ/tính từ (不至于倒闭) hoặc cụm 走到…的地步.",
     "wrongPy": "suī rán zuì jìn xiāo liàng xià jiàng le ， dàn gōng sī hái bú zhì yú dǎo bì de jié guǒ 。",
-    "rightPy": "suī rán zuì jìn xiāo liàng xià jiàng le ， dàn gōng sī hái bú zhì yú zǒu dào dǎo bì de de bù 。"
+    "rightPy": "suī rán zuì jìn xiāo liàng xià jiàng le ， dàn gōng sī hái bú zhì yú zǒu dào dǎo bì de dì bù 。"
    }
   ],
   "quiz": [

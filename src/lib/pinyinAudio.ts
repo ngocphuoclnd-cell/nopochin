@@ -1,10 +1,10 @@
 "use client";
 // Phát âm Pinyin giọng chuẩn Bắc Kinh cố định (kho mở Public Domain mp3-chinese-pinyin-sound qua CDN jsDelivr)
 // kèm lưu đệm Offline trong Cache Storage và tự động chuyển mượt sang Web Speech API khi cần.
-import { speak } from "@/lib/tts";
+import { registerExternalAudioStop, speak, stopSpeaking } from "@/lib/tts";
 
 const CDN_BASE = "https://cdn.jsdelivr.net/gh/davinfifield/mp3-chinese-pinyin-sound@master/mp3";
-export const PINYIN_AUDIO_CACHE = "nopochin-v6";
+export const PINYIN_AUDIO_CACHE = "nopochin-v7";
 
 // 26 âm tiết hiếm không có file MP3 trong bộ gốc -> chuyển thẳng sang Web Speech API (tránh phát sinh HTTP 404)
 const NO_MP3 = new Set([
@@ -15,6 +15,16 @@ const NO_MP3 = new Set([
 ]);
 
 let activeAudio: HTMLAudioElement | null = null;
+
+export function stopPinyinAudio(): void {
+  if (activeAudio) {
+    activeAudio.pause();
+    activeAudio.currentTime = 0;
+    activeAudio = null;
+  }
+}
+
+registerExternalAudioStop(stopPinyinAudio);
 
 /** Chuẩn hóa khóa âm tiết ("lv" -> "luu", "nv" -> "nuu", "ü" -> "uu") sang tên file MP3 */
 export function normalizePinyinAudioKey(syllableKey: string, tone: string | number): string | null {
@@ -52,10 +62,8 @@ export async function playPinyinSyllable(
   }
 
   try {
-    if (activeAudio) {
-      activeAudio.pause();
-      activeAudio.currentTime = 0;
-    }
+    stopSpeaking();
+    stopPinyinAudio();
     const audio = new Audio(url);
     audio.playbackRate = Math.min(1.25, Math.max(0.65, rate));
     activeAudio = audio;
@@ -67,22 +75,41 @@ export async function playPinyinSyllable(
   }
 }
 
-/** Tải trước danh sách âm tiết cốt lõi cho Chặng 0 & Bảng Pinyin vào Cache Storage để học Offline */
-export async function prefetchCorePinyinAudio(
-  onProgress?: (done: number, total: number) => void,
-): Promise<{ cached: number; total: number }> {
-  const CORE_SYLLABLES = [
+export const CORE_SYLLABLES = Array.from(
+  new Set([
     "a", "o", "e", "yi", "wu", "yu",
     "ba", "pa", "ma", "fa", "da", "ta", "na", "la",
     "ga", "ka", "ha", "ji", "qi", "xi", "ju", "qu", "xu",
     "zhi", "chi", "shi", "ri", "zi", "ci", "si",
     "za", "ca", "sa", "zha", "cha", "sha",
-    "an", "ang", "en", "eng", "in", "ing",
-    "ni", "hao", "xie", "bu", "shi", "wo",
-  ];
+    "an", "ang", "en", "eng", "yin", "ying",
+    "ni", "hao", "xie", "bu", "wo",
+  ]),
+);
+
+/** Tải trước danh sách âm tiết cốt lõi cho Chặng 0 & Bảng Pinyin vào Cache Storage để học Offline */
+export async function prefetchCorePinyinAudio(
+  onProgress?: (done: number, total: number) => void,
+): Promise<{ cached: number; total: number }> {
+  let validKeys: Set<string> | null = null;
+  try {
+    const res = await fetch("/data/syllables.json");
+    if (res.ok) {
+      const syls = (await res.json()) as Record<string, Record<string, unknown>>;
+      validKeys = new Set<string>();
+      for (const [k, tones] of Object.entries(syls)) {
+        for (const t of Object.keys(tones)) {
+          if (/^[1-4]$/.test(t)) validKeys.add(`${k}${t}`);
+        }
+      }
+    }
+  } catch {
+    // nếu chưa tải được syllables.json vẫn kiểm tra qua NO_MP3
+  }
   const urls: string[] = [];
   for (const s of CORE_SYLLABLES) {
     for (const t of [1, 2, 3, 4]) {
+      if (validKeys && !validKeys.has(`${s}${t}`)) continue;
       const u = pinyinAudioUrl(s, t);
       if (u) urls.push(u);
     }
