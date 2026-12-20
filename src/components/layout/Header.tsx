@@ -32,24 +32,24 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-[45] bg-bg/95 backdrop-blur border-b border-border/80">
-      <div className="mx-auto max-w-6xl px-3 sm:px-4 h-16 flex items-center justify-between gap-1.5 xl:gap-4">
+      <div className="mx-auto max-w-7xl px-2.5 sm:px-4 xl:px-5 h-16 flex items-center justify-between gap-1 sm:gap-2 xl:gap-5">
         <Logo />
-        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0" aria-label="Điều hướng chính">
+        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 min-w-0" aria-label="Điều hướng chính">
           {NAV.map((n) => {
             const active = isActive(pathname, n.href);
             return (
               <Link
                 key={n.href}
                 href={n.href}
-                className={`relative px-1.5 xl:px-3 py-2 text-[13px] xl:text-sm font-semibold rounded-full whitespace-nowrap transition-colors ${active ? "text-primary" : "text-muted hover:text-ink"}`}
+                className={`relative px-1.5 xl:px-2.5 py-2 text-[13px] xl:text-sm font-semibold rounded-full whitespace-nowrap shrink-0 transition-colors ${active ? "text-primary" : "text-muted hover:text-ink"}`}
               >
                 {n.label}
-                {active && <span className="absolute left-2 right-2 xl:left-3 xl:right-3 -bottom-[13px] h-[3px] rounded-full bg-gold" />}
+                {active && <span className="absolute left-2 right-2 xl:left-2.5 xl:right-2.5 -bottom-[13px] h-[3px] rounded-full bg-gold" />}
               </Link>
             );
           })}
         </nav>
-        <div className="flex items-center gap-1 xl:gap-2 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-1.5 xl:gap-2 ml-0.5 xl:ml-3 shrink-0">
           <span className="pill !px-1.5 xl:!px-3 bg-gold-soft text-ink whitespace-nowrap" title="Chuỗi ngày học liên tiếp">
             <Flame size={14} className={streak > 0 ? "text-primary" : "text-muted"} />
             {mounted ? streak : "–"}

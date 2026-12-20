@@ -59,6 +59,7 @@ const cvBySimp = new Map();
 const dict = [];
 const tradOnlyCandidates = new Set();
 const simpChars = new Set();
+const tradVotes = new Map();
 for (const line of cvLines) {
   if (!line || line.startsWith("#")) continue;
   const m = line.match(/^(\S+) (\S+) \[([^\]]*)\] \/(.*)\/\s*$/);
@@ -81,6 +82,20 @@ for (const line of cvLines) {
   else cvBySimp.get(simp).push({ trad, pn, defs });
   for (const c of simp) simpChars.add(c);
   [...trad].forEach((c, i) => { if (c !== [...simp][i]) tradOnlyCandidates.add(c); });
+  if (!isProper && ![...simp].some((c) => !/\p{Script=Han}/u.test(c))) {
+    const sc = [...simp];
+    const tc = [...trad];
+    if (sc.length >= 2 && sc.length === tc.length) {
+      for (let i = 0; i < sc.length; i++) {
+        const sCh = sc[i];
+        const tCh = tc[i];
+        if (tCh.codePointAt(0) > 0x9fff) continue;
+        if (!tradVotes.has(sCh)) tradVotes.set(sCh, new Map());
+        const vm = tradVotes.get(sCh);
+        vm.set(tCh, (vm.get(tCh) ?? 0) + 1);
+      }
+    }
+  }
   if (!/[A-Za-z0-9]/.test(simp)) {
     let vi = defs.join(" / ");
     if (vi.length > 220) vi = smartTruncate(vi, 215);
@@ -418,7 +433,7 @@ const DISPLAY_PY_OVERRIDE = {
 };
 // Ghi đè chữ Phồn thể chuẩn thông dụng Đài Loan/Hồng Kông (tránh dị thể cổ trong CC-CEDICT như 旹, 乹)
 const TRAD_CHAR_OVERRIDE = {
-  时: "時", 从: "從", 里: "裡", 后: "後", 干: "乾", 发: "發", 面: "麵",
+  时: "時", 从: "從", 里: "裡", 后: "後", 干: "乾", 发: "發", 面: "面",
   台: "臺", 为: "為", 云: "雲", 余: "餘", 准: "準", 脏: "髒", 钟: "鐘",
   致: "致", 布: "布", 丑: "醜", 划: "劃", 获: "獲", 困: "困", 曲: "曲",
   松: "鬆", 表: "錶", 冲: "衝", 板: "板", 须: "須", 复: "複", 历: "歷",
@@ -434,10 +449,11 @@ const TRAD_WORD_OVERRIDE = {
   头发: "頭髮", 理发: "理髮", 发现: "發現", 发展: "發展", 出发: "出發", 发财: "發財",
   干净: "乾淨", 饼干: "餅乾", 干脆: "乾脆", 干部: "幹部", 干活: "幹活", 干杯: "乾杯",
   干干净净: "乾乾淨淨", 干: "幹",
-  方便面: "方便麵", 面条: "麵條", 面条儿: "麵條兒", 面包: "麵包", 下面: "下面", 上面: "上面", 前面: "前面", 外面: "外面", 面: "麵",
+  方便面: "方便麵", 牛肉面: "牛肉麵", 吃面: "吃麵", 一碗面: "一碗麵", 面条: "麵條", 面条儿: "麵條兒", 面包: "麵包",
+  下面: "下面", 上面: "上面", 前面: "前面", 外面: "外面", 面: "麵",
   台风: "颱風", 台湾: "台灣", 舞台: "舞臺", 一台: "一台", 柜台: "櫃檯",
   关系: "關係", 联系: "聯繫", 系鞋带: "繫鞋帶",
-  一只: "一隻", 两只: "兩隻", 只有: "只有", 只是: "只是",
+  一只: "一隻", 两只: "兩隻", 几只: "幾隻", 三只: "三隻", 只有: "只有", 只是: "只是",
   心脏: "心臟", 肝脏: "肝臟", 肾脏: "腎臟", 内脏: "內臟", 脏: "髒",
   分钟: "分鐘", 点钟: "點鐘", 闹钟: "鬧鐘", 钟表: "鐘錶",
   手表: "手錶", 表现: "表現", 表达: "表達", 表示: "表示",
@@ -488,6 +504,43 @@ const levelOf = (arr, prefix) => {
   const l = arr.find((x) => x.startsWith(prefix + "-"));
   return l ? Number(l.split("-")[1]) : undefined;
 };
+// Chọn chữ Phồn thể chuẩn bằng đa số phiếu từ kho từ ghép CVDICT (loại bỏ hoàn toàn dị thể cổ như 年→秊, 是→昰, 期→朞, 了→瞭, 你→妳, 以→㕥)
+const bestTradChar = (sCh) => {
+  if (!sCh || !/\p{Script=Han}/u.test(sCh)) return sCh;
+  if (TRAD_CHAR_OVERRIDE[sCh]) return TRAD_CHAR_OVERRIDE[sCh];
+  const vm = tradVotes.get(sCh);
+  if (vm && vm.size > 0) {
+    let bestT = sCh;
+    let bestCount = -1;
+    for (const [tCh, count] of vm.entries()) {
+      if (count > bestCount || (count === bestCount && tCh === sCh)) {
+        bestT = tCh;
+        bestCount = count;
+      }
+    }
+    return bestT;
+  }
+  const es = cvBySimp.get(sCh) ?? [];
+  if (es.some((e) => !/^[A-Z]/.test(e.pn) && e.trad === sCh)) return sCh;
+  const fallback = es.find((e) => !/^[A-Z]/.test(e.pn) && [...e.trad].length === 1 && e.trad.codePointAt(0) <= 0x9fff);
+  return fallback?.trad ?? sCh;
+};
+const sanitizeTradWord = (simp, rawTrad) => {
+  if ([...simp].length === 1) return bestTradChar(simp);
+  if (!rawTrad || rawTrad === simp) return simp;
+  const sc = [...simp];
+  const tc = [...rawTrad];
+  if (sc.length !== tc.length) return rawTrad;
+  return sc
+    .map((sCh, i) => {
+      const tCh = tc[i];
+      if (tCh === sCh) return sCh;
+      if (tCh.codePointAt(0) <= 0x9fff && (tradVotes.get(sCh)?.get(tCh) ?? 0) >= 2) return tCh;
+      return bestTradChar(sCh);
+    })
+    .join("");
+};
+
 const words = [];
 for (const w of hsk) {
   const lv = levelOf(w.level, "newest") ?? undefined;
@@ -536,7 +589,7 @@ for (const w of hsk) {
     .replace(/u:ě/g, "üě")
     .replace(/u:è/g, "üè")
     .replace(/u:/g, "ü");
-  const rawTrad = TRAD_WORD_OVERRIDE[w.simplified] ?? form.traditional;
+  const rawTrad = TRAD_WORD_OVERRIDE[w.simplified] ?? sanitizeTradWord(w.simplified, form.traditional);
   const fixedTrad = rawTrad === "旹" ? "時" : rawTrad;
   const trad = fixedTrad !== w.simplified ? fixedTrad : undefined;
   words.push({
@@ -951,6 +1004,17 @@ const chars = {};
 // Bảng ánh xạ Phồn -> Giản để các chữ Phồn thể trong chars.json kế thừa nghĩa hiện đại, bộ thủ, Hán Việt từ chữ Giản thể gốc
 const t2sChar = new Map();
 const s2tCharObj = {};
+const allSingleSimp = new Set([...tradVotes.keys(), ...charsUsed]);
+for (const [simp] of cvBySimp) {
+  if ([...simp].length === 1 && /\p{Script=Han}/u.test(simp)) allSingleSimp.add(simp);
+}
+for (const sCh of allSingleSimp) {
+  const bestT = bestTradChar(sCh);
+  if (bestT !== sCh) {
+    s2tCharObj[sCh] = bestT;
+    if (!t2sChar.has(bestT)) t2sChar.set(bestT, sCh);
+  }
+}
 for (const w of words) {
   if (!w.tr) continue;
   const sc = [...w.hz];
@@ -958,26 +1022,8 @@ for (const w of words) {
   if (sc.length === tc.length) {
     sc.forEach((sCh, i) => {
       const tCh = tc[i];
-      if (sCh !== tCh && /\p{Script=Han}/u.test(sCh) && /\p{Script=Han}/u.test(tCh)) {
-        if (!t2sChar.has(tCh)) t2sChar.set(tCh, sCh);
-        if (!s2tCharObj[sCh]) s2tCharObj[sCh] = tCh;
-      }
+      if (sCh !== tCh && !t2sChar.has(tCh)) t2sChar.set(tCh, sCh);
     });
-  }
-}
-for (const [sCh, tCh] of Object.entries(TRAD_CHAR_OVERRIDE)) {
-  if (sCh !== tCh) {
-    s2tCharObj[sCh] = tCh;
-    if (!t2sChar.has(tCh)) t2sChar.set(tCh, sCh);
-  }
-}
-// Bổ sung thêm cặp chữ đơn từ CVDICT (bỏ dị thể cổ)
-for (const [simp, es] of cvBySimp) {
-  if ([...simp].length !== 1 || !/\p{Script=Han}/u.test(simp) || s2tCharObj[simp]) continue;
-  const pick = es.find((e) => !/^[A-Z]/.test(e.pn) && e.trad !== simp && [...e.trad].length === 1 && e.trad !== "旹");
-  if (pick) {
-    s2tCharObj[simp] = pick.trad;
-    if (!t2sChar.has(pick.trad)) t2sChar.set(pick.trad, simp);
   }
 }
 // Tạo bảng cụm từ đa tự ưu tiên trước (xử lý chính xác chữ 1-nhiều như 发/干/面/里/后/时/从)
@@ -1085,14 +1131,21 @@ log(`dict-core.json: ${dictCore.length} mục, ${(dictCoreJson.length / 1024 / 1
 const shadow = {};
 for (let lv = 1; lv <= 6; lv++) {
   const pick = sentences
-    .filter((s) => s.diff === lv && s.len >= 5 && s.len <= 16)
-    .sort((a, b) => (b.vi ? 1 : 0) - (a.vi ? 1 : 0) || a.len - b.len);
+    .filter((s) => {
+      if (s.diff !== lv || s.len < 5 || s.len > 16) return false;
+      const viText = s.vi ?? exVi[s.zh] ?? "";
+      if (/(?<!lông\s)\bmày\b|\btao(?!\s+nhã)\b|\bcút đi\b/i.test(viText)) return false;
+      return true;
+    })
+    .sort((a, b) => (b.vi || exVi[b.zh] ? 1 : 0) - (a.vi || exVi[a.zh] ? 1 : 0) || a.len - b.len);
   const chosen = [];
   const seen = new Set();
   for (const s of pick) {
     if (seen.has(s.zh)) continue;
     seen.add(s.zh);
-    chosen.push({ zh: s.zh, py: pinyinZh(s.zh), vi: s.vi ?? exVi[s.zh], en: s.vi ?? exVi[s.zh] ? undefined : s.en });
+    const zhNorm = s.zh.replace(/\?$/, "？");
+    const viVal = s.vi ?? exVi[s.zh];
+    chosen.push({ zh: zhNorm, py: pinyinZh(zhNorm), vi: viVal, en: viVal ? undefined : s.en });
     if (chosen.length >= 60) break;
   }
   shadow[lv] = chosen;

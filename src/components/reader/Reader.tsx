@@ -68,11 +68,17 @@ const FALLBACK_DISTRACTORS_VI = [
   "thực đơn nhà hàng",
 ];
 
-/** Tách đúng 1 câu văn đầu tiên (dùng cho bài đọc dài HSK 6–9 thay vì đổ cả đoạn 150 chữ vào phương án trắc nghiệm) */
+/** Tách đúng 1 câu văn đầu tiên (hỗ trợ cả dấu chấm tiếng Việt `.` lẫn `。！？`) */
 function firstSentence(s: string): string {
   const clean = s.replace(/^[^：:]{1,8}[：:]\s*/, "").trim();
-  const m = clean.match(/^.*?[。！？!?]/);
-  return m ? m[0].trim() : clean;
+  const m = clean.match(/^.*?(?:[。！？!?]|\.(?=\s|$))/);
+  const picked = m ? m[0].trim() : clean;
+  if (picked.length > 130) {
+    const cut = picked.slice(0, 125);
+    const sp = cut.lastIndexOf(" ");
+    return (sp > 60 ? cut.slice(0, sp) : cut) + "…";
+  }
+  return picked;
 }
 
 /** Tự động sinh 2 câu hỏi kiểm tra đọc hiểu bám sát câu văn & từ vựng xuất hiện thực tế trong bài */

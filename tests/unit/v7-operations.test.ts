@@ -82,9 +82,13 @@ describe("NopoChin v3.5 (v7-operations) — Dữ liệu, Phồn thể, IME, Từ
     }
   });
 
-  it("toTraditional & equivHanzi xử lý chính xác cụm đa tự và Phồn/Giản tương đương", () => {
+  it("toTraditional & equivHanzi xử lý chính xác cụm đa tự và Phồn/Giản tương đương (không dính dị thể cổ)", () => {
     expect(toTraditional("时间从学习开始")).toBe("時間從學習開始");
     expect(toTraditional("头发")).toBe("頭髮");
+    expect(toTraditional("你好，你是学生吗？今年是星期几，喝一杯牛奶吃饭。")).toBe("你好，你是學生嗎？今年是星期幾，喝一杯牛奶吃飯。");
+    expect(toTraditional("了解清楚以后吃一碗面")).toBe("了解清楚以後吃一碗麵");
+    expect(toTraditional("工厂广告听见叶子")).toBe("工廠廣告聽見葉子");
+    expect(toTraditional("可以和平法似了千")).toBe("可以和平法似了千");
     expect(equivHanzi("學習", "学习")).toBe(true);
     expect(equivHanzi("時間。", "时间")).toBe(true);
     expect(equivHanzi("吃饭", "喝水")).toBe(false);

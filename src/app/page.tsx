@@ -39,7 +39,7 @@ export default function HomePage() {
               ["99%", "từ có âm Hán Việt"],
             ].map(([n, l]) => (
               <div key={typeof l === "string" ? l : String(n)} className="rounded-2xl bg-white/8 border border-white/10 p-4">
-                <div className="text-2xl font-extrabold text-gold">{n}</div>
+                <div className="text-xl lg:text-2xl font-extrabold text-gold whitespace-nowrap">{n}</div>
                 <div className="text-xs text-on-primary/70">{l}</div>
               </div>
             ))}
