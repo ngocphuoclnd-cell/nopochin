@@ -4,6 +4,8 @@ import { CheckCircle2, ClipboardCheck, Eye, EyeOff, RotateCcw, Volume2 } from "l
 import { pinyin } from "pinyin-pro";
 import { speak } from "@/lib/tts";
 import { useProgress } from "@/store/progress";
+import { useDisplayZh } from "@/components/common/Tone";
+import { useMounted } from "@/lib/useMounted";
 
 interface Q { q: string; options: string[]; answer: number; explain: string }
 
@@ -19,6 +21,9 @@ function hanToPinyin(s: string): string {
 
 export function GrammarQuiz({ slug, quiz }: { slug: string; quiz: Q[] }) {
   const [answers, setAnswers] = useState<(number | null)[]>(quiz.map(() => null));
+  const mounted = useMounted();
+  const dzh = useDisplayZh();
+  const showZh = (s: string) => (mounted ? dzh(s) : s);
   const globalPy = useProgress((s) => s.settings.showPinyin);
   const [localPy, setLocalPy] = useState<boolean | null>(null);
   const showPy = localPy ?? globalPy;
@@ -66,7 +71,7 @@ export function GrammarQuiz({ slug, quiz }: { slug: string; quiz: Q[] }) {
           const qPy = showPy ? hanToPinyin(q.q) : "";
           return (
             <div key={qi}>
-              <div className="font-semibold han-sans">{qi + 1}. {q.q}</div>
+              <div className="font-semibold han-sans">{qi + 1}. {showZh(q.q)}</div>
               {qPy && <div className="text-xs text-muted mt-0.5">{qPy}</div>}
               <div className="grid gap-2 mt-2">
                 {q.options.map((o, oi) => {
@@ -88,7 +93,7 @@ export function GrammarQuiz({ slug, quiz }: { slug: string; quiz: Q[] }) {
                         onClick={() => pick(qi, oi)}
                         className={`flex-1 min-w-0 text-left rounded-xl border-2 px-3 py-2 han-sans transition ${cls}`}
                       >
-                        <span className="block">{o}</span>
+                        <span className="block">{showZh(o)}</span>
                         {oPy && <span className="block text-xs text-muted font-normal mt-0.5">{oPy}</span>}
                       </button>
                       {oHan && (
@@ -105,7 +110,7 @@ export function GrammarQuiz({ slug, quiz }: { slug: string; quiz: Q[] }) {
                   );
                 })}
               </div>
-              {answers[qi] !== null && <div className="text-sm text-muted mt-2">💡 {q.explain}</div>}
+              {answers[qi] !== null && <div className="text-sm text-muted mt-2">💡 {showZh(q.explain)}</div>}
             </div>
           );
         })}

@@ -420,9 +420,9 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
               pool={q.pool && q.pool.length > 1 ? q.pool : undefined}
               onEnterSubmit={(v) => submitTyped(v)}
               inputTestId="dictation-ime-input"
-              placeholder="Gõ Pinyin chọn chữ Hán (hoặc bấm Shift gõ ni3 hao3)"
+              placeholder="Gõ pinyin chọn chữ Hán (Shift: gõ ni3)"
               enPlaceholder="Chế độ 英: gõ Pinyin + số thanh 1-4 (vd: ni3, xie4 xie)"
-              className={`w-full rounded-2xl border-2 px-4 py-3 text-lg han-sans bg-surface outline-none ${status === "right" ? "border-jade" : status === "wrong" ? "border-danger" : status === "almost" ? "border-gold" : "border-border focus:border-primary"}`}
+              className={`w-full rounded-2xl border-2 px-4 py-3 text-lg placeholder:text-sm han-sans bg-surface outline-none ${status === "right" ? "border-jade" : status === "wrong" ? "border-danger" : status === "almost" ? "border-gold" : "border-border focus:border-primary"}`}
             />
             <button onClick={() => submitTyped()} disabled={!!status || !typed.trim()} className="btn btn-primary !py-3.5 shrink-0">Kiểm tra</button>
           </div>

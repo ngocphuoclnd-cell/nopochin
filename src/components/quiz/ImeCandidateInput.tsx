@@ -29,7 +29,7 @@ export function ImeCandidateInput({
   onChange,
   onSubmit,
   disabled,
-  placeholder = "Gõ pinyin không dấu (vd: xue xi, zai) hoặc Gõ chữ Hán…",
+  placeholder = "Gõ pinyin không dấu (vd: nihao, xue xi)…",
 }: ImeCandidateInputProps) {
   const dzh = useDisplayZh();
   const committedHanzi = [...value].filter((c) => /\p{Script=Han}/u.test(c)).join("");
@@ -59,7 +59,7 @@ export function ImeCandidateInput({
           inputTestId="ime-pinyin-input"
           candidatesTestId="ime-candidates"
           candTestIdPrefix="ime-cand-"
-          className="w-full rounded-2xl border-2 border-border focus:border-primary px-4 !pr-16 py-2.5 text-lg han-sans bg-surface outline-none"
+          className="w-full rounded-2xl border-2 border-border focus:border-primary px-4 !pr-16 py-2.5 text-lg placeholder:text-sm han-sans bg-surface outline-none"
         />
         {onSubmit && !disabled && (
           <button

@@ -5,6 +5,7 @@ import { pinyin } from "pinyin-pro";
 import { speak } from "@/lib/tts";
 import { useProgress } from "@/store/progress";
 import { acceptedReadings, dateToChinese, phoneToChinese, priceToChinese, timeToChinese, toChinese } from "@/lib/numbers";
+import { useDisplayZh } from "@/components/common/Tone";
 
 type Mode = "so" | "gia" | "dt" | "gio" | "ngay";
 type Dir = "nghe" | "doc";
@@ -98,7 +99,9 @@ export function NumberTrainer() {
   const [result, setResult] = useState<null | boolean>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [stats, setStats] = useState({ right: 0, total: 0, streak: 0 });
+  const [lookup, setLookup] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const dzh = useDisplayZh();
   const addXp = useProgress((s) => s.addXp);
   const logActivity = useProgress((s) => s.logActivity);
   const logAnswer = useProgress((s) => s.logAnswer);
@@ -168,7 +171,7 @@ export function NumberTrainer() {
               <div className="grid sm:grid-cols-2 gap-2 mt-6 max-w-xl mx-auto">
                 {q.options.map((o) => {
                   const cls = result === null ? "border-border hover:border-primary" : o.zh === q.zh ? "border-jade bg-jade-soft" : o.zh === picked ? "border-danger bg-danger-soft" : "border-border opacity-50";
-                  return <button key={o.zh} onClick={() => choose(o.zh)} className={`rounded-2xl border-2 px-3 py-3 han-sans text-lg transition ${cls}`}>{o.label}</button>;
+                  return <button key={o.zh} onClick={() => choose(o.zh)} className={`rounded-2xl border-2 px-3 py-3 han-sans text-lg transition ${cls}`}>{dzh(o.label)}</button>;
                 })}
               </div>
             </>
@@ -177,13 +180,49 @@ export function NumberTrainer() {
             <div className={`mt-6 rounded-2xl p-4 animate-pop ${result ? "bg-jade-soft" : "bg-danger-soft"}`}>
               <div className={`font-extrabold flex items-center justify-center gap-1 ${result ? "text-jade" : "text-danger"}`}>{result ? <><Check size={18} /> Chính xác!</> : <><X size={18} /> Chưa đúng</>}</div>
               <div className="text-2xl font-extrabold tabular-nums mt-1">{q.display}</div>
-              <div className="han-sans text-xl mt-1">{q.zh}</div>
+              <div className="han-sans text-xl mt-1">{dzh(q.zh)}</div>
               <div className="text-xs text-muted mt-0.5">{pinyin(q.zh)}</div>
               <button onClick={() => next()} className="btn btn-primary mt-3">Câu tiếp (Enter)</button>
             </div>
           )}
         </div>
       )}
+      {(() => {
+        const cleaned = lookup.replace(/[.,\s]/g, "");
+        const parsed = /^\d{1,9}$/.test(cleaned) ? Number(cleaned) : null;
+        const converted = parsed !== null ? toChinese(parsed) : "";
+        return (
+          <div className="card p-4 space-y-2.5">
+            <div className="text-xs font-bold uppercase tracking-wider text-muted">Tra nhanh số → tiếng Trung</div>
+            <div className="flex flex-wrap items-center gap-2">
+              <input
+                value={lookup}
+                onChange={(e) => setLookup(e.target.value)}
+                inputMode="numeric"
+                placeholder="Nhập số bất kỳ từ 0 đến 999.999.999 (vd: 202, 10500)"
+                data-testid="number-converter-input"
+                className="flex-1 min-w-[200px] rounded-xl border border-border bg-bg px-3.5 py-2 text-sm outline-none focus:border-primary"
+              />
+              {converted && (
+                <button
+                  type="button"
+                  onClick={() => speak(converted, { rate: 0.85 })}
+                  className="btn btn-ghost !py-2 !px-3 text-xs shrink-0"
+                  aria-label="Nghe số vừa tra"
+                >
+                  <Volume2 size={15} /> Nghe
+                </button>
+              )}
+            </div>
+            {converted && (
+              <div className="rounded-xl bg-bg-soft px-3.5 py-2.5 flex flex-wrap items-baseline justify-between gap-2" data-testid="number-converter-output">
+                <span className="han-sans text-xl font-bold text-primary">{dzh(converted)}</span>
+                <span className="text-xs text-muted">{pinyin(converted)}</span>
+              </div>
+            )}
+          </div>
+        );
+      })()}
       <div className="card p-4 text-sm text-muted space-y-1">
         <div><b className="text-ink">Ghi nhớ nhanh:</b> 0 零 · 2 trước lượng từ/百/千/万 đọc 两 · 10 000 = 一万 (vạn), 1 000 000 = 一百万, 100 000 000 = 一亿.</div>
         <div>Số điện thoại đọc từng chữ số, số 1 đọc <b>yāo (幺)</b> để khỏi nhầm với 7. Giá tiền nói <b>块</b> (đồng) và <b>毛</b> (hào): 12,5 (hoặc 12.5) tệ = 十二块五.</div>

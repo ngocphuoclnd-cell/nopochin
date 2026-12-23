@@ -12,7 +12,7 @@ import { AccountModal } from "@/components/auth/AccountModal";
 import { Onboarding } from "@/components/home/Onboarding";
 import { SITE_URL } from "@/lib/site";
 
-const vn = Be_Vietnam_Pro({ subsets: ["latin", "vietnamese"], weight: ["400", "500", "600", "700", "800"], variable: "--font-vn", display: "swap" });
+const vn = Be_Vietnam_Pro({ subsets: ["latin", "latin-ext", "vietnamese"], weight: ["400", "500", "600", "700", "800"], variable: "--font-vn", display: "swap" });
 const hanSerif = Noto_Serif_SC({ weight: ["500", "700"], variable: "--font-han-serif", display: "swap", preload: false });
 const hanSans = Noto_Sans_SC({ weight: ["400", "500", "700"], variable: "--font-han-sans", display: "swap", preload: false });
 
@@ -53,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CloudSyncEffects />
         <SwRegister />
         <Header />
-        <main className="flex-1 pb-24 lg:pb-10">{children}</main>
+        <main className="flex-1 pb-28 lg:pb-12">{children}</main>
         <Footer />
         <FloatingTools />
         <MobileNav />

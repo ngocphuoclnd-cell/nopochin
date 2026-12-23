@@ -1,5 +1,5 @@
-// Service Worker NopoChin v7 — hỗ trợ học offline khi mất mạng (trailingSlash chuẩn), Network-First cho mọi /data/, bỏ qua Supabase & API động.
-const CACHE = "nopochin-v7";
+// Service Worker NopoChin v8 — hỗ trợ học offline khi mất mạng (trailingSlash chuẩn), Network-First cho mọi /data/, bỏ qua Supabase & API động.
+const CACHE = "nopochin-v8";
 const PRECACHE = [
   "/",
   "/lo-trinh/",

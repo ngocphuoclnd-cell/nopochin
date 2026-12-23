@@ -404,6 +404,7 @@ const VI_OVERRIDE = {
   同志: ["đồng chí, bạn cùng chí hướng"],
   烟花: ["pháo hoa"],
   卵: ["trứng, noãn (trứng động vật)"],
+  师父: ["sư phụ, thầy (cách gọi tôn kính thầy dạy nghề hoặc tu sĩ)"],
 };
 // Ghi đè Pinyin hiển thị chuẩn thanh nhẹ / cuốn lưỡi / tách khoảng trắng cho từ vựng cốt lõi
 const DISPLAY_PY_OVERRIDE = {
@@ -474,6 +475,7 @@ const TRAD_WORD_OVERRIDE = {
   计划: "計劃", 划船: "划船",
   收获: "收穫", 获得: "獲得",
   歌曲: "歌曲", 弯曲: "彎曲",
+  冲击: "衝擊", 冲洗: "沖洗", 冲泡: "沖泡", 冲茶: "沖茶", 冲水: "沖水", 冲淡: "沖淡", 冲凉: "沖涼",
 };
 // Các từ đa âm trong danh sách HSK gốc bị xếp thứ tự chữ cái vào nghĩa cổ/hiếm -> khóa đúng cách đọc chuẩn HSK
 const WORD_PY_OVERRIDE = {

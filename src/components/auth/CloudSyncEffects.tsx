@@ -29,17 +29,23 @@ export function CloudSyncEffects() {
       useAuth.getState().setUserFromSupabase(u);
       if (u) {
         lastVisSyncRef.current = Date.now();
-        void useAuth.getState().syncNow();
+        void useAuth.getState().syncNow(u);
       }
     });
 
     const { data: sub } = sb.auth.onAuthStateChange((event, session) => {
       if (!active) return;
       const u = session?.user ?? null;
+      if (!u) clearTimeout(debounceRef.current);
       useAuth.getState().setUserFromSupabase(u);
       if (u && (event === "SIGNED_IN" || event === "TOKEN_REFRESHED")) {
         lastVisSyncRef.current = Date.now();
-        void useAuth.getState().syncNow();
+        // Tách khỏi callback đồng bộ onAuthStateChange để tránh tranh chấp khóa GoTrue trong supabase-js v2
+        setTimeout(() => {
+          if (active && useAuth.getState().user?.id === u.id) {
+            void useAuth.getState().syncNow(u);
+          }
+        }, 0);
       }
     });
 

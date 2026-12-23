@@ -56,6 +56,8 @@ export function ChapterTest({ level }: { level: number }) {
   };
 
   const first = lessons[0]?.index, last = lessons[lessons.length - 1]?.index;
+  const estFirst = (clampedChapter - 1) * CHAPTER_SIZE + 1;
+  const estLast = clampedChapter * CHAPTER_SIZE;
 
   return (
     <div className="mx-auto max-w-3xl px-4 pt-6">
@@ -68,7 +70,7 @@ export function ChapterTest({ level }: { level: number }) {
           <ShieldCheck className="mx-auto text-jade" size={48} />
           <h1 className="text-3xl font-extrabold mt-3">Kiểm tra định kỳ · Chặng {clampedChapter}</h1>
           <p className="text-muted mt-2 max-w-md mx-auto">
-            20 câu tổng hợp từ {first ? `Bài ${first}–${last}` : "…"}: nghĩa, chữ Hán, nghe, gõ pinyin, thanh điệu và <b>sắp xếp câu</b>. Đạt từ {PASS * 100}% nhận huy hiệu chặng và +30 XP. Từ sai sẽ được đưa vào ôn tập.
+            20 câu tổng hợp từ Bài {first ?? estFirst}–{last ?? estLast}: nghĩa, chữ Hán, nghe, gõ pinyin, thanh điệu và <b>sắp xếp câu</b>. Đạt từ {PASS * 100}% nhận huy hiệu chặng và +30 XP. Từ sai sẽ được đưa vào ôn tập.
           </p>
           <button disabled={!questions.length} onClick={() => setStarted(true)} className="btn btn-primary mt-6">Bắt đầu</button>
         </div>

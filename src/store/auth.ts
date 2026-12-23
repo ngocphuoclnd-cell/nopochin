@@ -31,7 +31,7 @@ export interface AuthState {
   sendEmailOtp: (email: string) => Promise<{ ok: boolean; error?: string }>;
   verifyEmailOtp: (email: string, token: string) => Promise<{ ok: boolean; error?: string }>;
   signInWithOAuth: (provider: "google" | "github") => Promise<{ ok: boolean; error?: string }>;
-  syncNow: () => Promise<boolean>;
+  syncNow: (knownUser?: User | null) => Promise<boolean>;
   overwriteCloudState: (snap: DataState) => Promise<boolean>;
   signOut: (opts?: { wipeLocal?: boolean }) => Promise<void>;
   deleteCloudData: () => Promise<{ ok: boolean; error?: string }>;
@@ -40,6 +40,7 @@ export interface AuthState {
 let lastSyncedFingerprint = "";
 let lastBaseNotebook: string | undefined;
 let syncInFlight: Promise<boolean> | null = null;
+let authEpoch = 0;
 
 export function getLastSyncedFingerprint(): string {
   return lastSyncedFingerprint;
@@ -118,7 +119,7 @@ export const useAuth = create<AuthState>()((set, get) => ({
     const { data, error } = await sb.auth.signInWithPassword({ email: email.trim(), password });
     if (error) return { ok: false, error: translateAuthError(error.message) };
     get().setUserFromSupabase(data.user);
-    await get().syncNow();
+    await get().syncNow(data.user);
     return { ok: true };
   },
 
@@ -134,7 +135,7 @@ export const useAuth = create<AuthState>()((set, get) => ({
     if (error) return { ok: false, error: translateAuthError(error.message) };
     if (data.session && data.user) {
       get().setUserFromSupabase(data.user);
-      await get().syncNow();
+      await get().syncNow(data.user);
       return { ok: true, needsOtp: false };
     }
     return { ok: true, needsOtp: true };
@@ -163,7 +164,7 @@ export const useAuth = create<AuthState>()((set, get) => ({
     }
     if (res.error) return { ok: false, error: translateAuthError(res.error.message) };
     get().setUserFromSupabase(res.data.user);
-    await get().syncNow();
+    await get().syncNow(res.data.user);
     return { ok: true };
   },
 
@@ -176,8 +177,9 @@ export const useAuth = create<AuthState>()((set, get) => ({
     return { ok: true };
   },
 
-  syncNow: async () => {
+  syncNow: async (knownUser) => {
     if (syncInFlight) return syncInFlight;
+    const myEpoch = authEpoch;
     syncInFlight = (async () => {
       const sb = getSupabase();
       if (!sb) return false;
@@ -185,8 +187,14 @@ export const useAuth = create<AuthState>()((set, get) => ({
         set({ syncStatus: "offline" });
         return false;
       }
-      const { data: sessData } = await sb.auth.getSession();
-      const sessionUser = sessData.session?.user;
+      let sessionUser: User | null = null;
+      if (knownUser !== undefined) {
+        sessionUser = knownUser;
+      } else {
+        const { data: sessData } = await sb.auth.getSession();
+        sessionUser = sessData.session?.user ?? null;
+      }
+      if (myEpoch !== authEpoch) return false;
       if (!sessionUser) {
         set({ user: null, syncStatus: "idle" });
         return false;
@@ -202,6 +210,7 @@ export const useAuth = create<AuthState>()((set, get) => ({
           .maybeSingle();
 
         if (selErr) throw selErr;
+        if (myEpoch !== authEpoch) return false;
 
         const localSnap = snapshot(useProgress.getState());
         const localFp = stateFingerprint(localSnap);
@@ -226,6 +235,7 @@ export const useAuth = create<AuthState>()((set, get) => ({
                 .from("user_progress")
                 .upsert({ user_id: sessionUser.id, state: merged, revision: nextRev }, { onConflict: "user_id" });
               if (upErr) throw upErr;
+              if (myEpoch !== authEpoch) return false;
             }
             lastSyncedFingerprint = mergedFp;
             lastBaseNotebook = merged.notebook;
@@ -235,6 +245,7 @@ export const useAuth = create<AuthState>()((set, get) => ({
               .from("user_progress")
               .upsert({ user_id: sessionUser.id, state: localSnap, revision: Number(row.revision ?? 0) + 1 }, { onConflict: "user_id" });
             if (upErr) throw upErr;
+            if (myEpoch !== authEpoch) return false;
             lastSyncedFingerprint = localFp;
             lastBaseNotebook = localSnap.notebook;
           }
@@ -244,19 +255,22 @@ export const useAuth = create<AuthState>()((set, get) => ({
             .from("user_progress")
             .upsert({ user_id: sessionUser.id, state: localSnap, revision: 1 }, { onConflict: "user_id" });
           if (insErr) throw insErr;
+          if (myEpoch !== authEpoch) return false;
           lastSyncedFingerprint = localFp;
           lastBaseNotebook = localSnap.notebook;
         }
 
+        if (myEpoch !== authEpoch) return false;
         set({ syncStatus: "synced", lastSyncedAt: new Date().toISOString(), errorMsg: undefined });
         return true;
       } catch (err) {
+        if (myEpoch !== authEpoch) return false;
         const msg = err instanceof Error ? err.message : "Lỗi đồng bộ dữ liệu";
         const isOffline = typeof navigator !== "undefined" && (!navigator.onLine || /fetch|network/i.test(msg));
         set({ syncStatus: isOffline ? "offline" : "error", errorMsg: translateAuthError(msg) });
         return false;
       } finally {
-        syncInFlight = null;
+        if (myEpoch === authEpoch) syncInFlight = null;
       }
     })();
     return syncInFlight;
@@ -300,13 +314,15 @@ export const useAuth = create<AuthState>()((set, get) => ({
 
   signOut: async (opts) => {
     const sb = getSupabase();
+    authEpoch++;
     lastSyncedFingerprint = "";
     lastBaseNotebook = undefined;
-    if (sb) await sb.auth.signOut().catch(() => {});
+    syncInFlight = null;
+    set({ user: null, syncStatus: "idle", lastSyncedAt: undefined, errorMsg: undefined, modalOpen: false });
     if (opts?.wipeLocal) {
       useProgress.getState().wipeForSignOut();
     }
-    set({ user: null, syncStatus: "idle", lastSyncedAt: undefined, errorMsg: undefined, modalOpen: false });
+    if (sb) await sb.auth.signOut().catch(() => {});
   },
 
   deleteCloudData: async () => {

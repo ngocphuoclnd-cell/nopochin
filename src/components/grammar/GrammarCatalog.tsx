@@ -6,6 +6,8 @@ import { levelLabel, LEVEL_COLORS } from "@/lib/levels";
 import { GrammarDone } from "./GrammarDone";
 import { useProgress } from "@/store/progress";
 import { useMounted } from "@/lib/useMounted";
+import { useDisplayZh } from "@/components/common/Tone";
+import { toTraditional } from "@/lib/trad";
 
 export interface GrammarSummaryItem {
   slug: string;
@@ -29,6 +31,7 @@ export function GrammarCatalog({ items }: { items: GrammarSummaryItem[] }) {
   const [lvFilter, setLvFilter] = useState<number | "all">("all");
   const [statusFilter, setStatusFilter] = useState<"all" | "todo" | "done">("all");
   const mounted = useMounted();
+  const dzh = useDisplayZh();
   const lessons = useProgress((s) => s.lessons);
 
   const levels = useMemo(() => [...new Set(items.map((g) => g.level))].sort((a, b) => a - b), [items]);
@@ -44,7 +47,7 @@ export function GrammarCatalog({ items }: { items: GrammarSummaryItem[] }) {
         if (statusFilter === "todo" && isDone) return false;
       }
       if (!q) return true;
-      const hay = `${g.title} ${g.titleZh} ${g.summary ?? ""} ${(g.structures ?? []).join(" ")}`.toLowerCase();
+      const hay = `${g.title} ${g.titleZh} ${toTraditional(g.titleZh)} ${g.summary ?? ""} ${(g.structures ?? []).join(" ")} ${toTraditional((g.structures ?? []).join(" "))}`.toLowerCase();
       return hay.includes(q) || fold(hay).includes(qFold);
     });
   }, [items, query, lvFilter, statusFilter, mounted, lessons]);
@@ -134,10 +137,10 @@ export function GrammarCatalog({ items }: { items: GrammarSummaryItem[] }) {
                     <span className="w-9 h-9 rounded-xl bg-primary-soft text-primary font-extrabold grid place-items-center shrink-0">{String(g.order).padStart(2, "0")}</span>
                     <span className="min-w-0 flex-1">
                       <span className="flex items-start justify-between gap-2">
-                        <span className="font-bold leading-snug">{g.title}</span>
+                        <span className="font-bold leading-snug">{mounted ? dzh(g.title) : g.title}</span>
                         <GrammarDone slug={g.slug} />
                       </span>
-                      <span className="block han-sans text-sm text-muted">{g.titleZh}</span>
+                      <span className="block han-sans text-sm text-muted">{mounted ? dzh(g.titleZh) : g.titleZh}</span>
                     </span>
                   </Link>
                 ))}

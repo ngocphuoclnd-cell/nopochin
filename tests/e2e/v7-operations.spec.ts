@@ -127,4 +127,27 @@ test.describe("NopoChin v3.5 (v7-operations) — Responsive, Phồn thể, Ẩn 
     await expect(page.getByRole("link", { name: /Về kho 360 câu mẫu HSK 1–6/ })).toBeVisible();
     await expect(page.getByText("Xin chào!")).toBeVisible();
   });
+
+  test("v3.5.1: Security headers, Phồn thể đồng bộ ở Giải thích & Quiz ngữ pháp, và Tra nhanh Số đếm 202 → 二百零二", async ({ page }) => {
+    const res = await page.goto("/");
+    const headers = res?.headers() ?? {};
+    expect(headers["x-content-type-options"]).toBe("nosniff");
+    expect(headers["x-frame-options"]).toBe("SAMEORIGIN");
+    expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+    expect(headers["permissions-policy"]).toContain("microphone=(self)");
+    expect(headers["content-security-policy"]).toContain("default-src 'self'");
+
+    await page.evaluate(() => {
+      const raw = JSON.parse(localStorage.getItem("nopochin-progress") || "{}");
+      raw.state.settings.traditional = true;
+      localStorage.setItem("nopochin-progress", JSON.stringify(raw));
+    });
+    await page.goto("/lo-trinh/ngu-phap/ba-xu-tri/");
+    await expect(page.locator("li", { hasText: "我把作業做完了" })).toBeVisible();
+    await expect(page.getByText("我把衣服沒洗乾淨")).toBeVisible();
+
+    await page.goto("/cong-cu/so-dem/");
+    await page.getByTestId("number-converter-input").fill("202");
+    await expect(page.getByTestId("number-converter-output")).toContainText("兩百零二");
+  });
 });
