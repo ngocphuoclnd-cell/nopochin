@@ -20,6 +20,7 @@
     "@ai-sdk/google": "^4.0.146",
     "@supabase/supabase-js": "2.120.1",
     "@vercel/functions": "^4.0.5",
+    "@vercel/schedules": "^0.1.0",
     "ai": "^7.1.15",
     "clsx": "^2.1.1",
     "hanzi-writer": "^3.7.3",

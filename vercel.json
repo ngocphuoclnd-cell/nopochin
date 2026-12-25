@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "src/app/api/schedules/supabase-health/route.ts": {
+      "experimentalTriggers": [
+        {
+          "type": "schedule/v1beta"
+        }
+      ]
+    }
+  },
+  "schedules": {
+    "supabase-health": {
+      "schedule": "0 9 */3 * *",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "function": "api/schedules/supabase-health"
+    }
+  }
+}
