@@ -1,6 +1,15 @@
 import s2tData from "@/data/s2t.json";
 
-const PHRASES: Record<string, string> = s2tData.phrases;
+const PHRASE_OVERRIDES: Record<string, string> = {
+  表面: "表面",
+  复合: "複合",
+  复合型: "複合型",
+  复杂: "複雜",
+  复制: "複製",
+  复习: "複習",
+};
+
+const PHRASES: Record<string, string> = { ...s2tData.phrases, ...PHRASE_OVERRIDES };
 const CHARS: Record<string, string> = s2tData.chars;
 
 let t2sCache: Record<string, string> | null = null;

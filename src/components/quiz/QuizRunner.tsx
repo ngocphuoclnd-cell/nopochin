@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Volume2, Check, X as XIcon, ArrowRight, Eye, EyeOff } from "lucide-react";
+import { Volume2, Check, X as XIcon, ArrowRight, Eye, EyeOff, Gauge } from "lucide-react";
 import type { Question } from "@/lib/quiz";
 import { QTYPE_LABEL, meaningOf, checkOrder } from "@/lib/quiz";
 import { checkPinyin, redupNeutralPinyin, stripTones } from "@/lib/pinyin";
@@ -332,7 +332,7 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
                 <Volume2 size={40} />
               </button>
               <div className="flex gap-3 mt-3 text-xs">
-                <button onClick={() => speak(w.hz, { rate: 0.6 })} className="text-muted hover:text-primary">🐢 Nghe chậm</button>
+                <button onClick={() => speak(w.hz, { rate: 0.6 })} className="inline-flex items-center gap-1 text-muted hover:text-primary"><Gauge size={13} /> Nghe chậm</button>
               </div>
             </>
           )}
@@ -510,8 +510,8 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
         )}
       </div>
       <div className="hidden md:flex justify-center gap-4 mt-3 text-xs text-muted">
-        {isMC && <span><span className="kbd">{q.type === "tone" ? "A" : "1"}</span>–<span className="kbd">{q.type === "tone" ? "D" : "4"}</span> Chọn</span>}
-        <span><span className="kbd">Enter</span> {status ? "Tiếp tục" : "Kiểm tra"}</span>
+        {isMC && <span><span className="kbd">{q.type === "tone" ? "A" : "1"}</span>–<span className="kbd">{q.type === "tone" ? "D" : "4"}</span> Chọn ngay</span>}
+        {(!isMC || status) && <span><span className="kbd">Enter</span> {status ? "Tiếp tục" : "Kiểm tra"}</span>}
       </div>
     </div>
   );

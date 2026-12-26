@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Eye, EyeOff, Languages, Mic, Pause, Play, Plus, Check, Volume2, X, Search, ClipboardCheck, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Eye, EyeOff, Languages, Mic, Pause, Play, Plus, Check, Volume2, X, Search, ClipboardCheck, Sparkles, Gauge } from "lucide-react";
 import { speak, stopSpeaking } from "@/lib/tts";
 import { levelLabel } from "@/lib/levels";
 import { useProgress } from "@/store/progress";
@@ -254,10 +254,10 @@ export function Reader({ doc, next }: { doc: ReadingDoc; next?: { slug: string; 
               {showVi && <div className="text-sm text-muted mt-1">{p.vi}</div>}
               <div className="flex gap-3 mt-1 text-xs text-muted opacity-70 group-hover:opacity-100 transition">
                 <button onClick={() => speak(p.zh.replace(/^[^：:]{1,6}[：:]/, ""))} className="inline-flex items-center gap-1 hover:text-primary"><Volume2 size={13} /> Nghe câu</button>
-                <button onClick={() => speak(p.zh.replace(/^[^：:]{1,6}[：:]/, ""), { rate: 0.6 })} className="hover:text-primary">🐢 Chậm</button>
+                <button onClick={() => speak(p.zh.replace(/^[^：:]{1,6}[：:]/, ""), { rate: 0.6 })} className="inline-flex items-center gap-1 hover:text-primary"><Gauge size={13} /> Chậm</button>
                 <Link href={`/cong-cu/shadowing/?text=${encodeURIComponent(p.zh.replace(/^[^：:]{1,6}[：:]/, ""))}&vi=${encodeURIComponent(p.vi.replace(/^[^：:]{1,8}[：:]\s*/, ""))}`} className="inline-flex items-center gap-1 hover:text-primary"><Mic size={13} /> Shadowing</Link>
                 <Link
-                  href={`/cong-cu/tro-ly-ai/?tab=translate&dir=zh2vi&source=${encodeURIComponent(p.zh.replace(/^[^：:]{1,6}[：:]/, "").slice(0, 320))}&lv=${doc.level}`}
+                  href={`/cong-cu/tro-ly-ai/?tab=translate&dir=zh2vi&source=${encodeURIComponent(p.zh.replace(/^[^：:]{1,6}[：:]/, "").slice(0, 320))}&ref=${encodeURIComponent(p.vi.replace(/^[^：:]{1,8}[：:]\s*/, "").slice(0, 380))}&lv=${doc.level}`}
                   className="inline-flex items-center gap-1 hover:text-primary"
                 >
                   <Sparkles size={13} /> Tự dịch AI

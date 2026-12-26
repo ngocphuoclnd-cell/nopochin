@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Sprout, BookOpen, MessagesSquare, GraduationCap, Layers, Clock, Sparkles, Compass, Trophy } from "lucide-react";
 import { useProgress, type LearnGoal } from "@/store/progress";
 import { useMounted } from "@/lib/useMounted";
@@ -34,6 +34,7 @@ function Opt({ active, onClick, icon, title, desc }: { active: boolean; onClick:
 /** Hướng dẫn lần đầu: chọn 1 trong 4 mốc xuất phát (0 -> HSK 9) hoặc làm bài Chẩn đoán Định vị 60 giây */
 export function Onboarding() {
   const pathname = usePathname();
+  const router = useRouter();
   const mounted = useMounted();
   const onboarded = useProgress((s) => s.onboarded);
   const onboardingOpen = useProgress((s) => s.onboardingOpen);
@@ -111,6 +112,7 @@ export function Onboarding() {
   };
 
   const handleDiagPick = (optIdx: number) => {
+    (document.activeElement as HTMLElement | null)?.blur();
     const nextAns = diagAnswers.map((a, i) => (i === diagIdx ? optIdx : a));
     setDiagAnswers(nextAns);
     if (diagIdx + 1 < PLACEMENT_QUESTIONS.length) {
@@ -173,7 +175,7 @@ export function Onboarding() {
             <div className="grid gap-2">
               {PLACEMENT_QUESTIONS[diagIdx].options.map((opt, idx) => (
                 <button
-                  key={opt}
+                  key={`${PLACEMENT_QUESTIONS[diagIdx].id}-${idx}`}
                   type="button"
                   data-testid={`placement-opt-${idx}`}
                   onClick={() => handleDiagPick(idx)}
@@ -280,7 +282,14 @@ export function Onboarding() {
                   <Link href={primaryHref} onClick={applyTierPlacement} className="btn btn-primary">
                     {primaryLabel}
                   </Link>
-                  <button type="button" onClick={applyTierPlacement} className="btn btn-ghost">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      applyTierPlacement();
+                      if (pathname !== "/") router.push("/");
+                    }}
+                    className="btn btn-ghost"
+                  >
                     Để sau, vào trang chủ
                   </button>
                 </div>

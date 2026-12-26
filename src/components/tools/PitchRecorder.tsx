@@ -114,9 +114,13 @@ export function PitchRecorder() {
     };
 
     try {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        throw new Error("no-media-devices");
+      }
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       ctx = new AudioCtx();
+      if (ctx.state === "suspended") await ctx.resume().catch(() => {});
       const source = ctx.createMediaStreamSource(stream);
       const analyser = ctx.createAnalyser();
       analyser.fftSize = 2048;
@@ -324,12 +328,12 @@ export function PitchRecorder() {
               />
             )}
           </svg>
-          <div className="flex items-center justify-center gap-4 text-[11px] text-muted mt-1">
-            <span className="inline-flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-muted mt-1">
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
               <span className="w-4 h-0.5 border-t-2 border-dashed border-primary inline-block" />
               {mode === "single" ? `Đường chuẩn Thanh ${tone}` : `Đường chuẩn biến điệu (${currentPhrase.zh})`}
             </span>
-            <span className="inline-flex items-center gap-1.5">
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
               <span className="w-4 h-1 rounded bg-jade inline-block" /> Đường giọng của bạn
             </span>
           </div>
@@ -372,7 +376,11 @@ export function PitchRecorder() {
             )}
           </div>
 
-          {err && <div className="text-xs text-danger">{err}</div>}
+          {err && (
+            <div role="alert" className="rounded-xl bg-danger-soft/70 border border-danger/30 px-3 py-2 text-xs font-medium text-danger animate-pop">
+              {err}
+            </div>
+          )}
 
           {mode === "single" && result ? (
             <div className="rounded-2xl bg-bg border border-border p-3.5 space-y-1.5 animate-pop">

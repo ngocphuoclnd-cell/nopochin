@@ -184,9 +184,15 @@ export function buildMockTest(level: number, words: Word[], src: MockSource, see
     qs.push({ id: id(), section: "doc", kind: "read-fill", text: s.zh.split(s.word.hz).join("（　）"), answer: s.word.hz, answerPy: s.word.py, options: shuffle([s.word.hz, ...pickDistinct(sameLen.length > 6 ? sameLen : hzPool, s.word.hz, 3, r)], r), explain: `${s.zh} — ${s.vi}` });
   }
   // ---- VIẾT ----
+  const isCleanOrderSent = (x: Sent) =>
+    !!x.tk &&
+    x.tk.length >= 3 &&
+    x.tk.length <= 7 &&
+    !/[“”"「」『』《》：:]/.test(x.zh) &&
+    !/[？！?!].+[\u4e00-\u9fff]/.test(x.zh);
   for (let i = 0; i < cfg.viet; i++) {
     if (i % 2 === 0) {
-      const s = takeSent((x) => !!x.tk && x.tk.length >= 3);
+      const s = takeSent(isCleanOrderSent) ?? takeSent((x) => !!x.tk && x.tk.length >= 3);
       if (s?.tk) {
         let t = shuffle(s.tk, r);
         for (let k = 0; k < 5 && t.join("") === s.tk.join(""); k++) t = shuffle(s.tk, r);

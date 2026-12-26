@@ -18,9 +18,9 @@ export function AccountButton() {
         onClick={() => setModalOpen(true)}
         aria-label="Đăng nhập đồng bộ"
         title="Đăng nhập để đồng bộ tiến độ giữa máy tính và điện thoại"
-        className="w-8 h-8 sm:w-auto sm:h-9 sm:px-3 lg:w-9 lg:px-0 xl:w-auto xl:px-3 inline-flex items-center justify-center gap-1.5 rounded-full border border-border bg-surface hover:bg-bg-soft text-xs font-bold transition shrink-0"
+        className="w-7 h-7 sm:w-auto sm:h-9 sm:px-3 lg:w-9 lg:px-0 xl:w-auto xl:px-3 inline-flex items-center justify-center gap-1.5 rounded-full border border-border bg-surface hover:bg-bg-soft text-xs font-bold transition shrink-0"
       >
-        <User size={15} className="text-primary" />
+        <User size={14} className="text-primary" />
         <span className="hidden sm:inline lg:sr-only xl:not-sr-only">Đăng nhập</span>
       </button>
     );
@@ -49,7 +49,7 @@ export function AccountButton() {
               ? "Đang offline — chờ mạng để đồng bộ"
               : `Tài khoản ${user.email ?? ""}`
       }
-      className="relative w-8 h-8 sm:w-auto sm:h-9 sm:px-3 inline-flex items-center justify-center gap-1.5 rounded-full border border-border bg-surface hover:bg-bg-soft text-xs font-bold transition shrink-0"
+      className="relative w-7 h-7 sm:w-auto sm:h-9 sm:px-3 inline-flex items-center justify-center gap-1.5 rounded-full border border-border bg-surface hover:bg-bg-soft text-xs font-bold transition shrink-0"
     >
       <span className="w-5 h-5 rounded-full bg-primary text-gold text-[11px] font-extrabold grid place-items-center">
         {initial}

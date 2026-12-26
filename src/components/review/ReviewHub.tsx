@@ -45,13 +45,15 @@ export function ReviewHub() {
 
   const stats = useMemo(() => {
     const now = new Date();
+    const endOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
+    const endOfTomorrow = new Date(endOfToday.getTime() + 86400000);
     const entries = Object.entries(cards);
     const due = entries.filter(([, c]) => isDue(c, now)).sort((a, b) => +new Date(a[1].due) - +new Date(b[1].due));
-    const tomorrow = new Date(now.getTime() + 86400000);
     return {
       total: entries.length,
       due: due.map(([k]) => k),
-      dueTomorrow: entries.filter(([, c]) => !isDue(c, now) && isDue(c, tomorrow)).length,
+      dueLaterToday: entries.filter(([, c]) => !isDue(c, now) && isDue(c, endOfToday)).length,
+      dueTomorrow: entries.filter(([, c]) => !isDue(c, endOfToday) && isDue(c, endOfTomorrow)).length,
       fresh: entries.filter(([, c]) => c.state === State.New).length,
       learning: entries.filter(([, c]) => c.state === State.Learning || c.state === State.Relearning).length,
       mature: entries.filter(([, c]) => c.state === State.Review && c.stability >= 21).length,
@@ -127,7 +129,13 @@ export function ReviewHub() {
           <div className="text-sm text-on-primary/70">Thẻ đến hạn hôm nay</div>
           <div className="text-6xl font-extrabold text-gold tabular-nums">{mounted ? stats.due.length : "–"}</div>
           <div className="text-sm text-on-primary/80 mt-1">
-            {mounted ? <>Đã ôn hôm nay: <b>{reviewsByDay[todayKey()] ?? 0}</b> thẻ · Ngày mai: <b>{stats.dueTomorrow}</b> thẻ</> : "\u00a0"}
+            {mounted ? (
+              <>
+                Đã ôn hôm nay: <b>{reviewsByDay[todayKey()] ?? 0}</b> thẻ
+                {stats.dueLaterToday > 0 && <> · Chờ ôn lại hôm nay: <b>{stats.dueLaterToday}</b> thẻ</>}
+                {" "}· Ngày mai: <b>{stats.dueTomorrow}</b> thẻ
+              </>
+            ) : "\u00a0"}
           </div>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -184,11 +192,11 @@ export function ReviewHub() {
             <h2 className="text-2xl font-extrabold">Bộ thẻ của bạn</h2>
             <p className="text-sm text-muted">Tạo bộ thẻ từ giáo trình riêng: nhập tay, dán từ Word/Excel hoặc nhập/xuất file JSON.</p>
           </div>
-          <div className="flex flex-wrap gap-2 shrink-0">
-            <button type="button" onClick={() => importRef.current?.click()} className="btn btn-ghost text-xs sm:text-sm">
+          <div className="w-full sm:w-auto flex flex-wrap gap-2">
+            <button type="button" onClick={() => importRef.current?.click()} className="btn btn-ghost !px-3 !py-2 text-xs sm:text-sm">
               <Upload size={15} /> Nhập JSON
             </button>
-            <button type="button" onClick={() => setEditing("new")} className="btn btn-primary"><Plus size={16} /> Tạo bộ thẻ</button>
+            <button type="button" onClick={() => setEditing("new")} className="btn btn-primary !px-3.5 !py-2 text-xs sm:text-sm"><Plus size={16} /> Tạo bộ thẻ</button>
           </div>
         </div>
         <input
@@ -210,27 +218,27 @@ export function ReviewHub() {
             Chưa có bộ thẻ nào. Ví dụ: “Từ vựng giáo trình Hán ngữ 1”, “Từ mới phim Trung”, “Tiếng Trung công xưởng”…
           </div>
         )}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 [&>*]:min-w-0">
           {mounted && decks.map((d) => {
             const now = new Date();
             const due = d.cards.filter((c) => { const s = cards[`d:${d.id}:${c.id}`]; return !s || isDue(s, now); }).length;
             return (
-              <div key={d.id} className="card p-4 flex flex-col gap-3">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
+              <div key={d.id} className="card p-4 flex flex-col gap-3 min-w-0 overflow-hidden">
+                <div className="flex items-start justify-between gap-2 min-w-0">
+                  <div className="min-w-0 flex-1">
                     <div className="font-bold truncate">{d.name}</div>
                     <div className="text-xs text-muted">{d.cards.length} thẻ · {due} cần học</div>
                   </div>
-                  <div className="flex gap-1">
+                  <div className="flex gap-0.5 shrink-0">
                     <button type="button" onClick={() => exportDeck(d)} className="p-1.5 rounded-lg hover:bg-bg-soft" aria-label={`Xuất JSON bộ thẻ ${d.name}`} title="Xuất file JSON để chia sẻ"><Download size={15} /></button>
                     <button type="button" onClick={() => setEditing(d)} className="p-1.5 rounded-lg hover:bg-bg-soft" aria-label={`Sửa bộ thẻ ${d.name}`}><Pencil size={15} /></button>
                     <button type="button" onClick={() => { if (confirm(`Xóa bộ thẻ “${d.name}”?`)) deleteDeck(d.id); }} className="p-1.5 rounded-lg hover:bg-danger-soft text-danger" aria-label={`Xóa bộ thẻ ${d.name}`}><Trash2 size={15} /></button>
                   </div>
                 </div>
-                <div className="flex flex-wrap gap-1">
-                  {d.cards.slice(0, 8).map((c) => <span key={c.id} className="han-sans text-xs px-1.5 py-0.5 rounded bg-bg border border-border">{c.front}</span>)}
+                <div className="flex flex-wrap gap-1 min-w-0">
+                  {d.cards.slice(0, 8).map((c) => <span key={c.id} className="han-sans text-xs px-1.5 py-0.5 rounded bg-bg border border-border max-w-full truncate">{c.front}</span>)}
                 </div>
-                <button disabled={!d.cards.length} onClick={() => startDeck(d)} className="btn btn-ghost mt-auto"><Play size={15} /> Học bộ thẻ</button>
+                <button disabled={!d.cards.length} onClick={() => startDeck(d)} className="btn btn-ghost mt-auto w-full justify-center"><Play size={15} /> Học bộ thẻ</button>
               </div>
             );
           })}
@@ -254,13 +262,13 @@ export function ReviewHub() {
               <Play size={15} /> Ôn từ đã lưu
             </button>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 [&>*]:min-w-0">
             {savedList.map((w) => (
-              <div key={w.id} className="card p-3 flex items-center justify-between gap-2.5">
-                <div className="min-w-0">
-                  <div className="flex items-baseline gap-2">
-                    <span className="han text-xl font-bold truncate">{trad ? (w.tr ?? dzh(w.hz)) : w.hz}</span>
-                    {w.py && <span className="text-xs text-muted truncate">{w.py}</span>}
+              <div key={w.id} className="card p-3 flex items-center justify-between gap-2.5 min-w-0 overflow-hidden">
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-baseline gap-2 min-w-0">
+                    <span className="han text-xl font-bold truncate shrink-0 max-w-[60%]">{trad ? (w.tr ?? dzh(w.hz)) : w.hz}</span>
+                    {w.py && <span className="text-xs text-muted truncate min-w-0">{w.py}</span>}
                   </div>
                   <div className="text-xs text-muted truncate">{w.vi}</div>
                 </div>

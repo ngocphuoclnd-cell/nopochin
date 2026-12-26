@@ -7,6 +7,7 @@ import {
   Check,
   Eye,
   EyeOff,
+  Gauge,
   Loader2,
   Mic,
   Pause,
@@ -200,11 +201,11 @@ export function ImmersionReader() {
             </div>
 
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <label htmlFor="imm-body" className="text-xs font-bold uppercase tracking-wider text-muted">
                   Dán văn bản tiếng Trung (Giản thể hoặc Phồn thể)
                 </label>
-                <span className="text-xs text-muted tabular-nums">{rawText.length}/5000 ký tự</span>
+                <span className="text-xs text-muted tabular-nums shrink-0">{rawText.length}/5000 ký tự</span>
               </div>
               <textarea
                 id="imm-body"
@@ -264,9 +265,9 @@ export function ImmersionReader() {
           {mounted && shelf.length > 0 && (
             <section className="space-y-3">
               <div className="text-xs font-bold uppercase tracking-wider text-muted">Tủ đọc đã lưu của bạn ({shelf.length}/15)</div>
-              <div className="grid sm:grid-cols-2 gap-2.5">
+              <div className="grid sm:grid-cols-2 gap-2.5 [&>*]:min-w-0">
                 {shelf.map((item) => (
-                  <div key={item.id} className="card p-3.5 flex items-center justify-between gap-2">
+                  <div key={item.id} className="card p-3.5 flex items-center justify-between gap-2 min-w-0 overflow-hidden">
                     <button
                       type="button"
                       onClick={() => handleAnalyze(item.text, item.title)}
@@ -396,8 +397,8 @@ export function ImmersionReader() {
                   <button type="button" onClick={() => speak(p.zh)} className="inline-flex items-center gap-1 hover:text-primary">
                     <Volume2 size={13} /> Nghe đoạn
                   </button>
-                  <button type="button" onClick={() => speak(p.zh, { rate: 0.65 })} className="hover:text-primary">
-                    🐢 Chậm
+                  <button type="button" onClick={() => speak(p.zh, { rate: 0.65 })} className="inline-flex items-center gap-1 hover:text-primary">
+                    <Gauge size={13} /> Chậm
                   </button>
                   <Link href={`/cong-cu/shadowing/?text=${encodeURIComponent(p.zh.slice(0, 120))}`} className="inline-flex items-center gap-1 hover:text-primary">
                     <Mic size={13} /> Shadowing

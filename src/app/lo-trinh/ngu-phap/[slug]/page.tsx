@@ -27,7 +27,12 @@ export default async function GrammarPage({ params }: { params: Promise<{ slug: 
   const idx = sameLevel.findIndex((x) => x.slug === slug);
   const prev = sameLevel[idx - 1], next = sameLevel[idx + 1];
   const keywords = keywordsForGrammar(g);
-  const primaryPattern = keywords.slice(0, 2).join("…") || g.titleZh;
+  const isAlternativePair =
+    g.title.includes("/") || /[”"」]\s*[与和及或跟]\s*[“"「]/.test(g.titleZh);
+  const primaryPattern =
+    keywords.length >= 2
+      ? keywords.slice(0, 2).join(isAlternativePair ? " / " : "…")
+      : (keywords[0] ?? g.titleZh);
 
   return (
     <div className="mx-auto max-w-3xl px-4 pt-6 space-y-5">

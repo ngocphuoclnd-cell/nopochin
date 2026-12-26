@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, Play, Mic, Square, ChevronLeft, ChevronRight, Repeat2, Headphones } from "lucide-react";
+import { ArrowLeft, Play, Mic, Square, ChevronLeft, ChevronRight, Repeat2, Headphones, Search, X } from "lucide-react";
 import { levelLabel } from "@/lib/levels";
 import type { Sentence } from "@/lib/types";
 import { speak } from "@/lib/tts";
@@ -25,6 +25,7 @@ export function Shadowing() {
   const [level, setLevel] = useState(1);
   const [all, setAll] = useState<Record<string, Sentence[]>>({});
   const [i, setI] = useState(0);
+  const [q, setQ] = useState("");
   const [rate, setRate] = useState(0.8);
   const [recording, setRecording] = useState(false);
   const [rec, setRec] = useState<Recording | null>(null);
@@ -43,8 +44,16 @@ export function Shadowing() {
   const addXp = useProgress((s) => s.addXp);
   const logActivity = useProgress((s) => s.logActivity);
 
+  const stopRecording = () => {
+    const fn = stopRef.current;
+    stopRef.current = () => {};
+    setRecording(false);
+    try { fn(); } catch { /* ignore */ }
+  };
+
   useEffect(() => {
     return () => {
+      try { stopRef.current(); } catch { /* ignore */ }
       clearTimeout(playTimerRef.current);
       if (prevUrlRef.current) URL.revokeObjectURL(prevUrlRef.current);
     };
@@ -59,14 +68,26 @@ export function Shadowing() {
   const fallbackMatched = custom
     ? Object.values(all).flat().find((x) => x.zh === custom || x.zh.replace(/[，。！？、\s]/g, "") === custom.replace(/[，。！？、\s]/g, ""))
     : undefined;
-  const list: Sentence[] = custom
+  const rawList: Sentence[] = custom
     ? [{ zh: custom, py: fallbackMatched?.py ?? customPy, vi: customViParam || fallbackMatched?.vi }]
     : all[level] ?? [];
-  const s = list[i % Math.max(1, list.length)];
+  const trimmedQ = q.trim().toLowerCase();
+  const list: Sentence[] = !custom && trimmedQ
+    ? rawList.filter(
+        (x) =>
+          x.zh.includes(trimmedQ) ||
+          (x.py?.toLowerCase().includes(trimmedQ) ?? false) ||
+          (x.vi?.toLowerCase().includes(trimmedQ) ?? false),
+      )
+    : rawList;
+  const safeI = list.length ? Math.min(Math.max(0, i), list.length - 1) : 0;
+  const s = list[safeI];
 
   const goTo = (nextI: number, nextLevel = level) => {
+    stopRecording();
     if (prevUrlRef.current) { URL.revokeObjectURL(prevUrlRef.current); prevUrlRef.current = null; }
-    setRec(null); setError(""); setI(nextI); setLevel(nextLevel);
+    setRec(null); setError(""); setI(Math.max(0, nextI));
+    if (nextLevel !== level) { setLevel(nextLevel); setQ(""); }
   };
 
   const playModel = () => s && speak(s.zh, { rate });
@@ -83,8 +104,10 @@ export function Shadowing() {
       addXp(2);
       logActivity("speak");
     } catch {
-      setRecording(false);
       setError("Không truy cập được micro. Hãy cho phép quyền micro trong trình duyệt.");
+    } finally {
+      stopRef.current = () => {};
+      setRecording(false);
     }
   };
   const playMine = () => { audioRef.current?.play().catch(() => {}); };
@@ -108,17 +131,66 @@ export function Shadowing() {
           </Link>
         </div>
       ) : (
-        <div className="card p-3 flex flex-wrap gap-2 items-center justify-between">
-          <div className="flex gap-1 flex-wrap">
-            {[1, 2, 3, 4, 5, 6, 7].map((lv) => (
-              <button key={lv} onClick={() => goTo(0, lv)} className={`pill !px-3 !py-1.5 ${level === lv ? "bg-primary text-on-primary" : "bg-bg-soft"}`}>{levelLabel(lv)}</button>
-            ))}
+        <div className="card p-3 space-y-2.5">
+          <div className="flex flex-wrap gap-2 items-center justify-between">
+            <div className="flex gap-1 flex-wrap">
+              {[1, 2, 3, 4, 5, 6, 7].map((lv) => (
+                <button key={lv} onClick={() => goTo(0, lv)} className={`pill !px-3 !py-1.5 ${level === lv ? "bg-primary text-on-primary" : "bg-bg-soft"}`}>{levelLabel(lv)}</button>
+              ))}
+            </div>
+            <div className="flex items-center gap-2 text-sm text-muted">
+              {list.length > 0 && (
+                <label className="inline-flex items-center gap-1.5 text-xs">
+                  <span className="sr-only">Chọn nhanh câu mẫu</span>
+                  <select
+                    aria-label="Nhảy nhanh tới câu mẫu"
+                    value={safeI}
+                    onChange={(e) => goTo(Number(e.target.value))}
+                    className="rounded-xl border border-border bg-bg px-2 py-1 text-xs font-semibold text-ink outline-none focus:border-primary"
+                  >
+                    {list.map((item, idx) => (
+                      <option key={idx} value={idx}>
+                        Câu {idx + 1}/{list.length} · {item.zh.slice(0, 12)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              {!list.length && !trimmedQ && <span>Đang tải câu mẫu…</span>}
+            </div>
           </div>
-          <div className="text-sm text-muted">{list.length ? `Câu ${(i % list.length) + 1}/${list.length}` : "Đang tải câu mẫu…"}</div>
+          <div className="relative">
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+            <input
+              value={q}
+              onChange={(e) => { setQ(e.target.value); setI(0); }}
+              placeholder={`Tìm nhanh trong ${rawList.length || 60} câu ${levelLabel(level)} (chữ Hán, pinyin hoặc nghĩa Việt)…`}
+              className="w-full rounded-xl border border-border bg-bg pl-8 pr-8 py-1.5 text-xs outline-none focus:border-primary han-sans"
+            />
+            {q && (
+              <button
+                type="button"
+                onClick={() => { setQ(""); setI(0); }}
+                aria-label="Xóa từ khóa lọc câu"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-ink"
+              >
+                <X size={14} />
+              </button>
+            )}
+          </div>
         </div>
       )}
 
-      {!s && <div className="card h-56 animate-pulse" />}
+      {!s && trimmedQ ? (
+        <div className="card p-6 text-center text-sm text-muted space-y-2">
+          <div>Không tìm thấy câu mẫu khớp “{q}” ở {levelLabel(level)}.</div>
+          <button type="button" onClick={() => { setQ(""); setI(0); }} className="btn btn-ghost !py-1.5 !px-3 text-xs">
+            Xem lại toàn bộ {rawList.length} câu
+          </button>
+        </div>
+      ) : !s ? (
+        <div className="card h-56 animate-pulse" />
+      ) : null}
       {s && (
         <div className="card p-6 md:p-10 text-center">
           <div className="han text-3xl md:text-4xl leading-relaxed">
@@ -143,7 +215,7 @@ export function Shadowing() {
             <button onClick={playModel} className="btn btn-primary !py-3 !px-5"><Play size={18} /> 1. Nghe mẫu</button>
             {mounted && canRecord() ? (
               recording ? (
-                <button onClick={() => stopRef.current()} className="btn bg-danger text-white !py-3 !px-5 animate-pulse"><Square size={18} /> Dừng ghi</button>
+                <button onClick={stopRecording} className="btn bg-danger text-white !py-3 !px-5 animate-pulse"><Square size={18} /> Dừng ghi</button>
               ) : (
                 <button onClick={startRec} className="btn btn-gold !py-3 !px-5"><Mic size={18} /> 2. Nhại & ghi âm</button>
               )
@@ -170,8 +242,8 @@ export function Shadowing() {
 
           {!custom && (
             <div className="flex justify-between mt-6">
-              <button onClick={() => goTo(Math.max(0, i - 1))} className="btn btn-ghost"><ChevronLeft size={16} /> Câu trước</button>
-              <button onClick={() => goTo(i + 1)} className="btn btn-ghost">Câu sau <ChevronRight size={16} /></button>
+              <button disabled={safeI <= 0} onClick={() => goTo(Math.max(0, safeI - 1))} className="btn btn-ghost disabled:opacity-40 disabled:cursor-not-allowed"><ChevronLeft size={16} /> Câu trước</button>
+              <button disabled={safeI >= list.length - 1} onClick={() => goTo(Math.min(list.length - 1, safeI + 1))} className="btn btn-ghost disabled:opacity-40 disabled:cursor-not-allowed">Câu sau <ChevronRight size={16} /></button>
             </div>
           )}
         </div>

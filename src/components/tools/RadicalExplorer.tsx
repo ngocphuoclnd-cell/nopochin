@@ -11,6 +11,7 @@ import type { CharInfo } from "@/lib/types";
 export function RadicalExplorer() {
   const [tab, setTab] = useState<"browse" | "quiz">("browse");
   const [group, setGroup] = useState<RadicalGroup | "all">("all");
+  const [strokeBucket, setStrokeBucket] = useState<"all" | "2" | "3" | "4" | "5+">("all");
   const [q, setQ] = useState("");
   const [sel, setSel] = useState<RadicalItem>(RADICALS[0]);
   const [chars, setChars] = useState<Record<string, CharInfo>>({});
@@ -32,6 +33,10 @@ export function RadicalExplorer() {
     const query = q.trim().toLowerCase();
     return RADICALS.filter((r) => {
       if (group !== "all" && r.group !== group) return false;
+      if (strokeBucket === "2" && r.strokes > 2) return false;
+      if (strokeBucket === "3" && r.strokes !== 3) return false;
+      if (strokeBucket === "4" && r.strokes !== 4) return false;
+      if (strokeBucket === "5+" && r.strokes < 5) return false;
       if (!query) return true;
       return (
         r.glyph.includes(query) ||
@@ -42,7 +47,7 @@ export function RadicalExplorer() {
         r.examples.some((c) => c.includes(query))
       );
     });
-  }, [group, q]);
+  }, [group, strokeBucket, q]);
 
   const activeRadical = filtered.some((r) => r.id === sel.id) ? sel : (filtered[0] ?? sel);
   const matchedChars = useMemo(() => charsForRadical(activeRadical, chars), [activeRadical, chars]);
@@ -123,10 +128,37 @@ export function RadicalExplorer() {
                 </button>
               ))}
             </div>
+            <div className="flex flex-wrap gap-1.5 items-center">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-muted mr-1">Số nét:</span>
+              {([
+                ["all", "Mọi số nét"],
+                ["2", "2 nét"],
+                ["3", "3 nét"],
+                ["4", "4 nét"],
+                ["5+", "5+ nét"],
+              ] as const).map(([key, label]) => (
+                <button
+                  key={key}
+                  onClick={() => setStrokeBucket(key)}
+                  className={`pill shrink-0 !px-2.5 !py-1 text-xs ${strokeBucket === key ? "bg-gold text-[#2a211c]" : "bg-bg-soft"}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
 
           {filtered.length === 0 ? (
-            <div className="card p-6 text-sm text-muted">Không tìm thấy bộ thủ khớp với “{q}”.</div>
+            <div className="card p-6 text-sm text-muted flex flex-wrap items-center justify-between gap-2">
+              <span>Không tìm thấy bộ thủ khớp bộ lọc hiện tại{q ? ` (“${q}”)` : ""}.</span>
+              <button
+                type="button"
+                onClick={() => { setQ(""); setGroup("all"); setStrokeBucket("all"); }}
+                className="btn btn-ghost !py-1.5 !px-3 text-xs"
+              >
+                Xóa bộ lọc
+              </button>
+            </div>
           ) : (
             <div className="grid lg:grid-cols-[1.15fr_1fr] gap-5 items-start">
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -136,17 +168,21 @@ export function RadicalExplorer() {
                     <button
                       key={r.id}
                       onClick={() => setSel(r)}
-                      className={`rounded-2xl border-2 p-3 text-left transition ${active ? "border-primary bg-primary-soft/60 shadow-sm" : "border-border bg-surface hover:border-primary/40"}`}
+                      className={`rounded-2xl border-2 p-3 text-left transition min-w-0 ${active ? "border-primary bg-primary-soft/60 shadow-sm" : "border-border bg-surface hover:border-primary/40"}`}
                     >
-                      <div className="flex items-baseline justify-between gap-2">
-                        <span className="han text-3xl font-bold text-ink">
+                      <div className="flex items-baseline justify-between gap-1.5 min-w-0">
+                        <span className="han text-3xl font-bold text-ink whitespace-nowrap truncate">
                           {r.glyph}
-                          {r.variant && <span className="text-primary text-2xl ml-1">({r.variant})</span>}
+                          {r.variant && (
+                            <span className={`text-primary ml-1 ${r.variant.length > 2 ? "text-base" : "text-xl"}`}>
+                              ({r.variant})
+                            </span>
+                          )}
                         </span>
-                        <span className="pill bg-gold-soft uppercase !text-[10px]">{r.hv}</span>
+                        <span className="pill bg-gold-soft uppercase !text-[10px] shrink-0">{r.hv}</span>
                       </div>
                       <div className="font-bold text-sm mt-1 truncate">{r.viName}</div>
-                      <div className="text-xs text-muted truncate">{r.meaning}</div>
+                      <div className="text-xs text-muted truncate">{r.strokes} nét · {r.meaning}</div>
                     </button>
                   );
                 })}

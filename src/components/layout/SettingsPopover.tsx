@@ -43,8 +43,8 @@ export function SettingsPopover() {
 
   return (
     <div className="relative" ref={ref}>
-      <button aria-label="Cài đặt" onClick={() => setOpen((o) => !o)} className="w-8 h-8 sm:w-9 sm:h-9 grid place-items-center rounded-full border border-border bg-surface hover:bg-bg-soft">
-        <Settings2 size={17} />
+      <button aria-label="Cài đặt" onClick={() => setOpen((o) => !o)} className="w-7 h-7 sm:w-9 sm:h-9 grid place-items-center rounded-full border border-border bg-surface hover:bg-bg-soft shrink-0">
+        <Settings2 size={15} />
       </button>
       {open && mounted && (
         <div className="absolute right-0 mt-2 w-[min(20rem,calc(100vw-1.5rem))] max-h-[calc(100dvh-9.5rem)] lg:max-h-[calc(100dvh-5.5rem)] overflow-y-auto card !bg-surface shadow-2xl p-4 space-y-3 animate-pop z-50">

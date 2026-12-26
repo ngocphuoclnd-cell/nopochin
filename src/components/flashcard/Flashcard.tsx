@@ -150,10 +150,10 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
               <span className="absolute bottom-4 text-xs text-[#fff8ef]/80 flex items-center gap-1"><RotateCw size={12} /> Lật thẻ<span className="hidden md:inline"> (Space)</span></span>
             </button>
           ) : (
-            <div className="w-full rounded-[28px] bg-surface border border-border min-h-[340px] md:min-h-[380px] p-5 md:p-7 text-left">
-              <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="w-full rounded-[28px] bg-surface border border-border min-h-[300px] md:min-h-[320px] p-4 md:p-6 text-left">
+              <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <ToneHanzi hz={text} py={word.py} className="han text-6xl font-bold leading-tight" />
+                  <ToneHanzi hz={text} py={word.py} className="han text-5xl font-bold leading-tight" />
                   {settings.showPinyin || showBackPy ? (
                     <div
                       className={`text-xl mt-1 transition ${zhFront && input.length > 0 && !revealed ? "blur-sm select-none opacity-60" : ""}`}
@@ -353,14 +353,22 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
         <button onClick={(e) => { e.currentTarget.blur(); setZoom((z) => !z); }} className="btn btn-ghost !bg-surface !text-ink !py-2 text-xs"><Maximize2 size={15} /> {zoom ? "THU NHỎ" : "PHÓNG TO"}</button>
       </div>
 
-      {/* nút chấm */}
-      <div className="grid gap-3 mt-5" style={{ gridTemplateColumns: `repeat(${rateButtons.length}, minmax(0,1fr))` }}>
-        {rateButtons.map((b) => (
-          <button key={b.key} disabled={!flipped} onClick={b.onClick} className={`rounded-2xl py-3 font-bold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed ${b.className}`}>
-            {b.label}
-            {b.sub && <span className="block text-[11px] font-medium opacity-80">{b.sub}</span>}
-          </button>
-        ))}
+      {/* nút chấm — ghim gọn ở đáy viewport trên desktop khi đã lật để luôn bấm được ngay không cần cuộn */}
+      <div
+        className={`mt-4 transition ${
+          flipped
+            ? "md:sticky md:bottom-3 md:z-20 md:rounded-3xl md:bg-bg/95 md:backdrop-blur md:p-2 md:border md:border-border/80 md:shadow-lg"
+            : ""
+        }`}
+      >
+        <div className="grid gap-2.5 sm:gap-3" style={{ gridTemplateColumns: `repeat(${rateButtons.length}, minmax(0,1fr))` }}>
+          {rateButtons.map((b) => (
+            <button key={b.key} disabled={!flipped} onClick={b.onClick} className={`rounded-2xl py-2.5 sm:py-3 font-bold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed ${b.className}`}>
+              {b.label}
+              {b.sub && <span className="block text-[11px] font-medium opacity-80">{b.sub}</span>}
+            </button>
+          ))}
+        </div>
       </div>
       <div className="text-center text-xs text-muted mt-3">
         {!flipped ? "Lật thẻ trước khi đánh dấu mức độ ghi nhớ." : "Chấm mức độ nhớ để chuyển thẻ."}

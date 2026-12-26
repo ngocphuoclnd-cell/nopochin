@@ -204,7 +204,11 @@ export function StarterLessonView({ day }: { day: StarterDay }) {
       <section className="card p-5 md:p-6 space-y-5" data-testid="starter-quiz">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-primary">Kiểm tra cuối ngày (Đạt ≥ 80% để mở ngày tiếp theo)</div>
+            <div className="text-xs font-bold uppercase tracking-wider text-primary">
+              {day.day === 7
+                ? "Kiểm tra tốt nghiệp khóa Nhập môn (Đạt ≥ 80% để vào HSK 1)"
+                : "Kiểm tra cuối ngày (Đạt ≥ 80% để mở ngày tiếp theo)"}
+            </div>
             <h2 className="text-xl font-extrabold">Bài tập thực hành ({totalQ} câu)</h2>
           </div>
           {day.strokeChars && (

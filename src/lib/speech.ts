@@ -35,22 +35,46 @@ export async function recordOnce(maxMs = 8000, onStop?: () => void): Promise<{ s
     recog.onerror = () => {};
     try { recog.start(); } catch { /* ignore */ }
   }
+  let notified = false;
+  let resolved = false;
+  let resolveResult: (r: Recording) => void = () => {};
+  const notifyStop = () => {
+    if (notified) return;
+    notified = true;
+    onStop?.();
+  };
+  const finish = () => {
+    if (resolved) return;
+    resolved = true;
+    stream.getTracks().forEach((t) => t.stop());
+    const url = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || "audio/webm" }));
+    notifyStop();
+    // chờ kết quả nhận dạng một chút
+    setTimeout(() => resolveResult({ url, transcript: transcript || undefined }), recog ? 700 : 0);
+  };
   const result = new Promise<Recording>((resolve) => {
-    rec.ondataavailable = (e) => chunks.push(e.data);
-    rec.onstop = () => {
-      stream.getTracks().forEach((t) => t.stop());
-      const url = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || "audio/webm" }));
-      // chờ kết quả nhận dạng một chút
-      setTimeout(() => resolve({ url, transcript: transcript || undefined }), recog ? 700 : 0);
-      onStop?.();
-    };
+    resolveResult = resolve;
+    rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+    rec.onstop = () => finish();
+    rec.onerror = () => finish();
   });
   rec.start();
   const timer = setTimeout(() => stop(), maxMs);
   function stop() {
     clearTimeout(timer);
-    if (rec.state !== "inactive") rec.stop();
+    notifyStop();
     try { recog?.stop(); } catch { /* ignore */ }
+    try {
+      if (rec.state !== "inactive") {
+        rec.stop();
+        // phòng trường hợp trình duyệt không bắn onstop sau rec.stop()
+        setTimeout(() => finish(), 1200);
+      } else {
+        finish();
+      }
+    } catch {
+      finish();
+    }
   }
   return { stop, result };
 }

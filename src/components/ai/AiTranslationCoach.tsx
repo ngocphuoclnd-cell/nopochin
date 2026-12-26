@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeftRight, Sparkles, Volume2, Mic, Square, Lightbulb, CheckCircle2, Loader2 } from "lucide-react";
 import {
   TRANSLATION_PROMPTS,
@@ -37,10 +37,12 @@ function ScoreBar({ label, value }: { label: string; value: number }) {
 export function AiTranslationCoach({
   initialDir,
   initialSource,
+  initialRef,
   initialLevel,
 }: {
   initialDir?: TranslationDirection;
   initialSource?: string;
+  initialRef?: string;
   initialLevel?: number;
 } = {}) {
   const mounted = useMounted();
@@ -50,6 +52,7 @@ export function AiTranslationCoach({
   const [customMode, setCustomMode] = useState(hasInitialSource);
   const [promptId, setPromptId] = useState(TRANSLATION_PROMPTS[0].id);
   const [customSource, setCustomSource] = useState(initialSource?.trim() ?? "");
+  const [customRef] = useState(initialRef?.trim() ?? "");
   const [customLevel, setCustomLevel] = useState(initialLevel ? Math.min(7, Math.max(3, initialLevel)) : 5);
   const [userTrans, setUserTrans] = useState("");
   const [showHint, setShowHint] = useState(false);
@@ -58,6 +61,11 @@ export function AiTranslationCoach({
   const [stopFn, setStopFn] = useState<(() => void) | null>(null);
   const [result, setResult] = useState<TranslationOutput | null>(null);
   const [errorMsg, setErrorMsg] = useState("");
+  const resultRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (result) resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [result]);
 
   const addXp = useProgress((s) => s.addXp);
   const logActivity = useProgress((s) => s.logActivity);
@@ -109,7 +117,7 @@ export function AiTranslationCoach({
       direction,
       sourceText,
       userTranslation: cleanTrans,
-      referenceTarget: customMode ? undefined : activePrompt.referenceTarget,
+      referenceTarget: customMode ? (customRef || undefined) : activePrompt.referenceTarget,
       keywords: customMode ? undefined : activePrompt.keywords,
       level,
     };
@@ -141,14 +149,18 @@ export function AiTranslationCoach({
       }
       const out = (await res.json()) as TranslationOutput;
       setResult(out);
-      addXp(out.score >= 80 ? 8 : 4);
-      logActivity("learn", 1);
+      if (out.score >= 50) {
+        addXp(out.score >= 80 ? 8 : 4);
+        logActivity("learn", 1);
+      }
     } catch {
       const pyFn = await loadPinyinFn().catch(() => undefined);
       const fb = gradeTranslationOffline(payload, pyFn);
       setResult(fb);
-      addXp(4);
-      logActivity("learn", 1);
+      if (fb.score >= 50) {
+        addXp(4);
+        logActivity("learn", 1);
+      }
     } finally {
       setBusy(false);
     }
@@ -372,7 +384,7 @@ export function AiTranslationCoach({
 
       {/* Kết quả chấm biên dịch */}
       {result && (
-        <div className="rounded-2xl bg-bg border border-border p-4 md:p-5 space-y-4 animate-pop" data-testid="translate-result">
+        <div ref={resultRef} className="rounded-2xl bg-bg border border-border p-4 md:p-5 space-y-4 animate-pop" data-testid="translate-result">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <span
@@ -410,13 +422,15 @@ export function AiTranslationCoach({
             <span>{result.feedbackVi}</span>
           </p>
 
-          <div className="rounded-xl bg-surface border border-border p-3.5 space-y-1">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-muted">Bản dịch chuẩn tham khảo</div>
-            <div className={direction === "vi2zh" ? "han text-xl font-bold text-ink" : "text-base font-semibold text-ink"}>
-              {direction === "vi2zh" ? dzh(result.referenceTarget) : result.referenceTarget}
+          {result.referenceTarget && (
+            <div className="rounded-xl bg-surface border border-border p-3.5 space-y-1">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-muted">Bản dịch chuẩn tham khảo</div>
+              <div className={direction === "vi2zh" ? "han text-xl font-bold text-ink" : "text-base font-semibold text-ink"}>
+                {direction === "vi2zh" ? dzh(result.referenceTarget) : result.referenceTarget}
+              </div>
+              {result.referencePy && <div className="text-xs text-primary font-medium">{result.referencePy}</div>}
             </div>
-            {result.referencePy && <div className="text-xs text-primary font-medium">{result.referencePy}</div>}
-          </div>
+          )}
 
           {result.notesVi.length > 0 && (
             <ul className="space-y-1.5 text-sm text-ink list-disc pl-5">

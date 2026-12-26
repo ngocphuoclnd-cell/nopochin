@@ -105,9 +105,14 @@ export function grammarForWord(hz: string, wordLevel?: number, limit = 3): Gramm
 export function keywordsForGrammar(g: { title: string; titleZh: string; structures: string[] }): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
+  // Loại bỏ liên từ nối tiêu đề kiểu “A”与“B” / “A”和“B” để không nhận nhầm “与/和” thành từ khóa cấu trúc
+  const cleanTitleZh = g.titleZh
+    .replace(/[”"」]\s*[与和及或跟]\s*[“"「]/g, " ")
+    .replace(/字句/g, "");
+  const cleanTitle = g.title.replace(/[”"」]\s*[与和及或跟]\s*[“"「]/g, " ");
   const raw = [
-    ...extractChineseTokens(g.titleZh.replace(/字句/g, "")),
-    ...extractChineseTokens(g.title),
+    ...extractChineseTokens(cleanTitleZh),
+    ...extractChineseTokens(cleanTitle),
     ...g.structures.flatMap(extractChineseTokens),
   ];
   for (const tk of raw) {

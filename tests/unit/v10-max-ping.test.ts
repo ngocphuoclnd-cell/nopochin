@@ -3,8 +3,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { PLACEMENT_QUESTIONS, computePlacementLevel } from "@/lib/placement";
 import { computeTodayPlan, resolveLearningStage } from "@/lib/todayPlan";
-import { dialoguesForLevel } from "@/lib/crossLinks";
+import { dialoguesForLevel, keywordsForGrammar } from "@/lib/crossLinks";
 import { buildDeckExport, parseCustomDeckImport, pickCramCards } from "@/lib/deckShare";
+import { gradeTranslationOffline } from "@/lib/aiTutor";
+import { toTraditional } from "@/lib/trad";
+import { buildRadicalQuestion, RADICALS } from "@/lib/radicals";
+import { buildMockTest, type MockSource } from "@/lib/mockTest";
+import type { LevelData } from "@/lib/types";
 import { newCard, State } from "@/lib/srs";
 
 describe("NopoChin v4.5 (v10-max-ping) — Tối ưu Bundle, Chẩn đoán 60s, TodayPlan 4 Chặng, Cram FSRS & Deck Share", () => {
@@ -19,18 +24,25 @@ describe("NopoChin v4.5 (v10-max-ping) — Tối ưu Bundle, Chẩn đoán 60s, 
     expect(c1Dialogues.some((d) => d.level === 6)).toBe(true);
   });
 
-  it("Chẩn đoán Định vị 60 giây (placement.ts) định vị chuẩn xác từ HSK 1 đến HSK 6–9 và tính đúng skipLevels", () => {
+  it("Chẩn đoán Định vị 60 giây (placement.ts) định vị chuẩn xác từ HSK 1 đến HSK 6–9 và phân bổ đều đáp án A–D", () => {
     expect(PLACEMENT_QUESTIONS).toHaveLength(6);
+    const correctAnswers = PLACEMENT_QUESTIONS.map((q) => q.answer);
+    expect(new Set(correctAnswers).size).toBe(4); // đủ cả 4 vị trí A/B/C/D, không dồn toàn bộ vào A
 
-    const zero = computePlacementLevel([1, 1, 1, 1, 1, 1]);
+    const blindA = computePlacementLevel([0, 0, 0, 0, 0, 0]);
+    expect(blindA.level).toBe(1);
+    expect(blindA.skipLevels).toEqual([]);
+
+    const wrongAll = PLACEMENT_QUESTIONS.map((q) => (q.answer + 1) % q.options.length);
+    const zero = computePlacementLevel(wrongAll);
     expect(zero.level).toBe(1);
     expect(zero.skipLevels).toEqual([]);
 
-    const mid = computePlacementLevel([0, 0, 0, 0, 1, 1]);
+    const mid = computePlacementLevel([...correctAnswers.slice(0, 4), wrongAll[4], wrongAll[5]]);
     expect(mid.level).toBe(4);
     expect(mid.skipLevels).toEqual([1, 2, 3]);
 
-    const max = computePlacementLevel([0, 0, 0, 0, 0, 0]);
+    const max = computePlacementLevel(correctAnswers);
     expect(max.level).toBe(6);
     expect(max.skipLevels).toEqual([1, 2, 3, 4, 5]);
   });
@@ -78,5 +90,80 @@ describe("NopoChin v4.5 (v10-max-ping) — Tối ưu Bundle, Chẩn đoán 60s, 
     const sw = fs.readFileSync(path.resolve("public/sw.js"), "utf8");
     expect(sw).toContain('CACHE = "nopochin-v11"');
     expect(sw).toContain('AUDIO_CACHE = "nopochin-audio-v1"');
+  });
+
+  it("Khắc phục hồi quy từ trải nghiệm thực tế Vòng 1 & 2: keywordsForGrammar, Phồn thể ngữ cảnh & Dịch tự nhập Offline", () => {
+    const kws = keywordsForGrammar({
+      title: "Xét thấy… / Do đó: 鉴于 / 有鉴于此",
+      titleZh: "“鉴于”与“有鉴于此”",
+      structures: ["鉴于 + thực tế，…", "…，有鉴于此，…"],
+    });
+    expect(kws).toContain("鉴于");
+    expect(kws).toContain("有鉴于此");
+    expect(kws).not.toContain("与");
+
+    expect(toTraditional("表面")).toBe("表面");
+    expect(toTraditional("复合型")).toBe("複合型");
+
+    const customWrong = gradeTranslationOffline({
+      direction: "zh2vi",
+      sourceText: "去年大学毕业后，我进入了一家中国跨国公司工作。",
+      userTranslation: "Câu dịch hoàn toàn sai không liên quan.",
+      referenceTarget: "Năm ngoái sau khi tốt nghiệp đại học, tôi vào làm tại một công ty đa quốc gia Trung Quốc.",
+      level: 4,
+    });
+    expect(customWrong.score).toBeLessThan(60);
+    expect(customWrong.referenceTarget).toContain("Năm ngoái");
+
+    const noRef = gradeTranslationOffline({
+      direction: "zh2vi",
+      sourceText: "人工智能正在改变世界。",
+      userTranslation: "Trí tuệ nhân tạo đang thay đổi thế giới.",
+      level: 5,
+    });
+    expect(noRef.referenceTarget).toBe("");
+  });
+
+  it("Khắc phục hồi quy từ trải nghiệm thực tế Vòng 3: Trắc nghiệm bộ thủ không lộ đáp án, lọc số nét & Shadowing HSK 7–9 học thuật", () => {
+    expect(RADICALS.every((r) => r.strokes >= 2 && r.strokes <= 12)).toBe(true);
+    let seed = 42;
+    const nextRng = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 0x100000000;
+    };
+    let meaningCount = 0;
+    for (let k = 0; k < 40; k++) {
+      const q = buildRadicalQuestion(nextRng);
+      if (q.mode === "meaning") {
+        meaningCount++;
+        expect(q.subPrompt).not.toBe(q.radical.viName);
+        expect(q.subPrompt?.toLowerCase()).not.toContain(q.radical.meaning.split(",")[0].trim().toLowerCase());
+      }
+    }
+    expect(meaningCount).toBeGreaterThan(5);
+
+    const sents = JSON.parse(fs.readFileSync(path.resolve("public/data/sentences.json"), "utf8")) as Record<
+      string,
+      { zh: string; py: string; vi: string }[]
+    >;
+    expect(sents["7"]).toHaveLength(60);
+    expect(sents["7"].slice(0, 15).every((s) => s.zh.length >= 15 && s.vi.trim().length > 10)).toBe(true);
+  });
+
+  it("Khắc phục hồi quy Vòng 4: câu xếp từ thi thử HSK 1 loại bỏ trích dẫn hội thoại & chars.json sửa đúng nghĩa 复/表", () => {
+    const hsk1 = JSON.parse(fs.readFileSync(path.resolve("public/data/hsk/1.json"), "utf8")) as LevelData;
+    const mockSrc = JSON.parse(fs.readFileSync(path.resolve("public/data/mock-src.json"), "utf8")) as MockSource;
+    const words = hsk1.lessons.flatMap((l) => l.words);
+    for (const seed of [1, 7, 42, 2026]) {
+      const qs = buildMockTest(1, words, mockSrc, seed).filter((q) => q.kind === "write-order");
+      expect(qs.length).toBeGreaterThanOrEqual(2);
+      for (const q of qs) {
+        expect(q.explain ?? "").not.toMatch(/[“”"「」]/);
+        expect(q.explain ?? "").not.toMatch(/[？！?!].+[\u4e00-\u9fff]/);
+      }
+    }
+    const chars = JSON.parse(fs.readFileSync(path.resolve("public/data/chars.json"), "utf8")) as Record<string, { nv?: string }>;
+    expect(chars["复"]?.nv).toContain("phức tạp");
+    expect(chars["表"]?.nv).toContain("bề ngoài");
   });
 });

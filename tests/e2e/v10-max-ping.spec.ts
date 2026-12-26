@@ -8,9 +8,9 @@ test.describe("NopoChin v4.5 (v10-max-ping) — Chẩn đoán 60s, Cầu nối A
 
     await page.getByTestId("start-placement-btn").click();
     await expect(page.getByTestId("placement-quiz")).toBeVisible();
-    // Trả lời đúng cả 6/6 câu (đáp án A = index 0)
-    for (let i = 0; i < 6; i++) {
-      await page.getByTestId("placement-opt-0").click();
+    // Trả lời đúng cả 6/6 câu theo vị trí đáp án đã trộn đều A–D
+    for (const ans of [2, 1, 0, 3, 1, 2]) {
+      await page.getByTestId(`placement-opt-${ans}`).click();
     }
 
     await expect(page.getByTestId("placement-result-banner")).toContainText("6/6");

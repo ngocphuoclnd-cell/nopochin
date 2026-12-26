@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { X, RotateCcw, Play, Eye } from "lucide-react";
 import { useProgress } from "@/store/progress";
 import { useFocusTrap } from "@/lib/useFocusTrap";
@@ -117,8 +118,8 @@ export function StrokePractice({ chars, onClose, size = 260, inline = false }: P
   );
 
   if (inline) return body;
-  return (
-    <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-4" onClick={onClose}>
+  const modal = (
+    <div className="fixed inset-0 z-[60] bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-4" onClick={onClose}>
       <div ref={modalRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Luyện viết chữ" className="card !bg-surface p-5 shadow-2xl animate-pop relative outline-none" onClick={(e) => e.stopPropagation()}>
         <button onClick={onClose} className="absolute right-3 top-3" aria-label="Đóng"><X size={18} /></button>
         <div className="font-bold mb-3">Luyện viết chữ</div>
@@ -126,4 +127,5 @@ export function StrokePractice({ chars, onClose, size = 260, inline = false }: P
       </div>
     </div>
   );
+  return typeof document !== "undefined" ? createPortal(modal, document.body) : modal;
 }

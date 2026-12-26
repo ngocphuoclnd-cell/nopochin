@@ -11,8 +11,10 @@ import { findRadicalVi } from "@/lib/radicals";
 import { levelLabel } from "@/lib/levels";
 import { commitTrailingPinyin } from "@/lib/ime";
 import { ChineseImeInput } from "@/components/common/ChineseImeInput";
+import { useDisplayZh } from "@/components/common/Tone";
 
 export function WritingTool() {
+  const dzh = useDisplayZh();
   const params = useSearchParams();
   const fromQuery = params.get("chu") ?? "";
   const wordsQuery = (params.get("tu") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
@@ -41,7 +43,8 @@ export function WritingTool() {
     });
   }, [level]);
 
-  const list = [...new Set([...chars].filter((c) => /\p{Script=Han}/u.test(c)))];
+  const displayChars = dzh(chars);
+  const list = [...new Set([...displayChars].filter((c) => /\p{Script=Han}/u.test(c)))];
 
   return (
     <div className="grid lg:grid-cols-[1fr_360px] gap-6 items-start [&>*]:min-w-0">
@@ -83,7 +86,7 @@ export function WritingTool() {
                 }}
                 className={`pill han-sans !text-sm !px-2.5 !py-1 border transition ${chars === w ? "bg-primary text-on-primary border-primary" : "bg-bg border-border hover:border-primary"}`}
               >
-                {w}
+                {dzh(w)}
               </button>
             ))}
             {fromQuery && chars !== fromQuery && (
@@ -100,7 +103,7 @@ export function WritingTool() {
             )}
           </div>
         )}
-        {list.length ? <StrokePractice key={chars} chars={chars} inline size={size} /> : <div className="text-muted text-center py-16">Nhập ít nhất một chữ Hán.</div>}
+        {list.length ? <StrokePractice key={displayChars} chars={displayChars} inline size={size} /> : <div className="text-muted text-center py-16">Nhập ít nhất một chữ Hán.</div>}
       </div>
       <div className="space-y-4">
         <div className="card p-4">
@@ -111,9 +114,12 @@ export function WritingTool() {
             ))}
           </div>
           <div className="flex flex-wrap gap-1 max-h-64 overflow-y-auto scrollbar-thin">
-            {levelChars.map((c) => (
-              <button key={c} onClick={() => { setInput(c); setChars(c); }} className="han-sans w-8 h-8 rounded-md bg-bg border border-border hover:border-primary text-base">{c}</button>
-            ))}
+            {levelChars.map((c) => {
+              const shown = dzh(c);
+              return (
+                <button key={c} onClick={() => { setInput(shown); setChars(shown); }} className="han-sans w-8 h-8 rounded-md bg-bg border border-border hover:border-primary text-base">{shown}</button>
+              );
+            })}
           </div>
           <div className="text-xs text-muted mt-2">{levelChars.length} chữ xuất hiện trong từ vựng cấp này</div>
         </div>

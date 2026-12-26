@@ -311,6 +311,13 @@ export function checkSentenceOffline(input: SentenceCheckInput, pyFn?: PinyinFn)
     traps.push("Trong câu chữ 把, sau động từ bắt buộc phải có thành phần xử lý kết quả (như 了, 完, 好, 在…, 给…), không để động từ đứng trơ trọi cuối câu.");
   }
 
+  // Lỗi dịch từng chữ Việt -> Trung: "帮助我很多" / "帮我很多"
+  if (/帮(?:助)?(?:我|你|他|她|我们)很多/u.test(raw)) {
+    score -= 16;
+    fixed = fixed.replace(/帮(?:助)?(我|你|他|她|我们)很多/gu, "给了$1很大帮助");
+    traps.push("Lỗi dịch sát Việt → Trung (“giúp tôi rất nhiều”): Tiếng Trung tự nhiên nói “给了我很大帮助” hoặc “帮了我很多忙”, không nói “帮助我很多”.");
+  }
+
   score = Math.max(20, Math.min(96, score));
   const isNatural = score >= 80 && traps.length === 0;
 
@@ -627,9 +634,10 @@ export function gradeTranslationOffline(input: TranslationInput, pyFn?: PinyinFn
   }
 
   const notes: string[] = [];
-  let accuracy = 78;
-  let fluency = 82;
-  let register = 80;
+  const hasRef = ref.length > 0;
+  let accuracy = hasRef ? 78 : 65;
+  let fluency = hasRef ? 82 : 70;
+  let register = hasRef ? 80 : 68;
 
   if (input.direction === "vi2zh") {
     const hanLen = countHanChars(userText);
@@ -654,6 +662,8 @@ export function gradeTranslationOffline(input: TranslationInput, pyFn?: PinyinFn
         } else {
           notes.push(`Rất tốt! Bạn đã vận dụng đủ ${hit.length}/${keywords.length} từ khóa/cấu trúc trọng tâm.`);
         }
+      } else if (!hasRef) {
+        notes.push("Đề tự nhập ở chế độ Offline chỉ rà soát được bẫy ngữ pháp và văn phong cơ bản (chưa có đáp án gốc để đối chiếu ngữ nghĩa). Hãy bật khóa Gemini AI để chấm chính xác 100% nghĩa.");
       }
       if ((input.level ?? 4) >= 6) {
         const connectors = countWrittenConnectors(userText).filter((c) => HIGH_REGISTER_CONNECTORS.has(c));
@@ -670,9 +680,11 @@ export function gradeTranslationOffline(input: TranslationInput, pyFn?: PinyinFn
     // ZH -> VI
     const lower = userText.toLowerCase();
     const wordCount = userText.split(/\s+/).filter(Boolean).length;
-    if (wordCount < 5) {
-      fluency -= 25;
-      notes.push("Bản dịch tiếng Việt hơi ngắn so với câu gốc tiếng Trung, hãy kiểm tra xem có bị bỏ sót vế nào không.");
+    const srcHanCount = countHanChars(input.sourceText);
+    if (wordCount < 5 || (srcHanCount >= 12 && wordCount < srcHanCount * 0.6)) {
+      accuracy -= 20;
+      fluency -= 22;
+      notes.push("Bản dịch tiếng Việt hơi ngắn so với độ dài câu gốc tiếng Trung, hãy kiểm tra xem có bị bỏ sót vế nào không.");
     }
     if (keywords.length > 0) {
       const hit = keywords.filter((kw) => lower.includes(kw.toLowerCase()));
@@ -684,9 +696,30 @@ export function gradeTranslationOffline(input: TranslationInput, pyFn?: PinyinFn
       } else {
         notes.push("Bản dịch tiếng Việt đã bám sát đầy đủ các ý trọng tâm của câu gốc.");
       }
+    } else if (hasRef) {
+      // So khớp tỷ lệ từ vựng nội dung với bản dịch chuẩn (khi mở từ Bài đọc có sẵn p.vi)
+      const refTokens = ref
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}\s]/gu, " ")
+        .split(/\s+/)
+        .filter((t) => t.length >= 3);
+      const uniqRef = [...new Set(refTokens)];
+      if (uniqRef.length >= 4) {
+        const hitCount = uniqRef.filter((t) => lower.includes(t)).length;
+        const overlap = hitCount / uniqRef.length;
+        accuracy = Math.round(28 + Math.min(1, overlap * 1.45) * 68);
+        fluency = Math.round(45 + Math.min(1, overlap * 1.3) * 48);
+        if (overlap < 0.25) {
+          notes.push("Bản dịch của bạn lệch khá xa nội dung đoạn gốc — hãy đối chiếu trực tiếp với bản dịch chuẩn bên dưới.");
+        } else {
+          notes.push("Bản dịch đã khớp tốt mạch nội dung chính của đoạn đọc; xem bản dịch chuẩn bên dưới để tinh chỉnh thêm câu chữ.");
+        }
+      }
+    } else {
+      notes.push("Đề tự nhập không có đáp án mẫu Offline — hệ thống chỉ kiểm tra hình thức (độ dài, không sót chữ Hán). Hãy bật khóa Gemini AI để chấm chính xác ngữ nghĩa và sinh bản dịch chuẩn.");
     }
     if (/[\u4e00-\u9fff]/.test(userText)) {
-      fluency -= 15;
+      fluency -= 20;
       notes.push("Còn sót chữ Hán chưa chuyển ngữ sang tiếng Việt.");
     }
   }
@@ -702,14 +735,15 @@ export function gradeTranslationOffline(input: TranslationInput, pyFn?: PinyinFn
     accuracy,
     fluency,
     register,
-    referenceTarget: ref || userText,
-    referencePy: input.direction === "vi2zh" && ref ? toPy(ref) : undefined,
-    feedbackVi:
-      score >= 82
+    referenceTarget: hasRef ? ref : "",
+    referencePy: input.direction === "vi2zh" && hasRef ? toPy(ref) : undefined,
+    feedbackVi: !hasRef
+      ? "Chế độ kiểm tra nhanh Offline cho đề tự nhập (chưa có đáp án đối chiếu ngữ nghĩa)."
+      : score >= 80
         ? "Bản dịch chắc tay, đúng ý cốt lõi và giữ được mạch tự nhiên!"
-        : "Đã nắm được khung ý chính — đối chiếu bản dịch tham khảo bên dưới để tinh chỉnh sắc thái từ vựng.",
+        : "Bản dịch cần chỉnh thêm về nghĩa hoặc cách diễn đạt — đối chiếu bản dịch chuẩn bên dưới nhé.",
     notesVi: notes.length ? notes : ["Hãy so sánh bản dịch của bạn với bản dịch chuẩn tham khảo để học thêm cách chọn từ."],
-    noteVi: "Đang chấm nhanh Offline dựa trên từ khóa, trật tự câu & sắc thái văn viết. Khi bật Gemini AI, hệ thống sẽ chấm sâu cả sắc thái ẩn dụ và đề xuất nâng cấp từng cụm từ.",
+    noteVi: "Đang chấm nhanh Offline. Khi bật khóa Gemini AI, hệ thống sẽ chấm sâu ngữ nghĩa, sắc thái ẩn dụ và đề xuất nâng cấp từng cụm từ.",
   };
 }
 
@@ -769,8 +803,8 @@ export const ESSAY_PROMPTS: EssayPrompt[] = [
     taskType: "hsk6_summary",
     level: 6,
     title: "缩写 · Lựa chọn giữa tốc độ và sự bền bỉ",
-    promptVi: "Đọc kỹ câu chuyện bên dưới (chuẩn thi HSK 6: đọc 10 phút rồi bấm Ẩn văn bản gốc), sau đó viết lại bằng lời của chính bạn dài 200–380 chữ Hán. Tuyệt đối không chép nguyên văn!",
-    minChars: 180,
+    promptVi: "Đọc kỹ câu chuyện bên dưới (chuẩn thi HSK 6: đọc 10 phút rồi bấm Ẩn đề để viết), sau đó viết lại bằng lời của chính bạn dài 200–400 chữ Hán. Tuyệt đối không chép nguyên văn!",
+    minChars: 200,
     maxChars: 400,
     keywords: ["创业", "质量", "口碑", "坚持"],
     sourcePassage:
@@ -787,8 +821,8 @@ export const ESSAY_PROMPTS: EssayPrompt[] = [
     taskType: "hsk6_summary",
     level: 6,
     title: "缩写 · Chiếc ghế gỗ ở tiệm sửa đồng hồ cũ",
-    promptVi: "Đọc câu chuyện về người thợ sửa đồng hồ lão thành, ẩn bài đọc và viết lại bản tóm tắt (缩写) khoảng 200–380 chữ Hán, giữ đúng mạch cốt truyện và diễn đạt lại bằng ngôn ngữ của bạn.",
-    minChars: 180,
+    promptVi: "Đọc câu chuyện về người thợ sửa đồng hồ lão thành, ẩn đề đọc và viết lại bản tóm tắt (缩写) khoảng 200–400 chữ Hán, giữ đúng mạch cốt truyện và diễn đạt lại bằng ngôn ngữ của bạn.",
+    minChars: 200,
     maxChars: 400,
     keywords: ["修表", "耐心", "手艺", "传承"],
     sourcePassage:

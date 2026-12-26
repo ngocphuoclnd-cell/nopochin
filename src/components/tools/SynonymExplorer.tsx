@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Scale, Sparkles, Volume2, CheckCircle2, XCircle, RotateCcw, Search, ArrowRight, Plus, Check } from "lucide-react";
+import { Scale, Sparkles, Volume2, CheckCircle2, XCircle, RotateCcw, Search, ArrowRight, Plus, Check, X } from "lucide-react";
 import { SYNONYM_GROUPS, WRITTEN_UPGRADES, type SynonymGroup } from "@/lib/synonyms";
 import { levelLabel } from "@/lib/levels";
 import { speak } from "@/lib/tts";
@@ -88,7 +88,7 @@ export function SynonymExplorer() {
             <button
               key={k}
               type="button"
-              onClick={() => { setTab(k); setPicked(null); }}
+              onClick={() => { setTab(k); setQ(""); setPicked(null); }}
               data-testid={`syn-tab-${k}`}
               className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${tab === k ? "bg-primary text-on-primary" : "text-muted hover:text-ink"}`}
             >
@@ -119,8 +119,18 @@ export function SynonymExplorer() {
             onChange={(e) => setQ(e.target.value)}
             aria-label="Tìm cặp từ đồng nghĩa hoặc văn viết"
             placeholder="Tìm nhanh: 适合, 截至, 遏制, 至关重要, phù hợp, ngăn chặn…"
-            className="w-full rounded-2xl border border-border bg-surface pl-10 pr-4 py-3 text-sm outline-none focus:border-primary han-sans"
+            className="w-full rounded-2xl border border-border bg-surface pl-10 pr-10 py-3 text-sm outline-none focus:border-primary han-sans"
           />
+          {q && (
+            <button
+              type="button"
+              onClick={() => setQ("")}
+              aria-label="Xóa từ khóa tìm kiếm"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full hover:bg-bg-soft grid place-items-center text-muted"
+            >
+              <X size={14} />
+            </button>
+          )}
         </div>
       )}
 
@@ -230,6 +240,14 @@ export function SynonymExplorer() {
               </div>
             </div>
           ))}
+          {!filteredUpgrades.length && (
+            <div className="card p-6 text-center text-muted md:col-span-2 space-y-2">
+              <div>Không tìm thấy cặp Khẩu ngữ → Văn viết phù hợp với bộ lọc hiện tại.</div>
+              <button type="button" onClick={() => { setQ(""); setLvFilter("all"); }} className="btn btn-ghost text-xs">
+                Xóa bộ lọc
+              </button>
+            </div>
+          )}
         </div>
       )}
 

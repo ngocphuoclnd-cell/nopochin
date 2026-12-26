@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Send, Volume2, Mic, Square, RotateCcw, Sparkles, Eye, Loader2, Headphones } from "lucide-react";
 import {
   ROLEPLAY_SCENARIOS,
@@ -53,8 +53,14 @@ export function AiRoleplayChat() {
   const [errorMsg, setErrorMsg] = useState("");
   const [recording, setRecording] = useState(false);
   const [stopFn, setStopFn] = useState<(() => void) | null>(null);
+  const chatScrollRef = useRef<HTMLDivElement>(null);
   const addXp = useProgress((s) => s.addXp);
   const logActivity = useProgress((s) => s.logActivity);
+
+  useEffect(() => {
+    const box = chatScrollRef.current;
+    if (box) box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
+  }, [messages.length, busy]);
 
   const sessionStats = useMemo(() => {
     const userMsgs = messages.filter((m) => m.role === "user");
@@ -261,7 +267,7 @@ export function AiRoleplayChat() {
       )}
 
       {/* Khung hội thoại */}
-      <div className="rounded-2xl bg-bg border border-border p-4 space-y-3 max-h-[420px] overflow-y-auto scrollbar-thin">
+      <div ref={chatScrollRef} className="rounded-2xl bg-bg border border-border p-4 space-y-3 max-h-[420px] overflow-y-auto scrollbar-thin">
         {messages.map((m, idx) => (
           <div key={idx} className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}>
             <div
@@ -275,7 +281,7 @@ export function AiRoleplayChat() {
                   type="button"
                   aria-label="Nghe lời thoại này"
                   onClick={() => speak(m.zh, { rate: level >= 6 ? 0.95 : 0.9 })}
-                  className={`shrink-0 p-1 rounded-lg ${m.role === "user" ? "text-gold hover:bg-white/10" : "text-primary hover:bg-bg-soft"}`}
+                  className={`shrink-0 p-1 rounded-lg ${m.role === "user" ? "text-on-primary/90 hover:bg-white/15" : "text-primary hover:bg-bg-soft"}`}
                 >
                   <Volume2 size={15} />
                 </button>

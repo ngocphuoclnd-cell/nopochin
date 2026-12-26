@@ -105,7 +105,7 @@ export function LevelView({ meta }: { meta: LevelMeta }) {
   }, [data, wordQuery, oldFilter, lessons, skipped]);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-8">
+    <div className="mx-auto max-w-6xl px-4 pt-8 overflow-x-clip">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
           <div className="text-xs font-bold tracking-[0.2em] uppercase" style={{ color: LEVEL_TEXT_COLORS[meta.level] }}>● Lộ trình từ vựng · {meta.short}</div>
@@ -129,9 +129,9 @@ export function LevelView({ meta }: { meta: LevelMeta }) {
 
         <section className="card p-4 md:p-6 space-y-5 min-w-0">
           {/* mobile level switch */}
-          <div className="lg:hidden flex gap-2 overflow-x-auto scrollbar-thin pb-1">
+          <div className="lg:hidden flex flex-wrap gap-1.5">
             {LEVELS.map((l) => (
-              <Link key={l.level} href={`/lo-trinh/hsk/${l.level}`} className={`pill shrink-0 !px-3 !py-1.5 ${l.level === meta.level ? "bg-primary text-on-primary" : "bg-bg-soft"}`}>
+              <Link key={l.level} href={`/lo-trinh/hsk/${l.level}`} className={`pill shrink-0 !px-2.5 !py-1 text-xs ${l.level === meta.level ? "bg-primary text-on-primary" : "bg-bg-soft"}`}>
                 {levelLabel(l.level)}
               </Link>
             ))}
@@ -203,13 +203,13 @@ export function LevelView({ meta }: { meta: LevelMeta }) {
                         {hz(word)}
                       </button>
                       <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5 text-xs">
+                        <div className="flex flex-wrap items-center gap-1.5 text-xs">
                           <span className="font-semibold">{word.py}</span>
                           {word.hv && <span className="text-muted uppercase">· {word.hv}</span>}
                           {word.old ? (
-                            <span className="pill bg-gold-soft !text-[10px] !py-0 !px-1.5">2.0 Cấp {word.old}</span>
+                            <span className="pill bg-gold-soft !text-[10px] !py-0 !px-1.5 whitespace-nowrap shrink-0">2.0 Cấp {word.old}</span>
                           ) : (
-                            <span className="pill bg-primary-soft text-primary !text-[10px] !py-0 !px-1.5">Mới 3.0</span>
+                            <span className="pill bg-primary-soft text-primary !text-[10px] !py-0 !px-1.5 whitespace-nowrap shrink-0">Mới 3.0</span>
                           )}
                         </div>
                         <div className="text-xs text-muted truncate">{word.vi[0] ?? word.en[0]}</div>
@@ -251,14 +251,14 @@ export function LevelView({ meta }: { meta: LevelMeta }) {
                   </span>
                 </button>
                 {open && (
-                  <div className="p-3 grid gap-3">
+                  <div className="p-3 grid grid-cols-1 gap-3 [&>*]:min-w-0">
                     {chap.map((l) => (
                       <LessonCard key={l.id} lesson={l} unlocked={mounted && isUnlocked(lessons, data, l.index, skipped)} progress={mounted ? lessons[l.id] : undefined} isCurrent={mounted && l.index === current} />
                     ))}
-                    <div className={`rounded-2xl border-2 border-dashed p-4 flex flex-wrap items-center justify-between gap-3 ${mounted && lessons[chapterKey(meta.level, ci + 1)]?.passed ? "border-jade/50 bg-jade-soft/40" : "border-border"}`}>
-                      <div className="flex items-center gap-3">
-                        <ShieldCheck className={mounted && lessons[chapterKey(meta.level, ci + 1)]?.passed ? "text-jade" : "text-muted"} />
-                        <div>
+                    <div className={`rounded-2xl border-2 border-dashed p-4 flex flex-wrap items-center justify-between gap-3 min-w-0 ${mounted && lessons[chapterKey(meta.level, ci + 1)]?.passed ? "border-jade/50 bg-jade-soft/40" : "border-border"}`}>
+                      <div className="flex items-center gap-3 min-w-0">
+                        <ShieldCheck className={`shrink-0 ${mounted && lessons[chapterKey(meta.level, ci + 1)]?.passed ? "text-jade" : "text-muted"}`} />
+                        <div className="min-w-0">
                           <div className="font-bold">Kiểm tra định kỳ · Chặng {ci + 1}</div>
                           <div className="text-xs text-muted">
                             {mounted && lessons[chapterKey(meta.level, ci + 1)]?.passed
@@ -269,19 +269,19 @@ export function LevelView({ meta }: { meta: LevelMeta }) {
                       </div>
                       <Link href={`/lo-trinh/hsk/${meta.level}/kiem-tra/?chang=${ci + 1}`} className="btn btn-ghost !py-2">Làm bài kiểm tra</Link>
                     </div>
-                    <div className="rounded-2xl bg-bg p-3.5 border border-border space-y-2" data-testid="chapter-cross-links">
+                    <div className="rounded-2xl bg-bg p-3.5 border border-border space-y-2 min-w-0 overflow-hidden" data-testid="chapter-cross-links">
                       <div className="text-xs font-bold uppercase tracking-wider text-primary">
                         Thực hành phản xạ câu cho Chặng {ci + 1} (Giao tiếp & Đọc hiểu)
                       </div>
-                      <div className="grid sm:grid-cols-2 gap-2">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 [&>*]:min-w-0">
                         {dialoguesForLevel(meta.level, ci, 1).map((d) => (
                           <Link
                             key={d.slug}
                             href={`/giao-tiep/${d.slug}/`}
-                            className="rounded-xl border border-border bg-surface hover:border-primary p-2.5 flex items-center gap-2.5 transition text-xs"
+                            className="rounded-xl border border-border bg-surface hover:border-primary p-2.5 flex items-center gap-2.5 transition text-xs min-w-0 overflow-hidden"
                           >
                             <MessagesSquare size={16} className="text-primary shrink-0" />
-                            <span className="min-w-0">
+                            <span className="min-w-0 flex-1">
                               <b className="block truncate">Giao tiếp: {d.title}</b>
                               <span className="text-muted han-sans truncate block">{d.titleZh}</span>
                             </span>
@@ -291,10 +291,10 @@ export function LevelView({ meta }: { meta: LevelMeta }) {
                           <Link
                             key={r.slug}
                             href={`/doc/${r.slug}/`}
-                            className="rounded-xl border border-border bg-surface hover:border-jade p-2.5 flex items-center gap-2.5 transition text-xs"
+                            className="rounded-xl border border-border bg-surface hover:border-jade p-2.5 flex items-center gap-2.5 transition text-xs min-w-0 overflow-hidden"
                           >
                             <BookOpenText size={16} className="text-jade shrink-0" />
-                            <span className="min-w-0">
+                            <span className="min-w-0 flex-1">
                               <b className="block truncate">Bài đọc: {r.titleVi}</b>
                               <span className="text-muted han-sans truncate block">{r.title}</span>
                             </span>

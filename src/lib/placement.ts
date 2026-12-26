@@ -19,12 +19,12 @@ export const PLACEMENT_QUESTIONS: PlacementQuestion[] = [
     promptVi: "Câu sau có nghĩa là gì?",
     zh: "请问，火车站怎么走？",
     options: [
-      "Xin hỏi, ga tàu hỏa đi đường nào?",
       "Xin hỏi, vé tàu hỏa bao nhiêu tiền?",
       "Tàu hỏa mấy giờ khởi hành?",
+      "Xin hỏi, ga tàu hỏa đi đường nào?",
       "Tôi muốn đến sân bay bằng tàu.",
     ],
-    answer: 0,
+    answer: 2,
   },
   {
     id: "pl-2",
@@ -32,8 +32,8 @@ export const PLACEMENT_QUESTIONS: PlacementQuestion[] = [
     levelTag: "HSK 2",
     promptVi: "Chọn từ đúng điền vào chỗ trống:",
     zh: "今天___昨天冷得多，你多穿点儿衣服吧。",
-    options: ["比", "跟", "把", "被"],
-    answer: 0,
+    options: ["跟", "比", "把", "被"],
+    answer: 1,
   },
   {
     id: "pl-3",
@@ -55,8 +55,8 @@ export const PLACEMENT_QUESTIONS: PlacementQuestion[] = [
     levelTag: "HSK 4",
     promptVi: "Chọn cặp liên từ đúng ngữ cảnh:",
     zh: "___你已经答应负责这个项目，___应该全力以赴按时完成。",
-    options: ["既然…就…", "虽然…可是…", "不仅…而且…", "宁可…也不…"],
-    answer: 0,
+    options: ["虽然…可是…", "不仅…而且…", "宁可…也不…", "既然…就…"],
+    answer: 3,
   },
   {
     id: "pl-5",
@@ -64,8 +64,8 @@ export const PLACEMENT_QUESTIONS: PlacementQuestion[] = [
     levelTag: "HSK 5–6",
     promptVi: "Chọn từ chuẩn sắc thái và kết hợp từ (近义词):",
     zh: "这套教材非常适合初学者，但价格___贵了一点儿。",
-    options: ["未免", "避免", "以免", "幸免"],
-    answer: 0,
+    options: ["避免", "未免", "以免", "幸免"],
+    answer: 1,
   },
   {
     id: "pl-6",
@@ -74,12 +74,12 @@ export const PLACEMENT_QUESTIONS: PlacementQuestion[] = [
     promptVi: "Câu văn viết học thuật/thương mại sau nhấn mạnh điều gì?",
     zh: "鉴于近期国际供应链大幅波动，双方一致同意调整交货期限，以降低履约风险。",
     options: [
-      "Xét chuỗi cung ứng toàn cầu biến động mạnh, hai bên thống nhất điều chỉnh hạn giao hàng để giảm rủi ro hợp đồng.",
       "Hai bên quyết định hủy bỏ hoàn toàn hợp đồng vì giá vận chuyển tăng cao.",
       "Bên bán tự ý thay đổi ngày giao hàng mà không cần sự đồng ý của đối tác.",
+      "Xét chuỗi cung ứng toàn cầu biến động mạnh, hai bên thống nhất điều chỉnh hạn giao hàng để giảm rủi ro hợp đồng.",
       "Chuỗi cung ứng quốc tế đã ổn định trở lại nên hai bên tăng gấp đôi sản lượng.",
     ],
-    answer: 0,
+    answer: 2,
   },
 ];
 

@@ -37,7 +37,7 @@ export function FloatingTools() {
 
   return (
     <>
-      <div className="hidden lg:flex print:!hidden fixed lg:bottom-4 lg:right-4 z-40 gap-2">
+      <div className="hidden lg:flex print:!hidden fixed lg:bottom-4 lg:right-4 z-30 gap-2">
         <button
           onClick={() => {
             setZen((z) => {

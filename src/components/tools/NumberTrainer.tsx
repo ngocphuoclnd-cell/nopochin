@@ -224,9 +224,15 @@ export function NumberTrainer() {
         );
       })()}
       <div className="card p-4 text-sm text-muted space-y-1">
-        <div><b className="text-ink">Ghi nhớ nhanh:</b> 0 零 · 2 trước lượng từ/百/千/万 đọc 两 · 10 000 = 一万 (vạn), 1 000 000 = 一百万, 100 000 000 = 一亿.</div>
-        <div>Số điện thoại đọc từng chữ số, số 1 đọc <b>yāo (幺)</b> để khỏi nhầm với 7. Giá tiền nói <b>块</b> (đồng) và <b>毛</b> (hào): 12,5 (hoặc 12.5) tệ = 十二块五.</div>
-        <div>Giờ: 点 (giờ) · 半 (rưỡi) · 一刻 (15 phút) · 差 (kém) · 凌晨 (rạng sáng 0–5h) · 上午 (sáng) · 下午 (chiều) · 晚上 (tối). Ngày: năm (年) → tháng (月) → ngày (号).</div>
+        <div>
+          <b className="text-ink">Ghi nhớ nhanh:</b> 0 {dzh("零")} · 2 trước lượng từ/{dzh("百")}/{dzh("千")}/{dzh("万")} đọc {dzh("两")} · 10 000 = {dzh("一万")} (vạn), 1 000 000 = {dzh("一百万")}, 100 000 000 = {dzh("一亿")}.
+        </div>
+        <div>
+          Số điện thoại đọc từng chữ số, số 1 đọc <b>yāo ({dzh("幺")})</b> để khỏi nhầm với 7. Giá tiền nói <b>{dzh("块")}</b> (đồng) và <b>{dzh("毛")}</b> (hào): 12,5 (hoặc 12.5) tệ = {dzh("十二块五")}.
+        </div>
+        <div>
+          Giờ: {dzh("点")} (giờ) · {dzh("半")} (rưỡi) · {dzh("一刻")} (15 phút) · {dzh("差")} (kém) · {dzh("凌晨")} (rạng sáng 0–5h) · {dzh("上午")} (sáng) · {dzh("下午")} (chiều) · {dzh("晚上")} (tối). Ngày: năm ({dzh("年")}) → tháng ({dzh("月")}) → ngày ({dzh("号")}).
+        </div>
       </div>
     </div>
   );

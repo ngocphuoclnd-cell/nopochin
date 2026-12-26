@@ -19,6 +19,7 @@ export function AiTutorHub() {
   const queryTab = parseTab(searchParams.get("tab"));
   const initialTarget = searchParams.get("target")?.trim().slice(0, 80) || undefined;
   const initialSource = searchParams.get("source")?.trim().slice(0, 500) || undefined;
+  const initialRef = searchParams.get("ref")?.trim().slice(0, 500) || undefined;
   const rawDir = searchParams.get("dir");
   const initialDir = rawDir === "zh2vi" || rawDir === "vi2zh" ? rawDir : undefined;
   const rawLv = Number(searchParams.get("lv"));
@@ -97,6 +98,7 @@ export function AiTutorHub() {
           key={`tr-${initialDir ?? ""}-${initialSource ?? ""}`}
           initialDir={initialDir}
           initialSource={initialSource}
+          initialRef={initialRef}
           initialLevel={initialLevel}
         />
       )}

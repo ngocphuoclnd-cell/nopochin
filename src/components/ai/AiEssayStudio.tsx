@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   FileText,
   Sparkles,
@@ -70,6 +70,11 @@ export function AiEssayStudio() {
   const [stopFn, setStopFn] = useState<(() => void) | null>(null);
   const [result, setResult] = useState<EssayOutput | null>(null);
   const [errorMsg, setErrorMsg] = useState("");
+  const resultRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (result) resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [result]);
 
   const addXp = useProgress((s) => s.addXp);
   const logActivity = useProgress((s) => s.logActivity);
@@ -180,13 +185,17 @@ export function AiEssayStudio() {
       }
       const out = (await res.json()) as EssayOutput;
       setResult(out);
-      addXp(out.score >= 80 ? 15 : 8);
-      logActivity("learn", 2);
+      if (out.score >= 50) {
+        addXp(out.score >= 80 ? 15 : 8);
+        logActivity("learn", 2);
+      }
     } catch {
       const fb = gradeEssayOffline(payload);
       setResult(fb);
-      addXp(6);
-      logActivity("learn", 1);
+      if (fb.score >= 50) {
+        addXp(6);
+        logActivity("learn", 1);
+      }
     } finally {
       setBusy(false);
     }
@@ -427,7 +436,7 @@ export function AiEssayStudio() {
 
       {/* Kết quả chấm 4 tiêu chí */}
       {result && (
-        <div className="rounded-2xl bg-bg border border-border p-4 md:p-5 space-y-4 animate-pop" data-testid="essay-result">
+        <div ref={resultRef} className="rounded-2xl bg-bg border border-border p-4 md:p-5 space-y-4 animate-pop" data-testid="essay-result">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <span
