@@ -55,6 +55,42 @@ describe("P1 · định vị và chấm điểm", () => {
 
 describe("P1 · ranh giới từ", () => {
   const reviewed = read<Record<string, [string, string]>>("content/reviewed-examples.json");
+  const advanced = read<[string, string, string][]>("content/advanced-examples.json");
+  const targets = new Map<string, string>();
+  for (const [marked, vi, py] of advanced) {
+    const zh = marked.replace(/[\[\]]/g, "");
+    for (const [, hz] of marked.matchAll(/\[([^\]]+)\]/g)) {
+      if (reviewed[hz]) throw new Error(`Trùng từ đích ${hz}`);
+      reviewed[hz] = [zh.replace(hz, `[${hz}]`), vi];
+      targets.set(hz, py);
+    }
+  }
+
+  it("HSK 7–9 có đủ ví dụ, dịch, phiên âm và chỉ che từ đích của từng thẻ mới", () => {
+    const level = read<LevelData>("public/data/hsk/7.json");
+    const checked = new Set<string>();
+    expect(level.lessons.flatMap((l) => l.words)).toHaveLength(4876);
+    for (const lesson of level.lessons) {
+      const sentences = new Set<string>();
+      for (const word of lesson.words) {
+        const ex = word.ex?.[0];
+        expect(ex?.zh && ex.py && ex.vi).toBeTruthy();
+        if (!targets.has(word.hz) || !ex) continue;
+        expect(sentences.has(ex.zh)).toBe(false);
+        sentences.add(ex.zh);
+        checked.add(word.hz);
+        expect([clozeText(ex, word.hz, `[${word.hz}]`), ex.vi]).toEqual(reviewed[word.hz]);
+        expect(ex.py).toBe(targets.get(word.hz));
+        // A rhotic suffix shares the preceding syllable, unlike ér in 女儿.
+        const syllables = ex.py.split(" ");
+        const rhotic = syllables.filter((s) => s.endsWith("r") && !/^[eēéěè]r$/.test(s));
+        expect(syllables.length + rhotic.length).toBe([...ex.zh].length);
+      }
+    }
+    expect(checked.size).toBe(2628);
+    expect(checked.size).toBe(targets.size);
+  });
+
   it("giữ ví dụ mới ở các mục đã phát hiện lỗi và chỉ che đúng một vị trí đã duyệt", () => {
     for (const hz of "要点 国歌 常温 机关 理会 开办 动感 亲身 用意 心得 学说 友人 落成 上火 出任 须知 国学 列 有机 人手 人间".split(" ")) {
       const word = words.find((word) => word.hz === hz)!;

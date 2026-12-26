@@ -2,6 +2,7 @@
 // Chạy: npm run data:build  (cần chạy data:fetch trước)
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
+import { loadAdvancedExamples } from "./advanced-examples.mjs";
 import Bunzip from "seek-bzip";
 import { pinyin } from "pinyin-pro";
 
@@ -942,6 +943,13 @@ for (const w of words) {
   if (!w.ex?.length && customEx[w.hz]?.length) {
     w.ex = customEx[w.hz].slice(0, 2).map((c) => ({ zh: c.zh, py: pinyinZh(c.zh), vi: c.vi }));
   }
+}
+
+const advancedWords = new Map(words.filter((w) => w.lv === 7).map((w) => [w.hz, w]));
+for (const [hz, example] of await loadAdvancedExamples()) {
+  const word = advancedWords.get(hz);
+  if (!word || word.ex?.length) throw new Error(`Không thể bổ sung ví dụ HSK 7–9 cho ${hz}`);
+  word.ex = [example];
 }
 
 // ---------- 6. Chia bài ----------

@@ -1,8 +1,11 @@
 // Kiểm tra tính toàn vẹn dữ liệu sau khi build. Chạy: npm run data:validate
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { loadAdvancedExamples } from "./advanced-examples.mjs";
 
 const reviewed = JSON.parse(await readFile(path.resolve("content/reviewed-examples.json"), "utf8"));
+const advanced = await loadAdvancedExamples();
+let advancedCount = 0;
 const checked = new Set();
 const errors = [];
 const warn = [];
@@ -29,12 +32,22 @@ for (let lv = 1; lv <= 7; lv++) {
         hsk14Total++;
         if (w.ex?.length) hsk14Ex++;
       }
+      const expected = lv === 7 && advanced.get(w.hz);
+      if (lv === 7 && !w.ex?.length) errors.push(`${w.id}: thiếu ví dụ HSK 7–9`);
+      if (expected) {
+        advancedCount++;
+        const ex = w.ex?.[0];
+        if (w.ex?.length !== 1 || ex?.zh !== expected.zh || ex?.py !== expected.py ||
+            ex?.vi !== expected.vi || ex?.at !== expected.at) {
+          errors.push(`${w.id}: ví dụ HSK 7–9 khác bản nguồn`);
+        }
+      }
       for (const e of w.ex ?? []) {
         allEx++;
         if (e.at !== undefined) {
           const marked = e.zh.slice(0, e.at) + `[${w.hz}]` + e.zh.slice(e.at + w.hz.length);
           if (!Number.isInteger(e.at) || e.at < 0 || !e.zh.startsWith(w.hz, e.at) ||
-              reviewed[w.hz]?.[0] !== marked || reviewed[w.hz]?.[1] !== e.vi) {
+              (!expected && (reviewed[w.hz]?.[0] !== marked || reviewed[w.hz]?.[1] !== e.vi))) {
             errors.push(`${w.id}: vị trí điền từ chưa được duyệt`);
           }
           checked.add(w.hz);
@@ -47,6 +60,7 @@ for (let lv = 1; lv <= 7; lv++) {
 }
 
 for (const key of Object.keys(reviewed)) if (!checked.has(key)) errors.push(`Thiếu ví dụ đã duyệt: ${key}`);
+if (advancedCount !== advanced.size) errors.push("Thiếu từ đích trong bộ ví dụ HSK 7–9");
 if (hsk14Total !== hsk14Ex) errors.push("Thiếu ví dụ HSK 1–4");
 const dict = JSON.parse(await readFile(path.resolve("public/data/dict.json"), "utf8"));
 if (dict.length < 100000) errors.push(`Từ điển quá ít mục: ${dict.length}`);

@@ -27,8 +27,11 @@ test("giữ thứ tự thẻ cần ôn, 9/10 thẻ đã nhớ và chỉ thưởn
   const progress = page.getByTestId("study-progress");
   const rate = async (key: string) => {
     await page.keyboard.press("Space");
-    await expect(page.getByRole("button", { name: /Đã nhớ/ })).toBeEnabled();
-    await page.keyboard.press(key);
+    const remembered = page.getByRole("button", { name: /Đã nhớ/ });
+    await expect(remembered).toBeEnabled();
+    // Ô pinyin tự nhận focus sau khi lật thẻ. Gửi phím chấm điểm bên ngoài ô nhập.
+    await expect(page.getByPlaceholder(/Gõ pinyin để nhớ chủ động/)).toBeFocused();
+    await remembered.press(key);
     await expect(page.getByRole("button", { name: /Đã nhớ/ }).and(page.locator(":enabled"))).toHaveCount(0);
   };
   await expect(progress).toHaveText("0/10");
