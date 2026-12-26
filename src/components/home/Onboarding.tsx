@@ -6,7 +6,7 @@ import { Sprout, BookOpen, MessagesSquare, GraduationCap, Layers, Clock, Sparkle
 import { useProgress, type LearnGoal } from "@/store/progress";
 import { useMounted } from "@/lib/useMounted";
 import { useFocusTrap } from "@/lib/useFocusTrap";
-import { PLACEMENT_QUESTIONS, computePlacementLevel, type PlacementResult } from "@/lib/placement";
+import { createPlacement, PLACEMENT_QUESTIONS, computePlacementLevel, type PlacementResult } from "@/lib/placement";
 import { LEVELS, lessonId, levelLabel } from "@/lib/levels";
 
 const TIME: [number, string, string][] = [
@@ -49,6 +49,7 @@ export function Onboarding() {
   const [daily, setDaily] = useState(50);
 
   // Trạng thái bài Chẩn đoán Định vị 60 giây
+  const [questions, setQuestions] = useState(PLACEMENT_QUESTIONS);
   const [diagMode, setDiagMode] = useState(false);
   const [diagIdx, setDiagIdx] = useState(0);
   const [diagAnswers, setDiagAnswers] = useState<(number | null)[]>(() => PLACEMENT_QUESTIONS.map(() => null));
@@ -118,7 +119,7 @@ export function Onboarding() {
     if (diagIdx + 1 < PLACEMENT_QUESTIONS.length) {
       setDiagIdx(diagIdx + 1);
     } else {
-      const res = computePlacementLevel(nextAns);
+      const res = computePlacementLevel(nextAns, questions);
       setDiagResult(res);
       setTier(res.level === 1 ? "zero" : res.level === 2 ? "basic" : res.level <= 4 ? "mid" : "advanced");
       setDiagMode(false);
@@ -154,7 +155,7 @@ export function Onboarding() {
           <div className="space-y-4" data-testid="placement-quiz">
             <div className="flex items-center justify-between text-xs text-muted">
               <span className="pill bg-primary text-on-primary font-bold">
-                Chẩn đoán 60s · Câu {diagIdx + 1}/{PLACEMENT_QUESTIONS.length} ({PLACEMENT_QUESTIONS[diagIdx].levelTag})
+                Chẩn đoán 60s · Câu {diagIdx + 1}/{PLACEMENT_QUESTIONS.length} ({questions[diagIdx].levelTag})
               </span>
               <button type="button" onClick={() => setDiagMode(false)} className="hover:text-ink font-semibold">
                 ← Quay lại
@@ -167,15 +168,15 @@ export function Onboarding() {
               />
             </div>
             <div>
-              <div className="text-xs text-muted font-semibold">{PLACEMENT_QUESTIONS[diagIdx].promptVi}</div>
+              <div className="text-xs text-muted font-semibold">{questions[diagIdx].promptVi}</div>
               <div className="han-sans text-xl sm:text-2xl font-bold mt-1.5 leading-relaxed">
-                {PLACEMENT_QUESTIONS[diagIdx].zh}
+                {questions[diagIdx].zh}
               </div>
             </div>
             <div className="grid gap-2">
-              {PLACEMENT_QUESTIONS[diagIdx].options.map((opt, idx) => (
+              {questions[diagIdx].options.map((opt, idx) => (
                 <button
-                  key={`${PLACEMENT_QUESTIONS[diagIdx].id}-${idx}`}
+                  key={`${questions[diagIdx].id}-${idx}`}
                   type="button"
                   data-testid={`placement-opt-${idx}`}
                   onClick={() => handleDiagPick(idx)}
@@ -210,6 +211,7 @@ export function Onboarding() {
                   type="button"
                   data-testid="start-placement-btn"
                   onClick={() => {
+                    setQuestions(createPlacement());
                     setDiagIdx(0);
                     setDiagAnswers(PLACEMENT_QUESTIONS.map(() => null));
                     setDiagMode(true);

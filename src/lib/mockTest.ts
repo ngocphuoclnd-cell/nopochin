@@ -1,4 +1,6 @@
 // Sinh đề thi thử mô phỏng dạng bài HSK 3.0 từ dữ liệu NopoChin (không phải đề chính thức).
+import { passedMock } from "./assessment";
+import { clozeText } from "./cloze";
 import type { Word } from "@/lib/types";
 import { equivHanzi } from "@/lib/trad";
 
@@ -68,7 +70,7 @@ function pickDistinct(pool: string[], exclude: string, n: number, r: () => numbe
   return out;
 }
 
-interface Sent { zh: string; py?: string; vi: string; tk?: string[]; word: Word }
+interface Sent { fill?: string; zh: string; py?: string; vi: string; tk?: string[]; word: Word }
 
 export function buildMockTest(level: number, words: Word[], src: MockSource, seed = Date.now()): MockQ[] {
   const r = rng(seed);
@@ -89,7 +91,7 @@ export function buildMockTest(level: number, words: Word[], src: MockSource, see
           if (outOfLv > maxOut) continue;
         }
         seenSent.add(e.zh);
-        arr.push({ zh: e.zh, py: e.py, vi: e.vi, tk: e.tk, word: w });
+        arr.push({ fill: clozeText(e, w.hz, "（　）"), zh: e.zh, py: e.py, vi: e.vi, tk: e.tk, word: w });
       }
     }
     return arr;
@@ -143,7 +145,8 @@ export function buildMockTest(level: number, words: Word[], src: MockSource, see
         continue;
       }
     }
-    const s = takeSent();
+    // Dành câu đã duyệt cho phần điền từ.
+    const s = takeSent((x) => !x.fill) ?? takeSent();
     if (!s) break;
     if (kind === "listen-tf") {
       const truth = r() < 0.5;
@@ -178,10 +181,17 @@ export function buildMockTest(level: number, words: Word[], src: MockSource, see
         }
       }
     }
-    const s = takeSent((x) => x.zh.includes(x.word.hz));
-    if (!s) break;
+    const s = takeSent((x) => !!x.fill);
+    if (!s) {
+      // Kho ngoại tuyến cũ có thể chưa lưu vị trí từ. Giữ đủ câu bằng dạng đọc chọn nghĩa.
+      const alt = takeSent();
+      if (!alt) break;
+      qs.push({ id: id(), section: "doc", kind: "read-passage", text: alt.zh, answer: alt.vi,
+        options: shuffle([alt.vi, ...pickDistinct(viPool, alt.vi, 3, r)], r), explain: alt.vi });
+      continue;
+    }
     const sameLen = hzPool.filter((h) => [...h].length === [...s.word.hz].length);
-    qs.push({ id: id(), section: "doc", kind: "read-fill", text: s.zh.split(s.word.hz).join("（　）"), answer: s.word.hz, answerPy: s.word.py, options: shuffle([s.word.hz, ...pickDistinct(sameLen.length > 6 ? sameLen : hzPool, s.word.hz, 3, r)], r), explain: `${s.zh} — ${s.vi}` });
+    qs.push({ id: id(), section: "doc", kind: "read-fill", text: s.fill, answer: s.word.hz, answerPy: s.word.py, options: shuffle([s.word.hz, ...pickDistinct(sameLen.length > 6 ? sameLen : hzPool, s.word.hz, 3, r)], r), explain: `${s.zh} — ${s.vi}` });
   }
   // ---- VIẾT ----
   const isCleanOrderSent = (x: Sent) =>
@@ -238,5 +248,5 @@ export function scoreMock(qs: MockQ[], answers: Record<string, string>): MockSco
     max += 100;
   }
   const percent = max ? total / max : 0;
-  return { sections, total, max, percent, passed: percent >= 0.6 };
+  return { sections, total, max, percent, passed: passedMock(percent) };
 }

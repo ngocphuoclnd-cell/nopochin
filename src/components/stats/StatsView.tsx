@@ -1,4 +1,5 @@
 "use client";
+import { getMockHistory } from "@/lib/assessment";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Flame, Sparkles, BookCheck, Brain, Target, AlertTriangle, Play, Trophy } from "lucide-react";
@@ -81,13 +82,7 @@ export function StatsView() {
   const totalRoadmapLessons = LEVELS.reduce((a, m) => a + m.lessonCount, 0);
   const totalRoadmapDone = levelMastery.reduce((a, m) => a + m.passedInLv, 0);
   const overallMasteryPct = Math.min(100, Math.round((totalRoadmapDone / Math.max(1, totalRoadmapLessons)) * 100));
-  const allMocks = Object.entries(s.lessons)
-    .filter(([k]) => k.startsWith("m:"))
-    .map(([k, v]) => {
-      const [, lvRaw = "hsk1", atRaw = "0"] = k.split(":");
-      return { key: k, level: Number(lvRaw.replace("hsk", "")) || 1, at: Number(atRaw) || 0, best: v.best ?? 0, passed: !!v.passed };
-    })
-    .sort((a, b) => b.at - a.at);
+  const allMocks = getMockHistory(s.lessons);
   const mockHistory = allMocks.slice(0, 8);
 
   return (
@@ -183,7 +178,7 @@ export function StatsView() {
             {mockHistory.map((h) => (
               <div key={h.key} className="flex items-center justify-between py-2 gap-2">
                 <span><b>{levelLabel(h.level)}</b> · <span className="text-muted">{h.at ? new Date(h.at).toLocaleString("vi-VN") : "—"}</span></span>
-                <span className={`pill ${h.passed ? "bg-jade-soft text-jade" : "bg-danger-soft text-danger"}`}>{Math.round(h.best * 100)}% · {h.passed ? "Đạt" : "Chưa đạt"}</span>
+                <span className={`pill ${h.passed ? "bg-jade-soft text-jade" : "bg-danger-soft text-danger"}`}>{h.percent}% · {h.passed ? "Đạt" : "Chưa đạt"}</span>
               </div>
             ))}
           </div>

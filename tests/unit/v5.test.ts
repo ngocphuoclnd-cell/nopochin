@@ -166,8 +166,9 @@ describe("Lớp 3 — Đo cao độ Thanh điệu (Web Audio F0) & Trợ lý AI 
       target: "既然…就…",
       level: 4,
     });
-    expect(goodJiran.isNatural).toBe(true);
-    expect(goodJiran.score).toBeGreaterThanOrEqual(85);
+    expect(goodJiran.vietnameseTrapVi).toBeUndefined();
+    expect(goodJiran.isNatural).toBeNull();
+    expect(goodJiran.score).toBeNull();
 
     const rp = replyRoleplayOffline({
       scenarioId: "tra-sua",

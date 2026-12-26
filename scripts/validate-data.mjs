@@ -2,6 +2,8 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
+const reviewed = JSON.parse(await readFile(path.resolve("content/reviewed-examples.json"), "utf8"));
+const checked = new Set();
 const errors = [];
 const warn = [];
 const ids = new Set();
@@ -29,6 +31,14 @@ for (let lv = 1; lv <= 7; lv++) {
       }
       for (const e of w.ex ?? []) {
         allEx++;
+        if (e.at !== undefined) {
+          const marked = e.zh.slice(0, e.at) + `[${w.hz}]` + e.zh.slice(e.at + w.hz.length);
+          if (!Number.isInteger(e.at) || e.at < 0 || !e.zh.startsWith(w.hz, e.at) ||
+              reviewed[w.hz]?.[0] !== marked || reviewed[w.hz]?.[1] !== e.vi) {
+            errors.push(`${w.id}: vị trí điền từ chưa được duyệt`);
+          }
+          checked.add(w.hz);
+        }
         if (e.vi) allExVi++;
         else errors.push(`${w.id} ${w.hz}: câu ví dụ thiếu dịch tiếng Việt "${e.zh}"`);
       }
@@ -36,6 +46,8 @@ for (let lv = 1; lv <= 7; lv++) {
   });
 }
 
+for (const key of Object.keys(reviewed)) if (!checked.has(key)) errors.push(`Thiếu ví dụ đã duyệt: ${key}`);
+if (hsk14Total !== hsk14Ex) errors.push("Thiếu ví dụ HSK 1–4");
 const dict = JSON.parse(await readFile(path.resolve("public/data/dict.json"), "utf8"));
 if (dict.length < 100000) errors.push(`Từ điển quá ít mục: ${dict.length}`);
 const dictCore = JSON.parse(await readFile(path.resolve("public/data/dict-core.json"), "utf8"));

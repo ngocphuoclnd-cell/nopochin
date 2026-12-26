@@ -1,4 +1,5 @@
 // Hợp nhất tiến độ học tập đa thiết bị không mất dữ liệu (Offline-first CRDT-style merge).
+import { normalizeMock } from "./assessment";
 import {
   DEFAULT_SETTINGS,
   EMPTY_DAY,
@@ -107,7 +108,7 @@ export function mergeProgress(localRaw: Partial<DataState>, remoteRaw: Partial<D
     if (a?.stars !== undefined || b?.stars !== undefined) entry.stars = Math.max(a?.stars ?? 0, b?.stars ?? 0);
     const u = maxIso(a?.updatedAt, b?.updatedAt);
     if (u) entry.updatedAt = u;
-    lessons[id] = entry;
+    lessons[id] = normalizeMock(id, entry);
   }
 
   // 2. Cấp đã vượt cấp (skipped)
@@ -262,7 +263,7 @@ export function compactStateForCloud(s: DataState): DataState {
     if (l.best !== undefined) out.best = round4(l.best);
     if (l.stars) out.stars = l.stars;
     if (l.updatedAt) out.updatedAt = compactIso(l.updatedAt);
-    lessons[id] = out;
+    lessons[id] = normalizeMock(id, out);
   }
 
   return {

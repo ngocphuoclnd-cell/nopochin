@@ -10,7 +10,7 @@ import { buildMockTest, isCorrect, KIND_LABEL, MOCK_CONFIG, scoreMock, SECTION_L
 import { commitTrailingPinyin } from "@/lib/ime";
 import { ImeCandidateInput } from "@/components/quiz/ImeCandidateInput";
 import { useProgress } from "@/store/progress";
-import { Rating } from "@/lib/srs";
+import { getMockHistory, MOCK_PASS } from "@/lib/assessment";
 import { useMounted } from "@/lib/useMounted";
 import { useDisplayZh } from "@/components/common/Tone";
 import type { Word } from "@/lib/types";
@@ -30,9 +30,9 @@ export function MockTest() {
   const lessons = useProgress((s) => s.lessons);
   const recordQuiz = useProgress((s) => s.recordQuiz);
   const addXp = useProgress((s) => s.addXp);
-  const logAnswer = useProgress((s) => s.logAnswer);
   const addToReview = useProgress((s) => s.addToReview);
-  const reviewCard = useProgress((s) => s.reviewCard);
+  const cards = useProgress((s) => s.cards);
+  const logAnswer = useProgress((s) => s.logAnswer);
   const [level, setLevel] = useState(1);
   const [qs, setQs] = useState<MockQ[] | null>(null);
   const [poolWords, setPoolWords] = useState<Word[]>([]);
@@ -47,7 +47,7 @@ export function MockTest() {
   const submittedRef = useRef(false);
   const submitRef = useRef<() => void>(() => {});
 
-  const history = useMemo(() => Object.entries(lessons).filter(([k]) => k.startsWith("m:")).map(([k, v]) => ({ level: Number(k.split(":")[1].replace("hsk", "")), at: Number(k.split(":")[2]), best: v.best ?? 0, passed: !!v.passed })).sort((a, b) => b.at - a.at).slice(0, 8), [lessons]);
+  const history = useMemo(() => getMockHistory(lessons).slice(0, 8), [lessons]);
 
   const start = async () => {
     setLoading(true);
@@ -102,19 +102,14 @@ export function MockTest() {
     const finalAnswers = resolveAllWriteAnswers(answers, qs);
     setAnswers(finalAnswers);
     const sc = scoreMock(qs, finalAnswers);
+    // Câu bỏ trống vẫn tính vào mẫu số. Chỉ một lượt ôn thật mới thay đổi lịch FSRS.
     for (const q of qs) {
-      const ok = isCorrect(q, finalAnswers[q.id]);
-      logAnswer(ok);
-      if (!ok) {
-        const matched = poolWords.find((w) => w.hz === q.answer);
-        if (matched) {
-          addToReview(`w:${matched.id}`);
-          reviewCard(`w:${matched.id}`, Rating.Again);
-        }
-      }
+      const answer = finalAnswers[q.id]?.trim();
+      if (answer) logAnswer(isCorrect(q, answer));
     }
     recordQuiz(`m:hsk${level}:${Date.now()}`, sc.percent);
-    addXp(Math.round(sc.percent * 50) + (sc.passed ? 20 : 0));
+    const reward = Math.round(sc.percent * 50) + (sc.passed ? 20 : 0);
+    if (reward) addXp(reward);
     setResult(sc);
     if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -167,7 +162,7 @@ export function MockTest() {
               {history.map((h) => (
                 <div key={h.at} className="flex items-center justify-between py-2">
                   <span>{levelLabel(h.level)} · {new Date(h.at).toLocaleString("vi-VN")}</span>
-                  <span className={`pill ${h.passed ? "bg-jade-soft text-jade" : "bg-danger-soft text-danger"}`}>{Math.round(h.best * 100)}% · {h.passed ? "Đạt" : "Chưa đạt"}</span>
+                  <span className={`pill ${h.passed ? "bg-jade-soft text-jade" : "bg-danger-soft text-danger"}`}>{h.percent}% · {h.passed ? "Đạt" : "Chưa đạt"}</span>
                 </div>
               ))}
             </div>
@@ -185,7 +180,7 @@ export function MockTest() {
           <Trophy className={`mx-auto ${result.passed ? "text-gold" : "text-muted"}`} size={48} />
           <h1 className="text-3xl font-extrabold mt-2">Kết quả thi thử {levelLabel(level)}</h1>
           <div className="text-6xl font-extrabold mt-3 tabular-nums" style={{ color: result.passed ? "var(--jade)" : "var(--danger)" }}>{result.total}<span className="text-2xl text-muted">/{result.max}</span></div>
-          <div className={`pill mt-2 ${result.passed ? "bg-jade-soft text-jade" : "bg-danger-soft text-danger"}`}>{result.passed ? "ĐẠT" : "CHƯA ĐẠT"} · cần ≥ {Math.round(result.max * 0.6)} điểm</div>
+          <div className={`pill mt-2 ${result.passed ? "bg-jade-soft text-jade" : "bg-danger-soft text-danger"}`}>{result.passed ? "ĐẠT" : "CHƯA ĐẠT"} · cần ≥ {Math.round(result.max * MOCK_PASS)} điểm</div>
           <div className="grid grid-cols-3 gap-3 mt-6 max-w-lg mx-auto">
             {SECTIONS.map((s) => (
               <div key={s} className="rounded-2xl bg-bg p-3">
@@ -206,6 +201,8 @@ export function MockTest() {
           <div className="space-y-3">
             {qs.map((q, k) => {
               const ok = isCorrect(q, answers[q.id]);
+              const missed = answers[q.id]?.trim() && !ok && (q.kind === "read-fill" || q.kind === "write-hanzi")
+                ? poolWords.find((w) => w.hz === q.answer) : undefined;
               const audioPy = q.audioPy ?? (q.audio && /\p{Script=Han}/u.test(q.audio) ? pinyin(q.audio) : null);
               const textPy = q.textPy ?? (q.text && /\p{Script=Han}/u.test(q.text) ? pinyin(q.text) : null);
               const ansPy = q.answerPy ?? (/\p{Script=Han}/u.test(q.answer) ? pinyin(q.answer) : null);
@@ -225,9 +222,15 @@ export function MockTest() {
                     </div>
                   )}
                   <div className="mt-1">
-                    Bạn chọn: <b className="han-sans">{answers[q.id] ? dzh(answers[q.id]) : "—"}</b> · Đáp án: <b className="han-sans text-jade">{dzh(q.answer)}</b>
+                    Bạn chọn: <b className="han-sans">{answers[q.id]?.trim() ? dzh(answers[q.id]) : "Bỏ trống"}</b> · Đáp án: <b className="han-sans text-jade">{dzh(q.answer)}</b>
                     {ansPy && <span className="text-xs text-muted ml-1">({ansPy})</span>}
                   </div>
+                  {missed && (
+                    <button className="btn btn-ghost text-xs mt-2" disabled={!!cards[`w:${missed.id}`]}
+                      onClick={() => addToReview(`w:${missed.id}`)}>
+                      {cards[`w:${missed.id}`] ? "Đã có trong lịch ôn" : `Thêm ${dzh(missed.hz)} vào lịch ôn`}
+                    </button>
+                  )}
                   {q.explain && <div className="text-xs text-muted mt-0.5 han-sans">{dzh(q.explain)}</div>}
                 </div>
               );
@@ -241,6 +244,10 @@ export function MockTest() {
   // ---------- đang làm bài ----------
   const q = qs[i];
   const left = Math.max(0, Math.round((endAt - now) / 1000));
+  const requestSubmit = () => {
+    const missing = qs.filter((item) => !answers[item.id]?.trim()).length;
+    if (!missing || confirm(`Còn ${missing} câu chưa làm. Nộp bài?`)) submit();
+  };
   const setAns = (v: string) => setAnswers((a) => ({ ...a, [q.id]: v }));
   const playCount = plays[q.id] ?? 0;
   const remainingPlays = Math.max(0, MAX_PLAYS - playCount);
@@ -264,7 +271,7 @@ export function MockTest() {
           })}
         </div>
         <span className={`ml-auto pill !py-1.5 tabular-nums ${left < 120 ? "bg-danger text-white" : "bg-gold-soft"}`} data-testid="mock-timer"><Clock size={13} /> {fmt(left)}</span>
-        <button onClick={() => { const resolved = resolveAllWriteAnswers(answers, qs); const countAns = Object.values(resolved).filter(Boolean).length; if (countAns < qs.length && !confirm(`Còn ${qs.length - countAns} câu chưa làm. Nộp bài?`)) return; submit(); }} className="btn btn-primary !py-1.5 text-sm"><Send size={14} /> Nộp bài</button>
+        <button onClick={requestSubmit} className="btn btn-primary !py-1.5 text-sm"><Send size={14} /> Nộp bài</button>
       </div>
 
       <div className="card p-5 md:p-8" key={q.id}>
@@ -323,13 +330,13 @@ export function MockTest() {
         <div className="flex justify-between mt-6">
           <button disabled={i === 0} onClick={() => goToQuestion(i - 1, true)} className="btn btn-ghost"><ChevronLeft size={16} /> Câu trước</button>
           {i < qs.length - 1 ? <button onClick={() => goToQuestion(i + 1, true)} className="btn btn-primary">Câu sau <ChevronRight size={16} /></button>
-            : <button onClick={() => { const resolved = resolveAllWriteAnswers(answers, qs); const countAns = Object.values(resolved).filter(Boolean).length; if (countAns < qs.length && !confirm(`Còn ${qs.length - countAns} câu chưa làm. Nộp bài?`)) return; submit(); }} className="btn btn-gold"><Send size={16} /> Nộp bài</button>}
+            : <button onClick={requestSubmit} className="btn btn-gold"><Send size={16} /> Nộp bài</button>}
         </div>
       </div>
 
       <div className="card p-3 flex flex-wrap gap-1.5" aria-label="Danh sách câu">
         {qs.map((x, k) => (
-          <button key={x.id} onClick={() => goToQuestion(k, true)} className={`w-8 h-8 rounded-lg text-xs font-bold ${k === i ? "bg-primary text-on-primary" : answers[x.id] ? "bg-jade-soft text-jade" : "bg-bg-soft text-muted"}`}>{k + 1}</button>
+          <button key={x.id} onClick={() => goToQuestion(k, true)} className={`w-8 h-8 rounded-lg text-xs font-bold ${k === i ? "bg-primary text-on-primary" : answers[x.id]?.trim() ? "bg-jade-soft text-jade" : "bg-bg-soft text-muted"}`}>{k + 1}</button>
         ))}
       </div>
     </div>

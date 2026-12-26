@@ -1,0 +1,4098 @@
+{
+  "列": [
+    "请把名字[列]在表格里。",
+    "Hãy liệt kê tên vào bảng."
+  ],
+  "有机": [
+    "这家农场只种[有机]蔬菜。",
+    "Trang trại này chỉ trồng rau hữu cơ."
+  ],
+  "要点": [
+    "请记下会议的[要点]。",
+    "Hãy ghi lại những điểm chính của cuộc họp."
+  ],
+  "国歌": [
+    "升旗时大家一起唱[国歌]。",
+    "Khi chào cờ, mọi người cùng hát quốc ca."
+  ],
+  "常温": [
+    "这种牛奶可以在[常温]下保存。",
+    "Loại sữa này có thể bảo quản ở nhiệt độ phòng."
+  ],
+  "机关": [
+    "盒子里藏着一个小[机关]。",
+    "Trong hộp có giấu một cơ cấu máy nhỏ."
+  ],
+  "人间": [
+    "这个山谷犹如[人间]仙境。",
+    "Thung lũng này tựa chốn thần tiên nơi trần thế."
+  ],
+  "人手": [
+    "店里[人手]不足，需要再招两个人。",
+    "Cửa hàng thiếu nhân lực nên cần tuyển thêm hai người."
+  ],
+  "理会": [
+    "他没有[理会]那些传言。",
+    "Anh ấy không để ý đến những lời đồn đó."
+  ],
+  "开办": [
+    "她在家乡[开办]了一所学校。",
+    "Cô ấy đã mở một trường học ở quê nhà."
+  ],
+  "动感": [
+    "这幅画充满了[动感]。",
+    "Bức tranh này gợi cảm giác chuyển động đầy sức sống."
+  ],
+  "亲身": [
+    "我想[亲身]体验当地的生活。",
+    "Tôi muốn tự mình trải nghiệm cuộc sống địa phương."
+  ],
+  "用意": [
+    "我终于明白了他的[用意]。",
+    "Cuối cùng tôi đã hiểu ý định của anh ấy."
+  ],
+  "心得": [
+    "大家分享了学习汉语的[心得]。",
+    "Mọi người chia sẻ những kinh nghiệm đúc kết được khi học tiếng Trung."
+  ],
+  "学说": [
+    "这本书介绍了几种经济[学说]。",
+    "Cuốn sách này giới thiệu một số học thuyết kinh tế."
+  ],
+  "友人": [
+    "她收到了远方[友人]的来信。",
+    "Cô ấy nhận được thư của một người bạn ở xa."
+  ],
+  "落成": [
+    "新图书馆上个月正式[落成]。",
+    "Thư viện mới chính thức khánh thành vào tháng trước."
+  ],
+  "上火": [
+    "别为这点小事[上火]。",
+    "Đừng nổi nóng vì chuyện nhỏ này."
+  ],
+  "出任": [
+    "她将[出任]公司的总经理。",
+    "Cô ấy sẽ đảm nhiệm chức vụ tổng giám đốc công ty."
+  ],
+  "须知": [
+    "请仔细阅读入场[须知]。",
+    "Vui lòng đọc kỹ hướng dẫn vào cửa."
+  ],
+  "国学": [
+    "他从小就对[国学]感兴趣。",
+    "Từ nhỏ anh ấy đã quan tâm đến các học thuật cổ truyền Trung Quốc."
+  ],
+  "千": [
+    "他有一[千]本书。",
+    "Anh ấy có một nghìn quyển sách."
+  ],
+  "有的": [
+    "[有的]人不喝茶。",
+    "Một số người không uống trà."
+  ],
+  "怎么样": [
+    "今天天气[怎么样]？",
+    "Hôm nay thời tiết thế nào?"
+  ],
+  "出租车": [
+    "我们坐[出租车]去吧。",
+    "Chúng ta đi taxi nhé."
+  ],
+  "一点儿": [
+    "我还想喝[一点儿]水。",
+    "Tôi muốn uống thêm một chút nước."
+  ],
+  "电影院": [
+    "[电影院]在哪儿？",
+    "Rạp chiếu phim ở đâu?"
+  ],
+  "有点儿": [
+    "今天[有点儿]冷。",
+    "Hôm nay trời hơi lạnh."
+  ],
+  "好玩儿": [
+    "这个游戏真[好玩儿]！",
+    "Trò chơi này vui thật!"
+  ],
+  "一会儿": [
+    "我想休息[一会儿]。",
+    "Tôi muốn nghỉ một lát."
+  ],
+  "题": [
+    "这道[题]不难。",
+    "Câu hỏi này không khó."
+  ],
+  "小时候": [
+    "我[小时候]住在北京。",
+    "Hồi nhỏ tôi sống ở Bắc Kinh."
+  ],
+  "门票": [
+    "一张[门票]多少钱？",
+    "Một vé vào cửa bao nhiêu tiền?"
+  ],
+  "打车": [
+    "我们[打车]去机场吧。",
+    "Chúng ta bắt taxi ra sân bay nhé."
+  ],
+  "女孩儿": [
+    "那个[女孩儿]是我妹妹。",
+    "Cô bé kia là em gái tôi."
+  ],
+  "小孩儿": [
+    "这个[小孩儿]几岁了？",
+    "Em bé này mấy tuổi rồi?"
+  ],
+  "公交车": [
+    "我坐[公交车]去上班。",
+    "Tôi đi làm bằng xe buýt."
+  ],
+  "男孩儿": [
+    "那个[男孩儿]在看书。",
+    "Cậu bé kia đang đọc sách."
+  ],
+  "西": [
+    "一直往[西]走。",
+    "Cứ đi thẳng về phía tây."
+  ],
+  "办公室": [
+    "老师在[办公室]等你。",
+    "Thầy giáo đang đợi bạn ở văn phòng."
+  ],
+  "毛": [
+    "小猫的[毛]很软。",
+    "Lông mèo con rất mềm."
+  ],
+  "遍": [
+    "请再说一[遍]。",
+    "Xin nói lại một lần nữa."
+  ],
+  "怎么办": [
+    "我找不到手机了，[怎么办]？",
+    "Tôi không tìm thấy điện thoại, phải làm sao đây?"
+  ],
+  "季": [
+    "一年有四[季]。",
+    "Một năm có bốn mùa."
+  ],
+  "南": [
+    "这个房间朝[南]。",
+    "Phòng này hướng về phía nam."
+  ],
+  "到处": [
+    "春天[到处]都是花。",
+    "Mùa xuân khắp nơi đều có hoa."
+  ],
+  "草": [
+    "地上的[草]绿了。",
+    "Cỏ trên mặt đất đã xanh."
+  ],
+  "甜": [
+    "这个苹果很[甜]。",
+    "Quả táo này rất ngọt."
+  ],
+  "碗": [
+    "请给我一[碗]米饭。",
+    "Cho tôi một bát cơm."
+  ],
+  "运动员": [
+    "她是一名[运动员]。",
+    "Cô ấy là vận động viên."
+  ],
+  "自行车": [
+    "他每天骑[自行车]上学。",
+    "Ngày nào cậu ấy cũng đạp xe đi học."
+  ],
+  "得分": [
+    "我们队终于[得分]了。",
+    "Cuối cùng đội chúng tôi cũng ghi điểm."
+  ],
+  "刻": [
+    "现在是八点一[刻]。",
+    "Bây giờ là tám giờ mười lăm."
+  ],
+  "图书馆": [
+    "我去[图书馆]借书。",
+    "Tôi đến thư viện mượn sách."
+  ],
+  "笔记本": [
+    "请把生词写在[笔记本]上。",
+    "Hãy ghi từ mới vào sổ tay."
+  ],
+  "球场": [
+    "孩子们在[球场]上跑步。",
+    "Bọn trẻ chạy trên sân bóng."
+  ],
+  "饱": [
+    "我已经吃[饱]了。",
+    "Tôi đã ăn no rồi."
+  ],
+  "园": [
+    "[园]里种了很多花。",
+    "Trong vườn trồng rất nhiều hoa."
+  ],
+  "卫生间": [
+    "请问，[卫生间]在哪里？",
+    "Xin hỏi, nhà vệ sinh ở đâu?"
+  ],
+  "年级": [
+    "你上几[年级]？",
+    "Bạn học lớp mấy?"
+  ],
+  "前天": [
+    "他[前天]去了上海。",
+    "Hôm kia anh ấy đi Thượng Hải."
+  ],
+  "晚点": [
+    "火车[晚点]了十分钟。",
+    "Tàu hỏa trễ mười phút."
+  ],
+  "照相": [
+    "这里可以[照相]吗？",
+    "Ở đây có được chụp ảnh không?"
+  ],
+  "动物园": [
+    "我们明天去[动物园]。",
+    "Ngày mai chúng tôi đi sở thú."
+  ],
+  "渴": [
+    "我[渴]了，想喝水。",
+    "Tôi khát rồi, muốn uống nước."
+  ],
+  "洗衣机": [
+    "家里的[洗衣机]坏了。",
+    "Máy giặt ở nhà đã hỏng."
+  ],
+  "一块儿": [
+    "咱们[一块儿]走吧。",
+    "Chúng ta đi cùng nhau nhé."
+  ],
+  "运动会": [
+    "学校下周开[运动会]。",
+    "Tuần sau trường tổ chức hội thao."
+  ],
+  "工作日": [
+    "今天是[工作日]。",
+    "Hôm nay là ngày làm việc."
+  ],
+  "外卖": [
+    "中午我们点[外卖]吧。",
+    "Trưa nay chúng ta gọi đồ ăn về nhé."
+  ],
+  "聊天儿": [
+    "他们正在[聊天儿]。",
+    "Họ đang trò chuyện."
+  ],
+  "银行卡": [
+    "我忘了带[银行卡]。",
+    "Tôi quên mang thẻ ngân hàng."
+  ],
+  "指": [
+    "他[指]着地图上的北京。",
+    "Anh ấy chỉ vào Bắc Kinh trên bản đồ."
+  ],
+  "项": [
+    "这[项]工作很重要。",
+    "Công việc này rất quan trọng."
+  ],
+  "各": [
+    "[各]班都派了代表。",
+    "Mỗi lớp đều cử đại diện."
+  ],
+  "夜": [
+    "我一[夜]没睡。",
+    "Tôi không ngủ cả đêm."
+  ],
+  "实际上": [
+    "[实际上]，他已经知道了。",
+    "Thực ra anh ấy đã biết rồi."
+  ],
+  "值": [
+    "这辆车[值]多少钱？",
+    "Chiếc xe này trị giá bao nhiêu tiền?"
+  ],
+  "倍": [
+    "今年的收入是去年的两[倍]。",
+    "Thu nhập năm nay gấp đôi năm ngoái."
+  ],
+  "输": [
+    "我们[输]了比赛。",
+    "Chúng tôi đã thua trận."
+  ],
+  "牌": [
+    "门口挂着一块[牌]。",
+    "Ở cửa có treo một tấm biển."
+  ],
+  "期": [
+    "这是本月第一[期]杂志。",
+    "Đây là số tạp chí đầu tiên trong tháng này."
+  ],
+  "证": [
+    "他刚拿到这个[证]。",
+    "Anh ấy vừa nhận được chứng chỉ này."
+  ],
+  "演": [
+    "她在戏里[演]一位老师。",
+    "Cô ấy đóng vai giáo viên trong vở kịch."
+  ],
+  "货": [
+    "这批[货]明天到。",
+    "Lô hàng này ngày mai sẽ đến."
+  ],
+  "赶": [
+    "他跑得快，我[赶]不上。",
+    "Anh ấy chạy nhanh quá, tôi không đuổi kịp."
+  ],
+  "脱": [
+    "进门请[脱]鞋。",
+    "Vào nhà xin cởi giày."
+  ],
+  "厂": [
+    "我在这家[厂]工作。",
+    "Tôi làm việc ở nhà máy này."
+  ],
+  "尤其": [
+    "我爱运动，[尤其]喜欢游泳。",
+    "Tôi yêu thể thao, đặc biệt thích bơi."
+  ],
+  "闻": [
+    "你[闻]到花香了吗？",
+    "Bạn có ngửi thấy hương hoa không?"
+  ],
+  "答": [
+    "老师问，学生[答]。",
+    "Giáo viên hỏi, học sinh trả lời."
+  ],
+  "熊": [
+    "山里有一只[熊]。",
+    "Trong núi có một con gấu."
+  ],
+  "负责人": [
+    "谁是这里的[负责人]？",
+    "Ai là người phụ trách ở đây?"
+  ],
+  "用来": [
+    "这把刀是[用来]切菜的。",
+    "Con dao này dùng để thái rau."
+  ],
+  "酸": [
+    "这个苹果太[酸]了。",
+    "Quả táo này chua quá."
+  ],
+  "减": [
+    "十[减]三等于七。",
+    "Mười trừ ba bằng bảy."
+  ],
+  "航班": [
+    "我们的[航班]取消了。",
+    "Chuyến bay của chúng tôi đã bị hủy."
+  ],
+  "末": [
+    "他在文章之[末]提出了问题。",
+    "Anh ấy đặt câu hỏi ở cuối bài viết."
+  ],
+  "细": [
+    "这条线太[细]了。",
+    "Sợi chỉ này mảnh quá."
+  ],
+  "笨": [
+    "我不[笨]，只是有点紧张。",
+    "Tôi không ngốc, chỉ hơi căng thẳng thôi."
+  ],
+  "参赛": [
+    "他第一次[参赛]就赢了。",
+    "Anh ấy thắng ngay lần đầu dự thi."
+  ],
+  "演唱": [
+    "她将[演唱]一首新歌。",
+    "Cô ấy sẽ trình bày một bài hát mới."
+  ],
+  "敲": [
+    "有人在[敲]门。",
+    "Có người đang gõ cửa."
+  ],
+  "迟": [
+    "现在出发还不[迟]。",
+    "Bây giờ đi vẫn chưa muộn."
+  ],
+  "电视剧": [
+    "这部[电视剧]很好看。",
+    "Bộ phim truyền hình này rất hay."
+  ],
+  "粗": [
+    "这根绳子太[粗]了。",
+    "Sợi dây này to quá."
+  ],
+  "身份证": [
+    "请出示您的[身份证]。",
+    "Xin xuất trình thẻ căn cước."
+  ],
+  "巧": [
+    "真[巧]，我也住在这里！",
+    "Trùng hợp thật, tôi cũng ở đây!"
+  ],
+  "健身": [
+    "我每周去[健身]三次。",
+    "Mỗi tuần tôi đi tập thể dục ba lần."
+  ],
+  "江": [
+    "这条[江]很宽。",
+    "Con sông này rất rộng."
+  ],
+  "互联网": [
+    "[互联网]改变了我们的生活。",
+    "Internet đã thay đổi cuộc sống của chúng ta."
+  ],
+  "不满": [
+    "他对结果很[不满]。",
+    "Anh ấy rất bất mãn với kết quả."
+  ],
+  "琴": [
+    "她正在弹[琴]。",
+    "Cô ấy đang chơi đàn."
+  ],
+  "停车场": [
+    "[停车场]在楼后面。",
+    "Bãi đỗ xe ở phía sau tòa nhà."
+  ],
+  "月份": [
+    "哪个[月份]最热？",
+    "Tháng nào nóng nhất?"
+  ],
+  "鲜": [
+    "今天的鱼很[鲜]。",
+    "Cá hôm nay rất tươi."
+  ],
+  "顺序": [
+    "请按[顺序]排队。",
+    "Xin xếp hàng theo thứ tự."
+  ],
+  "毕业生": [
+    "他是今年的[毕业生]。",
+    "Anh ấy là sinh viên tốt nghiệp năm nay."
+  ],
+  "不光": [
+    "她[不光]会唱歌，还会跳舞。",
+    "Cô ấy không chỉ biết hát mà còn biết nhảy."
+  ],
+  "不便": [
+    "这里交通很[不便]。",
+    "Giao thông ở đây rất bất tiện."
+  ],
+  "少见": [
+    "这种鸟很[少见]。",
+    "Loài chim này rất hiếm gặp."
+  ],
+  "打印": [
+    "请帮我[打印]这份文件。",
+    "Hãy giúp tôi in tài liệu này."
+  ],
+  "老年": [
+    "他到了[老年]还在学习。",
+    "Đến tuổi già ông ấy vẫn học."
+  ],
+  "假日": [
+    "每逢[假日]，我们都去看爷爷。",
+    "Mỗi dịp nghỉ lễ chúng tôi đều đi thăm ông."
+  ],
+  "时间表": [
+    "这是新的列车[时间表]。",
+    "Đây là lịch tàu chạy mới."
+  ],
+  "说明书": [
+    "使用前请先看[说明书]。",
+    "Trước khi dùng hãy đọc hướng dẫn."
+  ],
+  "低价": [
+    "这家店正在[低价]出售旧书。",
+    "Cửa hàng này đang bán sách cũ với giá thấp."
+  ],
+  "点名": [
+    "老师开始[点名]了。",
+    "Giáo viên bắt đầu điểm danh."
+  ],
+  "普通话": [
+    "他说一口流利的[普通话]。",
+    "Anh ấy nói tiếng phổ thông lưu loát."
+  ],
+  "打印机": [
+    "[打印机]没纸了。",
+    "Máy in hết giấy rồi."
+  ],
+  "期中": [
+    "下周有[期中]考试。",
+    "Tuần sau có kỳ thi giữa kỳ."
+  ],
+  "节假日": [
+    "[节假日]这里人很多。",
+    "Vào những ngày lễ ở đây rất đông người."
+  ],
+  "多样": [
+    "这里的课程形式[多样]。",
+    "Hình thức các khóa học ở đây rất đa dạng."
+  ],
+  "起到": [
+    "这个例子能[起到]什么作用？",
+    "Ví dụ này có thể phát huy tác dụng gì?"
+  ],
+  "谢谢": [
+    "你好，[谢谢]你！",
+    "Xin chào, cảm ơn bạn!"
+  ],
+  "没关系": [
+    "对不起，[没关系]！",
+    "Xin lỗi nhé, không sao đâu!"
+  ],
+  "再见": [
+    "谢谢你，[再见]！",
+    "Cảm ơn bạn, tạm biệt nhé!"
+  ],
+  "我们": [
+    "[我们]现在要去睡觉。",
+    "Bây giờ chúng tôi phải đi ngủ."
+  ],
+  "你们": [
+    "[你们]学校有多少学生？",
+    "Trường các bạn có bao nhiêu học sinh?"
+  ],
+  "他们": [
+    "[他们]正在读她的书。",
+    "Họ đang đọc sách của cô ấy."
+  ],
+  "什么": [
+    "这边[什么]也没有。",
+    "Bên này không có gì cả."
+  ],
+  "名字": [
+    "这本书的[名字]是什么？",
+    "Tên cuốn sách này là gì?"
+  ],
+  "学生": [
+    "我认识这些[学生]。",
+    "Tôi biết những sinh viên này."
+  ],
+  "同学": [
+    "我们是[同学]。",
+    "Chúng tôi là bạn cùng lớp."
+  ],
+  "中国": [
+    "他想在[中国]工作两年。",
+    "Anh ấy muốn làm việc ở Trung Quốc hai năm."
+  ],
+  "汉语": [
+    "他学习[汉语]。",
+    "Anh ấy học tiếng Trung."
+  ],
+  "中文": [
+    "他喜欢看我的[中文]书。",
+    "Anh ấy thích đọc sách tiếng Trung của tôi."
+  ],
+  "汉字": [
+    "你会写多少[汉字]？",
+    "Bạn biết viết bao nhiêu chữ Hán?"
+  ],
+  "多少": [
+    "你吃了[多少]水果？",
+    "Bạn đã ăn bao nhiêu trái cây?"
+  ],
+  "家人": [
+    "她和她的[家人]都很好。",
+    "Cô ấy và gia đình đều rất khỏe."
+  ],
+  "爸爸": [
+    "[爸爸]，我的杯子在哪里？",
+    "Bố ơi, cốc của con đâu rồi?"
+  ],
+  "妈妈": [
+    "她给她[妈妈]打电话。",
+    "Cô ấy gọi điện cho mẹ."
+  ],
+  "姐姐": [
+    "我[姐姐]在大学学习中文。",
+    "Chị gái tôi học tiếng Trung ở trường đại học."
+  ],
+  "妹妹": [
+    "我喜欢狗，我[妹妹]喜欢猫。",
+    "Tôi thích chó, em gái tôi thích mèo."
+  ],
+  "儿子": [
+    "他对他[儿子]很生气。",
+    "Ông ấy rất giận con trai mình."
+  ],
+  "女儿": [
+    "她的[女儿]都很漂亮。",
+    "Các con gái của bà ấy đều rất xinh."
+  ],
+  "没有": [
+    "我还[没有]吃早饭。",
+    "Tôi vẫn chưa ăn sáng."
+  ],
+  "今天": [
+    "他[今天]下午会来的。",
+    "Chiều nay anh ấy sẽ đến."
+  ],
+  "明天": [
+    "[明天]，我们还来。",
+    "Ngày mai, chúng tôi còn đến đây."
+  ],
+  "昨天": [
+    "[昨天]下了一天的雨。",
+    "Hôm qua mưa suốt cả ngày."
+  ],
+  "现在": [
+    "我[现在]正在吃米饭。",
+    "Bây giờ tôi đang ăn cơm."
+  ],
+  "星期": [
+    "我在医院住了一个[星期]。",
+    "Tôi đã nằm viện một tuần."
+  ],
+  "牛奶": [
+    "我可以多来点[牛奶]吗？",
+    "Tôi có thể lấy thêm chút sữa không?"
+  ],
+  "米饭": [
+    "我在吃[米饭]。",
+    "Tôi đang ăn cơm."
+  ],
+  "面条儿": [
+    "妈妈做的[面条儿]很好吃。",
+    "Mì mẹ làm rất ngon."
+  ],
+  "包子": [
+    "我早上吃两个[包子]。",
+    "Buổi sáng tôi ăn hai cái bánh bao."
+  ],
+  "饺子": [
+    "晚上我们去吃[饺子]，好吗？",
+    "Tối nay chúng ta đi ăn sủi cảo nhé, được không?"
+  ],
+  "学校": [
+    "我在[学校]读书。",
+    "Tôi học ở trường."
+  ],
+  "医院": [
+    "他现在在[医院]。",
+    "Bây giờ anh ấy đang ở trong bệnh viện."
+  ],
+  "自己": [
+    "我想[自己]做。",
+    "Tôi muốn tự mình làm."
+  ],
+  "已经": [
+    "他们[已经]开学了。",
+    "Họ đã khai giảng rồi."
+  ],
+  "这样": [
+    "大家都是[这样]想的。",
+    "Mọi người đều nghĩ như vậy."
+  ],
+  "可能": [
+    "他[可能]病了。",
+    "Có lẽ anh ấy bị ốm rồi."
+  ],
+  "所以": [
+    "我很累[所以]早睡了。",
+    "Tôi rất mệt nên đã đi ngủ sớm."
+  ],
+  "那么": [
+    "为什么喝[那么]多药？",
+    "Sao uống lắm thuốc thế?"
+  ],
+  "这么": [
+    "我也[这么]想。",
+    "Tôi cũng nghĩ vậy."
+  ],
+  "一起": [
+    "我没有朋友[一起]玩。",
+    "Tôi không có bạn để chơi cùng."
+  ],
+  "希望": [
+    "我[希望]你会喜欢它。",
+    "Tôi mong rằng bạn sẽ thích nó."
+  ],
+  "出来": [
+    "她从家里跑了[出来]。",
+    "Cô ấy chạy ra khỏi nhà."
+  ],
+  "事情": [
+    "我有很多[事情]要做。",
+    "Tôi có rất nhiều việc phải làm."
+  ],
+  "为什么": [
+    "[为什么]你不来看我们？",
+    "Tại sao bạn không đến thăm chúng tôi?"
+  ],
+  "准备": [
+    "我正[准备]打电话给你。",
+    "Tôi đang định gọi điện cho bạn."
+  ],
+  "过去": [
+    "三年很快[过去]了。",
+    "Ba năm nhanh chóng trôi qua rồi."
+  ],
+  "不错": [
+    "你这房子真[不错]！",
+    "Căn phòng này của bạn rất đẹp!"
+  ],
+  "回来": [
+    "他会[回来]的。",
+    "Anh ấy sẽ quay lại thôi."
+  ],
+  "下来": [
+    "楼上太热了，快[下来]喝杯水吧。",
+    "Trên lầu nóng quá, mau xuống đây uống cốc nước đi."
+  ],
+  "快乐": [
+    "我一个人很[快乐]。",
+    "Tôi ở một mình rất vui."
+  ],
+  "里面": [
+    "我想看一下[里面]有什么。",
+    "Tôi muốn xem bên trong có gì."
+  ],
+  "记得": [
+    "我不[记得]你的名字了。",
+    "Tôi không nhớ tên bạn nữa."
+  ],
+  "身体": [
+    "水果对[身体]非常好。",
+    "Trái cây rất tốt cho cơ thể."
+  ],
+  "那样": [
+    "[那样]的事天天都有。",
+    "Chuyện như thế ngày nào cũng có."
+  ],
+  "出去": [
+    "她很少[出去]。",
+    "Cô ấy hiếm khi ra ngoài."
+  ],
+  "眼睛": [
+    "她有绿色的[眼睛]。",
+    "Cô ấy có đôi mắt màu xanh lá."
+  ],
+  "经常": [
+    "你[经常]出国吗？",
+    "Bạn có hay đi nước ngoài không?"
+  ],
+  "意思": [
+    "这个词是什么[意思]？",
+    "Từ này có nghĩa là gì?"
+  ],
+  "运动": [
+    "足球是我最喜欢的[运动]。",
+    "Bóng đá là môn thể thao tôi thích nhất."
+  ],
+  "如何": [
+    "我不知道[如何]使用它。",
+    "Tôi không biết sử dụng nó như thế nào."
+  ],
+  "唯一": [
+    "这是他们[唯一]的选择。",
+    "Đây là lựa chọn duy nhất của họ."
+  ],
+  "如此": [
+    "是什么使他[如此]心烦？",
+    "Điều gì đã khiến anh ấy phiền lòng như vậy?"
+  ],
+  "处理": [
+    "应该更谨慎地[处理]它。",
+    "Nên xử lý việc đó một cách thận trọng hơn."
+  ],
+  "系统": [
+    "润滑[系统]设计得不好。",
+    "Hệ thống bôi trơn được thiết kế không tốt."
+  ],
+  "控制": [
+    "一切都在[控制]之中。",
+    "Mọi thứ đều nằm trong tầm kiểm soát."
+  ],
+  "组织": [
+    "谁[组织]了这次会议？",
+    "Ai đã tổ chức cuộc họp lần này?"
+  ],
+  "存在": [
+    "没有空气，人无法[存在]。",
+    "Không có không khí, con người không thể tồn tại."
+  ],
+  "现场": [
+    "警察到达了事故[现场]。",
+    "Cảnh sát đã có mặt tại hiện trường vụ tai nạn."
+  ],
+  "代表": [
+    "我知道金钱不[代表]一切。",
+    "Tôi biết tiền bạc không đại diện cho tất cả."
+  ],
+  "确定": [
+    "我[确定]它将会很有趣。",
+    "Tôi chắc chắn rằng nó sẽ rất thú vị."
+  ],
+  "中心": [
+    "图书馆位于城市[中心]。",
+    "Thư viện nằm ở trung tâm thành phố."
+  ],
+  "行动": [
+    "现在是[行动]的时候了。",
+    "Bây giờ là lúc hành động rồi."
+  ],
+  "合作": [
+    "我需要你们的[合作]。",
+    "Tôi cần sự hợp tác của các bạn."
+  ],
+  "报告": [
+    "附上我这个月的[报告]。",
+    "Đính kèm theo đây là báo cáo tháng này của tôi."
+  ],
+  "拥有": [
+    "他[拥有]的书比我的多。",
+    "Số sách anh ấy sở hữu nhiều hơn của tôi."
+  ],
+  "明显": [
+    "很[明显]我们要去教堂。",
+    "Rõ ràng là chúng ta sắp đến nhà thờ."
+  ],
+  "曾经": [
+    "我不记得[曾经]见过她。",
+    "Tôi không nhớ là đã từng gặp cô ấy."
+  ],
+  "行为": [
+    "你的[行为]完全合法。",
+    "Hành vi của bạn hoàn toàn hợp pháp."
+  ],
+  "设计": [
+    "我改了一下我网站的版面[设计]。",
+    "Tôi đã sửa lại một chút thiết kế bố cục trang web của mình."
+  ],
+  "未来": [
+    "没有科学就没有[未来]。",
+    "Không có khoa học thì không có tương lai."
+  ],
+  "意义": [
+    "这是本有教育[意义]的书。",
+    "Đây là một cuốn sách có ý nghĩa giáo dục."
+  ],
+  "报道": [
+    "他觉得必须[报道]这件事。",
+    "Ông ta cảm thấy phải báo cáo sự việc này."
+  ],
+  "力量": [
+    "我相信，知识就是[力量]。",
+    "Tôi tin rằng tri thức chính là sức mạnh."
+  ],
+  "项目": [
+    "公司放弃了那个[项目]。",
+    "Công ty đã từ bỏ dự án đó."
+  ],
+  "造成": [
+    "这种行为可能[造成]意外。",
+    "Hành vi kiểu này có thể gây ra tai nạn."
+  ],
+  "投资": [
+    "你[投资]多少？",
+    "Bạn đầu tư bao nhiêu?"
+  ],
+  "战争": [
+    "这很可能意味着[战争]。",
+    "Điều này rất có thể có nghĩa là chiến tranh."
+  ],
+  "武器": [
+    "放下你们的[武器]。",
+    "Hạ vũ khí của các người xuống."
+  ],
+  "英雄": [
+    "他梦想着成为一名[英雄]。",
+    "Anh ấy mơ ước trở thành một người anh hùng."
+  ],
+  "攻击": [
+    "军队意外地被[攻击]了。",
+    "Quân đội bất ngờ bị tấn công."
+  ],
+  "和平": [
+    "他们是热爱[和平]的人。",
+    "Họ là những người yêu hòa bình."
+  ],
+  "爆炸": [
+    "[爆炸]的原因是什么？",
+    "Nguyên nhân của vụ nổ là gì?"
+  ],
+  "战斗": [
+    "这是[战斗]发生的地方。",
+    "Đây là nơi trận chiến đã diễn ra."
+  ],
+  "公开": [
+    "[公开]表示你对某人的爱。",
+    "Công khai bày tỏ tình yêu của bạn dành cho một ai đó."
+  ],
+  "军队": [
+    "日本的[军队]在当时很强。",
+    "Quân đội Nhật Bản vào thời điểm đó rất hùng mạnh."
+  ],
+  "可怜": [
+    "她照顾[可怜]的小鸟。",
+    "Cô ấy chăm sóc chú chim nhỏ đáng thương."
+  ],
+  "为何": [
+    "你[为何]想当一个老师？",
+    "Tại sao bạn lại muốn làm một giáo viên?"
+  ],
+  "中央": [
+    "城市[中央]有一座公园。",
+    "Ở trung tâm thành phố có một công viên."
+  ],
+  "承诺": [
+    "我们什么都不能[承诺]。",
+    "Chúng tôi chẳng thể hứa hẹn bất cứ điều gì."
+  ],
+  "感染": [
+    "我被他的故事[感染]了。",
+    "Tôi đã bị lay động bởi câu chuyện của anh ấy."
+  ],
+  "婚姻": [
+    "有些人害怕[婚姻]。",
+    "Một số người sợ hãi hôn nhân."
+  ],
+  "为止": [
+    "在这儿等到他回来[为止]。",
+    "Hãy đợi ở đây cho đến khi anh ấy quay lại."
+  ],
+  "进展": [
+    "你学世界语[进展]如何？",
+    "Việc học Quốc tế ngữ của bạn tiến triển thế nào rồi?"
+  ],
+  "真相": [
+    "我想你把[真相]告诉我。",
+    "Tôi muốn bạn nói sự thật cho tôi biết."
+  ],
+  "夫人": [
+    "请和[夫人]一起来吧！",
+    "Xin hãy đến cùng với phu nhân nhé!"
+  ],
+  "毫无": [
+    "他说的话根本[毫无]意义。",
+    "Những lời anh ta nói hoàn toàn vô nghĩa."
+  ],
+  "命令": [
+    "他的医生[命令]他休息。",
+    "Bác sĩ của anh ấy yêu cầu anh ấy nghỉ ngơi."
+  ],
+  "一辈子": [
+    "这活儿我干了[一辈子]。",
+    "Công việc này tôi đã làm cả đời rồi."
+  ],
+  "士兵": [
+    "那位[士兵]变成老师了。",
+    "Người lính đó đã trở thành giáo viên."
+  ],
+  "犯罪": [
+    "他否认参与了[犯罪]。",
+    "Anh ta phủ nhận đã tham gia vào hành vi phạm tội."
+  ],
+  "案件": [
+    "警察会调查这起[案件]。",
+    "Cảnh sát sẽ điều tra vụ án này."
+  ],
+  "法庭": [
+    "[法庭]宣判被告无罪。",
+    "Tòa án tuyên bị cáo vô tội."
+  ],
+  "进攻": [
+    "他们[进攻]了敌人。",
+    "Họ đã tấn công kẻ địch."
+  ],
+  "并非": [
+    "战争[并非]不可避免。",
+    "Chiến tranh không phải là không thể tránh khỏi."
+  ],
+  "非法": [
+    "我没有做过[非法]的事。",
+    "Tôi chưa từng làm chuyện phi pháp nào."
+  ],
+  "粉丝": [
+    "我是足球的忠实[粉丝]。",
+    "Tôi là người hâm mộ trung thành của bóng đá."
+  ],
+  "所在": [
+    "我告诉了他问题[所在]。",
+    "Tôi đã nói cho anh ấy biết vấn đề nằm ở đâu."
+  ],
+  "灵魂": [
+    "你认为动物有[灵魂]吗？",
+    "Bạn có nghĩ động vật có linh hồn không?"
+  ],
+  "单身": [
+    "我想我会一辈子[单身]。",
+    "Tôi nghĩ mình sẽ độc thân cả đời mất."
+  ],
+  "真心": [
+    "我不相信他是[真心]的。",
+    "Tôi không tin anh ấy là người thật lòng."
+  ],
+  "情报": [
+    "他们根据[情报]采取行动。",
+    "Họ hành động dựa theo tin tình báo."
+  ],
+  "眼神": [
+    "她的[眼神]里充满了悲哀。",
+    "Trong ánh mắt cô ấy tràn đầy nỗi bi ai."
+  ],
+  "装置": [
+    "你应该给他看看这[装置]。",
+    "Bạn nên cho anh ấy xem thiết bị này."
+  ],
+  "选举": [
+    "他有机会赢得[选举]吗？",
+    "Anh ấy có cơ hội thắng cử không?"
+  ],
+  "天堂": [
+    "这个岛是孩子们的[天堂]。",
+    "Hòn đảo này là thiên đường của lũ trẻ."
+  ],
+  "火箭": [
+    "[火箭]飞得极快。",
+    "Tên lửa bay cực kỳ nhanh."
+  ],
+  "结局": [
+    "我不知道故事的[结局]。",
+    "Tôi không biết kết cục của câu chuyện."
+  ],
+  "专辑": [
+    "汤姆买了新[专辑]。",
+    "Tom đã mua album mới."
+  ],
+  "失踪": [
+    "[失踪]的猫还没被找到。",
+    "Con mèo mất tích vẫn chưa được tìm thấy."
+  ],
+  "好看": [
+    "这本书真[好看]。",
+    "Quyển sách này hay thật."
+  ],
+  "图": [
+    "请看这张[图]。",
+    "Hãy nhìn hình này."
+  ],
+  "香": [
+    "这杯茶真[香]。",
+    "Chén trà này thơm thật."
+  ],
+  "吸": [
+    "请深深地[吸]一口气。",
+    "Xin hãy hít một hơi thật sâu."
+  ],
+  "葡萄": [
+    "这些[葡萄]很甜。",
+    "Những quả nho này rất ngọt."
+  ],
+  "路": [
+    "这条[路]很长。",
+    "Con đường này rất dài."
+  ],
+  "下去": [
+    "请说[下去]。",
+    "Xin nói tiếp đi."
+  ],
+  "考": [
+    "你今天[考]得怎么样？",
+    "Hôm nay bạn thi thế nào?"
+  ],
+  "机构": [
+    "我一得到一大笔钱就捐一部分给慈善[机构]。",
+    "Hễ nhận được một khoản tiền lớn là tôi lại quyên góp một phần cho tổ chức từ thiện."
+  ],
+  "医疗": [
+    "美国的[医疗]费很高。",
+    "Chi phí y tế ở Mỹ rất cao."
+  ],
+  "果然": [
+    "我们昨天试了一下，[果然]是很好。",
+    "Hôm qua chúng tôi đã thử một chút, quả nhiên là rất tốt."
+  ],
+  "平安": [
+    "一路[平安]！",
+    "Thượng lộ bình an!"
+  ],
+  "本地": [
+    "抱歉，我不是[本地]人。",
+    "Xin lỗi, tôi không phải người địa phương."
+  ],
+  "体会": [
+    "没人[体会]我的感受。",
+    "Chẳng ai thấu hiểu cảm nhận của tôi cả."
+  ],
+  "买卖": [
+    "他一直在做[买卖]。",
+    "Anh ấy vẫn luôn làm nghề buôn bán."
+  ],
+  "规模": [
+    "农村好像要大[规模]发展了。",
+    "Vùng nông thôn dường như sắp được phát triển trên quy mô lớn."
+  ],
+  "成分": [
+    "把水加热不改变它的化学[成分]。",
+    "Đun nóng nước không làm thay đổi thành phần hóa học của nó."
+  ],
+  "季度": [
+    "企业第一[季度]收益大幅增长。",
+    "Lợi nhuận quý một của doanh nghiệp tăng mạnh."
+  ],
+  "体力": [
+    "吉姆怕了[体力]劳动了。",
+    "Jim sợ lao động chân tay rồi."
+  ],
+  "有助于": [
+    "所有这些都[有助于]增加我们的幸福。",
+    "Tất cả những điều này đều góp phần làm tăng thêm hạnh phúc của chúng ta."
+  ],
+  "总共": [
+    "[总共]有五十个人。",
+    "Tổng cộng có năm mươi người."
+  ],
+  "证书": [
+    "校长向每个毕业生颁发了毕业[证书]。",
+    "Hiệu trưởng đã trao bằng tốt nghiệp cho từng sinh viên tốt nghiệp."
+  ],
+  "学历": [
+    "虽说是高[学历]，也未必就有教养。",
+    "Tuy nói là học vấn cao, nhưng cũng chưa chắc đã có giáo dưỡng."
+  ],
+  "窗台": [
+    "台风天记得把[窗台]上的盆景拿下来。",
+    "Ngày bão nhớ mang chậu cây cảnh trên bậu cửa sổ xuống nhé."
+  ],
+  "部队": [
+    "特种[部队]包围了建筑物。",
+    "Lực lượng đặc nhiệm đã bao vây tòa nhà."
+  ],
+  "系列": [
+    "他刚发表一[系列]有趣的文章。",
+    "Anh ấy vừa đăng một loạt bài viết thú vị."
+  ],
+  "病毒": [
+    "新冠[病毒]很危险的。",
+    "Virus corona chủng mới rất nguy hiểm đấy."
+  ],
+  "损伤": [
+    "脑[损伤]是先天的。",
+    "Tổn thương não là do bẩm sinh."
+  ],
+  "主角": [
+    "小说以女[主角]的死告终。",
+    "Cuốn tiểu thuyết kết thúc bằng cái chết của nữ chính."
+  ],
+  "循环": [
+    "回答把我们带入了一个恶性[循环]。",
+    "Câu trả lời đã đẩy chúng ta vào một vòng luẩn quẩn."
+  ],
+  "优先": [
+    "女士[优先]。",
+    "Ưu tiên phụ nữ."
+  ],
+  "中毒": [
+    "因为酷暑一直持续着，请谨防食物[中毒]。",
+    "Vì nắng nóng gay gắt vẫn tiếp diễn, xin hãy đề phòng ngộ độc thực phẩm."
+  ],
+  "上级": [
+    "被告会向[上级]法院上诉。",
+    "Bị cáo sẽ kháng cáo lên tòa án cấp trên."
+  ],
+  "面子": [
+    "你就是要[面子]。",
+    "Bạn chỉ toàn sĩ diện thôi."
+  ],
+  "学位": [
+    "他有一个数学硕士[学位]。",
+    "Anh ấy có bằng thạc sĩ toán học."
+  ],
+  "跟随": [
+    "我无奈只得[跟随]着她。",
+    "Tôi chẳng biết phải làm sao, đành phải theo cô ấy."
+  ],
+  "水面": [
+    "木头能浮在[水面]上。",
+    "Gỗ có thể nổi trên mặt nước."
+  ],
+  "心目": [
+    "你是我[心目]中的女人。",
+    "Em là người phụ nữ trong lòng anh."
+  ],
+  "吸取": [
+    "你必须从失败中[吸取]教训。",
+    "Bạn phải rút ra bài học từ thất bại."
+  ],
+  "往后": [
+    "[往后]退点。",
+    "Lùi lại chút đi."
+  ],
+  "密度": [
+    "日本的人口[密度]很高。",
+    "Mật độ dân số của Nhật Bản rất cao."
+  ],
+  "储蓄": [
+    "我想开个[储蓄]帐户。",
+    "Tôi muốn mở một tài khoản tiết kiệm."
+  ],
+  "保健": [
+    "老龄化的人口需要更多医疗[保健]支出。",
+    "Dân số già hóa cần nhiều chi tiêu hơn cho chăm sóc sức khỏe."
+  ],
+  "野生": [
+    "为了看[野生]动物，他去了非洲。",
+    "Để ngắm động vật hoang dã, anh ấy đã đến châu Phi."
+  ],
+  "幅度": [
+    "这个政策导致物价大[幅度]的上升。",
+    "Chính sách này đã dẫn đến giá cả tăng mạnh."
+  ],
+  "公认": [
+    "鲸是被[公认]为最大的哺乳动物。",
+    "Cá voi được công nhận là loài động vật có vú lớn nhất."
+  ],
+  "科幻": [
+    "他非常喜欢[科幻]小说。",
+    "Anh ấy rất thích tiểu thuyết khoa học viễn tưởng."
+  ],
+  "话筒": [
+    "她用手捂住了电话的[话筒]。",
+    "Cô ấy lấy tay che ống nói của điện thoại lại."
+  ],
+  "转交": [
+    "我见了罗伊，他叫我把这个[转交]给你。",
+    "Tôi đã gặp Roy, anh ấy bảo tôi chuyển cái này cho bạn."
+  ],
+  "益处": [
+    "去美国学习对我来说是否有[益处]，还有待考虑。",
+    "Việc đi Mỹ du học đối với tôi có lợi ích hay không vẫn còn phải cân nhắc thêm."
+  ],
+  "军事": [
+    "这个国家的[军事]力量很先进。",
+    "Lực lượng quân sự nước này rất hiện đại."
+  ],
+  "肿瘤": [
+    "我有脑[肿瘤]。",
+    "Tôi bị u não."
+  ],
+  "脱离": [
+    "他就是那样[脱离]危险的。",
+    "Anh ấy đã thoát khỏi nguy hiểm theo cách như vậy đấy."
+  ],
+  "人格": [
+    "要想有良好的[人格]魅力，必须要有聪慧的头脑。",
+    "Muốn có sức hút nhân cách tốt thì phải có một cái đầu thông minh."
+  ],
+  "提名": [
+    "他们[提名]卡尔文•柯立芝为副总统。",
+    "Họ đã đề cử Calvin Coolidge làm phó tổng thống."
+  ],
+  "本事": [
+    "她真的有[本事]让别人做她想做的事。",
+    "Cô ấy thực sự có bản lĩnh khiến người khác làm điều mình muốn."
+  ],
+  "颁奖": [
+    "奥斯卡[颁奖]典礼，是好莱坞最盛大的活动。",
+    "Lễ trao giải Oscar là sự kiện hoành tráng nhất của Hollywood."
+  ],
+  "游行": [
+    "我要参加一个示威[游行]。",
+    "Tôi sắp tham gia một cuộc tuần hành biểu tình."
+  ],
+  "言论": [
+    "世上最好的事情，就是[言论]自由。",
+    "Điều tuyệt vời nhất trên thế gian này chính là tự do ngôn luận."
+  ],
+  "环球": [
+    "她去年[环球]旅行。",
+    "Năm ngoái cô ấy đã đi du lịch vòng quanh thế giới."
+  ],
+  "寻常": [
+    "最近你有看见什么不[寻常]的事吗？",
+    "Gần đây bạn có nhìn thấy chuyện gì bất thường không?"
+  ],
+  "何况": [
+    "宝宝连走都不会，更[何况]是跑。",
+    "Em bé ngay cả đi còn chưa biết, huống chi là chạy."
+  ],
+  "人情": [
+    "我欠她一个[人情].",
+    "Tôi nợ cô ấy một ân tình."
+  ],
+  "注视": [
+    "她[注视]着一个不明飞行物，哑口无言。",
+    "Cô ấy nhìn chằm chằm vào một vật thể bay không xác định, câm lặng không nói nên lời."
+  ],
+  "早日": [
+    "祝你[早日]康复。",
+    "Chúc bạn mau chóng bình phục."
+  ],
+  "末日": [
+    "世界[末日]似乎就要到了。",
+    "Ngày tận thế dường như sắp đến rồi."
+  ],
+  "口水": [
+    "他流[口水]。",
+    "Anh ta chảy nước dãi."
+  ],
+  "时段": [
+    "我每天工作不同[时段]。",
+    "Mỗi ngày tôi làm việc vào những khung giờ khác nhau."
+  ],
+  "招牌": [
+    "让我们点龙虾！听说是这里的[招牌]菜。",
+    "Chúng ta gọi tôm hùm đi! Nghe nói đây là món đặc sản ở đây."
+  ],
+  "宣告": [
+    "他被[宣告]破产。",
+    "Anh ấy bị tuyên bố phá sản."
+  ],
+  "至此": [
+    "事已[至此]。",
+    "Sự đã đến nước này rồi."
+  ],
+  "情愿": [
+    "他不[情愿]地同意了我的提案。",
+    "Anh ấy miễn cưỡng đồng ý với đề xuất của tôi."
+  ],
+  "沉浸": [
+    "他[沉浸]在阅读之中。",
+    "Anh ấy đắm chìm trong việc đọc sách."
+  ],
+  "有待": [
+    "去美国学习对我来说是否有益处，还[有待]考虑。",
+    "Việc đi Mỹ du học đối với tôi có lợi ích hay không vẫn còn phải cân nhắc thêm."
+  ],
+  "了结": [
+    "事情真的已经[了结]了吗？",
+    "Mọi chuyện thật sự đã kết thúc rồi sao?"
+  ],
+  "规章": [
+    "我们想修改学校的[规章]制度。",
+    "Chúng tôi muốn sửa đổi các quy chế và quy định của nhà trường."
+  ],
+  "关照": [
+    "请多[关照]！",
+    "Xin hãy chiếu cố nhiều hơn!"
+  ],
+  "上任": [
+    "新官[上任]三把火。",
+    "Quan mới nhậm chức thường hay làm mạnh tay lúc đầu."
+  ],
+  "意料": [
+    "这出乎[意料]地容易。",
+    "Điều này dễ một cách bất ngờ."
+  ],
+  "沉迷": [
+    "他[沉迷]于语言学的研究。",
+    "Anh ấy say mê nghiên cứu ngôn ngữ học."
+  ],
+  "恶性": [
+    "回答把我们带入了一个[恶性]循环。",
+    "Câu trả lời đã đẩy chúng ta vào một vòng luẩn quẩn."
+  ],
+  "出走": [
+    "她十三岁的时候离家[出走]了。",
+    "Cô ấy đã bỏ nhà ra đi năm mười ba tuổi."
+  ],
+  "执照": [
+    "你还没到可以拿驾驶[执照]的年龄。",
+    "Bạn vẫn chưa đến tuổi được cấp bằng lái xe."
+  ],
+  "壮大": [
+    "中国有日益[壮大]的中产阶层。",
+    "Trung Quốc có tầng lớp trung lưu ngày càng lớn mạnh."
+  ],
+  "鼻涕": [
+    "我流[鼻涕]。",
+    "Tôi bị chảy nước mũi."
+  ],
+  "好歹": [
+    "这个小孩不知[好歹]。",
+    "Đứa trẻ này không biết điều."
+  ],
+  "思索": [
+    "汤姆不加[思索]地行动。",
+    "Tom hành động chẳng thèm suy nghĩ."
+  ],
+  "夕阳": [
+    "[夕阳]西下。",
+    "Ánh tà dương lặn về phía tây."
+  ],
+  "伴奏": [
+    "她为我作钢琴[伴奏]。",
+    "Cô ấy đệm đàn piano cho tôi."
+  ],
+  "透气": [
+    "我想尽快从这个不[透气]的屋子里出去。",
+    "Tôi muốn nhanh chóng rời khỏi căn phòng bí bách không thoáng khí này."
+  ],
+  "动弹": [
+    "萨米[动弹]不得。",
+    "Sami không thể nhúc nhích được nữa."
+  ],
+  "杂技": [
+    "当然，[杂技]演员必须有完美的平衡感。",
+    "Đương nhiên, diễn viên nhào lộn phải có cảm giác thăng bằng hoàn hảo."
+  ],
+  "先天": [
+    "脑损伤是[先天]的。",
+    "Tổn thương não là do bẩm sinh."
+  ],
+  "公用": [
+    "请问最近的[公用]电话在哪里?",
+    "Xin hỏi điện thoại công cộng gần nhất ở đâu vậy?"
+  ],
+  "充沛": [
+    "我小睡后就感到精力[充沛]。",
+    "Sau khi chợp mắt một lát, tôi cảm thấy tràn đầy sinh lực."
+  ],
+  "托付": [
+    "我把我的财产[托付]给他。",
+    "Tôi giao phó tài sản của mình cho anh ấy."
+  ],
+  "情理": [
+    "他说的话不合[情理]。",
+    "Những lời anh ta nói thật vô lý."
+  ],
+  "名贵": [
+    "他有很多幅[名贵]的画。",
+    "Ông ấy có rất nhiều bức tranh quý giá."
+  ],
+  "河畔": [
+    "英国首都伦敦在泰晤士[河畔]。",
+    "Luân Đôn, thủ đô của nước Anh, nằm bên bờ sông Thames."
+  ],
+  "恩人": [
+    "他是我的救命[恩人]。",
+    "Anh ấy là ân nhân cứu mạng của tôi."
+  ],
+  "逊色": [
+    "简的美丽丝毫不[逊色]于她母亲。",
+    "Vẻ đẹp của Jane chẳng hề thua kém mẹ cô ấy chút nào."
+  ],
+  "农历": [
+    "春节，即[农历]新年。",
+    "Tết Nguyên đán tức là năm mới theo âm lịch."
+  ],
+  "以及": [
+    "请带上护照[以及]两张照片。",
+    "Vui lòng mang theo hộ chiếu cùng hai tấm ảnh."
+  ],
+  "阶段": [
+    "项目进入了最后[阶段]。",
+    "Dự án đã bước vào giai đoạn cuối."
+  ],
+  "商业": [
+    "这里是城市的[商业]中心。",
+    "Đây là trung tâm thương mại của thành phố."
+  ],
+  "一路": [
+    "他[一路]都在笑。",
+    "Suốt dọc đường anh ấy cứ cười."
+  ],
+  "本人": [
+    "请[本人]签字。",
+    "Vui lòng đích thân ký tên."
+  ],
+  "纪念": [
+    "我们拍照留作[纪念]。",
+    "Chúng tôi chụp ảnh làm kỷ niệm."
+  ],
+  "情感": [
+    "音乐能表达[情感]。",
+    "Âm nhạc có thể diễn tả tình cảm."
+  ],
+  "纪录": [
+    "她打破了世界[纪录]。",
+    "Cô ấy đã phá kỷ lục thế giới."
+  ],
+  "有限": [
+    "时间[有限]，请说重点。",
+    "Thời gian có hạn, xin nói vào trọng tâm."
+  ],
+  "有力": [
+    "这是最[有力]的证据。",
+    "Đây là bằng chứng thuyết phục nhất."
+  ],
+  "上下": [
+    "他看起来三十岁[上下]。",
+    "Trông anh ấy khoảng ba mươi tuổi."
+  ],
+  "复制": [
+    "请[复制]这段文字。",
+    "Hãy sao chép đoạn văn bản này."
+  ],
+  "录音": [
+    "我听了两遍[录音]。",
+    "Tôi đã nghe bản ghi âm hai lần."
+  ],
+  "大多": [
+    "来客[大多]是学生。",
+    "Khách đến phần lớn là học sinh."
+  ],
+  "人工": [
+    "这项工作需要[人工]完成。",
+    "Công việc này cần làm thủ công."
+  ],
+  "优惠": [
+    "学生买票有[优惠]吗？",
+    "Sinh viên mua vé có được ưu đãi không?"
+  ],
+  "字母": [
+    "请写出第一个[字母]。",
+    "Hãy viết chữ cái đầu tiên."
+  ],
+  "失眠": [
+    "她最近经常[失眠]。",
+    "Gần đây cô ấy thường mất ngủ."
+  ],
+  "种植": [
+    "村民在山上[种植]茶树。",
+    "Dân làng trồng chè trên núi."
+  ],
+  "动人": [
+    "这个故事十分[动人]。",
+    "Câu chuyện này rất cảm động."
+  ],
+  "生动": [
+    "他的描写很[生动]。",
+    "Lời miêu tả của anh ấy rất sinh động."
+  ],
+  "动画": [
+    "这段[动画]只有三分钟。",
+    "Đoạn phim hoạt hình này chỉ dài ba phút."
+  ],
+  "职工": [
+    "全体[职工]都参加了会议。",
+    "Toàn thể nhân viên đều dự cuộc họp."
+  ],
+  "印刷": [
+    "这本书在上海[印刷]。",
+    "Cuốn sách này được in ở Thượng Hải."
+  ],
+  "山区": [
+    "他在[山区]教书。",
+    "Anh ấy dạy học ở miền núi."
+  ],
+  "儿女": [
+    "她的[儿女]都在国外工作。",
+    "Con trai và con gái của bà đều làm việc ở nước ngoài."
+  ],
+  "一一": [
+    "老师[一一]回答了问题。",
+    "Giáo viên lần lượt trả lời từng câu hỏi."
+  ],
+  "神经": [
+    "这条[神经]受到了损伤。",
+    "Dây thần kinh này đã bị tổn thương."
+  ],
+  "要么": [
+    "[要么]坐车，要么走路。",
+    "Hoặc đi xe, hoặc đi bộ."
+  ],
+  "成交": [
+    "双方终于[成交]了。",
+    "Cuối cùng hai bên đã giao dịch thành công."
+  ],
+  "委托": [
+    "我[委托]他代办手续。",
+    "Tôi ủy thác cho anh ấy làm thủ tục thay."
+  ],
+  "一阵": [
+    "窗外传来[一阵]笑声。",
+    "Ngoài cửa sổ vọng vào một tràng cười."
+  ],
+  "一时": [
+    "我[一时]想不起他的名字。",
+    "Nhất thời tôi không nhớ ra tên anh ấy."
+  ],
+  "消防": [
+    "学校组织了[消防]演习。",
+    "Trường tổ chức diễn tập phòng cháy chữa cháy."
+  ],
+  "动机": [
+    "警方正在调查他的[动机]。",
+    "Cảnh sát đang điều tra động cơ của anh ta."
+  ],
+  "也好": [
+    "明天去[也好]。",
+    "Ngày mai đi cũng được."
+  ],
+  "得以": [
+    "计划终于[得以]实施。",
+    "Kế hoạch cuối cùng cũng có thể được thực hiện."
+  ],
+  "气质": [
+    "她的[气质]很特别。",
+    "Khí chất của cô ấy rất đặc biệt."
+  ],
+  "珠宝": [
+    "店里陈列着各种[珠宝]。",
+    "Cửa hàng trưng bày đủ loại trang sức."
+  ],
+  "大地": [
+    "春天到了，[大地]回暖。",
+    "Mùa xuân đến, đất trời ấm dần lên."
+  ],
+  "合成": [
+    "这两张照片可以[合成]一张。",
+    "Hai bức ảnh này có thể ghép lại thành một."
+  ],
+  "推销": [
+    "他正在[推销]新产品。",
+    "Anh ấy đang chào bán sản phẩm mới."
+  ],
+  "鼓舞": [
+    "他的成功[鼓舞]了我们。",
+    "Thành công của anh ấy đã cổ vũ chúng tôi."
+  ],
+  "层面": [
+    "我们从三个[层面]分析了问题。",
+    "Chúng tôi phân tích vấn đề ở ba cấp độ."
+  ],
+  "符号": [
+    "这个[符号]表示什么？",
+    "Ký hiệu này biểu thị điều gì?"
+  ],
+  "外来": [
+    "这里有很多[外来]游客。",
+    "Ở đây có rất nhiều du khách từ nơi khác đến."
+  ],
+  "运营": [
+    "地铁今天开始[运营]。",
+    "Tàu điện ngầm bắt đầu vận hành hôm nay."
+  ],
+  "生态": [
+    "请保护当地的[生态]环境。",
+    "Hãy bảo vệ môi trường sinh thái địa phương."
+  ],
+  "个体": [
+    "每个[个体]都有自己的特点。",
+    "Mỗi cá thể đều có đặc điểm riêng."
+  ],
+  "人事": [
+    "她负责公司的[人事]工作。",
+    "Cô ấy phụ trách công tác nhân sự của công ty."
+  ],
+  "为难": [
+    "这个要求让我很[为难]。",
+    "Yêu cầu này khiến tôi rất khó xử."
+  ],
+  "摄像": [
+    "馆内禁止[摄像]。",
+    "Trong bảo tàng cấm quay phim."
+  ],
+  "特地": [
+    "我[特地]来向你道谢。",
+    "Tôi đặc biệt đến đây để cảm ơn bạn."
+  ],
+  "难免": [
+    "初学者[难免]会犯错。",
+    "Người mới học khó tránh khỏi mắc lỗi."
+  ],
+  "招待": [
+    "谢谢你的热情[招待]。",
+    "Cảm ơn bạn đã tiếp đãi nhiệt tình."
+  ],
+  "不适": [
+    "如果感到[不适]，请休息。",
+    "Nếu cảm thấy khó chịu, hãy nghỉ ngơi."
+  ],
+  "高等": [
+    "她正在接受[高等]教育。",
+    "Cô ấy đang theo học bậc đại học."
+  ],
+  "相连": [
+    "两座城市由铁路[相连]。",
+    "Hai thành phố nối với nhau bằng đường sắt."
+  ],
+  "后期": [
+    "这部电影正在进行[后期]制作。",
+    "Bộ phim đang trong giai đoạn hậu kỳ."
+  ],
+  "发电": [
+    "这里利用风力[发电]。",
+    "Ở đây người ta dùng sức gió để phát điện."
+  ],
+  "古人": [
+    "[古人]如何记录时间？",
+    "Người xưa ghi lại thời gian như thế nào?"
+  ],
+  "工夫": [
+    "我没[工夫]看电视。",
+    "Tôi không có thời gian xem ti vi."
+  ],
+  "养老": [
+    "他们决定回乡[养老]。",
+    "Họ quyết định về quê dưỡng già."
+  ],
+  "百货": [
+    "这家店经营日用[百货]。",
+    "Cửa hàng này kinh doanh bách hóa tiêu dùng."
+  ],
+  "快捷": [
+    "网上支付方便又[快捷]。",
+    "Thanh toán trực tuyến tiện lợi và nhanh chóng."
+  ],
+  "大都": [
+    "这里的居民[大都]会说两种语言。",
+    "Phần lớn cư dân ở đây biết nói hai thứ tiếng."
+  ],
+  "兴起": [
+    "这种运动在当地逐渐[兴起]。",
+    "Môn thể thao này dần trở nên phổ biến ở địa phương."
+  ],
+  "为期": [
+    "培训[为期]两周。",
+    "Khóa đào tạo kéo dài hai tuần."
+  ],
+  "日夜": [
+    "他们[日夜]守护着这座桥。",
+    "Họ ngày đêm bảo vệ cây cầu này."
+  ],
+  "图表": [
+    "请用[图表]展示结果。",
+    "Hãy dùng biểu đồ để trình bày kết quả."
+  ],
+  "风雨": [
+    "小船在[风雨]中摇晃。",
+    "Con thuyền nhỏ chao đảo trong mưa gió."
+  ],
+  "一律": [
+    "参观者[一律]凭票入场。",
+    "Tất cả khách tham quan đều phải xuất trình vé."
+  ],
+  "定时": [
+    "请[定时]检查设备。",
+    "Hãy kiểm tra thiết bị định kỳ."
+  ],
+  "化石": [
+    "这里发现了恐龙[化石]。",
+    "Nơi đây đã phát hiện hóa thạch khủng long."
+  ],
+  "踏实": [
+    "他做事很[踏实]。",
+    "Anh ấy làm việc rất chắc chắn."
+  ],
+  "新款": [
+    "这是今年的[新款]。",
+    "Đây là mẫu mới của năm nay."
+  ],
+  "象棋": [
+    "爷爷喜欢下[象棋]。",
+    "Ông thích chơi cờ tướng."
+  ],
+  "用人": [
+    "公司有自己的[用人]标准。",
+    "Công ty có tiêu chuẩn tuyển dụng riêng."
+  ],
+  "联网": [
+    "这台电脑还没[联网]。",
+    "Máy tính này vẫn chưa kết nối mạng."
+  ],
+  "天文": [
+    "他对[天文]很感兴趣。",
+    "Anh ấy rất hứng thú với thiên văn học."
+  ],
+  "科普": [
+    "她写了几本[科普]书。",
+    "Cô ấy đã viết vài cuốn sách phổ biến khoa học."
+  ],
+  "马虎": [
+    "工作不能[马虎]。",
+    "Làm việc không được qua loa."
+  ],
+  "补习": [
+    "她假期在[补习]英语。",
+    "Cô ấy học bổ túc tiếng Anh trong kỳ nghỉ."
+  ],
+  "家常": [
+    "邻居们坐在一起聊[家常]。",
+    "Hàng xóm ngồi cùng nhau chuyện trò việc nhà."
+  ],
+  "粘贴": [
+    "请把地址[粘贴]到这里。",
+    "Hãy dán địa chỉ vào đây."
+  ],
+  "必修": [
+    "这门课是[必修]的。",
+    "Môn học này là bắt buộc."
+  ],
+  "好学": [
+    "她从小就勤奋[好学]。",
+    "Từ nhỏ cô ấy đã chăm chỉ, ham học."
+  ],
+  "向来": [
+    "他[向来]有办法对付这种无理的要求。",
+    "Anh ấy luôn có cách đối phó với những yêu cầu vô lý như vậy."
+  ],
+  "对付": [
+    "他向来有办法[对付]这种无理的要求。",
+    "Anh ấy luôn có cách đối phó với những yêu cầu vô lý như vậy."
+  ],
+  "无理": [
+    "他向来有办法对付这种[无理]的要求。",
+    "Anh ấy luôn có cách đối phó với những yêu cầu vô lý như vậy."
+  ],
+  "注射": [
+    "这次[注射]后他感到恶心，甚至呕吐了。",
+    "Sau lần tiêm này anh ấy thấy buồn nôn, thậm chí đã nôn."
+  ],
+  "呕吐": [
+    "这次注射后他感到恶心，甚至[呕吐]了。",
+    "Sau lần tiêm này anh ấy thấy buồn nôn, thậm chí đã nôn."
+  ],
+  "老大": [
+    "我是家里的[老大]。",
+    "Tôi là con cả trong gia đình."
+  ],
+  "名义": [
+    "他以个人的[名义]捐赠了这批医务用品。",
+    "Anh ấy đã nhân danh cá nhân quyên tặng lô vật tư y tế này."
+  ],
+  "医务": [
+    "他以个人的名义捐赠了这批[医务]用品。",
+    "Anh ấy đã nhân danh cá nhân quyên tặng lô vật tư y tế này."
+  ],
+  "遥控": [
+    "地面人员通过[遥控]让飞船进入轨道。",
+    "Nhân viên mặt đất điều khiển từ xa để đưa tàu vũ trụ vào quỹ đạo."
+  ],
+  "飞船": [
+    "地面人员通过遥控让[飞船]进入轨道。",
+    "Nhân viên mặt đất điều khiển từ xa để đưa tàu vũ trụ vào quỹ đạo."
+  ],
+  "指数": [
+    "今天的空气质量[指数]是多少？",
+    "Chỉ số chất lượng không khí hôm nay là bao nhiêu?"
+  ],
+  "人性": [
+    "这部电影探讨了[人性]的复杂性。",
+    "Bộ phim này khám phá sự phức tạp của bản tính con người."
+  ],
+  "纯粹": [
+    "这[纯粹]是个意外。",
+    "Đây hoàn toàn là một sự cố ngoài ý muốn."
+  ],
+  "下手": [
+    "任务如此复杂，我不知从何[下手]。",
+    "Nhiệm vụ phức tạp đến mức tôi không biết bắt đầu từ đâu."
+  ],
+  "异性": [
+    "他有几个[异性]朋友。",
+    "Anh ấy có vài người bạn khác giới."
+  ],
+  "辩护": [
+    "律师为被告[辩护]。",
+    "Luật sư bào chữa cho bị cáo."
+  ],
+  "烟花": [
+    "人们在[烟花]下尽情狂欢。",
+    "Mọi người vui hết mình dưới màn pháo hoa."
+  ],
+  "狂欢": [
+    "人们在烟花下尽情[狂欢]。",
+    "Mọi người vui hết mình dưới màn pháo hoa."
+  ],
+  "棉花": [
+    "这里适合种[棉花]等经济作物。",
+    "Nơi đây thích hợp trồng các cây công nghiệp như bông."
+  ],
+  "作物": [
+    "这里适合种棉花等经济[作物]。",
+    "Nơi đây thích hợp trồng các cây công nghiệp như bông."
+  ],
+  "差错": [
+    "球队因一次[差错]提前出局。",
+    "Đội bóng bị loại sớm vì một sai sót."
+  ],
+  "出局": [
+    "球队因一次差错提前[出局]。",
+    "Đội bóng bị loại sớm vì một sai sót."
+  ],
+  "暗中": [
+    "有人在[暗中]操纵比赛。",
+    "Có người ngầm thao túng trận đấu."
+  ],
+  "操纵": [
+    "有人在暗中[操纵]比赛。",
+    "Có người ngầm thao túng trận đấu."
+  ],
+  "任意": [
+    "你可以[任意]选择一种格式。",
+    "Bạn có thể tùy ý chọn một định dạng."
+  ],
+  "格式": [
+    "你可以任意选择一种[格式]。",
+    "Bạn có thể tùy ý chọn một định dạng."
+  ],
+  "流浪": [
+    "他曾在外[流浪]多年。",
+    "Anh ấy từng lang thang bên ngoài nhiều năm."
+  ],
+  "魔术": [
+    "这场[魔术]表演让我大开眼界。",
+    "Màn ảo thuật này khiến tôi được mở rộng tầm mắt."
+  ],
+  "眼界": [
+    "这场魔术表演让我大开[眼界]。",
+    "Màn ảo thuật này khiến tôi được mở rộng tầm mắt."
+  ],
+  "伪造": [
+    "他因涉嫌[伪造]证件而被通缉。",
+    "Anh ta bị truy nã vì bị nghi làm giả giấy tờ."
+  ],
+  "通缉": [
+    "他因涉嫌伪造证件而被[通缉]。",
+    "Anh ta bị truy nã vì bị nghi làm giả giấy tờ."
+  ],
+  "同盟": [
+    "他们结成[同盟]，共同抵抗侵略。",
+    "Họ kết thành liên minh để cùng chống xâm lược."
+  ],
+  "侵略": [
+    "他们结成同盟，共同抵抗[侵略]。",
+    "Họ kết thành liên minh để cùng chống xâm lược."
+  ],
+  "委员": [
+    "几位[委员]正在协商解决方案。",
+    "Một số ủy viên đang bàn bạc phương án giải quyết."
+  ],
+  "协商": [
+    "几位委员正在[协商]解决方案。",
+    "Một số ủy viên đang bàn bạc phương án giải quyết."
+  ],
+  "嫌疑": [
+    "警方已经排除了他的[嫌疑]。",
+    "Cảnh sát đã loại anh ấy khỏi diện tình nghi."
+  ],
+  "气象": [
+    "[气象]部门正在记录气压的变化。",
+    "Cơ quan khí tượng đang ghi nhận những thay đổi của khí áp."
+  ],
+  "气压": [
+    "气象部门正在记录[气压]的变化。",
+    "Cơ quan khí tượng đang ghi nhận những thay đổi của khí áp."
+  ],
+  "一线": [
+    "[一线]工人也需要接受培训。",
+    "Công nhân trực tiếp sản xuất cũng cần được đào tạo."
+  ],
+  "三角": [
+    "请画一个[三角]。",
+    "Hãy vẽ một hình tam giác."
+  ],
+  "生前": [
+    "想起父亲[生前]的往事，她有些伤感。",
+    "Nhớ lại chuyện xưa khi cha còn sống, cô ấy hơi buồn."
+  ],
+  "伤感": [
+    "想起父亲生前的往事，她有些[伤感]。",
+    "Nhớ lại chuyện xưa khi cha còn sống, cô ấy hơi buồn."
+  ],
+  "复活": [
+    "故事里的英雄最后[复活]了。",
+    "Người anh hùng trong truyện cuối cùng đã sống lại."
+  ],
+  "后备": [
+    "球队正在培养[后备]人才。",
+    "Đội bóng đang đào tạo nhân tài dự bị."
+  ],
+  "退役": [
+    "他[退役]后很少和以前圈子里的朋友见面。",
+    "Sau khi giải nghệ, anh ấy hiếm khi gặp bạn bè trong giới cũ."
+  ],
+  "圈子": [
+    "他退役后很少和以前[圈子]里的朋友见面。",
+    "Sau khi giải nghệ, anh ấy hiếm khi gặp bạn bè trong giới cũ."
+  ],
+  "大气": [
+    "地球的[大气]主要由氮气和氧气组成。",
+    "Khí quyển Trái Đất chủ yếu gồm nitơ và oxy."
+  ],
+  "人身": [
+    "游客的[人身]安全不容忽视。",
+    "Không thể xem nhẹ sự an toàn thân thể của du khách."
+  ],
+  "不容": [
+    "游客的人身安全[不容]忽视。",
+    "Không thể xem nhẹ sự an toàn thân thể của du khách."
+  ],
+  "现任": [
+    "他是公司[现任]董事。",
+    "Ông ấy là thành viên đương nhiệm của hội đồng quản trị công ty."
+  ],
+  "董事": [
+    "他是公司现任[董事]。",
+    "Ông ấy là thành viên đương nhiệm của hội đồng quản trị công ty."
+  ],
+  "指南": [
+    "这本旅行[指南]介绍了当地的素食餐厅。",
+    "Cuốn cẩm nang du lịch này giới thiệu các nhà hàng chay địa phương."
+  ],
+  "素食": [
+    "这本旅行指南介绍了当地的[素食]餐厅。",
+    "Cuốn cẩm nang du lịch này giới thiệu các nhà hàng chay địa phương."
+  ],
+  "萝卜": [
+    "她在汤里加了几片[萝卜]。",
+    "Cô ấy cho vài lát củ cải vào canh."
+  ],
+  "阶级": [
+    "这位作家出身于工人[阶级]。",
+    "Nhà văn này xuất thân từ giai cấp công nhân."
+  ],
+  "急性": [
+    "这种病有[急性]和慢性两种类型。",
+    "Bệnh này có hai dạng cấp tính và mạn tính."
+  ],
+  "慢性": [
+    "这种病有急性和[慢性]两种类型。",
+    "Bệnh này có hai dạng cấp tính và mạn tính."
+  ],
+  "大片": [
+    "河边有一[大片]沼泽。",
+    "Bên sông có một vùng đầm lầy rộng lớn."
+  ],
+  "沼泽": [
+    "河边有一大片[沼泽]。",
+    "Bên sông có một vùng đầm lầy rộng lớn."
+  ],
+  "一心": [
+    "他[一心]想成为富翁。",
+    "Anh ta chỉ một lòng muốn trở thành người giàu có."
+  ],
+  "富翁": [
+    "他一心想成为[富翁]。",
+    "Anh ta chỉ một lòng muốn trở thành người giàu có."
+  ],
+  "平面": [
+    "设计师把[平面]图转成了立体模型。",
+    "Nhà thiết kế chuyển bản vẽ hai chiều thành mô hình ba chiều."
+  ],
+  "立体": [
+    "设计师把平面图转成了[立体]模型。",
+    "Nhà thiết kế chuyển bản vẽ hai chiều thành mô hình ba chiều."
+  ],
+  "自发": [
+    "工人们[自发]组织了示威活动。",
+    "Các công nhân tự tổ chức hoạt động biểu tình."
+  ],
+  "示威": [
+    "工人们自发组织了[示威]活动。",
+    "Các công nhân tự tổ chức hoạt động biểu tình."
+  ],
+  "好说": [
+    "这件事[好说]，你别着急。",
+    "Chuyện này dễ thương lượng, bạn đừng sốt ruột."
+  ],
+  "无不": [
+    "大家[无不]敬佩她无私的奉献。",
+    "Ai cũng khâm phục sự cống hiến vô tư của cô ấy."
+  ],
+  "无私": [
+    "大家无不敬佩她[无私]的奉献。",
+    "Ai cũng khâm phục sự cống hiến vô tư của cô ấy."
+  ],
+  "胡说": [
+    "没有证据就别[胡说]。",
+    "Chưa có bằng chứng thì đừng nói bừa."
+  ],
+  "动员": [
+    "村长[动员]大家修路。",
+    "Trưởng thôn vận động mọi người sửa đường."
+  ],
+  "监护": [
+    "孩子暂时由外婆[监护]。",
+    "Đứa trẻ tạm thời do bà ngoại giám hộ."
+  ],
+  "平淡": [
+    "生活虽然[平淡]，却很太平。",
+    "Cuộc sống tuy bình dị nhưng rất yên ổn."
+  ],
+  "太平": [
+    "生活虽然平淡，却很[太平]。",
+    "Cuộc sống tuy bình dị nhưng rất yên ổn."
+  ],
+  "油漆": [
+    "门上的[油漆]还没干。",
+    "Sơn trên cửa vẫn chưa khô."
+  ],
+  "实地": [
+    "专家们到现场进行了[实地]调查。",
+    "Các chuyên gia đã đến hiện trường để khảo sát thực địa."
+  ],
+  "常人": [
+    "她有着[常人]难以想象的毅力。",
+    "Cô ấy có nghị lực mà người bình thường khó hình dung nổi."
+  ],
+  "全能": [
+    "他获得了体操[全能]冠军。",
+    "Anh ấy giành chức vô địch thể dục dụng cụ toàn năng."
+  ],
+  "莫非": [
+    "[莫非]你已经知道答案了？",
+    "Chẳng lẽ bạn đã biết đáp án rồi sao?"
+  ],
+  "宫殿": [
+    "这座[宫殿]坐落在半岛的南端。",
+    "Cung điện này nằm ở mũi phía nam của bán đảo."
+  ],
+  "半岛": [
+    "这座宫殿坐落在[半岛]的南端。",
+    "Cung điện này nằm ở mũi phía nam của bán đảo."
+  ],
+  "难关": [
+    "遇到[难关]时，要保持镇静。",
+    "Khi gặp trở ngại lớn, phải giữ bình tĩnh."
+  ],
+  "镇静": [
+    "遇到难关时，要保持[镇静]。",
+    "Khi gặp trở ngại lớn, phải giữ bình tĩnh."
+  ],
+  "如意": [
+    "祝你万事[如意]！",
+    "Chúc bạn vạn sự như ý!"
+  ],
+  "如一": [
+    "她对工作始终[如一]。",
+    "Thái độ của cô ấy với công việc trước sau như một."
+  ],
+  "颠倒": [
+    "别把顺序[颠倒]了。",
+    "Đừng đảo ngược thứ tự."
+  ],
+  "受害": [
+    "这次事故让许多家庭[受害]。",
+    "Tai nạn lần này đã gây thiệt hại cho nhiều gia đình."
+  ],
+  "斟酌": [
+    "他反复[斟酌]每一个字眼。",
+    "Anh ấy cân nhắc đi cân nhắc lại từng câu chữ."
+  ],
+  "字眼": [
+    "他反复斟酌每一个[字眼]。",
+    "Anh ấy cân nhắc đi cân nhắc lại từng câu chữ."
+  ],
+  "做主": [
+    "自己的事自己[做主]。",
+    "Việc của mình thì tự mình quyết định."
+  ],
+  "人道": [
+    "他们提供了紧急[人道]援助。",
+    "Họ đã cung cấp viện trợ nhân đạo khẩn cấp."
+  ],
+  "胶囊": [
+    "这种药是[胶囊]。",
+    "Thuốc này ở dạng viên nang."
+  ],
+  "不得已": [
+    "这样做实在是[不得已]。",
+    "Làm như vậy quả thật là bất đắc dĩ."
+  ],
+  "私自": [
+    "请勿[私自]拆卸设备。",
+    "Xin đừng tự ý tháo dỡ thiết bị."
+  ],
+  "动向": [
+    "我们密切关注市场[动向]。",
+    "Chúng tôi theo dõi sát sao diễn biến thị trường."
+  ],
+  "欣喜": [
+    "听到消息，她十分[欣喜]。",
+    "Nghe tin, cô ấy vô cùng vui mừng."
+  ],
+  "检察": [
+    "[检察]机关依法提起公诉。",
+    "Cơ quan kiểm sát khởi tố vụ án trước tòa theo pháp luật."
+  ],
+  "精品": [
+    "这件作品是展览中的[精品]。",
+    "Tác phẩm này là một tuyệt phẩm trong triển lãm."
+  ],
+  "果真": [
+    "他[果真]和过去的朋友断绝了来往。",
+    "Anh ấy quả thực đã cắt đứt liên lạc với bạn bè cũ."
+  ],
+  "断绝": [
+    "他果真和过去的朋友[断绝]了来往。",
+    "Anh ấy quả thực đã cắt đứt liên lạc với bạn bè cũ."
+  ],
+  "民用": [
+    "这项技术已用于[民用]航空。",
+    "Công nghệ này đã được ứng dụng trong hàng không dân dụng."
+  ],
+  "好在": [
+    "[好在]只掉了一颗螺丝。",
+    "May mà chỉ rơi mất một con ốc vít."
+  ],
+  "螺丝": [
+    "好在只掉了一颗[螺丝]。",
+    "May mà chỉ rơi mất một con ốc vít."
+  ],
+  "钉子": [
+    "他用锤子把[钉子]钉进墙里。",
+    "Anh ấy dùng búa đóng đinh vào tường."
+  ],
+  "官僚": [
+    "人们批评了他的[官僚]作风。",
+    "Mọi người phê phán tác phong quan liêu của ông ấy."
+  ],
+  "定做": [
+    "这套西服是专门[定做]的。",
+    "Bộ vest này được đặt may riêng."
+  ],
+  "猩猩": [
+    "我们在动物园看到了[猩猩]。",
+    "Chúng tôi thấy đười ươi ở sở thú."
+  ],
+  "着重": [
+    "这份报告[着重]分析了跨国贸易的风险。",
+    "Báo cáo này tập trung phân tích rủi ro của thương mại xuyên quốc gia."
+  ],
+  "跨国": [
+    "这份报告着重分析了[跨国]贸易的风险。",
+    "Báo cáo này tập trung phân tích rủi ro của thương mại xuyên quốc gia."
+  ],
+  "幸存": [
+    "只有三人[幸存]。",
+    "Chỉ có ba người sống sót."
+  ],
+  "去处": [
+    "这里是避暑的好[去处]。",
+    "Đây là nơi lý tưởng để tránh nóng."
+  ],
+  "过道": [
+    "请别把行李放在[过道]上。",
+    "Xin đừng để hành lý ở lối đi."
+  ],
+  "不定": [
+    "山里的天气变化[不定]。",
+    "Thời tiết trên núi thay đổi thất thường."
+  ],
+  "时而": [
+    "他[时而]抬头看看窗外。",
+    "Thỉnh thoảng anh ấy ngẩng đầu nhìn ra ngoài cửa sổ."
+  ],
+  "稻草": [
+    "农民用[稻草]盖住了地面。",
+    "Nông dân dùng rơm phủ lên mặt đất."
+  ],
+  "停滞": [
+    "工程一度[停滞]。",
+    "Công trình đã từng đình trệ một thời gian."
+  ],
+  "次要": [
+    "价格只是[次要]因素。",
+    "Giá cả chỉ là yếu tố thứ yếu."
+  ],
+  "深思": [
+    "这个问题值得[深思]。",
+    "Vấn đề này đáng suy ngẫm."
+  ],
+  "坚韧": [
+    "这种材料十分[坚韧]。",
+    "Vật liệu này rất dai và bền."
+  ],
+  "不解": [
+    "她的决定让我很[不解]。",
+    "Quyết định của cô ấy khiến tôi rất khó hiểu."
+  ],
+  "太极": [
+    "爷爷每天早上打[太极]。",
+    "Sáng nào ông cũng tập thái cực quyền."
+  ],
+  "公立": [
+    "这是一所[公立]学校。",
+    "Đây là một trường công lập."
+  ],
+  "口令": [
+    "大家听[口令]行动。",
+    "Mọi người hành động theo khẩu lệnh."
+  ],
+  "心肠": [
+    "他嘴硬，[心肠]却很软。",
+    "Anh ấy nói cứng nhưng lại mềm lòng."
+  ],
+  "返还": [
+    "请尽快[返还]押金。",
+    "Xin sớm hoàn trả tiền đặt cọc."
+  ],
+  "界线": [
+    "这条河是两国的[界线]。",
+    "Con sông này là ranh giới giữa hai nước."
+  ],
+  "公事": [
+    "他来这里是为了[公事]。",
+    "Anh ấy đến đây vì việc công."
+  ],
+  "健美": [
+    "他正在准备[健美]比赛。",
+    "Anh ấy đang chuẩn bị cho cuộc thi thể hình."
+  ],
+  "理事": [
+    "她当选为协会[理事]。",
+    "Cô ấy được bầu làm thành viên ban chấp hành hiệp hội."
+  ],
+  "冷门": [
+    "这场比赛爆出了[冷门]。",
+    "Trận đấu này có kết quả bất ngờ."
+  ],
+  "领事": [
+    "[领事]接见了代表团。",
+    "Lãnh sự đã tiếp phái đoàn."
+  ],
+  "受惊": [
+    "马[受惊]后跑开了。",
+    "Con ngựa hoảng sợ rồi chạy đi."
+  ],
+  "交响乐": [
+    "我喜欢听[交响乐]。",
+    "Tôi thích nghe nhạc giao hưởng."
+  ],
+  "不平": [
+    "这条路高低[不平]。",
+    "Con đường này gồ ghề."
+  ],
+  "要强": [
+    "她从小就[要强]，也不怕吃苦。",
+    "Từ nhỏ cô ấy đã có chí vươn lên và không ngại chịu khổ."
+  ],
+  "吃苦": [
+    "她从小就要强，也不怕[吃苦]。",
+    "Từ nhỏ cô ấy đã có chí vươn lên và không ngại chịu khổ."
+  ],
+  "哺乳": [
+    "母猫正在给小猫[哺乳]。",
+    "Mèo mẹ đang cho mèo con bú."
+  ],
+  "中庸": [
+    "他在处世方面讲究[中庸]。",
+    "Trong đối nhân xử thế, ông ấy coi trọng sự trung dung."
+  ],
+  "说情": [
+    "他来替朋友[说情]。",
+    "Anh ấy đến nói đỡ cho bạn."
+  ],
+  "稠密": [
+    "这座城市人口[稠密]。",
+    "Thành phố này có dân cư đông đúc."
+  ],
+  "会意": [
+    "两人[会意]地笑了。",
+    "Hai người mỉm cười đầy ngụ ý."
+  ],
+  "哈": [
+    "[哈]，我猜对了！",
+    "Ha, tôi đoán đúng rồi!"
+  ],
+  "派": [
+    "公司[派]我去那个县工作。",
+    "Công ty cử tôi tới huyện đó làm việc."
+  ],
+  "县": [
+    "公司派我去那个[县]工作。",
+    "Công ty cử tôi tới huyện đó làm việc."
+  ],
+  "随": [
+    "孩子[随]父母回了家乡。",
+    "Đứa bé theo cha mẹ về quê."
+  ],
+  "乡": [
+    "孩子随父母回了家[乡]。",
+    "Đứa bé theo cha mẹ về quê."
+  ],
+  "至": [
+    "周一[至]周五营业。",
+    "Mở cửa từ thứ Hai đến thứ Sáu."
+  ],
+  "权": [
+    "每个人都有[权]投一票。",
+    "Mỗi người đều có quyền bỏ một phiếu."
+  ],
+  "投": [
+    "每个人都有权[投]一票。",
+    "Mỗi người đều có quyền bỏ một phiếu."
+  ],
+  "原": [
+    "请按[原]计划执行。",
+    "Hãy thực hiện theo kế hoạch ban đầu."
+  ],
+  "集": [
+    "这一[集]讲了龙的故事。",
+    "Tập này kể chuyện về rồng."
+  ],
+  "龙": [
+    "这一集讲了[龙]的故事。",
+    "Tập này kể chuyện về rồng."
+  ],
+  "传": [
+    "把球[传]给我！",
+    "Chuyền bóng cho tôi!"
+  ],
+  "怪": [
+    "别[怪]他，他没骗你。",
+    "Đừng trách anh ấy, anh ấy không lừa bạn."
+  ],
+  "骗": [
+    "别怪他，他没[骗]你。",
+    "Đừng trách anh ấy, anh ấy không lừa bạn."
+  ],
+  "宝": [
+    "他把这本书当成了[宝]。",
+    "Anh ấy coi cuốn sách này như báu vật."
+  ],
+  "藏": [
+    "他把钥匙[藏]在书下。",
+    "Anh ấy giấu chìa khóa dưới sách."
+  ],
+  "占": [
+    "这张桌子很[占]地方。",
+    "Chiếc bàn này chiếm nhiều chỗ."
+  ],
+  "保": [
+    "这件衣服能[保]暖。",
+    "Chiếc áo này có thể giữ ấm."
+  ],
+  "紧": [
+    "请系[紧]安全带。",
+    "Hãy thắt chặt dây an toàn."
+  ],
+  "胜": [
+    "我们两场一[胜]一平。",
+    "Hai trận chúng tôi thắng một, hòa một."
+  ],
+  "平": [
+    "我们两场一胜一[平]。",
+    "Hai trận chúng tôi thắng một, hòa một."
+  ],
+  "切": [
+    "[切]勿靠近。",
+    "Tuyệt đối đừng đến gần."
+  ],
+  "退": [
+    "票能[退]吗？",
+    "Có thể trả vé không?"
+  ],
+  "初": [
+    "会议定在五月[初]。",
+    "Cuộc họp được ấn định vào đầu tháng năm."
+  ],
+  "防": [
+    "这把锁能[防]盗吗？",
+    "Ổ khóa này chống trộm được không?"
+  ],
+  "化": [
+    "冰[化]成了水。",
+    "Băng tan thành nước."
+  ],
+  "结": [
+    "绳子上有个[结]。",
+    "Trên dây có một nút thắt."
+  ],
+  "撞": [
+    "他差点[撞]到树上。",
+    "Anh ấy suýt đâm vào cây."
+  ],
+  "录": [
+    "我[录]了一段视频。",
+    "Tôi đã quay một đoạn video."
+  ],
+  "签": [
+    "这份合同还没[签]。",
+    "Hợp đồng này vẫn chưa ký."
+  ],
+  "躲": [
+    "小猫[躲]在门后。",
+    "Mèo con trốn sau cửa."
+  ],
+  "批": [
+    "这[批]货已经到齐了。",
+    "Lô hàng này đã đến đủ."
+  ],
+  "齐": [
+    "这批货已经到[齐]了。",
+    "Lô hàng này đã đến đủ."
+  ],
+  "骂": [
+    "别[骂]孩子。",
+    "Đừng mắng trẻ con."
+  ],
+  "守": [
+    "他整夜[守]在门口。",
+    "Anh ấy canh ở cửa suốt đêm."
+  ],
+  "顺": [
+    "事情办得很[顺]。",
+    "Công việc được giải quyết rất suôn sẻ."
+  ],
+  "登": [
+    "我们[登]上了山顶。",
+    "Chúng tôi đã leo lên đỉnh núi."
+  ],
+  "族": [
+    "这个村子住着好几个[族]的人。",
+    "Ngôi làng này có người thuộc nhiều dân tộc sinh sống."
+  ],
+  "插": [
+    "他把花[插]进瓶子里。",
+    "Anh ấy cắm hoa vào lọ."
+  ],
+  "臭": [
+    "这双鞋很[臭]。",
+    "Đôi giày này rất hôi."
+  ],
+  "灰": [
+    "桌上全是[灰]。",
+    "Trên bàn toàn bụi."
+  ],
+  "弱": [
+    "这里信号很[弱]。",
+    "Ở đây tín hiệu rất yếu."
+  ],
+  "甲": [
+    "合同分[甲]乙两方。",
+    "Hợp đồng gồm hai bên A và B."
+  ],
+  "争": [
+    "大家都在[争]第一。",
+    "Mọi người đều đang tranh vị trí thứ nhất."
+  ],
+  "划": [
+    "请在重点下面[划]线。",
+    "Hãy gạch dưới những điểm chính."
+  ],
+  "测": [
+    "先[测]一下体温。",
+    "Hãy đo thân nhiệt trước."
+  ],
+  "富": [
+    "这个村子越来越[富]了。",
+    "Ngôi làng này ngày càng giàu."
+  ],
+  "挤": [
+    "车上太[挤]了。",
+    "Trên xe chật quá."
+  ],
+  "静": [
+    "夜里很[静]。",
+    "Ban đêm rất yên tĩnh."
+  ],
+  "软": [
+    "床有点[软]。",
+    "Giường hơi mềm."
+  ],
+  "挡": [
+    "别[挡]着门。",
+    "Đừng chắn cửa."
+  ],
+  "认": [
+    "这几个字我都[认]得。",
+    "Tôi nhận ra hết mấy chữ này."
+  ],
+  "摔": [
+    "他把杯子[摔]坏了。",
+    "Anh ấy làm rơi vỡ cốc."
+  ],
+  "罚": [
+    "他被[罚]了一百元。",
+    "Anh ấy bị phạt một trăm tệ."
+  ],
+  "搜": [
+    "你上网[搜]一下吧。",
+    "Bạn thử tìm trên mạng xem."
+  ],
+  "阵": [
+    "一[阵]风吹过。",
+    "Một cơn gió thổi qua."
+  ],
+  "挥": [
+    "她[挥]手告别。",
+    "Cô ấy vẫy tay chào tạm biệt."
+  ],
+  "沉": [
+    "箱子太[沉]了。",
+    "Chiếc va li nặng quá."
+  ],
+  "捡": [
+    "我[捡]到了一把钥匙。",
+    "Tôi nhặt được một chiếc chìa khóa."
+  ],
+  "伙": [
+    "一[伙]人站在路边。",
+    "Một nhóm người đứng bên đường."
+  ],
+  "漏": [
+    "屋顶在[漏]水。",
+    "Mái nhà đang dột."
+  ],
+  "淡": [
+    "汤太[淡]了。",
+    "Canh nhạt quá."
+  ],
+  "距": [
+    "学校[距]这里两公里。",
+    "Trường cách đây hai cây số."
+  ],
+  "沿": [
+    "我们[沿]河散步。",
+    "Chúng tôi đi dạo dọc bờ sông."
+  ],
+  "赔": [
+    "弄坏了要[赔]。",
+    "Làm hỏng thì phải đền."
+  ],
+  "摘": [
+    "他[摘]了一个桃。",
+    "Anh ấy hái một quả đào."
+  ],
+  "桃": [
+    "他摘了一个[桃]。",
+    "Anh ấy hái một quả đào."
+  ],
+  "键": [
+    "请按这个[键]。",
+    "Hãy nhấn phím này."
+  ],
+  "闲": [
+    "我今天很[闲]。",
+    "Hôm nay tôi rất rảnh."
+  ],
+  "删": [
+    "把最后一行[删]掉。",
+    "Hãy xóa dòng cuối."
+  ],
+  "盆": [
+    "我给这[盆]花浇了水。",
+    "Tôi đã tưới nước cho chậu hoa này."
+  ],
+  "浇": [
+    "我给这盆花[浇]了水。",
+    "Tôi đã tưới nước cho chậu hoa này."
+  ],
+  "束": [
+    "她送我一[束]花。",
+    "Cô ấy tặng tôi một bó hoa."
+  ],
+  "评": [
+    "老师给作文[评]了分。",
+    "Thầy giáo đã chấm điểm bài văn."
+  ],
+  "递": [
+    "请把纸[递]给我。",
+    "Làm ơn đưa cho tôi tờ giấy."
+  ],
+  "斜": [
+    "这条线是[斜]的。",
+    "Đường này là đường chéo."
+  ],
+  "亏": [
+    "这次生意[亏]了钱。",
+    "Vụ làm ăn này bị lỗ."
+  ],
+  "迎": [
+    "他走出门去[迎]客人。",
+    "Anh ấy ra cửa đón khách."
+  ],
+  "赏": [
+    "我们去公园[赏]花。",
+    "Chúng tôi đến công viên ngắm hoa."
+  ],
+  "轮": [
+    "下一[轮]比赛明天开始。",
+    "Vòng thi tiếp theo bắt đầu ngày mai."
+  ],
+  "镇": [
+    "我想在[镇]上呆几天。",
+    "Tôi muốn ở thị trấn vài ngày."
+  ],
+  "呆": [
+    "我想在镇上[呆]几天。",
+    "Tôi muốn ở thị trấn vài ngày."
+  ],
+  "招": [
+    "这家店还在[招]人。",
+    "Cửa hàng này vẫn đang tuyển người."
+  ],
+  "服": [
+    "他输了，但心里不[服]。",
+    "Anh ấy thua nhưng trong lòng không phục."
+  ],
+  "理": [
+    "她没[理]我。",
+    "Cô ấy không để ý đến tôi."
+  ],
+  "射": [
+    "他[射]出一支箭。",
+    "Anh ấy bắn ra một mũi tên."
+  ],
+  "箭": [
+    "他射出一支[箭]。",
+    "Anh ấy bắn ra một mũi tên."
+  ],
+  "官": [
+    "那位[官]很清廉。",
+    "Vị quan ấy rất thanh liêm."
+  ],
+  "编": [
+    "他给孩子[编]了个故事。",
+    "Anh ấy sáng tác một câu chuyện cho đứa trẻ."
+  ],
+  "州": [
+    "这个[州]有很多湖。",
+    "Bang này có nhiều hồ."
+  ],
+  "滴": [
+    "一[滴]水落在纸上。",
+    "Một giọt nước rơi lên giấy."
+  ],
+  "印": [
+    "请[印]两份。",
+    "Hãy in hai bản."
+  ],
+  "透": [
+    "阳光[透]过窗户照进来。",
+    "Ánh nắng chiếu qua cửa sổ vào nhà."
+  ],
+  "酷": [
+    "你今天真[酷]！",
+    "Hôm nay trông bạn ngầu thật!"
+  ],
+  "拖": [
+    "这件事不能再[拖]了。",
+    "Chuyện này không thể trì hoãn thêm."
+  ],
+  "塔": [
+    "山上有一座[塔]。",
+    "Trên núi có một tòa tháp."
+  ],
+  "户": [
+    "村里只有十[户]人家。",
+    "Trong làng chỉ có mười hộ dân."
+  ],
+  "胸": [
+    "站直，挺[胸]。",
+    "Đứng thẳng, ưỡn ngực."
+  ],
+  "冒": [
+    "锅里[冒]着热气。",
+    "Hơi nóng bốc lên từ nồi."
+  ],
+  "扣": [
+    "请把外套[扣]好。",
+    "Hãy cài khuy áo khoác cẩn thận."
+  ],
+  "兵": [
+    "他十年前当过[兵]。",
+    "Mười năm trước anh ấy từng đi lính."
+  ],
+  "侧": [
+    "房子的一[侧]有一棵树。",
+    "Một bên ngôi nhà có một cái cây."
+  ],
+  "刺": [
+    "玫瑰有[刺]。",
+    "Hoa hồng có gai."
+  ],
+  "肥": [
+    "这块肉太[肥]了。",
+    "Miếng thịt này nhiều mỡ quá."
+  ],
+  "露": [
+    "太阳[露]出了笑脸。",
+    "Mặt trời hé lộ gương mặt tươi cười."
+  ],
+  "环": [
+    "这是重要的一[环]。",
+    "Đây là một mắt xích quan trọng."
+  ],
+  "野": [
+    "这孩子玩[野]了。",
+    "Đứa trẻ này chơi đến mức khó bảo rồi."
+  ],
+  "引": [
+    "他们[引]水入田。",
+    "Họ dẫn nước vào ruộng."
+  ],
+  "田": [
+    "他们引水入[田]。",
+    "Họ dẫn nước vào ruộng."
+  ],
+  "晕": [
+    "我头有点[晕]。",
+    "Tôi hơi chóng mặt."
+  ],
+  "针": [
+    "她手里拿着一根[针]。",
+    "Cô ấy cầm một cây kim trong tay."
+  ],
+  "瞧": [
+    "你[瞧]，花开了！",
+    "Bạn nhìn kìa, hoa nở rồi!"
+  ],
+  "踩": [
+    "别[踩]草地。",
+    "Đừng giẫm lên cỏ."
+  ],
+  "宫": [
+    "皇帝住在[宫]里。",
+    "Hoàng đế sống trong cung."
+  ],
+  "章": [
+    "请读第二[章]。",
+    "Hãy đọc chương hai."
+  ],
+  "纯": [
+    "这杯水很[纯]。",
+    "Cốc nước này rất tinh khiết."
+  ],
+  "喷": [
+    "水从管子里[喷]了出来。",
+    "Nước phun ra từ ống."
+  ],
+  "肺": [
+    "[肺]是呼吸器官。",
+    "Phổi là cơ quan hô hấp."
+  ],
+  "险": [
+    "刚才真[险]！",
+    "Vừa rồi thật nguy hiểm!"
+  ],
+  "砍": [
+    "他在山上[砍]柴。",
+    "Anh ấy đốn củi trên núi."
+  ],
+  "夺": [
+    "他们[夺]得了冠军。",
+    "Họ đã giành ngôi vô địch."
+  ],
+  "显": [
+    "这件衣服[显]瘦。",
+    "Mặc chiếc áo này trông thon gọn."
+  ],
+  "密": [
+    "这里的树长得很[密]。",
+    "Cây ở đây mọc rất dày."
+  ],
+  "社": [
+    "这个[社]有多少成员？",
+    "Hội này có bao nhiêu thành viên?"
+  ],
+  "钻": [
+    "小猫[钻]进了箱子。",
+    "Mèo con chui vào hộp."
+  ],
+  "属": [
+    "你[属]什么？",
+    "Bạn tuổi con gì?"
+  ],
+  "免": [
+    "今天[免]门票。",
+    "Hôm nay miễn vé vào cửa."
+  ],
+  "染": [
+    "她把布[染]成了蓝色。",
+    "Cô ấy nhuộm vải thành màu xanh lam."
+  ],
+  "败": [
+    "他们[败]给了对手。",
+    "Họ đã thua đối thủ."
+  ],
+  "跌": [
+    "他差点[跌]进沟里。",
+    "Anh ấy suýt ngã xuống rãnh."
+  ],
+  "沟": [
+    "他差点跌进[沟]里。",
+    "Anh ấy suýt ngã xuống rãnh."
+  ],
+  "妙": [
+    "这个主意真[妙]！",
+    "Ý kiến này thật tuyệt!"
+  ],
+  "尺": [
+    "一[尺]等于十寸。",
+    "Một thước Trung Quốc bằng mười tấc."
+  ],
+  "寸": [
+    "一尺等于十[寸]。",
+    "Một thước Trung Quốc bằng mười tấc."
+  ],
+  "扑": [
+    "孩子[扑]进妈妈怀里。",
+    "Đứa trẻ lao vào lòng mẹ."
+  ],
+  "闯": [
+    "不要[闯]红灯。",
+    "Đừng vượt đèn đỏ."
+  ],
+  "割": [
+    "他在河边[割]草。",
+    "Anh ấy cắt cỏ bên sông."
+  ],
+  "吊": [
+    "灯[吊]在屋顶上。",
+    "Đèn treo trên trần nhà."
+  ],
+  "粒": [
+    "碗里还剩一[粒]米。",
+    "Trong bát còn một hạt cơm."
+  ],
+  "逗": [
+    "他把妹妹[逗]笑了。",
+    "Anh ấy chọc em gái cười."
+  ],
+  "添": [
+    "再[添]一点儿水吧。",
+    "Cho thêm chút nước nhé."
+  ],
+  "罐": [
+    "他买了一[罐]咖啡。",
+    "Anh ấy mua một lon cà phê."
+  ],
+  "壶": [
+    "这把[壶]是铜做的。",
+    "Chiếc ấm này làm bằng đồng."
+  ],
+  "铜": [
+    "这把壶是[铜]做的。",
+    "Chiếc ấm này làm bằng đồng."
+  ],
+  "尖": [
+    "铅笔很[尖]。",
+    "Bút chì rất nhọn."
+  ],
+  "扭": [
+    "他[扭]了脚。",
+    "Anh ấy bị trẹo chân."
+  ],
+  "净": [
+    "他[净]说些没用的话。",
+    "Anh ta toàn nói những lời vô ích."
+  ],
+  "掏": [
+    "她从包里[掏]出钱包。",
+    "Cô ấy lấy ví từ trong túi ra."
+  ],
+  "吞": [
+    "他把药[吞]了下去。",
+    "Anh ấy nuốt thuốc xuống."
+  ],
+  "跪": [
+    "他[跪]在地上。",
+    "Anh ấy quỳ trên đất."
+  ],
+  "棉": [
+    "这件衣服是[棉]的。",
+    "Chiếc áo này làm bằng vải bông."
+  ],
+  "顾": [
+    "别只[顾]自己。",
+    "Đừng chỉ lo cho bản thân."
+  ],
+  "限": [
+    "每人[限]买两张票。",
+    "Mỗi người chỉ được mua hai vé."
+  ],
+  "睁": [
+    "她[睁]开了眼睛。",
+    "Cô ấy mở mắt."
+  ],
+  "番": [
+    "他解释了一[番]。",
+    "Anh ấy giải thích một hồi."
+  ],
+  "汇": [
+    "我给家里[汇]了钱。",
+    "Tôi đã chuyển tiền về nhà."
+  ],
+  "赖": [
+    "你不能都[赖]我。",
+    "Bạn không thể đổ hết cho tôi."
+  ],
+  "愁": [
+    "他正[愁]没钱交学费。",
+    "Anh ấy đang lo không có tiền đóng học phí."
+  ],
+  "嫌": [
+    "她[嫌]房间太小。",
+    "Cô ấy chê phòng quá nhỏ."
+  ],
+  "牢": [
+    "门关[牢]了吗？",
+    "Cửa đóng chắc chưa?"
+  ],
+  "肠": [
+    "这是猪的[肠]。",
+    "Đây là ruột lợn."
+  ],
+  "捧": [
+    "她双手[捧]着一束花。",
+    "Cô ấy nâng bó hoa bằng hai tay."
+  ],
+  "渡": [
+    "我们坐船[渡]河。",
+    "Chúng tôi đi thuyền qua sông."
+  ],
+  "杂": [
+    "店里的货很[杂]。",
+    "Hàng trong cửa tiệm rất tạp."
+  ],
+  "捉": [
+    "猫会[捉]老鼠。",
+    "Mèo biết bắt chuột."
+  ],
+  "棍": [
+    "他手里拿着一根[棍]。",
+    "Anh ấy cầm một cây gậy trong tay."
+  ],
+  "岸": [
+    "我们上[岸]歇了一会儿。",
+    "Chúng tôi lên bờ nghỉ một lát."
+  ],
+  "歇": [
+    "我们上岸[歇]了一会儿。",
+    "Chúng tôi lên bờ nghỉ một lát."
+  ],
+  "粥": [
+    "早上我喝了一碗[粥]。",
+    "Sáng nay tôi ăn một bát cháo."
+  ],
+  "拐": [
+    "到路口往右[拐]。",
+    "Đến giao lộ thì rẽ phải."
+  ],
+  "栏": [
+    "请填写这一[栏]。",
+    "Xin điền vào cột này."
+  ],
+  "拾": [
+    "她[拾]起一枝花。",
+    "Cô ấy nhặt một cành hoa lên."
+  ],
+  "枝": [
+    "她拾起一[枝]花。",
+    "Cô ấy nhặt một cành hoa lên."
+  ],
+  "坡": [
+    "这个[坡]很陡。",
+    "Con dốc này rất đứng."
+  ],
+  "灾": [
+    "村里去年受了[灾]。",
+    "Năm ngoái làng bị thiên tai."
+  ],
+  "脆": [
+    "这个苹果很[脆]。",
+    "Quả táo này rất giòn."
+  ],
+  "漂": [
+    "树叶[漂]在水面上。",
+    "Lá cây nổi trên mặt nước."
+  ],
+  "姨": [
+    "我[姨]住在上海。",
+    "Dì tôi sống ở Thượng Hải."
+  ],
+  "仰": [
+    "他[仰]着头看星星。",
+    "Anh ấy ngửa đầu ngắm sao."
+  ],
+  "淹": [
+    "大水[淹]了村庄。",
+    "Nước lũ làm ngập làng."
+  ],
+  "赛": [
+    "我们来[赛]一场吧！",
+    "Chúng ta thi một trận nhé!"
+  ],
+  "疯": [
+    "大家玩[疯]了。",
+    "Mọi người vui chơi hết mình."
+  ],
+  "唯": [
+    "万事俱备，[唯]欠东风。",
+    "Mọi thứ đã sẵn sàng, chỉ còn thiếu gió đông."
+  ],
+  "舞": [
+    "她跳了一支[舞]。",
+    "Cô ấy nhảy một điệu."
+  ],
+  "钟": [
+    "墙上的[钟]停了。",
+    "Đồng hồ trên tường đã dừng."
+  ],
+  "股": [
+    "一[股]风猛地吹来。",
+    "Một luồng gió bất chợt thổi mạnh."
+  ],
+  "猛": [
+    "一股风[猛]地吹来。",
+    "Một luồng gió bất chợt thổi mạnh."
+  ],
+  "砸": [
+    "冰雹[砸]坏了屋顶的瓦。",
+    "Mưa đá làm vỡ ngói trên mái nhà."
+  ],
+  "瓦": [
+    "冰雹砸坏了屋顶的[瓦]。",
+    "Mưa đá làm vỡ ngói trên mái nhà."
+  ],
+  "许": [
+    "这里不[许]停车。",
+    "Ở đây không được đỗ xe."
+  ],
+  "党": [
+    "那个[党]刚刚成立。",
+    "Đảng đó vừa mới thành lập."
+  ],
+  "狂": [
+    "风刮得很[狂]。",
+    "Gió thổi rất dữ."
+  ],
+  "娘": [
+    "他回家看[娘]去了。",
+    "Anh ấy về nhà thăm mẹ rồi."
+  ],
+  "注": [
+    "请在图旁加一条[注]。",
+    "Xin thêm một chú thích bên cạnh hình."
+  ],
+  "爽": [
+    "喝杯凉水真[爽]！",
+    "Uống một cốc nước mát thật sảng khoái!"
+  ],
+  "探": [
+    "她[探]出头来。",
+    "Cô ấy thò đầu ra."
+  ],
+  "负": [
+    "他愿意[负]全部责任。",
+    "Anh ấy sẵn lòng chịu toàn bộ trách nhiệm."
+  ],
+  "杆": [
+    "这根[杆]有三米高。",
+    "Cây sào này cao ba mét."
+  ],
+  "竟": [
+    "他[竟]在地上捡到一枚金币。",
+    "Thật bất ngờ, anh ấy nhặt được một đồng tiền vàng dưới đất."
+  ],
+  "枚": [
+    "他竟在地上捡到一[枚]金币。",
+    "Thật bất ngờ, anh ấy nhặt được một đồng tiền vàng dưới đất."
+  ],
+  "剂": [
+    "这是最后一[剂]药。",
+    "Đây là liều thuốc cuối cùng."
+  ],
+  "尿": [
+    "孩子[尿]了裤子。",
+    "Đứa trẻ tè ra quần."
+  ],
+  "护": [
+    "母鸡[护]着小鸡。",
+    "Gà mẹ bảo vệ đàn gà con."
+  ],
+  "精": [
+    "这孩子可[精]了！",
+    "Đứa trẻ này lanh lợi lắm!"
+  ],
+  "毁": [
+    "大火[毁]了仓库。",
+    "Đám cháy lớn đã thiêu hủy kho hàng."
+  ],
+  "斗": [
+    "两人[斗]了好几年。",
+    "Hai người đã đấu với nhau nhiều năm."
+  ],
+  "偏": [
+    "我劝他别去，他[偏]要去。",
+    "Tôi khuyên anh ấy đừng đi, anh ấy lại cứ đòi đi."
+  ],
+  "耍": [
+    "别[耍]花招！",
+    "Đừng giở trò!"
+  ],
+  "置": [
+    "请将药品[置]于阴凉处。",
+    "Xin đặt thuốc ở nơi râm mát."
+  ],
+  "告": [
+    "他决定去法院[告]对方。",
+    "Anh ấy quyết định ra tòa kiện đối phương."
+  ],
+  "丁": [
+    "把胡萝卜切成[丁]。",
+    "Thái cà rốt thành hạt lựu."
+  ],
+  "致": [
+    "他向来宾[致]欢迎词。",
+    "Ông ấy phát biểu chào mừng quan khách."
+  ],
+  "稳": [
+    "把梯子放[稳]。",
+    "Hãy đặt thang cho vững."
+  ],
+  "扯": [
+    "别[扯]我的衣服。",
+    "Đừng kéo áo tôi."
+  ],
+  "踏": [
+    "他一脚[踏]进水里。",
+    "Anh ấy đặt một chân xuống nước."
+  ],
+  "皆": [
+    "在座的[皆]是老友。",
+    "Những người đang ngồi đây đều là bạn cũ."
+  ],
+  "惨": [
+    "我们输得很[惨]。",
+    "Chúng tôi thua rất thảm."
+  ],
+  "港": [
+    "船已进[港]。",
+    "Tàu đã vào cảng."
+  ],
+  "独": [
+    "他[独]坐窗前。",
+    "Anh ấy ngồi một mình bên cửa sổ."
+  ],
+  "乖": [
+    "小狗很[乖]。",
+    "Chú chó rất ngoan."
+  ],
+  "依": [
+    "[依]我看，此事可行。",
+    "Theo tôi, việc này khả thi."
+  ],
+  "标": [
+    "请在地图上[标]出路线。",
+    "Hãy đánh dấu tuyến đường trên bản đồ."
+  ],
+  "亦": [
+    "他是老师，[亦]是朋友。",
+    "Anh ấy là thầy, cũng là bạn."
+  ],
+  "攻": [
+    "这座城易守难[攻]。",
+    "Thành này dễ giữ khó đánh."
+  ],
+  "膜": [
+    "请撕掉表面的[膜]。",
+    "Hãy bóc lớp màng trên bề mặt."
+  ],
+  "跨": [
+    "他一步[跨]过了水沟。",
+    "Anh ấy sải một bước qua rãnh nước."
+  ],
+  "附": [
+    "信里[附]了一张照片。",
+    "Trong thư có kèm một bức ảnh."
+  ],
+  "凶": [
+    "这条狗很[凶]。",
+    "Con chó này rất dữ."
+  ],
+  "驾": [
+    "他[驾]着小船出海了。",
+    "Anh ấy lái thuyền nhỏ ra biển."
+  ],
+  "讨": [
+    "他上门[讨]债。",
+    "Anh ta đến tận nhà đòi nợ."
+  ],
+  "熬": [
+    "奶奶在[熬]粥。",
+    "Bà đang nấu cháo."
+  ],
+  "抹": [
+    "她在面包上[抹]了黄油。",
+    "Cô ấy phết bơ lên bánh mì."
+  ],
+  "敬": [
+    "我[敬]您一杯。",
+    "Tôi xin nâng cốc mời bác."
+  ],
+  "缝": [
+    "门上有一道[缝]。",
+    "Trên cửa có một khe hở."
+  ],
+  "裸": [
+    "他[裸]着上身干活。",
+    "Anh ấy để trần phần thân trên khi làm việc."
+  ],
+  "采": [
+    "他们上山[采]茶。",
+    "Họ lên núi hái chè."
+  ],
+  "劫": [
+    "他在路上被[劫]了。",
+    "Anh ấy bị cướp dọc đường."
+  ],
+  "焦": [
+    "面包烤[焦]了。",
+    "Bánh mì nướng bị cháy khét."
+  ],
+  "麻": [
+    "我坐得腿都[麻]了。",
+    "Tôi ngồi đến tê cả chân."
+  ],
+  "筹": [
+    "资金已经[筹]齐了。",
+    "Vốn đã được huy động đủ."
+  ],
+  "功": [
+    "这次他立了大[功]。",
+    "Lần này anh ấy lập công lớn."
+  ],
+  "趴": [
+    "小猫[趴]在窗台上。",
+    "Mèo con nằm sấp trên bệ cửa sổ."
+  ],
+  "闷": [
+    "她一个人在家很[闷]。",
+    "Ở nhà một mình cô ấy rất buồn chán."
+  ],
+  "钉": [
+    "墙上有一颗[钉]。",
+    "Trên tường có một chiếc đinh."
+  ],
+  "耐": [
+    "这种材料很[耐]热。",
+    "Vật liệu này chịu nhiệt tốt."
+  ],
+  "略": [
+    "这栋楼[略]高一些。",
+    "Tòa nhà này cao hơn chút ít."
+  ],
+  "扁": [
+    "盒子被压[扁]了。",
+    "Chiếc hộp bị ép bẹp."
+  ],
+  "撤": [
+    "请把桌上的盘子[撤]掉。",
+    "Làm ơn dọn đĩa trên bàn đi."
+  ],
+  "呵": [
+    "他朝手心[呵]了一口气。",
+    "Anh ấy hà hơi vào lòng bàn tay."
+  ],
+  "玉": [
+    "这块[玉]很珍贵。",
+    "Miếng ngọc này rất quý."
+  ],
+  "缠": [
+    "他把绳子[缠]在树上。",
+    "Anh ấy quấn dây quanh cây."
+  ],
+  "废": [
+    "这条旧规定已经[废]了。",
+    "Quy định cũ này đã bị bãi bỏ."
+  ],
+  "潮": [
+    "房间里有点[潮]。",
+    "Trong phòng hơi ẩm."
+  ],
+  "押": [
+    "我把表[押]在了当铺。",
+    "Tôi đã cầm đồng hồ ở tiệm cầm đồ."
+  ],
+  "担": [
+    "这笔费用由谁来[担]？",
+    "Ai sẽ gánh khoản chi phí này?"
+  ],
+  "虾": [
+    "他买了一斤[虾]。",
+    "Anh ấy mua nửa cân tôm."
+  ],
+  "翘": [
+    "桌角[翘]起来了。",
+    "Góc bàn bị cong lên."
+  ],
+  "消": [
+    "他的气还没[消]。",
+    "Anh ấy vẫn chưa nguôi giận."
+  ],
+  "灌": [
+    "请把水[灌]进瓶子里。",
+    "Hãy rót nước vào chai."
+  ],
+  "孔": [
+    "板上有一个小[孔]。",
+    "Trên tấm ván có một lỗ nhỏ."
+  ],
+  "震": [
+    "窗户被[震]碎了。",
+    "Cửa kính bị rung vỡ."
+  ],
+  "谱": [
+    "他看着[谱]弹琴。",
+    "Anh ấy nhìn bản nhạc để chơi đàn."
+  ],
+  "宰": [
+    "这里价格透明，游客不会被[宰]。",
+    "Ở đây giá cả minh bạch, du khách không bị chặt chém."
+  ],
+  "沾": [
+    "衣服上[沾]了点油。",
+    "Áo bị dính một ít dầu."
+  ],
+  "炮": [
+    "远处响了一声[炮]。",
+    "Phía xa vang lên một tiếng pháo."
+  ],
+  "盗": [
+    "展品被[盗]了。",
+    "Hiện vật triển lãm đã bị đánh cắp."
+  ],
+  "溜": [
+    "他悄悄[溜]出了房间。",
+    "Anh ấy lặng lẽ lẻn ra khỏi phòng."
+  ],
+  "奔": [
+    "孩子向母亲[奔]去。",
+    "Đứa trẻ chạy về phía mẹ."
+  ],
+  "凑": [
+    "我们[凑]了些钱。",
+    "Chúng tôi góp được ít tiền."
+  ],
+  "截": [
+    "他拿来一[截]竹子。",
+    "Anh ấy mang đến một đoạn tre."
+  ],
+  "乃": [
+    "失败[乃]成功之母。",
+    "Thất bại là mẹ thành công."
+  ],
+  "撕": [
+    "别把纸[撕]破。",
+    "Đừng làm rách giấy."
+  ],
+  "舱": [
+    "水已经流进[舱]里了。",
+    "Nước đã chảy vào trong khoang."
+  ],
+  "虚": [
+    "他病后身体很[虚]。",
+    "Sau trận ốm, cơ thể anh ấy rất yếu."
+  ],
+  "继": [
+    "[继]北京之后，上海也举办了展览。",
+    "Sau Bắc Kinh, Thượng Hải cũng tổ chức triển lãm."
+  ],
+  "矿": [
+    "这座[矿]去年停产了。",
+    "Mỏ này đã ngừng sản xuất năm ngoái."
+  ],
+  "邪": [
+    "正必胜[邪]。",
+    "Chính nhất định thắng tà."
+  ],
+  "席": [
+    "宴会开了十[席]。",
+    "Bữa tiệc bày mười mâm."
+  ],
+  "缩": [
+    "羊毛衫洗后[缩]了。",
+    "Áo len bị co sau khi giặt."
+  ],
+  "故": [
+    "因大雨，[故]比赛延期。",
+    "Do mưa lớn nên cuộc thi bị hoãn."
+  ],
+  "扬": [
+    "风[扬]起了沙尘。",
+    "Gió cuốn bụi cát lên."
+  ],
+  "壮": [
+    "这匹马很[壮]。",
+    "Con ngựa này rất khỏe."
+  ],
+  "审": [
+    "法院明天[审]这个案子。",
+    "Ngày mai tòa xét xử vụ này."
+  ],
+  "罩": [
+    "山顶[罩]着一层雾。",
+    "Đỉnh núi phủ một lớp sương."
+  ],
+  "勾": [
+    "请在正确答案旁打个[勾]。",
+    "Hãy đánh dấu tích bên cạnh đáp án đúng."
+  ],
+  "癌": [
+    "她与[癌]抗争多年。",
+    "Bà đã chống chọi với bệnh ung thư nhiều năm."
+  ],
+  "征": [
+    "这笔收入要[征]税吗？",
+    "Khoản thu nhập này có bị đánh thuế không?"
+  ],
+  "胎": [
+    "车的后[胎]没气了。",
+    "Lốp sau của xe đã hết hơi."
+  ],
+  "筒": [
+    "他买了一[筒]羽毛球。",
+    "Anh ấy mua một ống cầu lông."
+  ],
+  "赐": [
+    "国王[赐]给他一枚勋章。",
+    "Nhà vua ban cho ông một huân chương."
+  ],
+  "揍": [
+    "他挨了一顿[揍]。",
+    "Anh ấy bị đánh một trận."
+  ],
+  "慌": [
+    "别[慌]，慢慢说。",
+    "Đừng hoảng, cứ từ từ nói."
+  ],
+  "喘": [
+    "他跑得直[喘]。",
+    "Anh ấy chạy đến thở dốc."
+  ],
+  "墓": [
+    "山脚下有一座古[墓]。",
+    "Dưới chân núi có một ngôi mộ cổ."
+  ],
+  "陷": [
+    "车轮[陷]进了泥里。",
+    "Bánh xe lún vào bùn."
+  ],
+  "雇": [
+    "店里[雇]了两名员工。",
+    "Cửa hàng thuê hai nhân viên."
+  ],
+  "摊": [
+    "她把地图[摊]在桌上。",
+    "Cô ấy trải bản đồ trên bàn."
+  ],
+  "轰": [
+    "雷声[轰]的一响。",
+    "Tiếng sấm nổ ầm một cái."
+  ],
+  "丸": [
+    "瓶里还剩三[丸]药。",
+    "Trong lọ còn ba viên thuốc."
+  ],
+  "兜": [
+    "钥匙在我[兜]里。",
+    "Chìa khóa ở trong túi tôi."
+  ],
+  "扮": [
+    "他在戏里[扮]老人。",
+    "Trong vở kịch anh ấy đóng vai ông lão."
+  ],
+  "盼": [
+    "我天天[盼]你回来。",
+    "Ngày nào tôi cũng mong bạn về."
+  ],
+  "怨": [
+    "这事不能[怨]他。",
+    "Việc này không thể trách anh ấy."
+  ],
+  "哄": [
+    "她在[哄]孩子睡觉。",
+    "Cô ấy đang dỗ con ngủ."
+  ],
+  "祭": [
+    "人们在清明节[祭]祖。",
+    "Mọi người cúng tổ tiên vào tiết Thanh minh."
+  ],
+  "炖": [
+    "妈妈在[炖]鸡汤。",
+    "Mẹ đang hầm canh gà."
+  ],
+  "谜": [
+    "事情的真相仍是个[谜]。",
+    "Sự thật của sự việc vẫn là một bí ẩn."
+  ],
+  "愈": [
+    "雨势[愈]加猛烈。",
+    "Mưa càng lúc càng to."
+  ],
+  "润": [
+    "喝口水[润]一下嗓子。",
+    "Uống ngụm nước cho dịu cổ họng."
+  ],
+  "裂": [
+    "杯子[裂]了。",
+    "Cái cốc bị nứt."
+  ],
+  "蹦": [
+    "孩子高兴得[蹦]了起来。",
+    "Đứa trẻ vui đến mức nhảy cẫng lên."
+  ],
+  "瞪": [
+    "他[瞪]了我一眼。",
+    "Anh ấy trừng mắt nhìn tôi."
+  ],
+  "傲": [
+    "他很[傲]，很少听别人的意见。",
+    "Anh ấy rất kiêu ngạo, ít khi nghe ý kiến người khác."
+  ],
+  "辩": [
+    "他们[辩]了半天。",
+    "Họ tranh luận hồi lâu."
+  ],
+  "裹": [
+    "她用纸[裹]住礼物。",
+    "Cô ấy dùng giấy bọc món quà."
+  ],
+  "皱": [
+    "衬衫[皱]了。",
+    "Áo sơ mi bị nhăn."
+  ],
+  "掐": [
+    "他[掐]了一下自己的手。",
+    "Anh ấy tự véo tay mình."
+  ],
+  "延": [
+    "会议往后[延]了一天。",
+    "Cuộc họp lùi một ngày."
+  ],
+  "缓": [
+    "这件事先[缓]几天。",
+    "Việc này tạm gác lại đã."
+  ],
+  "瘾": [
+    "他戒掉了烟[瘾]。",
+    "Anh ấy đã cai được chứng nghiện thuốc."
+  ],
+  "漆": [
+    "门上的[漆]掉了。",
+    "Sơn trên cửa đã bong."
+  ],
+  "熏": [
+    "烟[熏]得我直流泪。",
+    "Khói làm tôi chảy nước mắt giàn giụa."
+  ],
+  "续": [
+    "请再[续]一杯茶。",
+    "Xin rót thêm một chén trà."
+  ],
+  "漫": [
+    "河水[漫]过了桥面。",
+    "Nước sông tràn qua mặt cầu."
+  ],
+  "悬": [
+    "一盏灯[悬]在头顶。",
+    "Một ngọn đèn treo trên đầu."
+  ],
+  "享": [
+    "他退休后终于能[享]福了。",
+    "Sau khi nghỉ hưu ông ấy cuối cùng cũng được hưởng phúc."
+  ],
+  "拧": [
+    "请把盖子[拧]紧。",
+    "Xin vặn chặt nắp."
+  ],
+  "垮": [
+    "这堵墙[垮]了。",
+    "Bức tường này đã đổ."
+  ],
+  "溪": [
+    "[溪]里有几只鹅。",
+    "Dưới suối có mấy con ngỗng."
+  ],
+  "鹅": [
+    "溪里有几只[鹅]。",
+    "Dưới suối có mấy con ngỗng."
+  ],
+  "仇": [
+    "两家有[仇]。",
+    "Hai nhà có thù với nhau."
+  ],
+  "饶": [
+    "请[饶]了我吧。",
+    "Xin hãy tha cho tôi."
+  ],
+  "啃": [
+    "小狗在[啃]骨头。",
+    "Chó con đang gặm xương."
+  ],
+  "寺": [
+    "山上有座[寺]。",
+    "Trên núi có một ngôi chùa."
+  ],
+  "腾": [
+    "请[腾]出一点空间。",
+    "Hãy chừa ra một chút chỗ."
+  ],
+  "妥": [
+    "手续已经办[妥]了。",
+    "Thủ tục đã được giải quyết ổn thỏa."
+  ],
+  "挪": [
+    "请把桌子[挪]开。",
+    "Xin dịch bàn ra chỗ khác."
+  ],
+  "融": [
+    "雪开始[融]了。",
+    "Tuyết bắt đầu tan."
+  ],
+  "劈": [
+    "他把木头[劈]成两半。",
+    "Anh ấy bổ khúc gỗ làm đôi."
+  ],
+  "昏": [
+    "她突然[昏]了过去。",
+    "Cô ấy đột nhiên ngất đi."
+  ],
+  "淘": [
+    "奶奶在[淘]米。",
+    "Bà đang vo gạo."
+  ],
+  "塌": [
+    "屋顶[塌]了。",
+    "Mái nhà đã sập."
+  ],
+  "俗": [
+    "这个名字有点[俗]。",
+    "Cái tên này hơi tầm thường."
+  ],
+  "余": [
+    "到场的有百[余]人。",
+    "Có hơn một trăm người tham dự."
+  ],
+  "良": [
+    "成绩分为优、[良]、中、差。",
+    "Thành tích được chia thành xuất sắc, tốt, trung bình và kém."
+  ],
+  "逮": [
+    "猫[逮]到了一只老鼠。",
+    "Mèo bắt được một con chuột."
+  ],
+  "敷": [
+    "她在脸上[敷]面膜。",
+    "Cô ấy đắp mặt nạ lên mặt."
+  ],
+  "俊": [
+    "这小伙子长得真[俊]。",
+    "Chàng trai này thật khôi ngô."
+  ],
+  "纱": [
+    "她用一层薄[纱]遮住了脸。",
+    "Cô ấy dùng một lớp voan mỏng che mặt."
+  ],
+  "遮": [
+    "她用一层薄纱[遮]住了脸。",
+    "Cô ấy dùng một lớp voan mỏng che mặt."
+  ],
+  "坠": [
+    "石头从山上[坠]了下来。",
+    "Tảng đá rơi từ trên núi xuống."
+  ],
+  "窜": [
+    "小猫突然[窜]了出去。",
+    "Mèo con đột nhiên lao vút ra ngoài."
+  ],
+  "暂": [
+    "这里[暂]不开放。",
+    "Nơi này tạm thời chưa mở cửa."
+  ],
+  "稀": [
+    "这碗粥太[稀]了。",
+    "Bát cháo này loãng quá."
+  ],
+  "盏": [
+    "桌上有一[盏]灯。",
+    "Trên bàn có một ngọn đèn."
+  ],
+  "揉": [
+    "不要用手[揉]眼睛。",
+    "Đừng dùng tay dụi mắt."
+  ],
+  "削": [
+    "明年的预算将[削]去一成。",
+    "Ngân sách năm sau sẽ bị cắt bớt một phần mười."
+  ],
+  "逆": [
+    "船[逆]着水流前进。",
+    "Thuyền tiến ngược dòng nước."
+  ],
+  "框": [
+    "请在[框]里打勾。",
+    "Hãy đánh dấu vào ô."
+  ],
+  "惯": [
+    "你住得[惯]吗？",
+    "Bạn ở có quen không?"
+  ],
+  "帆": [
+    "船升起了[帆]。",
+    "Thuyền đã giương buồm."
+  ],
+  "咽": [
+    "他[咽]下最后一口饭。",
+    "Anh ấy nuốt miếng cơm cuối cùng."
+  ],
+  "筋": [
+    "他拉伤了腿上的[筋]。",
+    "Anh ấy bị căng gân chân."
+  ],
+  "斩": [
+    "他挥刀[斩]断了绳子。",
+    "Anh ấy vung dao chặt đứt dây thừng."
+  ],
+  "蹭": [
+    "小猫在我脚边[蹭]了几下。",
+    "Mèo con cọ qua cọ lại bên chân tôi."
+  ],
+  "葱": [
+    "这碗面不要放[葱]。",
+    "Bát mì này đừng cho hành."
+  ],
+  "撬": [
+    "他用工具[撬]开了箱子。",
+    "Anh ấy dùng dụng cụ cạy mở chiếc hộp."
+  ],
+  "裁": [
+    "她在[裁]布。",
+    "Cô ấy đang cắt vải."
+  ],
+  "议": [
+    "这件事明天再[议]。",
+    "Việc này ngày mai sẽ bàn tiếp."
+  ],
+  "逢": [
+    "每[逢]周末，他都去爬山。",
+    "Cứ đến cuối tuần anh ấy lại đi leo núi."
+  ],
+  "溅": [
+    "水[溅]到了鞋上。",
+    "Nước bắn lên giày."
+  ],
+  "堤": [
+    "他们沿着[堤]散步。",
+    "Họ đi dạo dọc bờ đê."
+  ],
+  "攀": [
+    "他抓住绳子往上[攀]。",
+    "Anh ấy nắm dây trèo lên."
+  ],
+  "掺": [
+    "牛奶里不能[掺]水。",
+    "Không được pha nước vào sữa."
+  ],
+  "榨": [
+    "她用橙子[榨]汁。",
+    "Cô ấy ép cam lấy nước."
+  ],
+  "痰": [
+    "他咳出了[痰]。",
+    "Anh ấy ho ra đờm."
+  ],
+  "卵": [
+    "鱼在这里产[卵]。",
+    "Cá đẻ trứng ở đây."
+  ],
+  "揭": [
+    "他[揭]开了锅盖。",
+    "Anh ấy mở vung nồi."
+  ],
+  "庙": [
+    "村口有座[庙]。",
+    "Đầu làng có một ngôi miếu."
+  ],
+  "锤": [
+    "他用[锤]敲打铁块。",
+    "Anh ấy dùng búa đập khối sắt."
+  ],
+  "筑": [
+    "燕子在屋檐下[筑]巢。",
+    "Chim én làm tổ dưới mái hiên."
+  ],
+  "炼": [
+    "这家工厂主要[炼]钢。",
+    "Nhà máy này chủ yếu luyện thép."
+  ],
+  "拟": [
+    "公司[拟]聘两名翻译。",
+    "Công ty dự định tuyển hai phiên dịch viên."
+  ],
+  "聘": [
+    "公司拟[聘]两名翻译。",
+    "Công ty dự định tuyển hai phiên dịch viên."
+  ],
+  "仿": [
+    "这个花瓶是[仿]清代的。",
+    "Bình hoa này phỏng theo kiểu thời Thanh."
+  ],
+  "泄": [
+    "气球[泄]了气。",
+    "Bóng bay đã xì hơi."
+  ],
+  "贪": [
+    "别[贪]小便宜。",
+    "Đừng tham chút lợi nhỏ."
+  ],
+  "雕": [
+    "他用木头[雕]了一只鸟。",
+    "Anh ấy dùng gỗ tạc một con chim."
+  ],
+  "梳": [
+    "她在[梳]头。",
+    "Cô ấy đang chải tóc."
+  ],
+  "苗": [
+    "这些[苗]长得很好。",
+    "Những cây giống này phát triển rất tốt."
+  ],
+  "绷": [
+    "请把绳子[绷]紧。",
+    "Xin kéo căng dây."
+  ],
+  "扳": [
+    "他把开关往下[扳]。",
+    "Anh ấy gạt công tắc xuống."
+  ],
+  "销": [
+    "产品远[销]海外。",
+    "Sản phẩm được bán tận ra nước ngoài."
+  ],
+  "驯": [
+    "这匹马很难[驯]。",
+    "Con ngựa này rất khó thuần."
+  ],
+  "撇": [
+    "他把责任[撇]得一干二净。",
+    "Anh ta phủi sạch trách nhiệm."
+  ],
+  "缸": [
+    "院子里有一口[缸]。",
+    "Trong sân có một cái chum."
+  ],
+  "序": [
+    "他为这本书写了[序]。",
+    "Ông ấy viết lời tựa cho cuốn sách này."
+  ],
+  "葬": [
+    "老人[葬]在山脚下。",
+    "Cụ già được chôn dưới chân núi."
+  ],
+  "坟": [
+    "那是祖父的[坟]。",
+    "Đó là mộ của ông nội."
+  ],
+  "迁": [
+    "他们一家[迁]到了城里。",
+    "Cả gia đình họ chuyển vào thành phố."
+  ],
+  "胀": [
+    "我吃得肚子发[胀]。",
+    "Tôi ăn đến căng bụng."
+  ],
+  "聋": [
+    "他的左耳[聋]了。",
+    "Tai trái của ông ấy bị điếc."
+  ],
+  "剃": [
+    "他把胡子[剃]掉了。",
+    "Anh ấy đã cạo râu."
+  ],
+  "僵": [
+    "手指冻[僵]了。",
+    "Các ngón tay lạnh cóng."
+  ],
+  "哑": [
+    "我的嗓子[哑]了。",
+    "Tôi bị khản giọng."
+  ],
+  "译": [
+    "请[译]成越南语。",
+    "Xin dịch sang tiếng Việt."
+  ],
+  "绞": [
+    "她把毛巾[绞]干。",
+    "Cô ấy vắt khô khăn."
+  ],
+  "蜡": [
+    "地板上了一层[蜡]。",
+    "Sàn nhà đã được phủ một lớp sáp."
+  ],
+  "溢": [
+    "水从杯子里[溢]出来了。",
+    "Nước tràn ra khỏi cốc."
+  ],
+  "镶": [
+    "戒指上[镶]着一颗宝石。",
+    "Trên nhẫn có đính một viên đá quý."
+  ],
+  "炭": [
+    "火炉里的[炭]烧红了。",
+    "Than trong lò cháy đỏ."
+  ],
+  "扩": [
+    "这间教室还得往外[扩]两米。",
+    "Phòng học này còn phải mở rộng ra ngoài hai mét."
+  ],
+  "嚷": [
+    "别大声[嚷]！",
+    "Đừng la to!"
+  ],
+  "拴": [
+    "他把马[拴]在树旁。",
+    "Anh ấy buộc ngựa cạnh cây."
+  ],
+  "脾": [
+    "[脾]位于腹部。",
+    "Lá lách nằm ở vùng bụng."
+  ],
+  "忌": [
+    "做事最[忌]粗心。",
+    "Làm việc kỵ nhất là bất cẩn."
+  ],
+  "眯": [
+    "他[眯]着眼看远处。",
+    "Anh ấy nheo mắt nhìn xa."
+  ],
+  "黏": [
+    "这种胶很[黏]。",
+    "Loại keo này rất dính."
+  ],
+  "荒": [
+    "这块地已经[荒]了。",
+    "Mảnh đất này đã bị bỏ hoang."
+  ],
+  "丛": [
+    "路边有一[丛]竹子。",
+    "Bên đường có một bụi tre."
+  ],
+  "坛": [
+    "他买了一[坛]酒。",
+    "Anh ấy mua một vò rượu."
+  ],
+  "瘫": [
+    "他累得[瘫]在沙发上。",
+    "Anh ấy mệt đến mức nằm bệt trên ghế sofa."
+  ],
+  "遛": [
+    "她每天早上[遛]狗。",
+    "Sáng nào cô ấy cũng dắt chó đi dạo."
+  ],
+  "烘": [
+    "请把衣服[烘]干。",
+    "Hãy sấy khô quần áo."
+  ],
+  "坝": [
+    "河上有一道[坝]。",
+    "Trên sông có một con đập."
+  ],
+  "茎": [
+    "这种植物的[茎]很细。",
+    "Thân loài cây này rất mảnh."
+  ],
+  "稠": [
+    "这锅汤很[稠]。",
+    "Nồi súp này rất sánh."
+  ],
+  "陡": [
+    "山路很[陡]。",
+    "Đường núi rất dốc."
+  ],
+  "岔": [
+    "他把话题[岔]开了。",
+    "Anh ấy chuyển sang chuyện khác."
+  ]
+}

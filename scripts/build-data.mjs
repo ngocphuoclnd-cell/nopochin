@@ -298,6 +298,13 @@ const VI_EXTRA = {
   做证: ["làm chứng, chứng thực"],
 };
 const VI_OVERRIDE = {
+  项: ["hạng mục", "lượng từ cho công việc, dự án", "gáy"],
+  粗: ["to, dày", "thô"], 期中: ["giữa kỳ"], 打印: ["in", "in ra"],
+  遍: ["lần, lượt (từ đầu đến cuối)", "khắp"], 毛: ["lông", "tóc", "hào"],
+  指: ["chỉ, trỏ", "ngón tay"], 闻: ["ngửi", "nghe"], 脱: ["cởi", "rụng"],
+  题: ["câu hỏi, đề bài", "chủ đề"], 机关: ["bộ phận máy, cơ cấu", "cơ quan"],
+  列: ["liệt kê", "sắp xếp", "hàng, dãy"],
+  个人: ["cá nhân", "riêng tư"],
   一块儿: ["cùng nhau, một chỗ", "một miếng, một khối"],
   干: ["làm, làm việc, đảm nhiệm", "khô, sạch (gān)"],
   // Chuẩn hóa nghĩa tiếng Việt ngắn gọn, tự nhiên cho các từ nền tảng HSK 1 (thay cho chú thích từ điển thô hoặc nghĩa cổ)
@@ -638,9 +645,10 @@ const NEUTRAL_SECOND_WORDS = new Set([
 const ERHUA_BASES = new Set(["一点", "有点", "一会", "好玩", "面条", "小孩", "哪", "这", "那", "聊天", "一块", "门", "花"]);
 const ZHI3_NEXT = new Set(["知", "穿", "有", "是", "要", "好", "能", "看", "吃", "喝", "想", "学", "说", "做", "买", "去", "来", "用", "在", "会", "喜欢"]);
 
-function pinyinZh(text) {
+function pinyinZh(text, target, at) {
   const chars = [...text];
   const pys = pinyin(text, { type: "array", nonZh: "consecutive" });
+  const reading = target?.py.toLowerCase().split(" ");
   const hanPi = [];
   let pi = 0;
   for (let i = 0; i < chars.length; i++) {
@@ -684,6 +692,9 @@ function pinyinZh(text) {
     // 对不起 -> duì bu qǐ; 一下子 -> yí xià zi
     if (ch === "不" && prev === "对" && next === "起") pys[pIdx] = "bu";
     if (ch === "子" && chars[i - 2] === "一" && prev === "下") pys[pIdx] = "zi";
+    // Dùng cách đọc của mục từ cho vị trí đã duyệt, giữ biến điệu và âm cuốn lưỡi trong câu.
+    if (reading && reading.length === target.hz.length && i >= at && i < at + reading.length &&
+        !["不", "一", "儿"].includes(ch)) pys[pIdx] = reading[i - at];
     // cuốn lưỡi 儿 -> gộp r vào âm tiết trước
     if (ch === "儿" && i >= 1 && hanPi[i - 1] >= 0) {
       const twoBack = (chars[i - 2] ?? "") + prev;
@@ -870,8 +881,19 @@ const BEGINNER_EX_OVERRIDE = {
 };
 
 const usedCount = new Map();
+// Vị trí giữa [ ] được biên tập thủ công, dùng cả khi từ nằm trong cụm lớn hơn.
+const reviewed = JSON.parse(await readFile(path.resolve("content/reviewed-examples.json"), "utf8"));
+const segmenter = new Intl.Segmenter("zh", { granularity: "word" });
 const byLevelFreq = [...words].sort((a, b) => a.lv - b.lv || (a.fq ?? 1e9) - (b.fq ?? 1e9));
 for (const w of byLevelFreq) {
+  if (reviewed[w.hz]) {
+    const [marked, vi] = reviewed[w.hz];
+    const at = marked.indexOf(`[${w.hz}]`);
+    if (at < 0 || !vi) throw new Error(`Ví dụ chưa đánh dấu đúng: ${w.hz}`);
+    const zh = marked.replace(`[${w.hz}]`, w.hz);
+    w.ex = [{ zh, py: pinyinZh(zh, w, at), vi, at }];
+    continue;
+  }
   if (BEGINNER_EX_OVERRIDE[w.hz]) {
     w.ex = BEGINNER_EX_OVERRIDE[w.hz].map((c) => ({ zh: c.zh, py: pinyinZh(c.zh), vi: c.vi }));
     continue;
@@ -890,12 +912,16 @@ for (const w of byLevelFreq) {
     if (s.zh.includes("得标")) continue;
     const viText = s.vi ?? exVi[s.zh] ?? "";
     if (/(?<!lông\s)\bmày\b|\btao(?!\s+nhã)\b|\bcút đi\b/i.test(viText)) continue;
-    const hasVi = !!viText;
-    const tokenMatch = !s.segs || s.segs.includes(w.hz);
+    // Không dùng chuỗi con làm phương án dự phòng. Hai bộ tách từ phải đồng ý.
+    if (!viText || !s.segs?.includes(w.hz)) continue;
+    if (w.lv <= 2 && [...s.zh].filter((c) => /\p{Script=Han}/u.test(c) && (charLevel.get(c) ?? 9) > w.lv).length >= 4) continue;
+    s.boundaries ??= new Set([...Array.from(segmenter.segment(s.zh), (part) => part.index), s.zh.length]);
+    const start = s.zh.indexOf(w.hz);
+    if (start !== s.zh.lastIndexOf(w.hz) || !s.boundaries.has(start) || !s.boundaries.has(start + w.hz.length)) continue;
+    if ((w.hz === "个人" && /[一二三四五六七八九十几两多]个人/.test(s.zh)) ||
+        (w.hz === "以及" && s.zh.includes("以及时"))) continue;
     const score =
       Math.max(0, s.diff - w.lv) * 180 +
-      (tokenMatch ? 0 : 22000) +
-      (hasVi ? 0 : 50000) +
       Math.abs(s.len - (w.lv <= 2 ? 7 : 9)) * 0.5 +
       (usedCount.get(s.zh) ?? 0) * 8;
     cand.push([score, s]);
@@ -908,7 +934,7 @@ for (const w of byLevelFreq) {
     seen.add(s.zh);
     usedCount.set(s.zh, (usedCount.get(s.zh) ?? 0) + 1);
     ex.push({ zh: s.zh, py: pinyinZh(s.zh), vi: s.vi ?? exVi[s.zh], en: s.vi ?? exVi[s.zh] ? undefined : s.en });
-    if (ex.length >= 2) break;
+    if (ex.length >= 3) break;
   }
   if (ex.length) w.ex = ex;
 }
@@ -994,6 +1020,10 @@ await writeFile(path.join(SRC_DATA, "levels.json"), JSON.stringify(meta, null, 2
 
 // ---------- 7. Thông tin chữ (ưu tiên nghĩa hiện đại dễ hiểu cho người học trước từ điển cổ Thiều Chửu) ----------
 const MORPHEME_NV_OVERRIDE = {
+  表: "bề ngoài, biểu đạt, bảng biểu; đồng hồ",
+  复: "phức tạp, lặp lại, khôi phục (复杂, 复习)",
+  複: "phức tạp, kép, lặp lại (複雜, 複習)",
+  習: "học tập, thực hành (學習)",
   没: "không có, chưa (没有, 没关系)",
   谢: "cảm ơn, tạ ơn (谢谢)",
   客: "khách, lịch sự (不客气)",
@@ -1065,7 +1095,7 @@ for (const c of charsUsed) {
   const tr = TRAD_CHAR_OVERRIDE[c] || [...(cvBySimp.get(c)?.[0]?.trad || c)][0];
   const cvDefs = cleanDefs((cvBySimp.get(baseSimp) ?? cvBySimp.get(c) ?? []).filter((x) => !/^[A-Z]/.test(x.pn)).flatMap((x) => x.defs), baseSimp);
   const modernCv = cvDefs.find((d) => !/^dùng trong /i.test(d));
-  const modernNv = MORPHEME_NV_OVERRIDE[baseSimp] || NV_EXTRA[baseSimp] || singleCharModernVi.get(baseSimp) || NV_EXTRA[tr] || modernCv;
+  const modernNv = MORPHEME_NV_OVERRIDE[c] || MORPHEME_NV_OVERRIDE[baseSimp] || NV_EXTRA[baseSimp] || singleCharModernVi.get(baseSimp) || NV_EXTRA[tr] || modernCv;
   const info = {
     hv: HV_OVERRIDE[baseSimp] || HV_OVERRIDE[c] || HV_OVERRIDE[tr] || hvMap.get(tr) || hvMap.get(c) || hvMap.get(baseSimp),
     nv: modernNv || tcMeaning.get(c) || tcMeaning.get(tr) || tcMeaning.get(baseSimp),
@@ -1165,6 +1195,10 @@ for (let lv = 1; lv <= 7; lv++) {
     const viVal = s.vi ?? exVi[s.zh];
     chosen.push({ zh: zhNorm, py: pinyinZh(zhNorm), vi: viVal });
     if (chosen.length >= 60) break;
+  }
+  if (lv === 7) {
+    const academic = JSON.parse(await readFile(path.resolve("content/advanced-shadowing.json"), "utf8"));
+    chosen.splice(0, academic.length, ...academic);
   }
   shadow[lv] = chosen;
 }

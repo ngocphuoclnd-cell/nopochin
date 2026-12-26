@@ -8,9 +8,16 @@ test.describe("NopoChin v4.5 (v10-max-ping) — Chẩn đoán 60s, Cầu nối A
 
     await page.getByTestId("start-placement-btn").click();
     await expect(page.getByTestId("placement-quiz")).toBeVisible();
-    // Trả lời đúng cả 6/6 câu theo vị trí đáp án đã trộn đều A–D
-    for (const ans of [2, 1, 0, 3, 1, 2]) {
-      await page.getByTestId(`placement-opt-${ans}`).click();
+    // Chọn theo nội dung ở cả hai bộ đề, độc lập với khóa trong mã.
+    for (const answer of [
+      /ga tàu hỏa đi đường nào|nhà vệ sinh ở đâu/,
+      /[A-D]\.\s*(比|到)$/,
+      /请把这份文件发给王经理。|请把窗户关上。/,
+      /既然…就…|即使…也…/,
+      /[A-D]\.\s*(未免|以免)$/,
+      /Xét chuỗi cung ứng|Nhóm tăng kích thước mẫu/,
+    ]) {
+      await page.getByTestId("placement-quiz").getByRole("button", { name: answer }).click();
     }
 
     await expect(page.getByTestId("placement-result-banner")).toContainText("6/6");

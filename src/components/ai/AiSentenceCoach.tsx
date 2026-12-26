@@ -108,7 +108,7 @@ export function AiSentenceCoach({
       }
       const json = (await res.json()) as SentenceCheckOutput;
       setResult(json);
-      addXp(json.score >= 80 ? 5 : 2);
+      if (json.source === "gemini" && json.score !== null) addXp(json.score >= 80 ? 5 : 2);
     } catch {
       const pyFn = await loadPinyinFn().catch(() => undefined);
       const fb = checkSentenceOffline({
@@ -118,7 +118,6 @@ export function AiSentenceCoach({
         level,
       }, pyFn);
       setResult(fb);
-      addXp(2);
     } finally {
       setBusy(false);
     }
@@ -295,14 +294,16 @@ export function AiSentenceCoach({
         <div ref={resultRef} className="rounded-2xl bg-bg border border-border p-4 space-y-3 animate-pop" data-testid="ai-sentence-result">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span
-                className="text-2xl font-extrabold tabular-nums"
-                style={{ color: result.score >= 80 ? "var(--jade)" : result.score >= 60 ? "var(--gold)" : "var(--danger)" }}
-              >
-                {result.score}/100
-              </span>
+              {result.source === "gemini" && result.score !== null && (
+                <span
+                  className="text-2xl font-extrabold tabular-nums"
+                  style={{ color: result.score >= 80 ? "var(--jade)" : result.score >= 60 ? "var(--gold)" : "var(--danger)" }}
+                >
+                  {result.score}/100
+                </span>
+              )}
               <span className={`pill text-xs ${result.source === "gemini" ? "bg-primary text-on-primary" : "bg-gold-soft text-ink"}`}>
-                {result.source === "gemini" ? "✨ Chấm bởi Gemini AI" : "⚡ Kiểm tra cấu trúc nhanh"}
+                {result.source === "gemini" ? "✨ Chấm bởi Gemini AI" : "Kiểm tra ngoại tuyến"}
               </span>
               {result.quotaRemaining !== undefined && (
                 <span className="text-[11px] text-muted">Còn {result.quotaRemaining} lượt AI hôm nay</span>
@@ -313,17 +314,17 @@ export function AiSentenceCoach({
               onClick={() => speak(result.correctedZh, { rate: 0.88 })}
               className="btn btn-ghost !py-1 !px-2.5 text-xs"
             >
-              <Volume2 size={14} /> Nghe câu chuẩn
+              <Volume2 size={14} /> Nghe câu
             </button>
           </div>
 
           <p className="text-sm flex items-start gap-1.5">
-            <CheckCircle2 size={16} className="text-jade shrink-0 mt-0.5" />
+            {result.source === "gemini" && <CheckCircle2 size={16} className="text-jade shrink-0 mt-0.5" />}
             <span>{result.praiseVi}</span>
           </p>
 
           <div className="rounded-xl bg-surface border border-border p-3 space-y-1">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-muted">Câu chuẩn tự nhiên</div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-muted">{result.source === "gemini" ? "Câu chuẩn tự nhiên" : "Câu đối chiếu · Chưa xác minh"}</div>
             <div className="han text-2xl font-bold text-ink">{result.correctedZh}</div>
             <div className="text-xs text-primary font-medium">{result.correctedPy}</div>
             <div className="text-sm text-muted">{result.meaningVi}</div>

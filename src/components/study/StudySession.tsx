@@ -5,20 +5,35 @@ import { useSearchParams } from "next/navigation";
 import { X, PartyPopper, Zap } from "lucide-react";
 import { loadLevel } from "@/lib/data";
 import { levelLabel } from "@/lib/levels";
-import type { Lesson, Word } from "@/lib/types";
-import { useProgress } from "@/store/progress";
+import type { Lesson } from "@/lib/types";
+import { useProgress, type StudyDraft } from "@/store/progress";
 import { Flashcard } from "@/components/flashcard/Flashcard";
 import { useHz } from "@/components/common/Tone";
 import { FrontToggle } from "./FrontToggle";
+
+function restore(lesson: Lesson, draft?: StudyDraft) {
+  const words = new Map(lesson.words.map((word) => [word.id, word]));
+  if (!draft || !Array.isArray(draft.words) || draft.words.length !== words.size ||
+      !draft.words.every((id, i) => lesson.words[i]?.id === id) ||
+      !Array.isArray(draft.remaining) || !draft.remaining.length ||
+      new Set(draft.remaining).size !== draft.remaining.length ||
+      !draft.remaining.every((id) => words.has(id)) ||
+      !draft.again || !Object.entries(draft.again).every(([id, n]) => words.has(id) && Number.isInteger(n) && n > 0)) {
+    return { queue: lesson.words, again: {} as Record<string, number> };
+  }
+  return { queue: draft.remaining.map((id) => words.get(id)!), again: draft.again };
+}
 
 export function StudySession({ level }: { level: number }) {
   const params = useSearchParams();
   const rawBai = Number(params.get("bai"));
   const bai = Number.isFinite(rawBai) && rawBai >= 1 ? Math.floor(rawBai) : 1;
   const [lesson, setLesson] = useState<Lesson | null>(null);
-  const [queue, setQueue] = useState<Word[]>([]);
-  const [known, setKnown] = useState(0);
-  const [again, setAgain] = useState<Record<string, number>>({});
+  const draft = useProgress((s) => lesson && s.studyDrafts?.[lesson.id]);
+  const saveDraft = useProgress((s) => s.saveStudyDraft);
+  const { queue, again } = useMemo(() => lesson
+    ? restore(lesson, draft ?? undefined)
+    : { queue: [], again: {} as Record<string, number> }, [lesson, draft]);
   const [step, setStep] = useState(0);
   const [done, setDone] = useState(false);
   const markLearned = useProgress((s) => s.markLearned);
@@ -27,43 +42,44 @@ export function StudySession({ level }: { level: number }) {
   const hz = useHz();
 
   useEffect(() => {
+    let active = true;
     loadLevel(level).then((d) => {
+      if (!active) return;
       const clampedIdx = Math.min(d.lessons.length, Math.max(1, bai));
       const l = d.lessons[clampedIdx - 1] ?? d.lessons[0];
       setLesson(l);
-      setQueue(l.words);
-      setKnown(0);
-      setAgain({});
       setDone(false);
       setLastLesson(level, l.index);
     });
+    return () => { active = false; };
   }, [level, bai, setLastLesson]);
 
   const total = lesson?.words.length ?? 0;
+  const known = done ? total : total - queue.length;
   const current = queue[0];
 
   const rate = (remember: boolean) => {
-    if (!current) return;
+    if (!current || !lesson || done) return;
     setStep((s) => s + 1);
-    if (remember) {
-      const rest = queue.slice(1);
-      setKnown((k) => k + 1);
-      setQueue(rest);
-      if (!rest.length && lesson) {
-        markLearned(lesson.id, lesson.words.map((w) => w.id));
-        addXp(10 + lesson.words.length);
-        setDone(true);
-      }
-    } else {
-      setAgain((a) => ({ ...a, [current.id]: (a[current.id] ?? 0) + 1 }));
-      // đưa thẻ về sau 3 thẻ để gặp lại sớm
-      const rest = queue.slice(1);
-      const pos = Math.min(3, rest.length);
-      setQueue([...rest.slice(0, pos), current, ...rest.slice(pos)]);
+    const remaining = queue.slice(1).map((word) => word.id);
+    const words = lesson.words.map((word) => word.id);
+    if (!remember) remaining.splice(Math.min(3, remaining.length), 0, current.id);
+    if (!remaining.length) {
+      setFinalAgain(again);
+      saveDraft(lesson.id);
+      markLearned(lesson.id, words);
+      addXp(10 + total);
+      setDone(true);
+      return;
     }
+    saveDraft(lesson.id, {
+      words, remaining,
+      again: remember ? again : { ...again, [current.id]: (again[current.id] ?? 0) + 1 },
+    });
   };
 
-  const hardest = useMemo(() => Object.entries(again).sort((a, b) => b[1] - a[1]).slice(0, 5), [again]);
+  const [finalAgain, setFinalAgain] = useState<Record<string, number>>({});
+  const hardest = useMemo(() => Object.entries(finalAgain).sort((a, b) => b[1] - a[1]).slice(0, 5), [finalAgain]);
 
   if (!lesson) {
     return (
@@ -92,7 +108,7 @@ export function StudySession({ level }: { level: number }) {
         <div className="flex-1 h-2.5 rounded-full bg-bg-soft overflow-hidden">
           <div className="h-full bg-jade rounded-full transition-all" style={{ width: `${(known / total) * 100}%` }} />
         </div>
-        <div className="text-xs font-bold text-muted tabular-nums">{known}/{total}</div>
+        <div data-testid="study-progress" className="text-xs font-bold text-muted tabular-nums">{known}/{total}</div>
       </div>
 
       {done ? (
@@ -113,7 +129,7 @@ export function StudySession({ level }: { level: number }) {
           )}
           <div className="flex flex-wrap justify-center gap-3 mt-6">
             <Link href={`/lo-trinh/hsk/${level}/bai-tap/?bai=${lesson.index}`} className="btn btn-primary"><Zap size={16} /> Làm bài tập ngay</Link>
-            <button onClick={() => { setQueue(lesson.words); setKnown(0); setAgain({}); setDone(false); }} className="btn btn-ghost">Học lại</button>
+            <button onClick={() => { saveDraft(lesson.id); setFinalAgain({}); setDone(false); }} className="btn btn-ghost">Học lại</button>
             <Link href={`/lo-trinh/hsk/${level}`} className="btn btn-ghost">Về lộ trình</Link>
           </div>
         </div>

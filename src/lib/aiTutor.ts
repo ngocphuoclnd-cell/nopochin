@@ -22,8 +22,8 @@ export interface SentenceCheckInput {
 export interface SentenceCheckOutput {
   source: "gemini" | "offline";
   modelUsed?: string;
-  score: number;        // 0..100
-  isNatural: boolean;
+  score: number | null;  // chỉ Gemini chấm điểm
+  isNatural: boolean | null;
   correctedZh: string;
   correctedPy: string;
   meaningVi: string;
@@ -88,10 +88,10 @@ export interface TranslationInput {
 export interface TranslationOutput {
   source: "gemini" | "offline";
   modelUsed?: string;
-  score: number;
-  accuracy: number;
-  fluency: number;
-  register: number;
+  score: number | null;
+  accuracy: number | null;
+  fluency: number | null;
+  register: number | null;
   referenceTarget: string;
   referencePy?: string;
   feedbackVi: string;
@@ -237,7 +237,7 @@ export function checkSentenceOffline(input: SentenceCheckInput, pyFn?: PinyinFn)
   if (hanChars.length < 2) {
     return {
       source: "offline",
-      score: 15,
+      score: null,
       isNatural: false,
       correctedZh: raw || "请写一个汉语句子。",
       correctedPy: toPy(raw || "请写一个汉语句子。"),
@@ -247,13 +247,11 @@ export function checkSentenceOffline(input: SentenceCheckInput, pyFn?: PinyinFn)
     };
   }
 
-  let score = 88;
   const traps: string[] = [];
   let fixed = raw;
 
   if (!/[。！？!?]$/.test(fixed)) {
     fixed += "。";
-    score -= 4;
   }
 
   if (input.target) {
@@ -266,12 +264,10 @@ export function checkSentenceOffline(input: SentenceCheckInput, pyFn?: PinyinFn)
     for (const grp of groups) {
       const found = grp.find((tk) => raw.includes(tk));
       if (!found) {
-        score -= 24;
         traps.push(`Câu chưa sử dụng thành phần bắt buộc “${grp.join(" / ")}” của mục tiêu đang luyện.`);
       } else {
         const pos = raw.indexOf(found);
         if (pos < lastPos) {
-          score -= 18;
           traps.push(`Thứ tự các từ khóa trong cấu trúc “${input.target}” đang bị đảo ngược.`);
         }
         lastPos = pos;
@@ -280,14 +276,12 @@ export function checkSentenceOffline(input: SentenceCheckInput, pyFn?: PinyinFn)
   }
 
   if (raw.includes("不有")) {
-    score -= 25;
     fixed = fixed.replace(/不有/g, "没有");
     traps.push("Động từ 有 (có) luôn phủ định bằng 没有, tuyệt đối không dùng 不有.");
   }
 
   const shiAdj = /(我|你|他|她|它|我们|你们|他们|这|那)是(很|非常|太)?(忙|累|好|高|大|小|漂亮|高兴|贵|便宜|好吃|冷|热)/u;
   if (shiAdj.test(raw) && !raw.includes("的")) {
-    score -= 20;
     fixed = fixed.replace(shiAdj, (_m, subj, adv, adj) => `${subj}${adv || "很"}${adj}`);
     traps.push("Lỗi dịch từng chữ Việt → Trung: Trước tính từ miêu tả không dùng 是 (“là”), hãy dùng 很 + Tính từ (vd: 我很忙).");
   }
@@ -295,7 +289,6 @@ export function checkSentenceOffline(input: SentenceCheckInput, pyFn?: PinyinFn)
   const timeEnd = /^(.{2,})(昨天|今天|明天|每天|现在|早上|上午|下午|晚上|下个星期|上个月)[。！？.!?]*$/u;
   const mTime = raw.match(timeEnd);
   if (mTime && !/(是|在|到|有)$/.test(mTime[1])) {
-    score -= 22;
     const timeWord = mTime[2];
     const body = mTime[1];
     const pronounMatch = body.match(/^(我|你|他|她|我们|你们|他们)/u);
@@ -307,34 +300,31 @@ export function checkSentenceOffline(input: SentenceCheckInput, pyFn?: PinyinFn)
   }
 
   if (raw.includes("把") && /把.+[\u4e00-\u9fff][。！？.!?]*$/u.test(raw) && !/(了|着|完|好|掉|走|来|去|住|开|上|下|进|出|到|在|给|成|干净|清楚)[。！？.!?]*$/u.test(raw)) {
-    score -= 18;
     traps.push("Trong câu chữ 把, sau động từ bắt buộc phải có thành phần xử lý kết quả (như 了, 完, 好, 在…, 给…), không để động từ đứng trơ trọi cuối câu.");
   }
 
   // Lỗi dịch từng chữ Việt -> Trung: "帮助我很多" / "帮我很多"
   if (/帮(?:助)?(?:我|你|他|她|我们)很多/u.test(raw)) {
-    score -= 16;
     fixed = fixed.replace(/帮(?:助)?(我|你|他|她|我们)很多/gu, "给了$1很大帮助");
     traps.push("Lỗi dịch sát Việt → Trung (“giúp tôi rất nhiều”): Tiếng Trung tự nhiên nói “给了我很大帮助” hoặc “帮了我很多忙”, không nói “帮助我很多”.");
   }
 
-  score = Math.max(20, Math.min(96, score));
-  const isNatural = score >= 80 && traps.length === 0;
+  if (/(?:去|来|到|回|吃|看|买|学|做)[\p{Script=Han}]{1,8}(?:昨天|今天|明天|上周|上个月)(?!的)[\p{Script=Han}]/u.test(raw)) {
+    traps.push("Kiểm tra lại trật tự chủ ngữ, thời gian và động từ. Nếu kể một việc đã làm, hãy thử mẫu 我昨天去了学校。");
+  }
 
   return {
     source: "offline",
-    score,
-    isNatural,
+    score: null,
+    isNatural: traps.length ? false : null,
     correctedZh: fixed,
     correctedPy: toPy(fixed),
-    meaningVi: isNatural
-      ? "Cấu trúc câu hợp lệ và khớp với mục tiêu luyện tập."
-      : "Đã rà soát khung ngữ pháp & các bẫy dịch Việt – Trung phổ biến.",
-    praiseVi: isNatural
-      ? "Tốt lắm! Bạn đã dùng đúng từ khóa mục tiêu và không mắc các bẫy trật tự câu cơ bản."
-      : "Câu của bạn đã có ý rõ ràng — xem gợi ý chỉnh trật tự/cấu trúc bên dưới để chuẩn tiếng Trung hơn nhé.",
+    meaningVi: "Chưa đánh giá nghĩa và độ tự nhiên của cả câu.",
+    praiseVi: traps.length
+      ? "Có điểm cần xem lại theo quy tắc cơ bản."
+      : "Chưa phát hiện lỗi trong các cấu trúc đã kiểm tra.",
     vietnameseTrapVi: traps.length ? traps.join(" ") : undefined,
-    noteVi: "Đang chấm nhanh bằng bộ quy tắc ngữ pháp Offline. Khi kết nối khóa Gemini AI, bạn sẽ được chấm thêm sắc thái tự nhiên và gợi ý cách diễn đạt bản xứ.",
+    noteVi: "Chế độ ngoại tuyến chỉ kiểm tra một số quy tắc, có thể bỏ sót lỗi hoặc cảnh báo nhầm.",
   };
 }
 
@@ -452,7 +442,7 @@ export function replyRoleplayOffline(input: RoleplayInput, pyFn?: PinyinFn): Rol
     replyZh: pick.zh,
     replyPy: toPy(pick.zh),
     replyVi: pick.vi,
-    correctionZh: check.isNatural ? undefined : check.correctedZh,
+    correctionZh: check.vietnameseTrapVi && check.correctedZh !== input.userMessage ? check.correctedZh : undefined,
     correctionVi: check.vietnameseTrapVi,
     noteVi: "Phản hồi mẫu chế độ Offline (sẽ chuyển sang hội thoại Gemini AI thời gian thực khi có khóa API).",
   };
@@ -613,137 +603,55 @@ export const TRANSLATION_PROMPTS: TranslationPrompt[] = [
   },
 ];
 
+// Đối chiếu dấu hiệu bề mặt. Không suy ra độ chính xác ngữ nghĩa từ tỷ lệ trùng từ.
+const subjects = new Map(Object.entries({
+  "我": "tôi", "你": "bạn", "他": "anh ấy", "她": "cô ấy", "我们": "chúng tôi", "他们": "họ",
+}));
+function surfaceSignals(text: string) {
+  const normalized = text.trim().normalize().toLowerCase();
+  const first = normalized.match(/^(我们|他们|我|你|他|她|chúng tôi|tôi|bạn|anh ấy|cô ấy|họ)(?!\p{Script=Latin})/u)?.[1];
+  return {
+    subject: first && (subjects.get(first) ?? first),
+    negative: /[不没未无别]|(?:^|[^\p{L}])(?:không|chưa|đừng|chẳng)(?!\p{L})/u.test(normalized),
+    numbers: normalized.match(/\d+(?:[.,]\d+)?|[零〇一二三四五六七八九十百千万亿两]+/gu) ?? [],
+  };
+}
+
 export function gradeTranslationOffline(input: TranslationInput, pyFn?: PinyinFn): TranslationOutput {
   const toPy = pyFn ?? cachedPinyinFn ?? (() => "");
-  const userText = input.userTranslation.trim();
-  const ref = (input.referenceTarget ?? "").trim();
-  const keywords = input.keywords ?? [];
-
-  if (userText.length < 4) {
-    return {
-      source: "offline",
-      score: 15,
-      accuracy: 15,
-      fluency: 15,
-      register: 15,
-      referenceTarget: ref || "Hãy nhập bản dịch hoàn chỉnh để hệ thống đối chiếu.",
-      referencePy: input.direction === "vi2zh" && ref ? toPy(ref) : undefined,
-      feedbackVi: "Bản dịch còn quá ngắn — hãy dịch trọn vẹn cả câu rồi bấm chấm nhé.",
-      notesVi: ["Bạn có thể mở gợi ý từ khóa nếu đang bí ý."],
-    };
-  }
-
-  const notes: string[] = [];
-  const hasRef = ref.length > 0;
-  let accuracy = hasRef ? 78 : 65;
-  let fluency = hasRef ? 82 : 70;
-  let register = hasRef ? 80 : 68;
+  const user = input.userTranslation.trim();
+  const ref = input.referenceTarget?.trim() ?? "";
+  const notesVi: string[] = [];
+  const a = surfaceSignals(ref || input.sourceText);
+  const b = surfaceSignals(user);
+  if (a.negative !== b.negative) notesVi.push("Dấu hiệu phủ định khác nhau. Hãy kiểm tra xem câu có bị đảo nghĩa không.");
+  if (a.subject && b.subject && a.subject !== b.subject) notesVi.push("Đại từ đầu câu khác nhau. Kiểm tra lại chủ ngữ.");
+  if (a.numbers.join("|") !== b.numbers.join("|")) notesVi.push("Kiểm tra lại số lượng và cách viết số trong hai câu.");
 
   if (input.direction === "vi2zh") {
-    const hanLen = countHanChars(userText);
-    if (hanLen < 4) {
-      accuracy = 25;
-      fluency = 25;
-      register = 25;
-      notes.push("Bản dịch sang tiếng Trung cần được viết bằng chữ Hán (bạn có thể gõ Pinyin không dấu trên ô nhập).");
-    } else {
-      const baseCheck = checkSentenceOffline({ sentence: userText, level: input.level ?? 5 });
-      if (baseCheck.vietnameseTrapVi) {
-        fluency -= 18;
-        notes.push(baseCheck.vietnameseTrapVi);
-      }
-      if (keywords.length > 0) {
-        const hit = keywords.filter((kw) => userText.includes(kw));
-        const ratio = hit.length / keywords.length;
-        accuracy = Math.round(45 + ratio * 50);
-        const missing = keywords.filter((kw) => !userText.includes(kw));
-        if (missing.length > 0) {
-          notes.push(`Chưa thấy dùng các từ/cấu trúc trọng tâm gợi ý: ${missing.join(", ")} (nếu bạn dùng từ đồng nghĩa tương đương thì vẫn chấp nhận được).`);
-        } else {
-          notes.push(`Rất tốt! Bạn đã vận dụng đủ ${hit.length}/${keywords.length} từ khóa/cấu trúc trọng tâm.`);
-        }
-      } else if (!hasRef) {
-        notes.push("Đề tự nhập ở chế độ Offline chỉ rà soát được bẫy ngữ pháp và văn phong cơ bản (chưa có đáp án gốc để đối chiếu ngữ nghĩa). Hãy bật khóa Gemini AI để chấm chính xác 100% nghĩa.");
-      }
-      if ((input.level ?? 4) >= 6) {
-        const connectors = countWrittenConnectors(userText).filter((c) => HIGH_REGISTER_CONNECTORS.has(c));
-        if (connectors.length > 0) {
-          register = Math.min(95, register + 10);
-          notes.push(`Đã có yếu tố văn viết trang trọng (书面语): ${connectors.join(", ")}.`);
-        } else {
-          register -= 8;
-          notes.push("Ở cấp độ HSK 6–9, hãy ưu tiên từ nối văn viết (鉴于, 固然, 然而, 不可否认, 之所以…) thay cho khẩu ngữ.");
-        }
-      }
+    const trap = checkSentenceOffline({ sentence: user, level: input.level }, toPy).vietnameseTrapVi;
+    if (trap) notesVi.push(trap);
+    if ((input.level ?? 0) >= 6) {
+      const formal = countWrittenConnectors(user).filter((c) => HIGH_REGISTER_CONNECTORS.has(c));
+      if (formal.length) notesVi.push("Từ nối văn viết tìm thấy: " + formal.join(", "));
     }
-  } else {
-    // ZH -> VI
-    const lower = userText.toLowerCase();
-    const wordCount = userText.split(/\s+/).filter(Boolean).length;
-    const srcHanCount = countHanChars(input.sourceText);
-    if (wordCount < 5 || (srcHanCount >= 12 && wordCount < srcHanCount * 0.6)) {
-      accuracy -= 20;
-      fluency -= 22;
-      notes.push("Bản dịch tiếng Việt hơi ngắn so với độ dài câu gốc tiếng Trung, hãy kiểm tra xem có bị bỏ sót vế nào không.");
-    }
-    if (keywords.length > 0) {
-      const hit = keywords.filter((kw) => lower.includes(kw.toLowerCase()));
-      const ratio = hit.length / keywords.length;
-      accuracy = Math.round(50 + ratio * 45);
-      const missing = keywords.filter((kw) => !lower.includes(kw.toLowerCase()));
-      if (missing.length > 0) {
-        notes.push(`Gợi ý đối chiếu các ý cốt lõi: ${missing.join(", ")}.`);
-      } else {
-        notes.push("Bản dịch tiếng Việt đã bám sát đầy đủ các ý trọng tâm của câu gốc.");
-      }
-    } else if (hasRef) {
-      // So khớp tỷ lệ từ vựng nội dung với bản dịch chuẩn (khi mở từ Bài đọc có sẵn p.vi)
-      const refTokens = ref
-        .toLowerCase()
-        .replace(/[^\p{L}\p{N}\s]/gu, " ")
-        .split(/\s+/)
-        .filter((t) => t.length >= 3);
-      const uniqRef = [...new Set(refTokens)];
-      if (uniqRef.length >= 4) {
-        const hitCount = uniqRef.filter((t) => lower.includes(t)).length;
-        const overlap = hitCount / uniqRef.length;
-        accuracy = Math.round(28 + Math.min(1, overlap * 1.45) * 68);
-        fluency = Math.round(45 + Math.min(1, overlap * 1.3) * 48);
-        if (overlap < 0.25) {
-          notes.push("Bản dịch của bạn lệch khá xa nội dung đoạn gốc — hãy đối chiếu trực tiếp với bản dịch chuẩn bên dưới.");
-        } else {
-          notes.push("Bản dịch đã khớp tốt mạch nội dung chính của đoạn đọc; xem bản dịch chuẩn bên dưới để tinh chỉnh thêm câu chữ.");
-        }
-      }
-    } else {
-      notes.push("Đề tự nhập không có đáp án mẫu Offline — hệ thống chỉ kiểm tra hình thức (độ dài, không sót chữ Hán). Hãy bật khóa Gemini AI để chấm chính xác ngữ nghĩa và sinh bản dịch chuẩn.");
-    }
-    if (/[\u4e00-\u9fff]/.test(userText)) {
-      fluency -= 20;
-      notes.push("Còn sót chữ Hán chưa chuyển ngữ sang tiếng Việt.");
-    }
+  } else if (countHanChars(user)) {
+    notesVi.push("Kiểm tra các chữ Hán còn lại trong bản dịch.");
   }
-
-  accuracy = Math.max(20, Math.min(96, accuracy));
-  fluency = Math.max(20, Math.min(96, fluency));
-  register = Math.max(20, Math.min(96, register));
-  const score = Math.round(accuracy * 0.45 + fluency * 0.35 + register * 0.2);
-
+  const missing = input.keywords?.filter((k) => !user.toLowerCase().includes(k.toLowerCase()));
+  if (missing?.length) notesVi.push("Chưa thấy các từ gợi ý sau (có thể bạn dùng từ đồng nghĩa): " + missing.join(", "));
+  if (!ref) notesVi.push("Không có bản dịch mẫu để đối chiếu.");
+  if (!notesVi.length) notesVi.push("Hãy so sánh chủ thể, thời gian và thứ tự các ý với câu gốc.");
   return {
     source: "offline",
-    score,
-    accuracy,
-    fluency,
-    register,
-    referenceTarget: hasRef ? ref : "",
-    referencePy: input.direction === "vi2zh" && hasRef ? toPy(ref) : undefined,
-    feedbackVi: !hasRef
-      ? "Chế độ kiểm tra nhanh Offline cho đề tự nhập (chưa có đáp án đối chiếu ngữ nghĩa)."
-      : score >= 80
-        ? "Bản dịch chắc tay, đúng ý cốt lõi và giữ được mạch tự nhiên!"
-        : "Bản dịch cần chỉnh thêm về nghĩa hoặc cách diễn đạt — đối chiếu bản dịch chuẩn bên dưới nhé.",
-    notesVi: notes.length ? notes : ["Hãy so sánh bản dịch của bạn với bản dịch chuẩn tham khảo để học thêm cách chọn từ."],
-    noteVi: "Đang chấm nhanh Offline. Khi bật khóa Gemini AI, hệ thống sẽ chấm sâu ngữ nghĩa, sắc thái ẩn dụ và đề xuất nâng cấp từng cụm từ.",
+    score: null, accuracy: null, fluency: null, register: null,
+    referenceTarget: ref,
+    referencePy: input.direction === "vi2zh" && ref ? toPy(ref) : undefined,
+    feedbackVi: ref && user === ref
+      ? "Văn bản trùng khớp với bản tham khảo. Chưa chấm ngữ nghĩa."
+      : "Chỉ kiểm tra hình thức. Chưa chấm nghĩa, độ tự nhiên hoặc văn phong.",
+    notesVi,
+    noteVi: "Gợi ý ngoại tuyến dựa trên quy tắc đơn giản, có thể bỏ sót lỗi hoặc cảnh báo nhầm.",
   };
 }
 

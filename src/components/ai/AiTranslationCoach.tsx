@@ -149,7 +149,7 @@ export function AiTranslationCoach({
       }
       const out = (await res.json()) as TranslationOutput;
       setResult(out);
-      if (out.score >= 50) {
+      if (out.source === "gemini" && out.score !== null && out.score >= 50) {
         addXp(out.score >= 80 ? 8 : 4);
         logActivity("learn", 1);
       }
@@ -157,10 +157,6 @@ export function AiTranslationCoach({
       const pyFn = await loadPinyinFn().catch(() => undefined);
       const fb = gradeTranslationOffline(payload, pyFn);
       setResult(fb);
-      if (fb.score >= 50) {
-        addXp(4);
-        logActivity("learn", 1);
-      }
     } finally {
       setBusy(false);
     }
@@ -387,12 +383,14 @@ export function AiTranslationCoach({
         <div ref={resultRef} className="rounded-2xl bg-bg border border-border p-4 md:p-5 space-y-4 animate-pop" data-testid="translate-result">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
-              <span
-                className="text-3xl font-extrabold tabular-nums"
-                style={{ color: result.score >= 80 ? "var(--jade)" : result.score >= 60 ? "var(--gold)" : "var(--danger)" }}
-              >
-                {result.score}/100
-              </span>
+              {result.source === "gemini" && result.score !== null && (
+                <span
+                  className="text-3xl font-extrabold tabular-nums"
+                  style={{ color: result.score >= 80 ? "var(--jade)" : result.score >= 60 ? "var(--gold)" : "var(--danger)" }}
+                >
+                  {result.score}/100
+                </span>
+              )}
               <span className={`pill text-xs ${result.source === "gemini" ? "bg-primary text-on-primary" : "bg-gold-soft text-ink"}`}>
                 {result.source === "gemini" ? "✨ Chấm bởi Gemini AI" : "⚡ Đối chiếu nhanh Offline"}
               </span>
@@ -411,20 +409,22 @@ export function AiTranslationCoach({
             )}
           </div>
 
-          <div className="grid sm:grid-cols-3 gap-3">
-            <ScoreBar label="Độ chính xác nghĩa" value={result.accuracy} />
-            <ScoreBar label="Độ tự nhiên ngôn ngữ đích" value={result.fluency} />
-            <ScoreBar label="Sắc thái & văn phong" value={result.register} />
-          </div>
+          {result.source === "gemini" && result.accuracy !== null && result.fluency !== null && result.register !== null && (
+            <div className="grid sm:grid-cols-3 gap-3">
+              <ScoreBar label="Độ chính xác nghĩa" value={result.accuracy} />
+              <ScoreBar label="Độ tự nhiên ngôn ngữ đích" value={result.fluency} />
+              <ScoreBar label="Sắc thái & văn phong" value={result.register} />
+            </div>
+          )}
 
           <p className="text-sm flex items-start gap-2">
-            <CheckCircle2 size={16} className="text-jade shrink-0 mt-0.5" />
+            {result.source === "gemini" && <CheckCircle2 size={16} className="text-jade shrink-0 mt-0.5" />}
             <span>{result.feedbackVi}</span>
           </p>
 
           {result.referenceTarget && (
             <div className="rounded-xl bg-surface border border-border p-3.5 space-y-1">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-muted">Bản dịch chuẩn tham khảo</div>
+              <div className="text-[11px] font-bold uppercase tracking-wider text-muted">Bản dịch tham khảo</div>
               <div className={direction === "vi2zh" ? "han text-xl font-bold text-ink" : "text-base font-semibold text-ink"}>
                 {direction === "vi2zh" ? dzh(result.referenceTarget) : result.referenceTarget}
               </div>

@@ -1,3 +1,4 @@
+import { clozeText } from "./cloze";
 import type { Word } from "@/lib/types";
 import { stripTones, tonesOf } from "@/lib/pinyin";
 
@@ -139,15 +140,16 @@ export function buildQuestion(word: Word, type: QType, pool: Word[], idx: number
       return { id, type, word, answer, options: shuffle([answer, ...pickDistractors(word, pool, (w) => w.hz)]), pool };
     }
     case "cloze": {
-      const ex = word.ex?.find((e) => e.zh.includes(word.hz));
       const blank = "＿".repeat(Math.max(1, [...word.hz].length));
+      const ex = word.ex?.find((e) => clozeText(e, word.hz, blank));
+      if (!ex) return buildQuestion(word, "vi2zh", pool, idx);
       const answer = word.hz;
       return {
         id,
         type,
         word,
         answer,
-        prompt: ex ? ex.zh.split(word.hz).join(blank) : undefined,
+        prompt: clozeText(ex, word.hz, blank),
         fullZh: ex?.zh,
         options: shuffle([answer, ...pickDistractors(word, pool, (w) => w.hz)]),
         pool,
@@ -202,7 +204,7 @@ export function buildLessonQuiz(words: Word[], pool: Word[], count = 15): Questi
   for (const w of shuffle(words)) {
     if (plan.length >= count) break;
     let t = extra[k++ % extra.length];
-    if (t === "cloze" && !w.ex?.some((e) => e.zh.includes(w.hz))) t = "tone";
+    if (t === "cloze" && !w.ex?.some((e) => clozeText(e, w.hz, "＿"))) t = "tone";
     if (t === "order" && !w.ex?.some((e) => e.tk)) t = "zh2vi";
     if (t === "tone" && tonesOf(w.py).length > 3) t = "zh2vi";
     plan.push([w, t]);
@@ -222,7 +224,7 @@ export function buildChapterTest(words: Word[], n = 20): Question[] {
   return shuffle(words).slice(0, n).map((w, i) => {
     let t = types[i % types.length];
     if (t === "order" && !w.ex?.some((e) => e.tk)) t = "audio2zh";
-    if (t === "cloze" && !w.ex?.some((e) => e.zh.includes(w.hz))) t = "vi2zh";
+    if (t === "cloze" && !w.ex?.some((e) => clozeText(e, w.hz, "＿"))) t = "vi2zh";
     if (t === "tone" && tonesOf(w.py).length > 3) t = "zh2vi";
     return buildQuestion(w, t, words, i);
   });

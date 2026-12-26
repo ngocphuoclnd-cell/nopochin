@@ -112,7 +112,8 @@ describe("NopoChin v4.5 (v10-max-ping) — Tối ưu Bundle, Chẩn đoán 60s, 
       referenceTarget: "Năm ngoái sau khi tốt nghiệp đại học, tôi vào làm tại một công ty đa quốc gia Trung Quốc.",
       level: 4,
     });
-    expect(customWrong.score).toBeLessThan(60);
+    expect(customWrong.score).toBeNull();
+    expect(customWrong.feedbackVi).toContain("Chưa chấm nghĩa");
     expect(customWrong.referenceTarget).toContain("Năm ngoái");
 
     const noRef = gradeTranslationOffline({

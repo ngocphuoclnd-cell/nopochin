@@ -270,9 +270,9 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
                     <div className="han-sans text-lg flex items-center gap-2">
                       <Volume2 size={15} className="text-primary shrink-0" />
                       <span>
-                        {ex.zh.split(word.hz).map((part, i, arr) => (
-                          <span key={i}>{dzh(part)}{i < arr.length - 1 && <b className="text-primary">{text}</b>}</span>
-                        ))}
+                        {ex.at !== undefined && ex.zh.startsWith(word.hz, ex.at) ? (
+                          <>{dzh(ex.zh.slice(0, ex.at))}<b className="text-primary">{text}</b>{dzh(ex.zh.slice(ex.at + word.hz.length))}</>
+                        ) : dzh(ex.zh)}
                       </span>
                     </div>
                     {(revealed || showExPy || settings.showPinyin) && (

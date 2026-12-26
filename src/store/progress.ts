@@ -1,5 +1,6 @@
 "use client";
 // Kho tiến độ người học (v3): lưu tức thì vào localStorage (Offline-first) và hỗ trợ hợp nhất đám mây qua Supabase.
+import { LESSON_PASS, normalizeMock, passedMock } from "@/lib/assessment";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { newCard, review as srsReview, State, type Grade, type StoredCard } from "@/lib/srs";
@@ -9,7 +10,8 @@ export interface LessonProgress {
   learned?: boolean;      // đã học thẻ
   best?: number;          // điểm quiz tốt nhất (0..1)
   stars?: number;         // 0..3
-  passed?: boolean;       // >= 80%
+  passed?: boolean;
+  mockRule?: number; // 1 = thi thử đạt từ 60%
   updatedAt?: string;
 }
 
@@ -44,7 +46,15 @@ export const EMPTY_DAY: DayActivity = { review: 0, learn: 0, read: 0, speak: 0, 
 
 export type LearnGoal = "giao-tiep" | "hsk" | "ca-hai";
 
+export interface StudyDraft {
+  words: string[];
+  remaining: string[];
+  again: Record<string, number>;
+}
+
 export interface ProgressState {
+  studyDrafts?: Record<string, StudyDraft>;
+  saveStudyDraft: (id: string, draft?: StudyDraft) => void;
   version: number;
   lessons: Record<string, LessonProgress>;
   skipped: Record<string, boolean>;          // level đã thi vượt cấp
@@ -107,6 +117,7 @@ export const DEFAULT_SETTINGS: Settings = {
 };
 
 export const INITIAL_PROGRESS_DATA = {
+  studyDrafts: undefined,
   version: 3,
   activity: {} as Record<string, DayActivity>,
   onboarded: false,
@@ -196,6 +207,13 @@ export const useProgress = create<ProgressState>()(
         return true;
       },
 
+      saveStudyDraft: (id, draft) => set((s) => {
+        const studyDrafts = { ...s.studyDrafts };
+        if (draft) studyDrafts[id] = draft;
+        else delete studyDrafts[id];
+        return { studyDrafts };
+      }),
+
       markLearned: (lessonId, wordIds) => set((s) => {
         const t = nowIso();
         const cards = { ...s.cards };
@@ -221,15 +239,18 @@ export const useProgress = create<ProgressState>()(
         const t = nowIso();
         const prev = get().lessons[lessonId] ?? {};
         const stars = Math.max(prev.stars ?? 0, starsFor(score));
-        const passed = !!prev.passed || score >= 0.8;
+        const passed = lessonId.startsWith("m:") ? passedMock(score) : score >= LESSON_PASS;
         set((s) => ({
           lessons: {
             ...s.lessons,
-            [lessonId]: { ...prev, learned: true, best: Math.max(prev.best ?? 0, score), stars, passed, updatedAt: t },
+            [lessonId]: normalizeMock(lessonId, {
+              ...prev, learned: true, best: Math.max(prev.best ?? 0, score), stars,
+              passed: !!prev.passed || passed, updatedAt: t,
+            }),
           },
           updatedAt: t,
         }));
-        return { stars: starsFor(score), passed: score >= 0.8 };
+        return { stars: starsFor(score), passed };
       },
 
       skipLevel: (level, lessonIds) => set((s) => {
@@ -343,6 +364,7 @@ export const useProgress = create<ProgressState>()(
       applyMergedState: (merged) => set({
         ...INITIAL_PROGRESS_DATA,
         ...merged,
+        studyDrafts: get().studyDrafts,
         settings: { ...DEFAULT_SETTINGS, ...(merged.settings ?? {}) },
         version: 3,
       }),
@@ -356,7 +378,13 @@ export const useProgress = create<ProgressState>()(
         if (typeof window === "undefined") throw new Error("no localStorage");
         return window.localStorage;
       }),
-      partialize: (s) => snapshot(s),
+      // Phiên dở dang chỉ thuộc thiết bị này, không đưa vào gói đồng bộ.
+      partialize: (s) => ({ ...snapshot(s), studyDrafts: s.studyDrafts }),
+      merge: (persisted, current) => {
+        const state = { ...current, ...(persisted as Partial<ProgressState>) };
+        state.lessons = Object.fromEntries(Object.entries(state.lessons).map(([id, v]) => [id, normalizeMock(id, v)]));
+        return state;
+      },
       migrate: (persisted, fromVersion) => {
         const p = (persisted ?? {}) as Partial<ProgressState>;
         // v1 -> v2+: thêm activity/onboarded; v2 -> v3: thêm siêu dữ liệu đồng bộ đám mây
@@ -398,7 +426,7 @@ export type DataState = Omit<ProgressState, { [K in keyof ProgressState]-?: Prog
 
 /** Lấy phần dữ liệu (bỏ hàm) để lưu / sao lưu / đồng bộ đám mây */
 export function snapshot(s: ProgressState | DataState): DataState {
-  return Object.fromEntries(Object.entries(s).filter(([k, v]) => typeof v !== "function" && k !== "onboardingOpen")) as DataState;
+  return Object.fromEntries(Object.entries(s).filter(([k, v]) => typeof v !== "function" && k !== "onboardingOpen" && k !== "studyDrafts")) as DataState;
 }
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
@@ -452,6 +480,7 @@ export function parseBackup(data: unknown): Partial<DataState> | null {
     return entry;
   });
   if (!lessons) return null;
+  for (const id of Object.keys(lessons)) lessons[id] = normalizeMock(id, lessons[id]);
 
   let decks: CustomDeck[] | undefined;
   if (s.decks !== undefined) {

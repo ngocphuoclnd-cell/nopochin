@@ -108,7 +108,8 @@ describe("NopoChin v4.0 (v9-max-level) — Lộ trình Từ Số 0 → Max Level
       keywords: ["把", "放", "桌子"],
       level: 3,
     });
-    expect(trGood.score).toBeGreaterThanOrEqual(80);
+    expect(trGood.feedbackVi).toContain("trùng khớp");
+    expect(trGood.score).toBeNull();
 
     const hsk6Prompt = ESSAY_PROMPTS.find((p) => p.taskType === "hsk6_summary")!;
     expect(hsk6Prompt.sourcePassage).toBeTruthy();

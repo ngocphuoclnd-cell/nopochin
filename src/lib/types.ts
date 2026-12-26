@@ -1,4 +1,5 @@
 export interface Example {
+  at?: number; // vị trí UTF-16 của từ đã được duyệt cho bài điền từ
   zh: string;
   py: string;
   vi?: string;
