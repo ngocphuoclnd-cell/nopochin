@@ -3,7 +3,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Clock, Volume2, ChevronLeft, ChevronRight, Send, Trophy, RotateCcw, Headphones, BookOpen, PenLine, Check, X } from "lucide-react";
 import { pinyin } from "pinyin-pro";
-import { loadLevel } from "@/lib/data";
 import { AdvancedPractice, AdvancedScope } from "./AdvancedPractice";
 import { levelLabel } from "@/lib/levels";
 import { speak } from "@/lib/tts";
@@ -14,11 +13,19 @@ import { useProgress } from "@/store/progress";
 import { mockOutcome, getMockHistory, MOCK_PASS } from "@/lib/assessment";
 import { useMounted } from "@/lib/useMounted";
 import { useDisplayZh } from "@/components/common/Tone";
-import type { Word } from "@/lib/types";
+import type { LevelData, Word } from "@/lib/types";
 
 const SECTIONS: MockSection[] = ["nghe", "doc", "viet"];
 const SECTION_ICON = { nghe: Headphones, doc: BookOpen, viet: PenLine };
 const MAX_PLAYS = 2;
+const LOAD_TIMEOUT_MS = 60_000;
+
+// Một lần tạo đề dùng chung tín hiệu hủy, không hủy các lượt tải của màn hình khác.
+async function loadExamData<T>(url: string, signal: AbortSignal): Promise<T> {
+  const response = await fetch(url, { signal });
+  if (!response.ok) throw new Error(`Không tải được ${url}`);
+  return response.json();
+}
 
 function fmt(sec: number) {
   const m = Math.floor(sec / 60), s = sec % 60;
@@ -38,6 +45,9 @@ export function MockTest() {
   const [qs, setQs] = useState<MockQ[] | null>(null);
   const [poolWords, setPoolWords] = useState<Word[]>([]);
   const [loading, setLoading] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const pending = useRef<AbortController | null>(null);
+  useEffect(() => () => { pending.current?.abort(); pending.current = null; }, []);
   const [i, setI] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [plays, setPlays] = useState<Record<string, number>>({});
@@ -50,20 +60,46 @@ export function MockTest() {
 
   const history = useMemo(() => getMockHistory(lessons).slice(0, 8), [lessons]);
 
+  const loadWarning = loadFailed && (
+    <p role="alert" className="text-sm text-danger mt-3">Không thể tạo đề. Hãy kiểm tra kết nối và thử lại.</p>
+  );
+
   const start = async () => {
+    if (pending.current) return;
+    const controller = new AbortController();
+    pending.current = controller;
+    const timeout = setTimeout(() => controller.abort(), LOAD_TIMEOUT_MS);
+    setLoadFailed(false);
     setLoading(true);
-    const levels = level === 7 ? [7] : Array.from({ length: level }, (_, k) => k + 1);
-    const [datas, src] = await Promise.all([Promise.all(levels.map(loadLevel)), fetch("/data/mock-src.json").then((r) => r.json() as Promise<MockSource>)]);
-    const words: Word[] = datas.flatMap((d) => d.lessons.flatMap((l) => l.words));
-    const test = buildMockTest(level, words, src);
-    submittedRef.current = false;
-    setPoolWords(words);
-    setQs(test); setI(0); setAnswers({}); setPlays({}); setBuilt({}); setResult(null);
-    const t = Date.now();
-    setNow(t);
-    setEndAt(t + MOCK_CONFIG[level].minutes * 60_000);
-    setLoading(false);
-    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+    try {
+      const levels = level === 7 ? [7] : Array.from({ length: level }, (_, k) => k + 1);
+      const [datas, src] = await Promise.all([
+        Promise.all(levels.map(lv => loadExamData<LevelData>(`/data/hsk/${lv}.json`, controller.signal))),
+        loadExamData<MockSource>("/data/mock-src.json", controller.signal),
+      ]);
+      if (controller.signal.aborted) throw new Error("Hết thời gian tải đề");
+      const words = datas.flatMap(d => d.lessons.flatMap(l => l.words));
+      const test = buildMockTest(level, words, src);
+      const cfg = MOCK_CONFIG[level];
+      if (test.length !== cfg.nghe + cfg.doc + cfg.viet) throw new Error("Đề thiếu câu hỏi");
+
+      submittedRef.current = false;
+      setPoolWords(words);
+      setQs(test); setI(0); setAnswers({}); setPlays({}); setBuilt({}); setResult(null);
+      const t = Date.now();
+      setNow(t);
+      setEndAt(t + cfg.minutes * 60_000);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch {
+      controller.abort();
+      if (pending.current === controller) setLoadFailed(true);
+    } finally {
+      clearTimeout(timeout);
+      if (pending.current === controller) {
+        pending.current = null;
+        setLoading(false);
+      }
+    }
   };
 
   /** Tự chốt Pinyin gõ dở ở câu write-hanzi để thí sinh bấm Câu sau / Nộp bài không bị mất điểm oan */
@@ -142,7 +178,7 @@ export function MockTest() {
         <div className="card p-6 space-y-5">
           <div className="flex flex-wrap gap-2">
             {[1, 2, 3, 4, 5, 6, 7].map((lv) => (
-              <button key={lv} onClick={() => setLevel(lv)} className={`rounded-2xl border-2 px-5 py-3 font-extrabold ${level === lv ? "border-primary bg-primary text-on-primary" : "border-border hover:border-primary"}`}>{levelLabel(lv)}</button>
+              <button key={lv} disabled={loading} onClick={() => { setLoadFailed(false); setLevel(lv); }} className={`rounded-2xl border-2 px-5 py-3 font-extrabold ${level === lv ? "border-primary bg-primary text-on-primary" : "border-border hover:border-primary"}`}>{levelLabel(lv)}</button>
             ))}
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
@@ -155,6 +191,7 @@ export function MockTest() {
             <li>{level === 7 ? "Mục tiêu luyện tập từ 60%." : "Đạt khi tổng điểm ≥ 60%."} Hết giờ hệ thống tự nộp bài.</li>
             <li>Đây là đề luyện tập do NopoChin tự sinh, không phải đề thi chính thức.</li>
           </ul>
+          {loadWarning}
           <button onClick={start} disabled={loading} className="btn btn-primary !px-8 !py-3">{loading ? "Đang tạo đề…" : `Bắt đầu thi ${levelLabel(level)}`}</button>
         </div>
         {level === 7 && <AdvancedPractice />}
@@ -193,9 +230,10 @@ export function MockTest() {
               </div>
             ))}
           </div>
+          {loadWarning}
           <div className="flex flex-wrap justify-center gap-2 mt-6">
-            <button onClick={start} className="btn btn-primary"><RotateCcw size={16} /> Làm đề mới</button>
-            <button onClick={() => setQs(null)} className="btn btn-ghost">Chọn cấp khác</button>
+            <button disabled={loading} onClick={start} className="btn btn-primary"><RotateCcw size={16} /> {loading ? "Đang tạo đề…" : "Làm đề mới"}</button>
+            <button disabled={loading} onClick={() => { setLoadFailed(false); setQs(null); }} className="btn btn-ghost">Chọn cấp khác</button>
             <Link href="/on-tap" className="btn btn-ghost">Ôn tập</Link>
           </div>
         </div>
