@@ -60,6 +60,7 @@ export function stateFingerprint(s: DataState): string {
     settings: s.settings,
     lastLesson: s.lastLesson,
     activity: s.activity,
+    contributions: s.contributions,
     onboarded: s.onboarded,
     goal: s.goal,
     deletedCards: s.deletedCards,
@@ -242,7 +243,8 @@ export const useAuth = create<AuthState>()((set, get) => ({
                   .select("revision");
                 if (upErr) throw upErr;
                 if (myEpoch !== authEpoch) return false;
-                if (Array.isArray(updated) && updated.length === 0 && attempt < 2) {
+                if (Array.isArray(updated) && updated.length === 0) {
+                  if (attempt === 2) throw new Error("Tiến độ đang thay đổi trên thiết bị khác. Hãy đồng bộ lại.");
                   continue; // revision vừa đổi bởi thiết bị khác -> đọc lại & gộp lại
                 }
               }
@@ -257,14 +259,18 @@ export const useAuth = create<AuthState>()((set, get) => ({
                 .select("revision");
               if (upErr) throw upErr;
               if (myEpoch !== authEpoch) return false;
-              if (Array.isArray(updated) && updated.length === 0 && attempt < 2) continue;
+              if (Array.isArray(updated) && updated.length === 0) {
+                if (attempt === 2) throw new Error("Tiến độ đang thay đổi trên thiết bị khác. Hãy đồng bộ lại.");
+                continue;
+              }
               lastSyncedFingerprint = localFp;
               lastBaseNotebook = localSnap.notebook;
             }
           } else {
             const { error: insErr } = await sb
               .from("user_progress")
-              .upsert({ user_id: sessionUser.id, state: compactStateForCloud(localSnap), revision: 1 }, { onConflict: "user_id" });
+              .insert({ user_id: sessionUser.id, state: compactStateForCloud(localSnap), revision: 1 });
+            if (insErr?.code === "23505" && attempt < 2) continue;
             if (insErr) throw insErr;
             if (myEpoch !== authEpoch) return false;
             lastSyncedFingerprint = localFp;

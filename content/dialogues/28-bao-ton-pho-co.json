@@ -1,0 +1,126 @@
+{
+  "slug": "bao-ton-pho-co",
+  "order": 28,
+  "level": 7,
+  "title": "Điều trần về bảo tồn phố cổ",
+  "titleZh": "旧城改造听证会",
+  "summary": "Cư dân và nhóm quy hoạch thảo luận cách bảo tồn nghề thủ công khi cải tạo phố cổ.",
+  "goals": [
+    "Dùng 并非 để đính chính một cách hiểu.",
+    "Dùng 享有 để nêu quyền lợi được bảo đảm.",
+    "Dùng 改为 để nêu công năng mới."
+  ],
+  "phrases": [
+    {
+      "zh": "搬迁并非永久安排。",
+      "vi": "Việc di dời chỉ là tạm thời.",
+      "note": "Dùng 并非 để đính chính một cách hiểu."
+    },
+    {
+      "zh": "商户享有优先续租权。",
+      "vi": "Hộ kinh doanh được ưu tiên gia hạn thuê.",
+      "note": "Dùng 享有 để nêu quyền lợi được bảo đảm."
+    },
+    {
+      "zh": "仓库将改为公共工坊。",
+      "vi": "Nhà kho sẽ trở thành xưởng chung.",
+      "note": "Dùng 改为 để nêu công năng mới."
+    }
+  ],
+  "dialogue": {
+    "context": "Cư dân và nhóm quy hoạch thảo luận cách bảo tồn nghề thủ công khi cải tạo phố cổ.",
+    "roles": [
+      "Đại diện cư dân",
+      "Chuyên gia quy hoạch"
+    ],
+    "lines": [
+      {
+        "role": 0,
+        "zh": "改造方案保留了沿街的老建筑，原有的手工作坊却要搬走，理由是什么？",
+        "vi": "Phương án cải tạo giữ các tòa nhà cổ mặt phố nhưng lại di dời xưởng thủ công hiện có. Lý do là gì?"
+      },
+      {
+        "role": 1,
+        "zh": "部分作坊的线路已经老化，施工期间必须暂时停业，搬迁并非永久安排。",
+        "vi": "Đường điện của một số xưởng đã xuống cấp nên phải tạm ngừng hoạt động trong lúc thi công. Việc di dời chỉ là tạm thời."
+      },
+      {
+        "role": 0,
+        "zh": "既然是临时搬迁，租约到期的商户凭什么获得回迁保障？",
+        "vi": "Nếu chỉ di dời tạm thời thì hộ kinh doanh hết hạn thuê dựa vào đâu để được bảo đảm quay lại?"
+      },
+      {
+        "role": 1,
+        "zh": "我们建议在补充协议中明确原商户享有优先续租权。",
+        "vi": "Chúng tôi đề nghị ghi rõ trong thỏa thuận bổ sung rằng hộ kinh doanh cũ được ưu tiên gia hạn thuê."
+      },
+      {
+        "role": 0,
+        "zh": "优先续租固然重要，可要是租金翻倍，小作坊又如何承担？",
+        "vi": "Ưu tiên gia hạn dĩ nhiên quan trọng, nhưng nếu giá thuê tăng gấp đôi thì xưởng nhỏ xoay xở thế nào?"
+      },
+      {
+        "role": 1,
+        "zh": "为减轻商户负担，前三年的租金涨幅将受到严格限制。",
+        "vi": "Để giảm gánh nặng cho các hộ, mức tăng tiền thuê trong ba năm đầu sẽ bị giới hạn nghiêm ngặt."
+      },
+      {
+        "role": 0,
+        "zh": "除了限制租金涨幅，能否给年轻学徒留出实习场地？",
+        "vi": "Ngoài giới hạn mức tăng tiền thuê, có thể dành chỗ thực tập cho thợ học việc trẻ không?"
+      },
+      {
+        "role": 1,
+        "zh": "可以，闲置的仓库将改为公共工坊，供师徒共同使用。",
+        "vi": "Được, nhà kho bỏ trống sẽ được cải tạo thành xưởng chung để thầy trò cùng sử dụng."
+      }
+    ]
+  },
+  "culture": "Dùng 并非 để đính chính một cách hiểu. Dùng 享有 để nêu quyền lợi được bảo đảm. Dùng 改为 để nêu công năng mới.",
+  "quiz": [
+    {
+      "q": "Từ nào phủ định tính vĩnh viễn của việc di dời?",
+      "options": [
+        "并非",
+        "既然",
+        "固然"
+      ],
+      "answer": 0,
+      "explain": "Dùng 并非 để đính chính một cách hiểu."
+    },
+    {
+      "q": "Động từ nào đi với 优先续租权 để diễn đạt được hưởng quyền?",
+      "options": [
+        "限制",
+        "享有",
+        "承担"
+      ],
+      "answer": 1,
+      "explain": "Dùng 享有 để nêu quyền lợi được bảo đảm."
+    },
+    {
+      "q": "Cụm nào diễn tả chuyển đổi công năng?",
+      "options": [
+        "搬走",
+        "留出",
+        "改为"
+      ],
+      "answer": 2,
+      "explain": "Dùng 改为 để nêu công năng mới."
+    }
+  ],
+  "order_tasks": [
+    {
+      "zh": "搬迁并非永久安排",
+      "vi": "Việc di dời chỉ là tạm thời."
+    },
+    {
+      "zh": "商户享有优先续租权",
+      "vi": "Hộ kinh doanh được ưu tiên gia hạn thuê."
+    },
+    {
+      "zh": "仓库将改为公共工坊",
+      "vi": "Nhà kho sẽ trở thành xưởng chung."
+    }
+  ]
+}

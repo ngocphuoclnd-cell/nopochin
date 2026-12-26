@@ -11,8 +11,9 @@ test("đăng nhập đồng bộ đám mây: gộp tiến độ khách + mây, �
       onboarded: true,
       xp: 80,
       xpByDay: { "2026-12-17": 80 },
-      reviewsByDay: {},
-      activity: {},
+      reviewsByDay: { "2026-12-18": 6 },
+      activity: { "2026-12-18": { answered: 10, correct: 2, review: 6 } },
+      contributions: { "2026-12-18": { ["b".repeat(32)]: { answered: 10, correct: 2, review: 6, reviews: 6 } } },
       lessons: { "h1-l002": { learned: true, passed: true, best: 1, stars: 3, updatedAt: "2026-12-17T08:00:00.000Z" } },
       skipped: {},
       cards: {},
@@ -40,6 +41,7 @@ test("đăng nhập đồng bộ đám mây: gộp tiến độ khách + mây, �
     user: fakeUser,
   };
 
+  let revisionConflict = false;
   await page.route("**/*.supabase.co/**", async (route) => {
     const req = route.request();
     const url = new URL(req.url());
@@ -62,6 +64,15 @@ test("đăng nhập đồng bộ đám mây: gộp tiến độ khách + mây, �
         return route.fulfill({ status: 200, contentType: "application/json", body });
       }
       if (req.method() === "POST" || req.method() === "PATCH") {
+        // Simulate a concurrent writer between SELECT and the first guarded UPDATE.
+        if (req.method() === "PATCH" && !revisionConflict && cloudRow) {
+          revisionConflict = true;
+          cloudRow.revision++;
+          return route.fulfill({ json: [] });
+        }
+        if (req.method() === "PATCH" && url.searchParams.get("revision") !== "eq." + cloudRow?.revision) {
+          return route.fulfill({ json: [] });
+        }
         const payload = JSON.parse(req.postData() ?? "{}");
         const item = Array.isArray(payload) ? payload[0] : payload;
         cloudRow = {
@@ -89,8 +100,9 @@ test("đăng nhập đồng bộ đám mây: gộp tiến độ khách + mây, �
             onboarded: true,
             xp: 50,
             xpByDay: { "2026-12-18": 50 },
-            reviewsByDay: {},
-            activity: {},
+            reviewsByDay: { "2026-12-18": 5 },
+            activity: { "2026-12-18": { answered: 10, correct: 9, review: 5 } },
+            contributions: { "2026-12-18": { ["a".repeat(32)]: { answered: 10, correct: 9, review: 5, reviews: 5 } } },
             lessons: { "h1-l001": { learned: true, passed: true, best: 0.9, stars: 2, updatedAt: "2026-12-18T09:00:00.000Z" } },
             skipped: {},
             cards: {},
@@ -124,6 +136,11 @@ test("đăng nhập đồng bộ đám mây: gộp tiến độ khách + mây, �
   expect(mergedLocal.notebook).toContain("Ghi chú từ điện thoại");
   await expect.poll(() => (cloudRow?.state as { xp?: number })?.xp).toBe(130);
 
+  expect(mergedLocal.activity["2026-12-18"]).toMatchObject({ correct: 11, answered: 20, review: 11 });
+  expect(mergedLocal.reviewsByDay["2026-12-18"]).toBe(11);
+  expect(revisionConflict).toBe(true);
+  expect(cloudRow?.state.activity).toEqual(mergedLocal.activity);
+
   // 3. Mở lại hộp thoại tài khoản -> chọn xóa tiến độ cục bộ (chế độ máy công cộng) -> Đăng xuất
   await page.getByRole("button", { name: "Tài khoản & trạng thái đồng bộ" }).click();
   await expect(page.getByTestId("auth-user-email")).toHaveText("hocvien@nopochin.test");
@@ -138,6 +155,10 @@ test("đăng nhập đồng bộ đám mây: gộp tiến độ khách + mây, �
   await dlg.locator("input[type='password']").fill("matkhau123");
   await dlg.getByRole("button", { name: "Đăng nhập & Đồng bộ" }).click();
   await expect(page.locator("header")).toContainText("130 XP");
+
+  const restored = await page.evaluate(() => JSON.parse(localStorage.getItem("nopochin-progress")!).state);
+  expect(restored.activity).toEqual(mergedLocal.activity);
+  expect(restored.contributions).toEqual(mergedLocal.contributions);
 
   // 5. Đảm bảo không xuất hiện thanh cuộn ngang trên điện thoại 375x812 (kể cả khi trình duyệt có scrollbar 15px = 360px clientWidth)
   await page.setViewportSize({ width: 375, height: 812 });

@@ -38,3 +38,10 @@ export const POS_VI: Record<string, string> = {
 };
 
 export const posLabel = (pos?: string[]) => (pos?.length ? [...new Set(pos.map((p) => POS_VI[p] ?? p))].slice(0, 2).join(" · ") : "");
+
+// The final lesson absorbs the remainder, including groups smaller than five.
+export function wordsInLesson(level: number, index: number) {
+  const meta = LEVELS.find(m => m.level === level);
+  if (!meta || index < 1 || index > meta.lessonCount) return 0;
+  return index === meta.lessonCount ? meta.wordCount - (index - 1) * 10 : 10;
+}

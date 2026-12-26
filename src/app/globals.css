@@ -258,3 +258,10 @@ ruby rt { font-size: .5em; color: var(--muted); font-family: var(--font-sans); }
   main { padding: 0 !important; }
   @page { size: A4; margin: 10mm; }
 }
+
+/* Keep lookup actions reachable on narrow screens and with enlarged text. */
+:is(.reader-page, .word-panel) :is(.btn, .pill, button[lang="zh"]) {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

@@ -1,5 +1,5 @@
 "use client";
-import { getMockHistory } from "@/lib/assessment";
+import { mockOutcome, getMockHistory } from "@/lib/assessment";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Flame, Sparkles, BookCheck, Brain, Target, AlertTriangle, Play, Trophy } from "lucide-react";
@@ -13,7 +13,7 @@ import { resolveItems } from "@/components/review/resolve";
 import { meaningOf } from "@/lib/quiz";
 import { useHz } from "@/components/common/Tone";
 import grammarIndex from "@/data/grammar-index.json";
-import { LEVELS, LEVEL_COLORS, levelLabel } from "@/lib/levels";
+import { LEVELS, LEVEL_COLORS, levelLabel, lessonId, wordsInLesson } from "@/lib/levels";
 
 function level(xp: number) {
   if (!xp) return "bg-bg-soft";
@@ -56,11 +56,9 @@ export function StatsView() {
   }
 
   const cards = Object.values(s.cards);
-  const learnedWords = Object.keys(s.cards).filter((k) => k.startsWith("w:")).length;
   const mature = cards.filter((c) => c.state === State.Review && c.stability >= 21).length;
   let correct = 0, answered = 0;
   for (let i = 0; i < 7; i++) { const d = s.activity[shiftDay(todayKey(), -i)]; correct += d?.correct ?? 0; answered += d?.answered ?? 0; }
-  const passedLessons = Object.entries(s.lessons).filter(([k, v]) => /^h\d-l/.test(k) && v.passed).length;
   const starterDays = Object.entries(s.lessons).filter(([k, v]) => k.startsWith("starter-") && v.passed).length;
   const grammarDone = Object.entries(s.lessons).filter(([k, v]) => k.startsWith("g:") && v.passed).length;
   const chapters = Object.entries(s.lessons).filter(([k, v]) => k.startsWith("c:") && v.passed).length;
@@ -72,15 +70,26 @@ export function StatsView() {
   // Bản đồ chinh phục từng cấp HSK 1–9 (đã học qua bài hoặc thi vượt cấp)
   const levelMastery = LEVELS.map((m) => {
     const skipped = !!s.skipped[m.level];
-    const prefix = `h${m.level}-l`;
-    const passedInLv = skipped
-      ? m.lessonCount
-      : Object.entries(s.lessons).filter(([k, v]) => k.startsWith(prefix) && v.passed).length;
-    const pct = Math.min(100, Math.round((passedInLv / Math.max(1, m.lessonCount)) * 100));
-    return { ...m, passedInLv, skipped, pct };
+    let passedInLv = 0, learnedWords = 0, learnedLessons = 0, opened = 0;
+    for (let i = 1; i <= m.lessonCount; i++) {
+      const entry = s.lessons[lessonId(m.level, i)];
+      if (entry?.learned) {
+        learnedLessons++;
+        learnedWords += wordsInLesson(m.level, i);
+      }
+      if (entry?.passed) passedInLv++;
+      if (i === 1 || skipped || s.lessons[lessonId(m.level, i - 1)]?.passed) opened++;
+    }
+    const exempt = skipped ? m.lessonCount - passedInLv : 0;
+    const pct = skipped ? 100 : Math.round(passedInLv / m.lessonCount * 100);
+    return { ...m, passedInLv, skipped, pct, learnedWords, learnedLessons, opened, exempt };
   });
+  const sum = (key: "learnedWords" | "learnedLessons" | "passedInLv" | "opened" | "exempt") =>
+    levelMastery.reduce((n, m) => n + m[key], 0);
+  const learnedWords = sum("learnedWords"), learnedLessons = sum("learnedLessons");
+  const passedLessons = sum("passedInLv"), exempt = sum("exempt"), opened = sum("opened");
   const totalRoadmapLessons = LEVELS.reduce((a, m) => a + m.lessonCount, 0);
-  const totalRoadmapDone = levelMastery.reduce((a, m) => a + m.passedInLv, 0);
+  const totalRoadmapDone = passedLessons + exempt;
   const overallMasteryPct = Math.min(100, Math.round((totalRoadmapDone / Math.max(1, totalRoadmapLessons)) * 100));
   const allMocks = getMockHistory(s.lessons);
   const mockHistory = allMocks.slice(0, 8);
@@ -91,7 +100,7 @@ export function StatsView() {
         {[
           [Flame, "Chuỗi ngày học", computeStreak(s.xpByDay), "text-primary"],
           [Sparkles, "Tổng XP", s.xp, "text-gold"],
-          [BookCheck, "Từ đã học", learnedWords, "text-jade"],
+          [BookCheck, "Từ trong bài đã học", learnedWords, "text-jade"],
           [Brain, "Thẻ nhớ lâu", mature, "text-primary"],
           [Target, "Chính xác 7 ngày", answered ? `${Math.round((correct / answered) * 100)}%` : "–", "text-jade"],
           [BookCheck, "Bài HSK đã qua", passedLessons, "text-ink"],
@@ -118,10 +127,14 @@ export function StatsView() {
             <h2 className="text-xl font-extrabold mt-0.5">Bản đồ chinh phục 7 cấp HSK 3.0</h2>
           </div>
           <span className="pill bg-primary-soft text-primary font-bold tabular-nums">
-            Toàn trình: {overallMasteryPct}% ({totalRoadmapDone}/{totalRoadmapLessons} bài)
+            Gồm bài miễn · {overallMasteryPct}% ({totalRoadmapDone}/{totalRoadmapLessons} bài)
           </span>
         </div>
 
+        <p data-testid="lesson-totals" className="text-sm text-muted">
+          Đã học {learnedLessons} bài · Đã đạt {passedLessons} bài · Được miễn {exempt} bài · Đã mở {opened} bài.
+          Tỷ lệ lộ trình tính cả bài đã đạt và bài được miễn.
+        </p>
         <div className="grid sm:grid-cols-2 gap-3">
           <Link href="/lo-trinh/nhap-mon/" className="rounded-2xl border border-border bg-bg p-3 hover:border-primary transition space-y-1.5">
             <div className="flex items-center justify-between text-xs font-bold">
@@ -178,7 +191,7 @@ export function StatsView() {
             {mockHistory.map((h) => (
               <div key={h.key} className="flex items-center justify-between py-2 gap-2">
                 <span><b>{levelLabel(h.level)}</b> · <span className="text-muted">{h.at ? new Date(h.at).toLocaleString("vi-VN") : "—"}</span></span>
-                <span className={`pill ${h.passed ? "bg-jade-soft text-jade" : "bg-danger-soft text-danger"}`}>{h.percent}% · {h.passed ? "Đạt" : "Chưa đạt"}</span>
+                <span className={`pill ${h.passed ? "bg-jade-soft text-jade" : "bg-danger-soft text-danger"}`}>{h.percent}% · {mockOutcome(h.level, h.passed)}</span>
               </div>
             ))}
           </div>

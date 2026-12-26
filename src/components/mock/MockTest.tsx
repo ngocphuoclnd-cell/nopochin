@@ -4,13 +4,14 @@ import Link from "next/link";
 import { Clock, Volume2, ChevronLeft, ChevronRight, Send, Trophy, RotateCcw, Headphones, BookOpen, PenLine, Check, X } from "lucide-react";
 import { pinyin } from "pinyin-pro";
 import { loadLevel } from "@/lib/data";
+import { AdvancedPractice, AdvancedScope } from "./AdvancedPractice";
 import { levelLabel } from "@/lib/levels";
 import { speak } from "@/lib/tts";
 import { buildMockTest, isCorrect, KIND_LABEL, MOCK_CONFIG, scoreMock, SECTION_LABEL, type MockQ, type MockScore, type MockSection, type MockSource } from "@/lib/mockTest";
 import { commitTrailingPinyin } from "@/lib/ime";
 import { ImeCandidateInput } from "@/components/quiz/ImeCandidateInput";
 import { useProgress } from "@/store/progress";
-import { getMockHistory, MOCK_PASS } from "@/lib/assessment";
+import { mockOutcome, getMockHistory, MOCK_PASS } from "@/lib/assessment";
 import { useMounted } from "@/lib/useMounted";
 import { useDisplayZh } from "@/components/common/Tone";
 import type { Word } from "@/lib/types";
@@ -51,7 +52,7 @@ export function MockTest() {
 
   const start = async () => {
     setLoading(true);
-    const levels = Array.from({ length: level }, (_, k) => k + 1);
+    const levels = level === 7 ? [7] : Array.from({ length: level }, (_, k) => k + 1);
     const [datas, src] = await Promise.all([Promise.all(levels.map(loadLevel)), fetch("/data/mock-src.json").then((r) => r.json() as Promise<MockSource>)]);
     const words: Word[] = datas.flatMap((d) => d.lessons.flatMap((l) => l.words));
     const test = buildMockTest(level, words, src);
@@ -136,7 +137,7 @@ export function MockTest() {
         <div>
           <div className="text-xs font-bold tracking-[0.2em] text-primary uppercase">● Mô phỏng dạng bài HSK 3.0</div>
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mt-2">Thi thử HSK</h1>
-          <p className="text-muted mt-2">Đề được tạo ngẫu nhiên mỗi lần từ kho từ vựng, câu ví dụ, hội thoại và bài đọc của NopoChin — 3 phần Nghe, Đọc, Viết, có tính giờ, chấm điểm từng phần như thi thật.</p>
+          <p className="text-muted mt-2">Đề được tạo ngẫu nhiên mỗi lần từ kho từ vựng, câu ví dụ, hội thoại và bài đọc của NopoChin — 3 phần Nghe, Đọc, Viết, có tính giờ, chấm điểm từng phần.</p>
         </div>
         <div className="card p-6 space-y-5">
           <div className="flex flex-wrap gap-2">
@@ -148,13 +149,15 @@ export function MockTest() {
             {SECTIONS.map((s) => { const I = SECTION_ICON[s]; return <div key={s} className="rounded-2xl bg-bg p-3"><I className="mx-auto text-primary" size={20} /><div className="font-bold mt-1">{cfg[s]} câu</div><div className="text-xs text-muted">{SECTION_LABEL[s]}</div></div>; })}
             <div className="rounded-2xl bg-gold-soft p-3"><Clock className="mx-auto text-ink" size={20} /><div className="font-bold mt-1">{cfg.minutes} phút</div><div className="text-xs text-muted">Thời gian</div></div>
           </div>
+          {level === 7 && <AdvancedScope />}
           <ul className="text-sm text-muted list-disc list-inside space-y-1">
             <li>Phần nghe: mỗi câu được nghe tối đa {MAX_PLAYS} lần (bấm loa). Cần bật âm thanh.</li>
-            <li>Đạt khi tổng điểm ≥ 60%. Hết giờ hệ thống tự nộp bài.</li>
+            <li>{level === 7 ? "Mục tiêu luyện tập từ 60%." : "Đạt khi tổng điểm ≥ 60%."} Hết giờ hệ thống tự nộp bài.</li>
             <li>Đây là đề luyện tập do NopoChin tự sinh, không phải đề thi chính thức.</li>
           </ul>
           <button onClick={start} disabled={loading} className="btn btn-primary !px-8 !py-3">{loading ? "Đang tạo đề…" : `Bắt đầu thi ${levelLabel(level)}`}</button>
         </div>
+        {level === 7 && <AdvancedPractice />}
         {history.length > 0 && (
           <div className="card p-5">
             <div className="font-bold mb-2">Lịch sử thi thử</div>
@@ -162,7 +165,7 @@ export function MockTest() {
               {history.map((h) => (
                 <div key={h.at} className="flex items-center justify-between py-2">
                   <span>{levelLabel(h.level)} · {new Date(h.at).toLocaleString("vi-VN")}</span>
-                  <span className={`pill ${h.passed ? "bg-jade-soft text-jade" : "bg-danger-soft text-danger"}`}>{h.percent}% · {h.passed ? "Đạt" : "Chưa đạt"}</span>
+                  <span className={`pill ${h.passed ? "bg-jade-soft text-jade" : "bg-danger-soft text-danger"}`}>{h.percent}% · {mockOutcome(h.level, h.passed)}</span>
                 </div>
               ))}
             </div>
@@ -180,7 +183,7 @@ export function MockTest() {
           <Trophy className={`mx-auto ${result.passed ? "text-gold" : "text-muted"}`} size={48} />
           <h1 className="text-3xl font-extrabold mt-2">Kết quả thi thử {levelLabel(level)}</h1>
           <div className="text-6xl font-extrabold mt-3 tabular-nums" style={{ color: result.passed ? "var(--jade)" : "var(--danger)" }}>{result.total}<span className="text-2xl text-muted">/{result.max}</span></div>
-          <div className={`pill mt-2 ${result.passed ? "bg-jade-soft text-jade" : "bg-danger-soft text-danger"}`}>{result.passed ? "ĐẠT" : "CHƯA ĐẠT"} · cần ≥ {Math.round(result.max * MOCK_PASS)} điểm</div>
+          <div className={`pill mt-2 ${result.passed ? "bg-jade-soft text-jade" : "bg-danger-soft text-danger"}`}>{level === 7 ? mockOutcome(level, result.passed) : result.passed ? "ĐẠT" : "CHƯA ĐẠT"} · cần ≥ {Math.round(result.max * MOCK_PASS)} điểm</div>
           <div className="grid grid-cols-3 gap-3 mt-6 max-w-lg mx-auto">
             {SECTIONS.map((s) => (
               <div key={s} className="rounded-2xl bg-bg p-3">
@@ -197,6 +200,7 @@ export function MockTest() {
           </div>
         </div>
         <div className="card p-5">
+          {level === 7 && <><AdvancedScope /><AdvancedPractice /></>}
           <div className="font-bold mb-3">Xem lại bài làm</div>
           <div className="space-y-3">
             {qs.map((q, k) => {

@@ -35,7 +35,7 @@ export function PlacementTest({ level }: { level: number }) {
   const onComplete = (r: QuizResult) => {
     const passed = r.correct / r.total >= PASS;
     if (passed && data) {
-      skipLevel(level, data.lessons.map((l) => l.id));
+      skipLevel(level);
       addXp(50);
     }
     for (const w of r.wrong) {

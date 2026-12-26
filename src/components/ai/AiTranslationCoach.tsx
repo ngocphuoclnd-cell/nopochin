@@ -151,7 +151,7 @@ export function AiTranslationCoach({
       setResult(out);
       if (out.source === "gemini" && out.score !== null && out.score >= 50) {
         addXp(out.score >= 80 ? 8 : 4);
-        logActivity("learn", 1);
+        logActivity("translation", 1);
       }
     } catch {
       const pyFn = await loadPinyinFn().catch(() => undefined);

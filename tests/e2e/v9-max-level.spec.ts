@@ -54,7 +54,7 @@ test.describe("NopoChin v4.0 (v9-max-level) — Trải nghiệm toàn trình T�
 
     await page.goto("/thi-thu/");
     await page.getByRole("button", { name: "HSK 7–9" }).click();
-    await expect(page.getByText("90 phút")).toBeVisible();
+    await expect(page.getByText("90 phút", { exact: true })).toBeVisible();
     await page.getByRole("button", { name: /Bắt đầu thi HSK 7–9/i }).click();
     await expect(page.getByRole("button", { name: /Nộp bài/i })).toBeVisible({ timeout: 15000 });
     await expect(page.getByText(/Nghe 听力/).first()).toBeVisible();

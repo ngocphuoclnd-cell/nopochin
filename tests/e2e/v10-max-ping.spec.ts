@@ -33,6 +33,8 @@ test.describe("NopoChin v4.5 (v10-max-ping) — Chẩn đoán 60s, Cầu nối A
     await page.goto("/thong-ke/");
     await expect(page.getByTestId("mastery-map")).toBeVisible();
     await expect(page.getByTestId("mastery-map")).toContainText("Đã vượt cấp");
+    await expect(page.getByTestId("lesson-totals")).toContainText("Đã học 0 bài · Đã đạt 0 bài · Được miễn 350 bài");
+    await expect(page.getByTestId("mastery-map")).toContainText("Gồm bài miễn · 35% (350/1006 bài)");
   });
 
   test("Cầu nối 1 chạm Đọc Mở -> Tự dịch AI (?tab=translate&source=...) và Đặt câu AI (?tab=sentence&target=...)", async ({ page }) => {

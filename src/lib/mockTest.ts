@@ -75,7 +75,8 @@ interface Sent { fill?: string; zh: string; py?: string; vi: string; tk?: string
 export function buildMockTest(level: number, words: Word[], src: MockSource, seed = Date.now()): MockQ[] {
   const r = rng(seed);
   const cfg = MOCK_CONFIG[level] ?? MOCK_CONFIG[1];
-  const lvWords = words.filter((w) => w.lv <= level);
+  const advanced = level === 7;
+  const lvWords = words.filter((w) => advanced ? w.lv === 7 : w.lv <= level);
   const allowedChars = new Set<string>();
   for (const w of lvWords) for (const ch of w.hz) allowedChars.add(ch);
   const maxSentLen = level >= 7 ? 38 : level >= 5 ? 34 : level === 1 ? 14 : level === 2 ? 17 : 22;
@@ -85,6 +86,7 @@ export function buildMockTest(level: number, words: Word[], src: MockSource, see
     const seenSent = new Set<string>();
     for (const w of lvWords) {
       for (const e of w.ex ?? []) {
+        if (advanced && (e.zh.match(/\p{Script=Han}/gu)?.length ?? 0) < 10) continue;
         if (!e.vi || [...e.zh].length > maxSentLen || seenSent.has(e.zh)) continue;
         if (maxOut < 99) {
           const outOfLv = [...e.zh].filter((ch) => /\p{Script=Han}/u.test(ch) && !allowedChars.has(ch)).length;
@@ -103,8 +105,8 @@ export function buildMockTest(level: number, words: Word[], src: MockSource, see
   // ưu tiên câu của đúng cấp
   const main = shuffle(sents.filter((s) => s.word.lv === level), r).concat(shuffle(sents.filter((s) => s.word.lv < level), r));
   const viPool = sents.map((s) => s.vi);
-  const lvDialogues = src.dialogues.filter((d) => d.level <= level);
-  const activeDialogues = lvDialogues.length >= 2 ? lvDialogues : src.dialogues.filter((d) => d.level <= Math.max(level, 2));
+  const lvDialogues = src.dialogues.filter((d) => advanced ? d.level === 7 : d.level <= level);
+  const activeDialogues = advanced || lvDialogues.length >= 2 ? lvDialogues : src.dialogues.filter((d) => d.level <= Math.max(level, 2));
   const lineFitsLevel = (zh: string) => {
     if (level > 2) return true;
     const out = [...zh].filter((ch) => /\p{Script=Han}/u.test(ch) && !allowedChars.has(ch)).length;
@@ -116,7 +118,8 @@ export function buildMockTest(level: number, words: Word[], src: MockSource, see
   const allReplies = activeDialogues.flatMap((d) => d.lines.map((l) => l.zh));
   const strictReplies = allReplies.filter(lineFitsLevel);
   const replyPool = strictReplies.length >= 6 ? strictReplies : allReplies;
-  const passages = src.passages.filter((p) => p.level <= level).length ? src.passages.filter((p) => p.level <= level) : src.passages;
+  const matching = src.passages.filter((p) => advanced ? p.level === 7 : p.level <= level);
+  const passages = advanced || matching.length ? matching : src.passages;
   const used = new Set<string>();
   let n = 0;
   const id = () => `m${n++}`;

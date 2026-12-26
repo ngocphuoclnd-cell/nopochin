@@ -15,7 +15,7 @@ export function canRecognize() {
 export interface Recording { url: string; transcript?: string }
 
 /** Ghi âm tối đa `maxMs`, đồng thời nhận dạng giọng nói nếu trình duyệt hỗ trợ */
-export async function recordOnce(maxMs = 8000, onStop?: () => void): Promise<{ stop: () => void; result: Promise<Recording> }> {
+export async function recordOnce(maxMs = 8000, onStop?: () => void, recognize = true): Promise<{ stop: () => void; result: Promise<Recording> }> {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   const rec = new MediaRecorder(stream);
   const chunks: Blob[] = [];
@@ -25,7 +25,7 @@ export async function recordOnce(maxMs = 8000, onStop?: () => void): Promise<{ s
   const SR = w.SpeechRecognition || w.webkitSpeechRecognition;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let recog: any = null;
-  if (SR) {
+  if (recognize && SR) {
     recog = new SR();
     recog.lang = "zh-CN";
     recog.interimResults = false;

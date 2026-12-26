@@ -5,7 +5,7 @@ const FOCUSABLE_SEL =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /** Giữ vòng tiêu điểm bàn phím (Tab / Shift+Tab) bên trong hộp thoại và trả tiêu điểm về phần tử cũ khi đóng */
-export function useFocusTrap(active: boolean, containerRef: RefObject<HTMLElement | null>): void {
+export function useFocusTrap(active: boolean, containerRef: RefObject<HTMLElement | null>, restoreFocus = true): void {
   useEffect(() => {
     if (!active) return;
     const prevFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -45,9 +45,9 @@ export function useFocusTrap(active: boolean, containerRef: RefObject<HTMLElemen
     document.addEventListener("keydown", onKeyDown);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      if (prevFocused && document.contains(prevFocused)) {
+      if (restoreFocus && prevFocused && document.contains(prevFocused)) {
         prevFocused.focus();
       }
     };
-  }, [active, containerRef]);
+  }, [active, containerRef, restoreFocus]);
 }

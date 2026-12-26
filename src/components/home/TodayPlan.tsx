@@ -14,6 +14,7 @@ export function TodayPlan() {
   const cards = useProgress((s) => s.cards);
   const activity = useProgress((s) => s.activity);
   const lessons = useProgress((s) => s.lessons);
+  const skipped = useProgress((s) => s.skipped);
   const last = useProgress((s) => s.lastLesson);
   const goal = useProgress((s) => s.goal);
   const beginnerMode = useProgress((s) => s.settings.beginnerMode);
@@ -39,7 +40,7 @@ export function TodayPlan() {
 
   const now = new Date();
   const dueNow = Object.values(cards).filter((c) => isDue(c, now)).length;
-  const target = resolveNextHskTarget(lessons, last);
+  const target = resolveNextHskTarget(lessons, last, skipped);
   const hasStarterLeft = !!(beginnerMode && getNextStarterDay(lessons));
   const stageInfo = resolveLearningStage(target.level, hasStarterLeft);
   const tasks = computeTodayPlan({
@@ -71,7 +72,7 @@ export function TodayPlan() {
       </div>
       <div className="grid sm:grid-cols-2 gap-3">
         {tasks.map((t, i) => (
-          <Link key={t.id} href={t.href} className={`group rounded-2xl border p-4 flex gap-3 items-start transition ${t.done ? "border-jade/40 bg-jade-soft/50" : "border-border hover:border-primary hover:bg-primary-soft/30"}`}>
+          <Link data-testid={`task-${t.id}`} data-done={t.done} key={t.id} href={t.href} className={`group rounded-2xl border p-4 flex gap-3 items-start transition ${t.done ? "border-jade/40 bg-jade-soft/50" : "border-border hover:border-primary hover:bg-primary-soft/30"}`}>
             {t.done ? <CheckCircle2 className="text-jade shrink-0" /> : <Circle className="text-muted shrink-0" />}
             <div className="min-w-0 flex-1">
               <div className="font-bold"><span className="text-muted mr-1">{i + 1}.</span>{t.title}</div>

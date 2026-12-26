@@ -21,3 +21,8 @@ export function getMockHistory(lessons: Record<string, { best?: number }>) {
     })
     .sort((a, b) => b.at - a.at);
 }
+
+export function mockOutcome(level: number, passed: boolean) {
+  if (level === 7) return passed ? "Đạt mục tiêu luyện tập" : "Chưa đạt mục tiêu luyện tập";
+  return passed ? "Đạt" : "Chưa đạt";
+}

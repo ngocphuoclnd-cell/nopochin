@@ -32,7 +32,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-[45] bg-bg/95 backdrop-blur border-b border-border/80">
-      <div className="mx-auto max-w-7xl px-1.5 sm:px-4 xl:px-5 h-16 flex items-center justify-between gap-1 sm:gap-2 xl:gap-5">
+      <div className="mx-auto max-w-7xl px-1.5 sm:px-4 xl:px-5 min-h-16 flex items-center justify-between gap-1 sm:gap-2 xl:gap-5">
         <Logo />
         <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 min-w-0" aria-label="Điều hướng chính">
           {NAV.map((n) => {
@@ -49,7 +49,7 @@ export function Header() {
             );
           })}
         </nav>
-        <div className="flex items-center gap-1 sm:gap-1.5 xl:gap-2 ml-0.5 xl:ml-3 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-1.5 xl:gap-2 ml-0.5 xl:ml-3 min-w-0 flex-wrap justify-end lg:flex-nowrap lg:shrink-0">
           <span className="pill !px-1.5 !py-0.5 !text-[11px] sm:!px-2 sm:!py-1 sm:!text-xs xl:!px-3 bg-gold-soft text-ink whitespace-nowrap" title="Chuỗi ngày học liên tiếp">
             <Flame size={13} className={streak > 0 ? "text-primary" : "text-muted"} />
             {mounted ? streak : "–"}

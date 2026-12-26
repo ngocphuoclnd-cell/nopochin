@@ -187,14 +187,14 @@ export function AiEssayStudio() {
       setResult(out);
       if (out.score >= 50) {
         addXp(out.score >= 80 ? 15 : 8);
-        logActivity("learn", 2);
+        logActivity("essay", 1);
       }
     } catch {
       const fb = gradeEssayOffline(payload);
       setResult(fb);
       if (fb.score >= 50) {
         addXp(6);
-        logActivity("learn", 1);
+        logActivity("essay", 1);
       }
     } finally {
       setBusy(false);

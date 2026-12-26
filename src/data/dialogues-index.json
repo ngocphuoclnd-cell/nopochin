@@ -258,5 +258,35 @@
     "summary": "Luyện tranh luận học thuật, trình bày quan điểm phản biện hai chiều và tổng kết bằng văn viết C1–C2.",
     "phraseCount": 4,
     "lineCount": 6
+  },
+  {
+    "slug": "phan-bien-khao-sat",
+    "order": 27,
+    "level": 7,
+    "title": "Phản biện kết quả khảo sát",
+    "titleZh": "如何解读调查结果",
+    "summary": "Hội đồng xem xét liệu khảo sát trực tuyến có phản ánh nhu cầu của toàn bộ cư dân.",
+    "phraseCount": 3,
+    "lineCount": 8
+  },
+  {
+    "slug": "bao-ton-pho-co",
+    "order": 28,
+    "level": 7,
+    "title": "Điều trần về bảo tồn phố cổ",
+    "titleZh": "旧城改造听证会",
+    "summary": "Cư dân và nhóm quy hoạch thảo luận cách bảo tồn nghề thủ công khi cải tạo phố cổ.",
+    "phraseCount": 3,
+    "lineCount": 8
+  },
+  {
+    "slug": "tham-dinh-ban-dich",
+    "order": 29,
+    "level": 7,
+    "title": "Thẩm định bản dịch triển lãm",
+    "titleZh": "展览译稿审校",
+    "summary": "Biên tập viên cùng dịch giả cân nhắc độ chắc chắn của chứng cứ và cách chú giải thuật ngữ.",
+    "phraseCount": 3,
+    "lineCount": 8
   }
 ]

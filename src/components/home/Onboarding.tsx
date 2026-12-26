@@ -7,7 +7,7 @@ import { useProgress, type LearnGoal } from "@/store/progress";
 import { useMounted } from "@/lib/useMounted";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 import { createPlacement, PLACEMENT_QUESTIONS, computePlacementLevel, type PlacementResult } from "@/lib/placement";
-import { LEVELS, lessonId, levelLabel } from "@/lib/levels";
+import { levelLabel } from "@/lib/levels";
 
 const TIME: [number, string, string][] = [
   [20, "5 phút", "Nhẹ nhàng"],
@@ -96,9 +96,7 @@ export function Onboarding() {
     if (!isBeginner && targetLv > 1) {
       const toSkip = diagResult ? diagResult.skipLevels : Array.from({ length: targetLv - 1 }, (_, i) => i + 1);
       for (const lv of toSkip) {
-        const meta = LEVELS.find((m) => m.level === lv);
-        const ids = Array.from({ length: meta?.lessonCount ?? 0 }, (_, idx) => lessonId(lv, idx + 1));
-        skipLevel(lv, ids);
+        skipLevel(lv);
       }
       setLastLesson(targetLv, 1);
     }
@@ -261,7 +259,7 @@ export function Onboarding() {
                   {isZero ? (
                     <>
                       <li><b>Chặng 0 — 7 ngày đầu:</b> học khóa <b>7 Ngày Nhập Môn</b> (4 thanh điệu → âm bật hơi → vị trí lưỡi → thứ tự nét chữ → 8 câu chào hỏi đầu tiên).</li>
-                      <li>Tốt nghiệp ngày 7 sẽ nối thẳng vào <b>HSK 1 · Bài 1</b>, mỗi ngày 10 từ.</li>
+                      <li>Tốt nghiệp ngày 7 sẽ nối thẳng vào <b>HSK 1 · Bài 1</b>, khoảng 10 từ mỗi ngày.</li>
                     </>
                   ) : (
                     <>

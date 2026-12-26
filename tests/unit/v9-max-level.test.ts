@@ -45,7 +45,8 @@ describe("NopoChin v4.0 (v9-max-level) — Lộ trình Từ Số 0 → Max Level
     expect(readings.filter((r) => r.level === 7).length).toBeGreaterThanOrEqual(5);
 
     const dialogues = readJson<{ slug: string; level: number }[]>("src/data/dialogues-index.json");
-    expect(dialogues.length).toBe(26);
+    expect(dialogues.length).toBe(29);
+    expect(dialogues.filter(d => d.level === 7)).toHaveLength(3);
     expect(dialogues.filter((d) => d.level >= 6).length).toBeGreaterThanOrEqual(2);
 
     const sentences = readJson<Record<string, { zh: string; vi: string }[]>>("public/data/sentences.json");

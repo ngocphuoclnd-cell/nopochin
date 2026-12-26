@@ -1,13 +1,12 @@
 // Hợp nhất tiến độ học tập đa thiết bị không mất dữ liệu (Offline-first CRDT-style merge).
+import { mergeCounters } from "./activityCounters";
 import { normalizeMock } from "./assessment";
 import {
   DEFAULT_SETTINGS,
-  EMPTY_DAY,
+  earnedLessons,
   INITIAL_PROGRESS_DATA,
-  type ActivityKey,
   type CustomDeck,
   type DataState,
-  type DayActivity,
   type LessonProgress,
 } from "@/store/progress";
 import type { StoredCard } from "@/lib/srs";
@@ -160,29 +159,7 @@ export function mergeProgress(localRaw: Partial<DataState>, remoteRaw: Partial<D
   }
 
   // 5. XP & hoạt động theo ngày (lũy đẳng, giao hoán)
-  const xpByDay: Record<string, number> = {};
-  for (const d of new Set([...Object.keys(local.xpByDay), ...Object.keys(remote.xpByDay)])) {
-    const v = Math.max(local.xpByDay[d] ?? 0, remote.xpByDay[d] ?? 0);
-    if (v > 0) xpByDay[d] = v;
-  }
-  const sumDailyXp = Object.values(xpByDay).reduce((acc, v) => acc + v, 0);
-  const xp = Math.max(local.xp ?? 0, remote.xp ?? 0, sumDailyXp);
-
-  const reviewsByDay: Record<string, number> = {};
-  for (const d of new Set([...Object.keys(local.reviewsByDay), ...Object.keys(remote.reviewsByDay)])) {
-    const v = Math.max(local.reviewsByDay[d] ?? 0, remote.reviewsByDay[d] ?? 0);
-    if (v > 0) reviewsByDay[d] = v;
-  }
-
-  const activity: Record<string, DayActivity> = {};
-  const actKeys = Object.keys(EMPTY_DAY) as ActivityKey[];
-  for (const d of new Set([...Object.keys(local.activity), ...Object.keys(remote.activity)])) {
-    const la = local.activity[d];
-    const ra = remote.activity[d];
-    const mergedDay = { ...EMPTY_DAY };
-    for (const k of actKeys) mergedDay[k] = Math.max(la?.[k] ?? 0, ra?.[k] ?? 0);
-    activity[d] = mergedDay;
-  }
+  const counters = mergeCounters(local, remote);
 
   // 6. Sổ tay, Cài đặt & vị trí học gần nhất
   const { notebook, notebookUpdatedAt } = mergeNotebook(
@@ -203,18 +180,15 @@ export function mergeProgress(localRaw: Partial<DataState>, remoteRaw: Partial<D
 
   return {
     version: 3,
-    lessons,
+    lessons: earnedLessons(lessons, skipped),
     skipped,
     cards,
     saved,
     decks,
-    xp,
-    xpByDay,
-    reviewsByDay,
+    ...counters,
     notebook,
     settings,
     lastLesson,
-    activity,
     onboarded: Boolean(local.onboarded || remote.onboarded),
     goal,
     updatedAt: maxIso(local.updatedAt, remote.updatedAt),

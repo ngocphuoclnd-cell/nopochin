@@ -1,4 +1,5 @@
 "use client";
+import { useWordLookup } from "./useWordLookup";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -58,9 +59,9 @@ export function ImmersionReader() {
   const [paragraphs, setParagraphs] = useState<ImmersionParagraph[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [highlightMode, setHighlightMode] = useState<"none" | "unknown" | "high">("none");
-  const [sel, setSel] = useState<{ p: number; i: number } | null>(null);
   const [dictVi, setDictVi] = useState<{ key: string; vi: string } | null>(null);
   const [strokeChars, setStrokeChars] = useState<string | null>(null);
+  const { sel, panel, open, close } = useWordLookup(!!strokeChars);
   const [playing, setPlaying] = useState<number | null>(null);
   const [shelf, setShelf] = useState<SavedImmersionText[]>(() =>
     typeof window === "undefined" ? [] : loadSavedImmersionTexts(),
@@ -85,7 +86,7 @@ export function ImmersionReader() {
     if (overrideText !== undefined) setRawText(overrideText);
     if (overrideTitle !== undefined) setTitle(overrideTitle);
     setBusy(true);
-    setSel(null);
+    close();
     stopSpeaking();
     setPlaying(null);
     try {
@@ -363,9 +364,9 @@ export function ImmersionReader() {
           <div className="card p-5 md:p-8 space-y-5" data-testid="immersion-reader-text">
             {paragraphs.map((p, pi) => (
               <div key={pi} className={`group rounded-2xl p-3 -mx-3 transition ${playing === pi ? "bg-gold-soft" : ""}`}>
-                <div className={`han-sans text-2xl ${showPy ? "leading-[2.6]" : "leading-[1.95]"}`}>
+                <div lang="zh" className={`han-sans text-2xl ${showPy ? "leading-[2.6]" : "leading-[1.95]"}`}>
                   {groupTokens(p.tokens).map((grp) => (
-                    <span key={grp[0].i} className="whitespace-nowrap">
+                    <span key={grp[0].i} className="sm:whitespace-nowrap">
                       {grp.map(({ tk, i: ti }) => {
                         const isHigh = tk.py && (tk.lv === undefined || tk.lv >= 5);
                         const isUnknown = tk.py && !knownHanziSet.has(toSimplified(tk.t));
@@ -382,8 +383,8 @@ export function ImmersionReader() {
                               showPy={showPy}
                               toneColors={settings.toneColors}
                               active={sel?.p === pi && sel.i === ti}
-                              onClick={() => {
-                                setSel({ p: pi, i: ti });
+                              onClick={button => {
+                                open(button, pi, ti);
                                 speak(tk.t);
                               }}
                             />
@@ -419,11 +420,11 @@ export function ImmersionReader() {
       {/* Popover giải nghĩa từ khi chạm */}
       {token && (
         <div className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] lg:bottom-6 z-50 px-3 animate-pop" data-testid="immersion-word-popover">
-          <div className="mx-auto max-w-md card !bg-surface shadow-2xl p-4">
+          <div ref={panel} role="dialog" aria-label="Chú giải từ" className="word-panel max-h-[70dvh] overflow-y-auto overscroll-contain [overflow-wrap:anywhere] mx-auto max-w-md card !bg-surface shadow-2xl p-4">
             <div className="flex items-start justify-between gap-3">
-              <div>
-                <div className="flex items-baseline gap-3">
-                  <span className="han text-4xl font-bold">{dzh(token.t)}</span>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-baseline gap-x-3">
+                  <span lang="zh" className="han text-4xl font-bold">{dzh(token.t)}</span>
                   <span className="text-lg">{token.py}</span>
                 </div>
                 <div className="flex flex-wrap gap-2 mt-1">
@@ -431,7 +432,7 @@ export function ImmersionReader() {
                   {token.hv && <span className="pill bg-gold-soft uppercase">{token.hv}</span>}
                 </div>
               </div>
-              <button type="button" onClick={() => setSel(null)} aria-label="Đóng chú giải từ">
+              <button type="button" onClick={close} aria-label="Đóng chú giải từ">
                 <X size={18} />
               </button>
             </div>

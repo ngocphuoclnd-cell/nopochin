@@ -21,7 +21,8 @@ describe("NopoChin v4.5 (v10-max-ping) — Tối ưu Bundle, Chẩn đoán 60s, 
     expect(arr.filter((g) => g.level === 7)).toHaveLength(15);
 
     const c1Dialogues = dialoguesForLevel(7, 0, 2);
-    expect(c1Dialogues.some((d) => d.level === 6)).toBe(true);
+    expect(c1Dialogues.map(d => d.level)).toEqual([7, 7]);
+    expect(dialoguesForLevel(6).every(d => d.level === 6)).toBe(true);
   });
 
   it("Chẩn đoán Định vị 60 giây (placement.ts) định vị chuẩn xác từ HSK 1 đến HSK 6–9 và phân bổ đều đáp án A–D", () => {

@@ -17,7 +17,6 @@ export function RadicalExplorer() {
   const [chars, setChars] = useState<Record<string, CharInfo>>({});
 
   const addXp = useProgress((s) => s.addXp);
-  const logActivity = useProgress((s) => s.logActivity);
   const logAnswer = useProgress((s) => s.logAnswer);
 
   const [question, setQuestion] = useState<RadicalQuestion>(() => buildRadicalQuestion());
@@ -57,7 +56,6 @@ export function RadicalExplorer() {
     setPicked(optId);
     const ok = optId === question.answerId;
     logAnswer(ok);
-    logActivity("pron", 1);
     setScore((s) => ({ ok: s.ok + (ok ? 1 : 0), total: s.total + 1 }));
     if (ok) {
       setStreak((n) => n + 1);

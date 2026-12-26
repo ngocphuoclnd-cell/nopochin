@@ -1,6 +1,7 @@
 "use client";
 // Kho tiến độ người học (v3): lưu tức thì vào localStorage (Offline-first) và hỗ trợ hợp nhất đám mây qua Supabase.
 import { LESSON_PASS, normalizeMock, passedMock } from "@/lib/assessment";
+import { accrue, resetWriter, parseContributions, type ActivityKey, type DayActivity, type Contributions } from "@/lib/activityCounters";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { newCard, review as srsReview, State, type Grade, type StoredCard } from "@/lib/srs";
@@ -32,17 +33,20 @@ export interface Settings {
   beginnerMode?: boolean;  // ưu tiên khóa 7 Ngày Nhập Môn trước khi vào HSK 1
 }
 
-export interface DayActivity {
-  review: number;   // thẻ đã ôn
-  learn: number;    // bài mới đã học thẻ
-  read: number;     // bài đọc / giao tiếp hoàn thành
-  speak: number;    // lượt nói (shadowing, nhập vai)
-  pron: number;     // câu luyện phát âm / số đếm
-  correct: number;  // câu trả lời đúng
-  answered: number; // tổng câu trả lời
+export { EMPTY_DAY, type ActivityKey, type DayActivity } from "@/lib/activityCounters";
+
+// Old placement tests created a one-star pass for every exempt lesson.
+// Keep study history and genuine quiz scores when opening old saves.
+export function earnedLessons(lessons: Record<string, LessonProgress>, skipped: Record<string, boolean>) {
+  const result: Record<string, LessonProgress> = {};
+  for (const [id, entry] of Object.entries(lessons)) {
+    const level = /^h([1-7])-l\d+$/.exec(id)?.[1];
+    if (level && skipped[level] && entry.passed && (entry.best ?? 0) < LESSON_PASS) {
+      if (entry.learned || entry.best !== undefined) result[id] = { ...entry, passed: false, stars: 0 };
+    } else result[id] = normalizeMock(id, entry);
+  }
+  return result;
 }
-export type ActivityKey = keyof DayActivity;
-export const EMPTY_DAY: DayActivity = { review: 0, learn: 0, read: 0, speak: 0, pron: 0, correct: 0, answered: 0 };
 
 export type LearnGoal = "giao-tiep" | "hsk" | "ca-hai";
 
@@ -68,6 +72,7 @@ export interface ProgressState {
   settings: Settings;
   lastLesson?: { level: number; lesson: number };
   activity: Record<string, DayActivity>;
+  contributions?: Contributions;
   onboarded: boolean;
   onboardingOpen?: boolean;
   goal?: LearnGoal;
@@ -89,7 +94,7 @@ export interface ProgressState {
   importBackup: (data: unknown) => boolean;
   markLearned: (lessonId: string, wordIds: string[]) => void;
   recordQuiz: (lessonId: string, score: number) => { stars: number; passed: boolean };
-  skipLevel: (level: number, lessonIds: string[]) => void;
+  skipLevel: (level: number) => void;
   addToReview: (itemId: string, word?: SavedWord) => void;
   removeFromReview: (itemId: string) => void;
   removeSavedWord: (itemId: string) => void;
@@ -119,6 +124,7 @@ export const DEFAULT_SETTINGS: Settings = {
 export const INITIAL_PROGRESS_DATA = {
   studyDrafts: undefined,
   version: 3,
+  contributions: {} as Contributions,
   activity: {} as Record<string, DayActivity>,
   onboarded: false,
   onboardingOpen: false,
@@ -156,25 +162,13 @@ export const useProgress = create<ProgressState>()(
     (set, get) => ({
       ...INITIAL_PROGRESS_DATA,
 
-      addXp: (n) => set((s) => {
-        const k = todayKey();
-        return { xp: s.xp + n, xpByDay: { ...s.xpByDay, [k]: (s.xpByDay[k] ?? 0) + n }, updatedAt: nowIso() };
-      }),
+      addXp: (n) => set((s) => ({ ...accrue(s, todayKey(), { xp: n }), updatedAt: nowIso() })),
 
-      logActivity: (key, n = 1) => set((s) => {
-        const k = todayKey();
-        const day = { ...EMPTY_DAY, ...s.activity[k] };
-        day[key] += n;
-        return { activity: { ...s.activity, [k]: day }, updatedAt: nowIso() };
-      }),
+      logActivity: (key, n = 1) => set((s) => ({ ...accrue(s, todayKey(), { [key]: n }), updatedAt: nowIso() })),
 
-      logAnswer: (correct) => set((s) => {
-        const k = todayKey();
-        const day = { ...EMPTY_DAY, ...s.activity[k] };
-        day.answered += 1;
-        if (correct) day.correct += 1;
-        return { activity: { ...s.activity, [k]: day }, updatedAt: nowIso() };
-      }),
+      logAnswer: (correct) => set((s) => ({
+        ...accrue(s, todayKey(), { answered: 1, correct: Number(correct) }), updatedAt: nowIso(),
+      })),
 
       completeOnboarding: (goal, dailyGoal, beginnerMode = false) => {
         const t = nowIso();
@@ -194,6 +188,7 @@ export const useProgress = create<ProgressState>()(
       importBackup: (data) => {
         const parsed = parseBackup(data);
         if (!parsed) return false;
+        resetWriter();
         const t = nowIso();
         set({
           ...INITIAL_PROGRESS_DATA,
@@ -223,13 +218,10 @@ export const useProgress = create<ProgressState>()(
           if (!cards[key]) cards[key] = newCard();
           delete deletedCards[key];
         }
-        const k = todayKey();
-        const day = { ...EMPTY_DAY, ...s.activity[k] };
-        day.learn += 1;
         return {
           cards,
           deletedCards,
-          activity: { ...s.activity, [k]: day },
+          ...accrue(s, todayKey(), { learn: 1 }),
           lessons: { ...s.lessons, [lessonId]: { ...s.lessons[lessonId], learned: true, updatedAt: t } },
           updatedAt: t,
         };
@@ -244,7 +236,7 @@ export const useProgress = create<ProgressState>()(
           lessons: {
             ...s.lessons,
             [lessonId]: normalizeMock(lessonId, {
-              ...prev, learned: true, best: Math.max(prev.best ?? 0, score), stars,
+              ...prev, learned: !/^h[1-7]-l/.test(lessonId) || !!prev.learned || passed, best: Math.max(prev.best ?? 0, score), stars,
               passed: !!prev.passed || passed, updatedAt: t,
             }),
           },
@@ -253,14 +245,11 @@ export const useProgress = create<ProgressState>()(
         return { stars: starsFor(score), passed };
       },
 
-      skipLevel: (level, lessonIds) => set((s) => {
+      skipLevel: (level) => set((s) => {
         const t = nowIso();
-        const lessons = { ...s.lessons };
-        for (const id of lessonIds) lessons[id] = { ...lessons[id], passed: true, stars: Math.max(lessons[id]?.stars ?? 0, 1), updatedAt: t };
         const nextLv = level < 7 ? level + 1 : 7;
         const shouldAdvanceLast = !s.lastLesson || s.lastLesson.level <= level;
         return {
-          lessons,
           skipped: { ...s.skipped, [level]: true },
           lastLesson: shouldAdvanceLast ? { level: nextLv, lesson: 1 } : s.lastLesson,
           updatedAt: t,
@@ -298,13 +287,9 @@ export const useProgress = create<ProgressState>()(
 
       reviewCard: (itemId, grade) => set((s) => {
         const cur = s.cards[itemId] ?? newCard();
-        const k = todayKey();
-        const day = { ...EMPTY_DAY, ...s.activity[k] };
-        day.review += 1;
         return {
           cards: { ...s.cards, [itemId]: srsReview(cur, grade) },
-          reviewsByDay: { ...s.reviewsByDay, [k]: (s.reviewsByDay[k] ?? 0) + 1 },
-          activity: { ...s.activity, [k]: day },
+          ...accrue(s, todayKey(), { review: 1, reviews: 1 }),
           updatedAt: nowIso(),
         };
       }),
@@ -360,7 +345,10 @@ export const useProgress = create<ProgressState>()(
           updatedAt: t,
         };
       }),
-      resetAll: () => set({ ...INITIAL_PROGRESS_DATA, onboarded: false, settings: { ...get().settings, beginnerMode: false }, updatedAt: nowIso() }),
+      resetAll: () => {
+        resetWriter();
+        set({ ...INITIAL_PROGRESS_DATA, onboarded: false, settings: { ...get().settings, beginnerMode: false }, updatedAt: nowIso() });
+      },
       applyMergedState: (merged) => set({
         ...INITIAL_PROGRESS_DATA,
         ...merged,
@@ -368,7 +356,10 @@ export const useProgress = create<ProgressState>()(
         settings: { ...DEFAULT_SETTINGS, ...(merged.settings ?? {}) },
         version: 3,
       }),
-      wipeForSignOut: () => set({ ...INITIAL_PROGRESS_DATA, onboarded: true }),
+      wipeForSignOut: () => {
+        resetWriter();
+        set({ ...INITIAL_PROGRESS_DATA, onboarded: true });
+      },
     }),
     {
       name: "nopochin-progress",
@@ -382,7 +373,7 @@ export const useProgress = create<ProgressState>()(
       partialize: (s) => ({ ...snapshot(s), studyDrafts: s.studyDrafts }),
       merge: (persisted, current) => {
         const state = { ...current, ...(persisted as Partial<ProgressState>) };
-        state.lessons = Object.fromEntries(Object.entries(state.lessons).map(([id, v]) => [id, normalizeMock(id, v)]));
+        state.lessons = earnedLessons(state.lessons, state.skipped);
         return state;
       },
       migrate: (persisted, fromVersion) => {
@@ -480,7 +471,7 @@ export function parseBackup(data: unknown): Partial<DataState> | null {
     return entry;
   });
   if (!lessons) return null;
-  for (const id of Object.keys(lessons)) lessons[id] = normalizeMock(id, lessons[id]);
+
 
   let decks: CustomDeck[] | undefined;
   if (s.decks !== undefined) {
@@ -536,6 +527,8 @@ export function parseBackup(data: unknown): Partial<DataState> | null {
       ) ?? {}
     : undefined;
 
+  const contributions = parseContributions(s.contributions === undefined ? {} : s.contributions);
+  if (!contributions) return null;
   const activity = s.activity
     ? cleanRecord<DayActivity>(s.activity, (v) => {
         if (!isObj(v)) return null;
@@ -546,6 +539,8 @@ export function parseBackup(data: unknown): Partial<DataState> | null {
           read: n(v.read),
           speak: n(v.speak),
           pron: n(v.pron),
+          translation: n(v.translation),
+          essay: n(v.essay),
           correct: n(v.correct),
           answered: n(v.answered),
         };
@@ -590,7 +585,8 @@ export function parseBackup(data: unknown): Partial<DataState> | null {
 
   return {
     version: 3,
-    lessons,
+    lessons: earnedLessons(lessons, skipped ?? {}),
+    contributions,
     cards,
     xp: s.xp,
     ...(skipped ? { skipped } : {}),

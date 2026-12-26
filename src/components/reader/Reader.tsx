@@ -1,4 +1,5 @@
 "use client";
+import { useWordLookup } from "./useWordLookup";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Eye, EyeOff, Languages, Mic, Pause, Play, Plus, Check, Volume2, X, Search, ClipboardCheck, Sparkles, Gauge } from "lucide-react";
@@ -16,7 +17,7 @@ export interface ReadingDoc {
   paragraphs: { zh: string; vi: string; tokens: Token[] }[];
 }
 
-export function TokenView({ tk, showPy, toneColors, active, onClick }: { tk: Token; showPy: boolean; toneColors: boolean; active: boolean; onClick: () => void }) {
+export function TokenView({ tk, showPy, toneColors, active, onClick }: { tk: Token; showPy: boolean; toneColors: boolean; active: boolean; onClick: (button: HTMLButtonElement) => void }) {
   const dzh = useDisplayZh();
   if (!tk.py) return <span>{dzh(tk.t)}</span>;
   const shown = dzh(tk.t);
@@ -31,7 +32,7 @@ export function TokenView({ tk, showPy, toneColors, active, onClick }: { tk: Tok
       ]
     : chars.map((c, idx) => ({ text: c, s: syl[idx] }));
   return (
-    <button onClick={onClick} className={`inline whitespace-nowrap rounded-md px-[1px] transition ${active ? "bg-gold/40" : "hover:bg-primary-soft"}`}>
+    <button type="button" lang="zh" aria-haspopup="dialog" aria-expanded={active} onClick={e => onClick(e.currentTarget)} className={`inline whitespace-nowrap rounded-md px-[1px] transition ${active ? "bg-gold/40" : "hover:bg-primary-soft"}`}>
       {units.map((u, i) => (
         <ruby key={i}>
           <span className={toneColors && u.s ? `t${u.s.t}` : ""}>{u.text}</span>
@@ -168,7 +169,7 @@ export function Reader({ doc, next }: { doc: ReadingDoc; next?: { slug: string; 
   const addToReview = useProgress((s) => s.addToReview);
   const cards = useProgress((s) => s.cards);
   const [showVi, setShowVi] = useState(false);
-  const [sel, setSel] = useState<{ p: number; i: number } | null>(null);
+  const { sel, panel, open, close } = useWordLookup();
   const [playing, setPlaying] = useState<number | null>(null);
   const [compAns, setCompAns] = useState<Record<number, number>>({});
   const [compBonusGiven, setCompBonusGiven] = useState(false);
@@ -212,10 +213,10 @@ export function Reader({ doc, next }: { doc: ReadingDoc; next?: { slug: string; 
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pt-6 pb-10">
-      <div className="flex items-center justify-between gap-3 mb-5">
+    <div className="reader-page mx-auto max-w-3xl px-4 pt-6 pb-10 [overflow-wrap:anywhere]">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <Link href="/doc" className="btn btn-ghost !py-1.5 !px-3 text-xs"><ArrowLeft size={14} /> Danh sách bài</Link>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button onClick={() => setSettings({ showPinyin: !settings.showPinyin })} className={`btn !py-1.5 !px-3 text-xs ${showPy ? "btn-primary" : "btn-ghost"}`}>
             {showPy ? <Eye size={14} /> : <EyeOff size={14} />} Pinyin
           </button>
@@ -224,14 +225,14 @@ export function Reader({ doc, next }: { doc: ReadingDoc; next?: { slug: string; 
       </div>
 
       <div className="card p-5 md:p-8">
-        <div className="flex items-center gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="pill bg-primary text-on-primary">{levelLabel(doc.level)}</span>
           <span className="pill bg-bg-soft text-muted">{doc.topic}</span>
           <span className="text-muted">{doc.charCount} chữ</span>
         </div>
-        <h1 className="han text-4xl font-bold mt-3">{dzh(doc.title)}</h1>
+        <h1 lang="zh" className="han text-4xl font-bold mt-3">{dzh(doc.title)}</h1>
         <div className="text-lg font-semibold text-muted">{doc.titleVi}</div>
-        <div className="flex gap-2 mt-4">
+        <div className="flex flex-wrap gap-2 mt-4">
           {playing === null ? (
             <button onClick={() => playAll(0)} className="btn btn-gold !py-2"><Play size={16} /> Nghe cả bài</button>
           ) : (
@@ -242,17 +243,17 @@ export function Reader({ doc, next }: { doc: ReadingDoc; next?: { slug: string; 
         <div className="mt-6 space-y-5">
           {doc.paragraphs.map((p, pi) => (
             <div key={pi} className={`group rounded-2xl p-3 -mx-3 transition ${playing === pi ? "bg-gold-soft" : ""}`}>
-              <div className={`han-sans text-2xl ${showPy ? "leading-[2.6]" : "leading-[1.9]"}`}>
+              <div lang="zh" className={`han-sans text-2xl ${showPy ? "leading-[2.6]" : "leading-[1.9]"}`}>
                 {groupTokens(p.tokens).map((grp) => (
-                  <span key={grp[0].i} className="whitespace-nowrap">
+                  <span key={grp[0].i} className="sm:whitespace-nowrap">
                     {grp.map(({ tk, i: ti }) => (
-                      <TokenView key={ti} tk={tk} showPy={showPy} toneColors={settings.toneColors} active={sel?.p === pi && sel.i === ti} onClick={() => { setSel({ p: pi, i: ti }); speak(tk.t); }} />
+                      <TokenView key={ti} tk={tk} showPy={showPy} toneColors={settings.toneColors} active={sel?.p === pi && sel.i === ti} onClick={button => { open(button, pi, ti); speak(tk.t); }} />
                     ))}
                   </span>
                 ))}
               </div>
               {showVi && <div className="text-sm text-muted mt-1">{p.vi}</div>}
-              <div className="flex gap-3 mt-1 text-xs text-muted opacity-70 group-hover:opacity-100 transition">
+              <div className="flex flex-wrap gap-3 mt-1 text-xs text-muted opacity-70 group-hover:opacity-100 transition">
                 <button onClick={() => speak(p.zh.replace(/^[^：:]{1,6}[：:]/, ""))} className="inline-flex items-center gap-1 hover:text-primary"><Volume2 size={13} /> Nghe câu</button>
                 <button onClick={() => speak(p.zh.replace(/^[^：:]{1,6}[：:]/, ""), { rate: 0.6 })} className="inline-flex items-center gap-1 hover:text-primary"><Gauge size={13} /> Chậm</button>
                 <Link href={`/cong-cu/shadowing/?text=${encodeURIComponent(p.zh.replace(/^[^：:]{1,6}[：:]/, ""))}&vi=${encodeURIComponent(p.vi.replace(/^[^：:]{1,8}[：:]\s*/, ""))}`} className="inline-flex items-center gap-1 hover:text-primary"><Mic size={13} /> Shadowing</Link>
@@ -332,26 +333,26 @@ export function Reader({ doc, next }: { doc: ReadingDoc; next?: { slug: string; 
 
         <div className="mt-6 flex flex-wrap gap-3 justify-between items-center border-t border-border pt-5">
           <button onClick={finish} disabled={isRead} className="btn btn-primary">{isRead ? <><Check size={16} /> Đã đọc xong</> : "Đánh dấu đã đọc (+15 XP)"}</button>
-          {next && <Link href={`/doc/${next.slug}`} className="btn btn-ghost">Bài tiếp: <span className="han">{dzh(next.title)}</span> <ArrowRight size={16} /></Link>}
+          {next && <Link href={`/doc/${next.slug}`} className="btn btn-ghost">Bài tiếp: <span lang="zh" className="han">{dzh(next.title)}</span> <ArrowRight size={16} /></Link>}
         </div>
       </div>
 
       {/* popover từ */}
       {token && (
         <div className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] lg:bottom-6 z-50 px-3 animate-pop">
-          <div className="mx-auto max-w-md card shadow-2xl p-4">
+          <div ref={panel} role="dialog" aria-label="Chú giải từ" className="word-panel max-h-[70dvh] overflow-y-auto overscroll-contain [overflow-wrap:anywhere] mx-auto max-w-md card shadow-2xl p-4">
             <div className="flex items-start justify-between gap-3">
-              <div>
-                <div className="flex items-baseline gap-3">
-                  <span className="han text-4xl font-bold">{dzh(token.t)}</span>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-baseline gap-x-3">
+                  <span lang="zh" className="han text-4xl font-bold">{dzh(token.t)}</span>
                   <span className="text-lg">{token.py}</span>
                 </div>
-                <div className="flex gap-2 mt-1">
+                <div className="flex flex-wrap gap-2 mt-1">
                   {token.lv && <span className="pill bg-primary text-on-primary">{levelLabel(token.lv)}</span>}
                   {token.hv && <span className="pill bg-gold-soft uppercase">{token.hv}</span>}
                 </div>
               </div>
-              <button onClick={() => setSel(null)} aria-label="Đóng"><X size={18} /></button>
+              <button onClick={close} aria-label="Đóng"><X size={18} /></button>
             </div>
             <div className="text-sm mt-2">{shownVi ?? "—"}</div>
             <div className="flex flex-wrap gap-2 mt-3">

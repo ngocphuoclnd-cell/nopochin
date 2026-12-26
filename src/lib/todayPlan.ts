@@ -1,3 +1,4 @@
+import { wordsInLesson } from "./levels";
 import type { DayActivity, LessonProgress } from "@/store/progress";
 import { getNextStarterDay } from "@/lib/starterCourse";
 
@@ -79,32 +80,37 @@ export function computeTodayPlan(p: PlanInput): PlanTask[] {
             };
 
   // Nhiệm vụ 4 (Phát âm / Đầu ra chủ động) thích ứng theo chặng
+  const options = [{ count: pronCount, goal: 10, unit: "lượt nói hoặc phát âm" }];
+  if (stage >= 2) options.push({ count: t.translation ?? 0, goal: 2, unit: "bản dịch" });
+  if (stage === 3) options.push({ count: t.essay ?? 0, goal: 1, unit: "bài viết" });
+  const best = options.reduce((a, b) => b.count / b.goal > a.count / a.goal ? b : a);
+  const output = {
+    done: best.count >= best.goal,
+    progress: [Math.min(best.count, best.goal), best.goal] as [number, number],
+  };
   const pronTask: PlanTask =
     stage === 3
       ? {
           id: "pron",
           title: "Đầu ra C1–C2: Viết luận / Dịch AI hoặc Đàm thoại",
-          detail: "Viết HSK 6 缩写, nghị luận HSK 7–9, biên dịch hoặc nói 16 lượt rảnh tay",
+          detail: `1 bài viết hoặc 2 bản dịch đạt ≥ 50 điểm, hoặc 10 lượt nói/phát âm · ${best.unit}`,
           href: p.goal === "giao-tiep" ? "/cong-cu/tro-ly-ai/?tab=roleplay" : "/cong-cu/tro-ly-ai/?tab=essay",
-          done: pronCount >= 10 || (t.learn ?? 0) >= 2,
-          progress: [Math.min(10, pronCount), 10],
+          ...output,
         }
       : stage === 2
         ? {
             id: "pron",
             title: "Luyện nói Shadowing / Biên dịch Việt ↔ Trung",
-            detail: "10 lượt phát âm, biến điệu hoặc tự dịch câu cùng Trợ lý AI",
+            detail: `10 lượt nói/phát âm hoặc 2 bản dịch đạt ≥ 50 điểm · ${best.unit}`,
             href: "/cong-cu/tro-ly-ai/?tab=translate",
-            done: pronCount >= 10,
-            progress: [Math.min(10, pronCount), 10],
+            ...output,
           }
         : {
             id: "pron",
             title: "Luyện phát âm 10 lượt",
             detail: "Đo thanh điệu – biến điệu, Shadowing, cặp âm hoặc số đếm",
             href: stage === 0 ? "/cong-cu/luyen-thanh-dieu/" : "/cong-cu/shadowing/",
-            done: pronCount >= 10,
-            progress: [Math.min(10, pronCount), 10],
+            ...output,
           };
 
   return [
@@ -130,7 +136,7 @@ export function computeTodayPlan(p: PlanInput): PlanTask[] {
             ? `Đã hoàn thành mục tiêu bài mới hôm nay · tiếp theo: Bài ${safeLesson}`
             : isQuizStep
               ? "Bạn đã học thẻ — đạt ≥ 80% bài tập để mở bài tiếp theo"
-              : "10 từ mới: học thẻ rồi làm bài tập",
+              : `${wordsInLesson(safeLevel, safeLesson)} từ mới · học thẻ rồi làm bài tập`,
           href: `/lo-trinh/hsk/${safeLevel}/${isQuizStep ? "bai-tap" : "hoc"}/?bai=${safeLesson}`,
           done: learnedToday,
         },

@@ -56,9 +56,9 @@ export default function HomePage() {
         <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">Chọn nội dung học</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <TrackCard href="/lo-trinh" han="词" title="Từ vựng HSK" color="var(--primary)"
-            desc="7 cấp, mỗi bài 10 từ: học thẻ → bài tập → mở khóa bài tiếp. Có thi vượt cấp." cta="Vào lộ trình" />
+            desc="7 cấp, mỗi bài khoảng 10 từ: học thẻ → bài tập → mở khóa bài tiếp. Có thi vượt cấp." cta="Vào lộ trình" />
           <TrackCard href="/giao-tiep" han="说" title="Giao tiếp" color="#2471a3"
-            desc="26 tình huống từ đời sống đến đàm phán B2B & hội thảo C1–C2: hội thoại, nhập vai và sắp xếp câu." cta="Luyện nói" />
+            desc="29 tình huống từ đời sống đến đàm phán B2B & hội thảo C1–C2: hội thoại, nhập vai và sắp xếp câu." cta="Luyện nói" />
           <TrackCard href="/lo-trinh/ngu-phap" han="法" title="Ngữ pháp" color="var(--gold)" iconTextClass="text-white dark:text-[#1c1510]"
             desc="110 chuyên đề HSK 1–9 (gồm 15 chuyên đề văn viết C1–C2), đối chiếu tiếng Việt và bài tự kiểm tra." cta="Học ngữ pháp" />
           <TrackCard href="/doc" han="读" title="Đọc & Nghe" color="var(--jade)" iconTextClass="text-white dark:text-[#0f241f]"

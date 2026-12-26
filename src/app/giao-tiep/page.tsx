@@ -6,7 +6,7 @@ import { DialogueDone } from "@/components/dialogue/DialogueDone";
 
 export const metadata: Metadata = {
   title: "Giao tiếp theo tình huống (Đời sống, Công sở & C1–C2)",
-  description: "26 tình huống giao tiếp tiếng Trung thực tế từ HSK 1 đến HSK 6–9: đời sống, du lịch, thuê nhà, mua hàng Taobao/1688, phỏng vấn, đàm phán hợp đồng quốc tế & hội thảo học thuật.",
+  description: "29 tình huống giao tiếp tiếng Trung thực tế từ HSK 1 đến HSK 6–9: đời sống, du lịch, thuê nhà, mua hàng Taobao/1688, phỏng vấn, đàm phán hợp đồng quốc tế & hội thảo học thuật.",
 };
 
 export default function DialogueListPage() {

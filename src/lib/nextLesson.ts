@@ -26,12 +26,14 @@ export function clampLessonPosition(level?: number, lesson?: number): { level: n
 export function resolveNextHskTarget(
   lessons: Record<string, LessonProgress>,
   lastLesson?: { level: number; lesson: number },
+  skipped: Record<string, boolean> = {},
 ): NextHskTarget {
   const anyHskProgress = Object.keys(lessons).some((k) => /^h[1-7]-l\d{3}$/.test(k));
-  const hasStarted = !!lastLesson || anyHskProgress;
+  const hasStarted = !!lastLesson || anyHskProgress || Object.values(skipped).some(Boolean);
   const start = clampLessonPosition(lastLesson?.level, lastLesson?.lesson);
 
   for (let lv = start.level; lv <= 7; lv++) {
+    if (skipped[lv]) continue;
     const meta = LEVELS.find((x) => x.level === lv);
     const count = meta?.lessonCount ?? 29;
     const fromLesson = lv === start.level ? start.lesson : 1;
@@ -51,6 +53,7 @@ export function resolveNextHskTarget(
   }
 
   for (let lv = 1; lv < start.level; lv++) {
+    if (skipped[lv]) continue;
     const meta = LEVELS.find((x) => x.level === lv);
     const count = meta?.lessonCount ?? 29;
     for (let idx = 1; idx <= count; idx++) {

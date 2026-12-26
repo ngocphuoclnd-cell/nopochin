@@ -37,7 +37,6 @@ export function StarterLessonView({ day }: { day: StarterDay }) {
     day.quiz.forEach((q, idx) => logAnswer(answers[idx] === q.answer));
     recordQuiz(day.id, score);
     if (passed) logActivity("learn", 1);
-    logActivity("pron", day.sounds.length ? 4 : 2);
     addXp(passed ? 25 : 10);
   };
 

@@ -1,0 +1,126 @@
+{
+  "slug": "phan-bien-khao-sat",
+  "order": 27,
+  "level": 7,
+  "title": "Phản biện kết quả khảo sát",
+  "titleZh": "如何解读调查结果",
+  "summary": "Hội đồng xem xét liệu khảo sát trực tuyến có phản ánh nhu cầu của toàn bộ cư dân.",
+  "goals": [
+    "Dùng 本身 để nhấn mạnh nguồn sai lệch nằm ngay trong mẫu.",
+    "Dùng 即便…也… để nhượng bộ khi phản biện.",
+    "Dùng 掩盖 để chỉ việc che khuất khác biệt."
+  ],
+  "phrases": [
+    {
+      "zh": "样本本身就有偏差。",
+      "vi": "Bản thân mẫu đã có sai lệch.",
+      "note": "Dùng 本身 để nhấn mạnh nguồn sai lệch nằm ngay trong mẫu."
+    },
+    {
+      "zh": "即便增加样本也难以消除偏差。",
+      "vi": "Dù tăng cỡ mẫu cũng khó loại bỏ sai lệch.",
+      "note": "Dùng 即便…也… để nhượng bộ khi phản biện."
+    },
+    {
+      "zh": "平均数掩盖了分歧。",
+      "vi": "Số trung bình che lấp bất đồng.",
+      "note": "Dùng 掩盖 để chỉ việc che khuất khác biệt."
+    }
+  ],
+  "dialogue": {
+    "context": "Hội đồng xem xét liệu khảo sát trực tuyến có phản ánh nhu cầu của toàn bộ cư dân.",
+    "roles": [
+      "Ủy viên",
+      "Nhà nghiên cứu"
+    ],
+    "lines": [
+      {
+        "role": 0,
+        "zh": "受访者中八成赞成取消纸质车票，能据此推断全市居民的意愿吗？",
+        "vi": "Tám phần mười người trả lời ủng hộ bỏ vé giấy. Có thể dựa vào đó suy ra nguyện vọng của cư dân toàn thành phố không?"
+      },
+      {
+        "role": 1,
+        "zh": "恐怕不行，问卷只在购票软件上发放，样本本身就有偏差。",
+        "vi": "E là không. Phiếu hỏi chỉ được phát trên ứng dụng mua vé nên mẫu vốn đã lệch."
+      },
+      {
+        "role": 0,
+        "zh": "既然抽样有偏差，扩大线上调查规模能弥补这一缺陷吗？",
+        "vi": "Nếu cách lấy mẫu bị lệch, mở rộng quy mô khảo sát trực tuyến có khắc phục được không?"
+      },
+      {
+        "role": 1,
+        "zh": "即便再收集一万份问卷，习惯在窗口买票的人仍可能被遗漏。",
+        "vi": "Dù thu thêm mười nghìn phiếu, những người quen mua vé tại quầy vẫn có thể bị bỏ sót."
+      },
+      {
+        "role": 0,
+        "zh": "那么，怎样才能让这部分乘客的诉求得到充分反映呢？",
+        "vi": "Vậy làm thế nào để phản ánh đầy đủ nhu cầu của nhóm hành khách này?"
+      },
+      {
+        "role": 1,
+        "zh": "我们打算在各区车站分时段访谈，并按购票渠道分别统计。",
+        "vi": "Chúng tôi định phỏng vấn theo khung giờ tại các nhà ga ở từng quận và thống kê riêng theo kênh mua vé."
+      },
+      {
+        "role": 0,
+        "zh": "倘若不同渠道的调查结果截然相反，报告该如何呈现？",
+        "vi": "Nếu kết quả khảo sát từ các kênh hoàn toàn trái ngược thì báo cáo nên trình bày ra sao?"
+      },
+      {
+        "role": 1,
+        "zh": "应当列出各组所占比例，说明局限，避免用平均数掩盖分歧。",
+        "vi": "Nên nêu tỷ trọng từng nhóm, giải thích hạn chế và tránh dùng trung bình để che lấp khác biệt."
+      }
+    ]
+  },
+  "culture": "Dùng 本身 để nhấn mạnh nguồn sai lệch nằm ngay trong mẫu. Dùng 即便…也… để nhượng bộ khi phản biện. Dùng 掩盖 để chỉ việc che khuất khác biệt.",
+  "quiz": [
+    {
+      "q": "Từ nào nhấn mạnh chính mẫu khảo sát?",
+      "options": [
+        "本身",
+        "渠道",
+        "遗漏"
+      ],
+      "answer": 0,
+      "explain": "Dùng 本身 để nhấn mạnh nguồn sai lệch nằm ngay trong mẫu."
+    },
+    {
+      "q": "Cặp nào diễn đạt dù… cũng…?",
+      "options": [
+        "只有…才…",
+        "即便…也…",
+        "与其…不如…"
+      ],
+      "answer": 1,
+      "explain": "Dùng 即便…也… để nhượng bộ khi phản biện."
+    },
+    {
+      "q": "Động từ nào diễn tả việc số trung bình che lấp khác biệt?",
+      "options": [
+        "统计",
+        "推断",
+        "掩盖"
+      ],
+      "answer": 2,
+      "explain": "Dùng 掩盖 để chỉ việc che khuất khác biệt."
+    }
+  ],
+  "order_tasks": [
+    {
+      "zh": "样本本身就有偏差",
+      "vi": "Bản thân mẫu đã có sai lệch."
+    },
+    {
+      "zh": "即便增加样本也难以消除偏差",
+      "vi": "Dù tăng cỡ mẫu cũng khó loại bỏ sai lệch."
+    },
+    {
+      "zh": "平均数掩盖了分歧",
+      "vi": "Số trung bình che lấp bất đồng."
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "slug": "tham-dinh-ban-dich",
+  "order": 29,
+  "level": 7,
+  "title": "Thẩm định bản dịch triển lãm",
+  "titleZh": "展览译稿审校",
+  "summary": "Biên tập viên cùng dịch giả cân nhắc độ chắc chắn của chứng cứ và cách chú giải thuật ngữ.",
+  "goals": [
+    "Dùng 尚无定论 để giữ sắc thái chưa chắc chắn.",
+    "Dùng 只保留 để giới hạn nội dung.",
+    "Dùng 沿用 để diễn đạt tiếp tục dùng cách đã chọn."
+  ],
+  "phrases": [
+    {
+      "zh": "产地尚无定论。",
+      "vi": "Xuất xứ vẫn chưa ngã ngũ.",
+      "note": "Dùng 尚无定论 để giữ sắc thái chưa chắc chắn."
+    },
+    {
+      "zh": "展签只保留核心信息。",
+      "vi": "Nhãn chỉ giữ thông tin cốt lõi.",
+      "note": "Dùng 只保留 để giới hạn nội dung."
+    },
+    {
+      "zh": "后文沿用同一译法。",
+      "vi": "Phần sau tiếp tục dùng cùng cách dịch.",
+      "note": "Dùng 沿用 để diễn đạt tiếp tục dùng cách đã chọn."
+    }
+  ],
+  "dialogue": {
+    "context": "Biên tập viên cùng dịch giả cân nhắc độ chắc chắn của chứng cứ và cách chú giải thuật ngữ.",
+    "roles": [
+      "Biên tập viên",
+      "Dịch giả"
+    ],
+    "lines": [
+      {
+        "role": 0,
+        "zh": "原文说这件瓷器可能出自民窑，译稿为何删去了表示推测的词？",
+        "vi": "Bản gốc nói món sứ này có thể xuất xứ từ lò dân gian. Vì sao bản dịch bỏ từ biểu thị phỏng đoán?"
+      },
+      {
+        "role": 1,
+        "zh": "我原以为出土地点足以证明产地，查阅档案后才发现证据不足。",
+        "vi": "Ban đầu tôi nghĩ nơi khai quật đủ chứng minh nơi sản xuất, xem hồ sơ rồi mới thấy thiếu bằng chứng."
+      },
+      {
+        "role": 0,
+        "zh": "既然产地尚无定论，怎样修改才能保留原文的谨慎语气？",
+        "vi": "Nếu xuất xứ còn chưa có kết luận, sửa thế nào để giữ giọng điệu thận trọng của bản gốc?"
+      },
+      {
+        "role": 1,
+        "zh": "我会恢复表示可能性的措辞，并在注释里说明推断的依据。",
+        "vi": "Tôi sẽ khôi phục cách diễn đạt khả năng và giải thích căn cứ suy luận trong chú thích."
+      },
+      {
+        "role": 0,
+        "zh": "展签的篇幅十分有限，增加注释会不会挤占正文的空间？",
+        "vi": "Dung lượng nhãn trưng bày rất hạn chế, thêm chú thích liệu có lấn chỗ phần chính?"
+      },
+      {
+        "role": 1,
+        "zh": "不妨把详细的考证过程移到语音导览中，展签只保留核心信息。",
+        "vi": "Có thể chuyển quá trình khảo chứng chi tiết sang phần thuyết minh âm thanh, nhãn chỉ giữ thông tin cốt lõi."
+      },
+      {
+        "role": 0,
+        "zh": "如果观众听不懂专业术语，语音导览又该如何兼顾准确性与可懂度？",
+        "vi": "Nếu khách không hiểu thuật ngữ chuyên môn, phần thuyết minh nên dung hòa độ chính xác và tính dễ hiểu ra sao?"
+      },
+      {
+        "role": 1,
+        "zh": "首次提及时先用通俗语言解释概念，再给出术语，后文沿用同一译法。",
+        "vi": "Lần đầu nhắc đến, hãy giải thích khái niệm bằng lời dễ hiểu rồi nêu thuật ngữ, về sau dùng nhất quán cách dịch ấy."
+      }
+    ]
+  },
+  "culture": "Dùng 尚无定论 để giữ sắc thái chưa chắc chắn. Dùng 只保留 để giới hạn nội dung. Dùng 沿用 để diễn đạt tiếp tục dùng cách đã chọn.",
+  "quiz": [
+    {
+      "q": "Cụm nào cho biết chưa có kết luận cuối cùng?",
+      "options": [
+        "尚无定论",
+        "足以证明",
+        "证据确凿"
+      ],
+      "answer": 0,
+      "explain": "Dùng 尚无定论 để giữ sắc thái chưa chắc chắn."
+    },
+    {
+      "q": "Cụm nào giới hạn nội dung nhãn ở thông tin cốt lõi?",
+      "options": [
+        "增加",
+        "只保留",
+        "查阅"
+      ],
+      "answer": 1,
+      "explain": "Dùng 只保留 để giới hạn nội dung."
+    },
+    {
+      "q": "Từ nào yêu cầu tiếp tục dùng cách dịch ban đầu?",
+      "options": [
+        "删去",
+        "推测",
+        "沿用"
+      ],
+      "answer": 2,
+      "explain": "Dùng 沿用 để diễn đạt tiếp tục dùng cách đã chọn."
+    }
+  ],
+  "order_tasks": [
+    {
+      "zh": "产地尚无定论",
+      "vi": "Xuất xứ vẫn chưa ngã ngũ."
+    },
+    {
+      "zh": "展签只保留核心信息",
+      "vi": "Nhãn chỉ giữ thông tin cốt lõi."
+    },
+    {
+      "zh": "后文沿用同一译法",
+      "vi": "Phần sau tiếp tục dùng cùng cách dịch."
+    }
+  ]
+}

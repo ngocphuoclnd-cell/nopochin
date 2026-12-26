@@ -128,7 +128,7 @@ export function keywordsForGrammar(g: { title: string; titleZh: string; structur
 
 /** Gợi ý bài Giao tiếp phù hợp với cấp độ HSK & số thứ tự chặng */
 export function dialoguesForLevel(level: number, chapterIndex = 0, limit = 2): DialogueLink[] {
-  const targetLv = Math.min(6, Math.max(1, level));
+  const targetLv = Math.min(7, Math.max(1, level));
   let pool = dialoguesIndex.filter((d) => d.level === targetLv);
   if (pool.length < limit) {
     pool = [...pool, ...dialoguesIndex.filter((d) => Math.abs(d.level - targetLv) === 1)];

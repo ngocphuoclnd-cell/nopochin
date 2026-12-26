@@ -4094,5 +4094,101 @@
   "岔": [
     "他把话题[岔]开了。",
     "Anh ấy chuyển sang chuyện khác."
+  ],
+  "声明": [
+    "董事会发表[声明]，澄清了有关裁员的传闻。",
+    "Hội đồng quản trị ra tuyên bố làm rõ tin đồn về việc cắt giảm nhân sự."
+  ],
+  "战略": [
+    "企业的长期[战略]不应受短期利益左右。",
+    "Chiến lược dài hạn của doanh nghiệp không nên bị lợi ích ngắn hạn chi phối."
+  ],
+  "治安": [
+    "社区照明改善以后，夜间[治安]明显好转。",
+    "Sau khi hệ thống chiếu sáng trong khu dân cư được cải thiện, an ninh về đêm tốt lên rõ rệt."
+  ],
+  "房地产": [
+    "估算住房需求时，还得考虑[房地产]市场的周期。",
+    "Khi ước tính nhu cầu nhà ở, còn phải xét đến chu kỳ của thị trường bất động sản."
+  ],
+  "当事人": [
+    "调解员分别听取了双方[当事人]的陈述。",
+    "Hòa giải viên lần lượt lắng nghe lời trình bày của đương sự hai bên."
+  ],
+  "诉讼": [
+    "双方达成和解，从而避免了一场漫长的[诉讼]。",
+    "Hai bên đạt được thỏa thuận hòa giải, nhờ đó tránh được một vụ kiện kéo dài."
+  ],
+  "授权": [
+    "未经作者[授权]，出版社不得擅自改编原作。",
+    "Khi chưa được tác giả cho phép, nhà xuất bản không được tự ý chuyển thể nguyên tác."
+  ],
+  "评委": [
+    "几位[评委]对作品的原创性提出了质疑。",
+    "Một số giám khảo đặt câu hỏi về tính độc đáo của tác phẩm."
+  ],
+  "合约": [
+    "这份[合约]到期后，双方可以重新协商租金。",
+    "Khi hợp đồng này hết hạn, hai bên có thể thương lượng lại tiền thuê."
+  ],
+  "签署": [
+    "两所大学正式[签署]了学分互认协议。",
+    "Hai trường đại học chính thức ký thỏa thuận công nhận tín chỉ lẫn nhau."
+  ],
+  "事务所": [
+    "公司聘请了独立的会计师[事务所]进行审计。",
+    "Công ty thuê một hãng kế toán độc lập thực hiện kiểm toán."
+  ],
+  "芯片": [
+    "这款[芯片]在降低能耗的同时提高了运算速度。",
+    "Con chip này vừa giảm điện năng tiêu thụ vừa tăng tốc độ tính toán."
+  ],
+  "监管": [
+    "新规明确了各部门的[监管]职责。",
+    "Quy định mới làm rõ trách nhiệm giám sát của từng cơ quan."
+  ],
+  "条例": [
+    "修订后的[条例]将于明年年初施行。",
+    "Điều lệ sau khi sửa đổi sẽ có hiệu lực từ đầu năm tới."
+  ],
+  "开工": [
+    "桥梁工程因资金短缺而推迟[开工]。",
+    "Công trình cầu hoãn khởi công do thiếu vốn."
+  ],
+  "鉴于": [
+    "[鉴于]样本有限，我们暂不公布排名。",
+    "Xét thấy mẫu còn hạn chế, chúng tôi tạm thời chưa công bố thứ hạng."
+  ],
+  "影像": [
+    "研究团队利用卫星[影像]追踪湿地的变化。",
+    "Nhóm nghiên cứu dùng hình ảnh vệ tinh để theo dõi sự thay đổi của vùng đất ngập nước."
+  ],
+  "赞助": [
+    "这次展览由三家本地企业共同[赞助]。",
+    "Triển lãm lần này do ba doanh nghiệp địa phương cùng tài trợ."
+  ],
+  "评审": [
+    "委员会邀请同行匿名[评审]研究方案。",
+    "Ủy ban mời các chuyên gia cùng ngành thẩm định ẩn danh đề cương nghiên cứu."
+  ],
+  "潜在": [
+    "投资者往往低估了汇率波动带来的[潜在]风险。",
+    "Nhà đầu tư thường đánh giá thấp rủi ro tiềm ẩn do biến động tỷ giá gây ra."
+  ],
+  "吻合": [
+    "实验结果与此前的理论预测基本[吻合]。",
+    "Kết quả thí nghiệm về cơ bản phù hợp với dự đoán lý thuyết trước đó."
+  ],
+  "条款": [
+    "双方对保密[条款]的适用范围仍有分歧。",
+    "Hai bên vẫn bất đồng về phạm vi áp dụng của điều khoản bảo mật."
+  ],
+  "终止": [
+    "谈判陷入僵局，双方决定暂时[终止]会谈。",
+    "Đàm phán rơi vào bế tắc, hai bên quyết định tạm ngừng hội đàm."
+  ],
+  "共识": [
+    "经过多轮磋商，各方终于达成[共识]。",
+    "Sau nhiều vòng thương lượng, các bên cuối cùng đã đạt được đồng thuận."
   ]
 }
