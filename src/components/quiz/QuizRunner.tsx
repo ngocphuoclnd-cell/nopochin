@@ -426,9 +426,9 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
             disabled={!!status}
           />
         ) : q.type === "dictation" ? (
-          <div className="flex items-start gap-2 max-w-xl mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-start gap-2 max-w-xl mx-auto">
             <ChineseImeInput
-              wrapperClassName="flex-1 min-w-0"
+              wrapperClassName="w-full sm:flex-1 min-w-0"
               value={typed}
               onChange={setTyped}
               commitFirstOnEnter
@@ -441,7 +441,7 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
               enPlaceholder="Chế độ 英: gõ Pinyin + số thanh 1-4 (vd: ni3, xie4 xie)"
               className={`w-full rounded-2xl border-2 px-4 py-3 text-lg placeholder:text-sm han-sans bg-surface outline-none ${status === "right" ? "border-jade" : status === "wrong" ? "border-danger" : status === "almost" ? "border-gold" : "border-border focus:border-primary"}`}
             />
-            <button onClick={() => submitTyped()} disabled={!!status || !typed.trim()} className="btn btn-primary !py-3.5 shrink-0">Kiểm tra</button>
+            <button onClick={() => submitTyped()} disabled={!!status || !typed.trim()} className="btn btn-primary !py-3.5 w-full sm:w-auto shrink-0 justify-center">Kiểm tra</button>
           </div>
         ) : (
           <div className="space-y-2.5 max-w-xl mx-auto">

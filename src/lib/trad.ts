@@ -2,6 +2,14 @@ import s2tData from "@/data/s2t.json";
 
 const PHRASE_OVERRIDES: Record<string, string> = {
   表面: "表面",
+  表示: "表示",
+  表达: "表達",
+  表现: "表現",
+  表明: "表明",
+  表决: "表決",
+  表格: "表格",
+  发表: "發表",
+  代表: "代表",
   复合: "複合",
   复合型: "複合型",
   复杂: "複雜",

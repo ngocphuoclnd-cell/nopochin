@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { canRecord, recordOnce } from "@/lib/speech";
 import { MOCK_CONFIG } from "@/lib/mockTest";
+import { useDisplayZh } from "@/components/common/Tone";
 
 export function AdvancedScope() {
   const cfg = MOCK_CONFIG[7];
@@ -75,6 +76,7 @@ function OralRecorder() {
 }
 
 function Rubric({ label, descriptions }: { label: string; descriptions: string[] }) {
+  const dzh = useDisplayZh();
   const [rating, setRating] = useState<number>();
   return <fieldset className="min-w-0">
     <legend className="font-bold mb-1">{label}</legend>
@@ -83,11 +85,12 @@ function Rubric({ label, descriptions }: { label: string; descriptions: string[]
         <button type="button" key={name} aria-pressed={rating === i} onClick={() => setRating(i)}
           className={rating === i ? "btn btn-primary" : "btn btn-ghost"}>{name}</button>)}
     </div>
-    <p className="mt-2" aria-live="polite">{descriptions[rating ?? 2]}</p>
+    <p className="mt-2" aria-live="polite">{dzh(descriptions[rating ?? 2])}</p>
   </fieldset>;
 }
 
 function PracticeTask({ task }: { task: typeof tasks[number] }) {
+  const dzh = useDisplayZh();
   const [draft, setDraft] = useState("");
   const [expanded, setExpanded] = useState(false);
   return <details className="border-t border-border py-3" onToggle={event => setExpanded(event.currentTarget.open)}>
@@ -98,7 +101,7 @@ function PracticeTask({ task }: { task: typeof tasks[number] }) {
       <textarea className="w-full rounded-xl bg-bg border border-border p-3 text-base" rows={task.name === "Viết dài" ? 8 : 3}
         aria-label={task.name} lang="zh" value={draft} onChange={e => setDraft(e.target.value)} />
       <p>{draft.match(/\p{Script=Han}/gu)?.length ?? 0} chữ Hán</p>
-      <details><summary className="cursor-pointer text-primary">Xem gợi ý diễn đạt</summary><p lang="zh" className="text-lg">{task.sample}</p></details>
+      <details><summary className="cursor-pointer text-primary">Xem gợi ý diễn đạt</summary><p lang="zh" className="text-lg">{dzh(task.sample)}</p></details>
       <Rubric label="Độ chính xác" descriptions={task.accuracy} />
       <Rubric label="Chiều sâu" descriptions={task.depth} />
     </div>

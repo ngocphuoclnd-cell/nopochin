@@ -79,7 +79,7 @@ export function SettingsPopover() {
   );
 }
 
-const OFFLINE_CACHE_NAME = "nopochin-v11";
+const OFFLINE_CACHE_NAME = "nopochin-v12";
 const OFFLINE_URLS = [
   "/data/hsk/1.json",
   "/data/hsk/2.json",

@@ -62,7 +62,7 @@ function Tokens({
   );
 }
 
-export function DialogueLesson({ doc, total = 26, next }: { doc: DialogueDoc; total?: number; next?: { slug: string; title: string } }) {
+export function DialogueLesson({ doc, total = 29, next }: { doc: DialogueDoc; total?: number; next?: { slug: string; title: string } }) {
   const mounted = useMounted();
   const dzh = useDisplayZh();
   const [tab, setTab] = useState<Tab>("mau-cau");
@@ -119,7 +119,7 @@ export function DialogueLesson({ doc, total = 26, next }: { doc: DialogueDoc; to
         <Target className="text-primary shrink-0" size={20} />
         <div>
           <div className="text-xs font-bold uppercase tracking-wider text-primary">Sau bài này bạn sẽ</div>
-          <ul className="mt-1 text-sm list-disc list-inside han-sans">{doc.goals.map((g) => <li key={g}>{g}</li>)}</ul>
+          <ul className="mt-1 text-sm list-disc list-inside han-sans">{doc.goals.map((g) => <li key={g}>{dzh(g)}</li>)}</ul>
         </div>
       </section>
 
@@ -245,6 +245,7 @@ function extractHan(text: string): string {
 }
 
 function Exercises({ doc, next }: { doc: DialogueDoc; next?: { slug: string; title: string } }) {
+  const dzh = useDisplayZh();
   const [answers, setAnswers] = useState<(number | null)[]>(doc.quiz.map(() => null));
   const [orderResult, setOrderResult] = useState<QuizResult | null>(null);
   const [round, setRound] = useState(0);
@@ -285,7 +286,7 @@ function Exercises({ doc, next }: { doc: DialogueDoc; next?: { slug: string; tit
               <div key={qi}>
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <div className="font-semibold han-sans">{qi + 1}. {q.q}</div>
+                    <div className="font-semibold han-sans">{qi + 1}. {dzh(q.q)}</div>
                     {qPy && <div className="text-xs text-muted mt-0.5">{qPy}</div>}
                   </div>
                   {qHan && (
@@ -317,7 +318,7 @@ function Exercises({ doc, next }: { doc: DialogueDoc; next?: { slug: string; tit
                           }}
                           className={`flex-1 min-w-0 text-left rounded-xl border-2 px-3 py-2 han-sans transition ${cls}`}
                         >
-                          <span className="block">{o}</span>
+                          <span className="block">{dzh(o)}</span>
                           {oPy && <span className="block text-xs text-muted font-normal mt-0.5">{oPy}</span>}
                         </button>
                         {oHan && (
@@ -334,7 +335,7 @@ function Exercises({ doc, next }: { doc: DialogueDoc; next?: { slug: string; tit
                     );
                   })}
                 </div>
-                {answers[qi] !== null && <div className="text-sm text-muted mt-2">💡 {q.explain}</div>}
+                {answers[qi] !== null && <div className="text-sm text-muted mt-2">💡 {dzh(q.explain)}</div>}
               </div>
             );
           })}

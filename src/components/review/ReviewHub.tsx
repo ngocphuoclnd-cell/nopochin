@@ -211,7 +211,14 @@ export function ReviewHub() {
             e.target.value = "";
           }}
         />
-        {deckNotice && <div className="text-xs font-semibold text-jade">{deckNotice}</div>}
+        {deckNotice && (
+          <div
+            role={deckNotice.startsWith("✓") ? "status" : "alert"}
+            className={`text-xs font-semibold ${deckNotice.startsWith("✓") ? "text-jade" : "text-danger"}`}
+          >
+            {deckNotice}
+          </div>
+        )}
         {mounted && decks.length === 0 && (
           <div className="card p-6 border-dashed text-center text-sm text-muted">
             <BookCopy className="mx-auto mb-2 text-muted" />

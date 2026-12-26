@@ -87,9 +87,9 @@ describe("NopoChin v4.5 (v10-max-ping) — Tối ưu Bundle, Chẩn đoán 60s, 
     expect(reimported?.cards[0].front).toBe("人工智能");
   });
 
-  it("PWA Service Worker nâng lên nopochin-v11 và giữ bền vững kho âm thanh nopochin-audio-v1", () => {
+  it("PWA Service Worker nâng lên nopochin-v12 và giữ bền vững kho âm thanh nopochin-audio-v1", () => {
     const sw = fs.readFileSync(path.resolve("public/sw.js"), "utf8");
-    expect(sw).toContain('CACHE = "nopochin-v11"');
+    expect(sw).toContain('CACHE = "nopochin-v12"');
     expect(sw).toContain('AUDIO_CACHE = "nopochin-audio-v1"');
   });
 
@@ -104,6 +104,7 @@ describe("NopoChin v4.5 (v10-max-ping) — Tối ưu Bundle, Chẩn đoán 60s, 
     expect(kws).not.toContain("与");
 
     expect(toTraditional("表面")).toBe("表面");
+    expect(toTraditional("表示")).toBe("表示");
     expect(toTraditional("复合型")).toBe("複合型");
 
     const customWrong = gradeTranslationOffline({

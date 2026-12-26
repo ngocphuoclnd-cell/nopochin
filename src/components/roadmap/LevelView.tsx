@@ -169,7 +169,7 @@ export function LevelView({ meta }: { meta: LevelMeta }) {
                   className="w-full rounded-xl border border-border bg-bg pl-9 pr-3 py-2 text-sm outline-none focus:border-primary han-sans"
                 />
               </div>
-              <div className="flex gap-1 overflow-x-auto scrollbar-thin">
+              <div className="flex flex-wrap gap-1.5">
                 {([
                   ["all", "Tất cả"],
                   ["hsk2", "Có ở HSK 2.0 cũ"],
@@ -196,13 +196,13 @@ export function LevelView({ meta }: { meta: LevelMeta }) {
               {filteredWords.length === 0 ? (
                 <div className="text-sm text-muted py-2">Không có từ nào trong cấp này khớp với bộ lọc hiện tại.</div>
               ) : (
-                <div className="grid sm:grid-cols-2 gap-2 max-h-80 overflow-y-auto pr-1 scrollbar-thin">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-80 overflow-y-auto pr-1 scrollbar-thin [&>*]:min-w-0">
                   {filteredWords.slice(0, 60).map(({ lessonIndex, unlocked, word }) => (
-                    <div key={word.id} className="rounded-xl border border-border bg-surface p-2.5 flex items-center gap-2.5">
+                    <div key={word.id} className="rounded-xl border border-border bg-surface p-2.5 flex flex-wrap sm:flex-nowrap items-center gap-2 min-w-0 overflow-hidden">
                       <button onClick={() => speak(word.hz)} className="han text-2xl font-bold hover:text-primary shrink-0" title="Nghe phát âm">
                         {hz(word)}
                       </button>
-                      <div className="min-w-0 flex-1">
+                      <div className="min-w-0 flex-1 basis-[120px]">
                         <div className="flex flex-wrap items-center gap-1.5 text-xs">
                           <span className="font-semibold">{word.py}</span>
                           {word.hv && <span className="text-muted uppercase">· {word.hv}</span>}
@@ -214,16 +214,16 @@ export function LevelView({ meta }: { meta: LevelMeta }) {
                         </div>
                         <div className="text-xs text-muted truncate">{word.vi[0] ?? word.en[0]}</div>
                       </div>
-                      <div className="flex items-center gap-1 shrink-0">
+                      <div className="flex items-center gap-1 shrink-0 ml-auto">
                         <button onClick={() => speak(word.hz)} aria-label={`Nghe ${word.hz}`} className="p-1 text-muted hover:text-primary">
                           <Volume2 size={14} />
                         </button>
                         {unlocked ? (
-                          <Link href={`/lo-trinh/hsk/${meta.level}/hoc/?bai=${lessonIndex}`} className="pill bg-primary text-on-primary !text-[11px]">
+                          <Link href={`/lo-trinh/hsk/${meta.level}/hoc/?bai=${lessonIndex}`} className="pill bg-primary text-on-primary !text-[11px] whitespace-nowrap">
                             Bài {lessonIndex}
                           </Link>
                         ) : (
-                          <span className="pill bg-bg-soft text-muted !text-[11px]">Bài {lessonIndex}</span>
+                          <span className="pill bg-bg-soft text-muted !text-[11px] whitespace-nowrap">Bài {lessonIndex}</span>
                         )}
                       </div>
                     </div>

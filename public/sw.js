@@ -1,5 +1,5 @@
-// Service Worker NopoChin v11 — hỗ trợ học offline khi mất mạng (trailingSlash chuẩn), tách kho âm thanh bền vững, Network-First cho /data/, bỏ qua Supabase & API động.
-const CACHE = "nopochin-v11";
+// Service Worker NopoChin v12 — hỗ trợ học offline khi mất mạng (trailingSlash chuẩn), tách kho âm thanh bền vững, Network-First cho /data/, bỏ qua Supabase & API động.
+const CACHE = "nopochin-v12";
 const AUDIO_CACHE = "nopochin-audio-v1";
 const PRECACHE = [
   "/",

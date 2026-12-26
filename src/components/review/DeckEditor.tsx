@@ -124,7 +124,7 @@ export function DeckEditor({ deck, onClose }: { deck: CustomDeck | null; onClose
                   />
                   <input value={c.pinyin ?? ""} onChange={(e) => setCards((cs) => cs.map((x, j) => (j === i ? { ...x, pinyin: e.target.value } : x)))} placeholder="Pinyin" className="min-w-0 rounded-lg border border-border bg-bg px-2 py-1.5 text-sm" />
                   <input value={c.back} onChange={(e) => setCards((cs) => cs.map((x, j) => (j === i ? { ...x, back: e.target.value } : x)))} placeholder="Nghĩa" className="min-w-0 col-span-2 sm:col-span-1 row-start-2 sm:row-start-auto rounded-lg border border-border bg-bg px-2 py-1.5 text-sm" />
-                  <button onClick={() => setCards((cs) => cs.filter((_, j) => j !== i))} className="p-1.5 text-danger row-start-1 col-start-3 sm:col-start-auto" aria-label="Xóa thẻ"><X size={16} /></button>
+                  <button onClick={() => setCards((cs) => cs.filter((_, j) => j !== i))} className="p-1.5 text-danger row-start-1 sm:row-start-auto col-start-3 sm:col-start-4 justify-self-end" aria-label="Xóa thẻ"><X size={16} /></button>
                 </div>
               ))}
               <div className="flex gap-2 pt-1">

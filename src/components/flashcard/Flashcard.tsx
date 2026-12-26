@@ -174,7 +174,7 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
                 <div className="flex flex-col items-end gap-1.5">
                   {word.hv && <span className="pill bg-gold-soft text-ink uppercase">Hán Việt · {word.hv}</span>}
                   {posLabel(word.pos) && <span className="pill bg-bg-soft text-muted">{posLabel(word.pos)}</span>}
-                  {word.cl?.length ? <span className="pill bg-jade-soft text-jade">Lượng từ: <span className="han-sans">{word.cl.join("、")}</span></span> : null}
+                  {word.cl?.length ? <span className="pill bg-jade-soft text-jade">Lượng từ: <span className="han-sans">{dzh(word.cl.join("、"))}</span></span> : null}
                 </div>
               </div>
 
@@ -353,11 +353,11 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
         <button onClick={(e) => { e.currentTarget.blur(); setZoom((z) => !z); }} className="btn btn-ghost !bg-surface !text-ink !py-2 text-xs"><Maximize2 size={15} /> {zoom ? "THU NHỎ" : "PHÓNG TO"}</button>
       </div>
 
-      {/* nút chấm — ghim gọn ở đáy viewport trên desktop khi đã lật để luôn bấm được ngay không cần cuộn */}
+      {/* nút chấm — ghim gọn ở đáy viewport trên desktop (lg+, nơi không có MobileNav) khi đã lật để luôn bấm được ngay không cần cuộn */}
       <div
         className={`mt-4 transition ${
           flipped
-            ? "md:sticky md:bottom-3 md:z-20 md:rounded-3xl md:bg-bg/95 md:backdrop-blur md:p-2 md:border md:border-border/80 md:shadow-lg"
+            ? "lg:sticky lg:bottom-3 lg:z-20 lg:rounded-3xl lg:bg-bg/95 lg:backdrop-blur lg:p-2 lg:border lg:border-border/80 lg:shadow-lg"
             : ""
         }`}
       >
