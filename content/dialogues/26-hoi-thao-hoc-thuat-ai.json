@@ -1,0 +1,57 @@
+{
+  "slug": "hoi-thao-hoc-thuat-ai",
+  "order": 26,
+  "level": 6,
+  "title": "Thảo luận học thuật về AI & Giáo dục",
+  "titleZh": "人工智能与教育学术研讨",
+  "summary": "Luyện tranh luận học thuật, trình bày quan điểm phản biện hai chiều và tổng kết bằng văn viết C1–C2.",
+  "goals": [
+    "Phản biện học thuật hai chiều bằng cấu trúc 诚然…然而…, 尚且…更何况…",
+    "Tổng kết lập luận súc tích bằng 归根结底, 有鉴于此, 综上所述",
+    "Trả lời câu hỏi hóc búa của hội đồng bảo vệ luận văn một cách bình tĩnh và mạch lạc"
+  ],
+  "phrases": [
+    { "zh": "归根结底，技术只是工具，教育的核心仍在于培养独立思考能力。", "vi": "Suy cho cùng, công nghệ chỉ là công cụ, cốt lõi của giáo dục vẫn nằm ở việc bồi dưỡng năng lực tư duy độc lập.", "note": "归根结底 = suy cho cùng, quy về bản chất cuối cùng" },
+    { "zh": "过度依赖生成式工具，以致学生逐渐丧失深度写作的耐心。", "vi": "Quá phụ thuộc vào công cụ tạo sinh dẫn đến học sinh dần đánh mất sự kiên nhẫn để viết sâu.", "note": "以致 = dẫn đến (thường nối hệ quả tiêu cực trong văn viết)" },
+    { "zh": "这一发现的意义丝毫不亚于传统教学模式的革新。", "vi": "Ý nghĩa của phát hiện này không hề thua kém cuộc cải cách mô hình giảng dạy truyền thống.", "note": "不亚于 = không thua kém (văn viết trang trọng)" },
+    { "zh": "综上所述，构建人机协同的教学评价体系势在必行。", "vi": "Tổng hợp các phân tích trên, xây dựng hệ thống đánh giá giảng dạy cộng tác người – máy là việc tất yếu phải làm.", "note": "综上所述 = tổng hợp những điều đã trình bày ở trên; 势在必行 = tất yếu phải tiến hành" }
+  ],
+  "dialogue": {
+    "context": "Phiên hỏi đáp bảo vệ luận văn thạc sĩ về ứng dụng trí tuệ nhân tạo trong giáo dục đại học.",
+    "roles": ["Giáo sư Phản biện", "Nghiên cứu sinh"],
+    "lines": [
+      { "role": 0, "zh": "在你的论文中，你强调人工智能能够实现个性化教学。但也有学者担忧，这会加剧教育资源的两极分化，你怎么看？", "vi": "Trong luận văn, em nhấn mạnh AI có thể hiện thực hóa việc giảng dạy cá nhân hóa. Nhưng cũng có học giả lo ngại điều này sẽ làm sâu sắc thêm sự phân cực tài nguyên giáo dục, em nghĩ sao?" },
+      { "role": 1, "zh": "感谢教授的提问。诚然，短期内算力与优质模型的门槛确实存在；然而，开源模型和普惠平台的普及正在迅速拉低边际成本。", "vi": "Cảm ơn câu hỏi của giáo sư. Quả thật trong ngắn hạn rào cản về năng lực tính toán và mô hình chất lượng cao vẫn tồn tại; tuy nhiên sự phổ cập của mô hình mã nguồn mở và nền tảng phổ cập đang nhanh chóng kéo giảm chi phí biên." },
+      { "role": 0, "zh": "那么在评价体系上呢？面对学生提交的论文，教师尚且难以分辨人写还是机写，更何况大班授课场景？", "vi": "Thế còn về hệ thống đánh giá thì sao? Trước bài luận sinh viên nộp, ngay cả giảng viên còn khó phân biệt người viết hay máy viết, huống chi bối cảnh lớp đông?" },
+      { "role": 1, "zh": "您指出了最核心的痛点。有鉴于此，我建议将考核重心从静态文本转向过程性答辩，考察学生提出问题与验证论据的能力。", "vi": "Thầy đã chỉ đúng điểm nghẽn cốt lõi nhất. Chính vì vậy, em đề xuất chuyển trọng tâm đánh giá từ văn bản tĩnh sang vấn đáp quá trình, kiểm tra năng lực đặt câu hỏi và kiểm chứng luận cứ của sinh viên." },
+      { "role": 0, "zh": "思路很清晰，既有前瞻性又兼顾现实可行性，希望你在终稿中补充实证数据。", "vi": "Mạch tư duy rất rõ ràng, vừa có tính đón đầu vừa đảm bảo tính khả thi thực tế, hy vọng em bổ sung thêm số liệu thực chứng ở bản hoàn thiện." },
+      { "role": 1, "zh": "好的，我一定认真修改，感谢各位评委的宝贵建议！", "vi": "Vâng ạ, em nhất định sẽ chỉnh sửa nghiêm túc, cảm ơn những góp ý quý báu của các thầy cô trong hội đồng!" }
+    ]
+  },
+  "culture": "Khi trả lời phản biện học thuật bằng tiếng Trung, cấu trúc vàng 3 bước là: 1) Cảm ơn & ghi nhận điểm hợp lý của câu hỏi (感谢教授的提问 / 您指出了最核心的痛点), 2) Nhượng bộ ngắn gọn (诚然…), 3) Đưa ra luận cứ hoặc giải pháp mới bằng các từ nối văn viết (然而 / 有鉴于此 / 综上所述).",
+  "quiz": [
+    {
+      "q": "Cụm từ nào dùng để mở đầu đoạn kết luận tổng hợp toàn bộ luận điểm vừa trình bày?",
+      "options": ["综上所述", "尚且", "两极分化"],
+      "answer": 0,
+      "explain": "综上所述 nghĩa là \"tổng hợp những điều đã trình bày ở trên\", rất phổ biến ở đoạn kết bài luận HSK 6–9."
+    },
+    {
+      "q": "Cặp liên từ 尚且…更何况… dùng để biểu đạt quan hệ gì?",
+      "options": ["Quan hệ giả thiết", "Quan hệ tăng tiến (đến X còn như vậy, huống chi Y)", "Quan hệ lựa chọn"],
+      "answer": 1,
+      "explain": "尚且…更何况… nhấn mạnh mức độ cao hơn nữa ở vế sau (giảng viên còn khó phân biệt, huống chi lớp đông)."
+    },
+    {
+      "q": "有鉴于此 trong câu trả lời của nghiên cứu sinh có nghĩa là gì?",
+      "options": ["Bỏ qua vấn đề này", "Chính vì xét thấy tình trạng đó / Do vậy", "Trái ngược hoàn toàn"],
+      "answer": 1,
+      "explain": "有鉴于此 = xuất phát từ thực tế/vấn đề vừa nêu, dùng để dẫn sang giải pháp đề xuất."
+    }
+  ],
+  "order_tasks": [
+    { "zh": "归根结底技术只是辅助工具", "vi": "Suy cho cùng công nghệ chỉ là công cụ hỗ trợ." },
+    { "zh": "构建人机协同的教学体系势在必行", "vi": "Xây dựng hệ thống giảng dạy cộng tác người – máy là tất yếu." },
+    { "zh": "考察学生提出问题与验证论据的能力", "vi": "Kiểm tra năng lực đặt câu hỏi và kiểm chứng luận cứ của sinh viên." }
+  ]
+}

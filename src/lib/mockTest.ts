@@ -29,6 +29,7 @@ export const MOCK_CONFIG: Record<number, MockConfig> = {
   4: { nghe: 20, doc: 20, viet: 10, minutes: 55 },
   5: { nghe: 25, doc: 25, viet: 10, minutes: 65 },
   6: { nghe: 25, doc: 25, viet: 10, minutes: 75 },
+  7: { nghe: 25, doc: 25, viet: 15, minutes: 90 },
 };
 
 export const SECTION_LABEL: Record<MockSection, string> = { nghe: "Nghe 听力", doc: "Đọc 阅读", viet: "Viết 书写" };
@@ -75,7 +76,7 @@ export function buildMockTest(level: number, words: Word[], src: MockSource, see
   const lvWords = words.filter((w) => w.lv <= level);
   const allowedChars = new Set<string>();
   for (const w of lvWords) for (const ch of w.hz) allowedChars.add(ch);
-  const maxSentLen = level >= 5 ? 34 : level === 1 ? 14 : level === 2 ? 17 : 22;
+  const maxSentLen = level >= 7 ? 38 : level >= 5 ? 34 : level === 1 ? 14 : level === 2 ? 17 : 22;
   const maxOutOfLv = level === 1 ? 0 : level === 2 ? 1 : 99;
   const collectSents = (maxOut: number) => {
     const arr: Sent[] = [];

@@ -2,7 +2,7 @@
 // Kho tiến độ người học (v3): lưu tức thì vào localStorage (Offline-first) và hỗ trợ hợp nhất đám mây qua Supabase.
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
-import { newCard, review as srsReview, type Grade, type StoredCard } from "@/lib/srs";
+import { newCard, review as srsReview, State, type Grade, type StoredCard } from "@/lib/srs";
 import { todayKey, dayDiff } from "@/lib/date";
 
 export interface LessonProgress {
@@ -402,19 +402,186 @@ export function snapshot(s: ProgressState | DataState): DataState {
 }
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
+const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
-/** Kiểm tra file sao lưu hoặc gói dữ liệu từ đám mây: đúng định dạng NopoChin, kiểu dữ liệu hợp lệ */
+function cleanRecord<T>(raw: unknown, check: (v: unknown) => T | null): Record<string, T> | null {
+  if (!isObj(raw)) return null;
+  const out: Record<string, T> = {};
+  for (const [k, v] of Object.entries(raw)) {
+    if (FORBIDDEN_KEYS.has(k)) continue;
+    const ok = check(v);
+    if (ok !== null) out[k] = ok;
+  }
+  return out;
+}
+
+/** Kiểm tra file sao lưu hoặc gói dữ liệu từ đám mây: đúng định dạng NopoChin, kiểu dữ liệu hợp lệ tuyệt đối */
 export function parseBackup(data: unknown): Partial<DataState> | null {
   if (!isObj(data)) return null;
   const root = isObj(data.state) ? data.state : data;
-  if (isObj(data) && data.app !== undefined && data.app !== "nopochin") return null;
+  if (data.app !== undefined && data.app !== "nopochin") return null;
   const s = root as Record<string, unknown>;
-  if (!isObj(s.lessons) || !isObj(s.cards) || typeof s.xp !== "number") return null;
-  for (const c of Object.values(s.cards)) {
-    if (!isObj(c) || typeof c.due !== "string" || typeof c.stability !== "number") return null;
+  if (!isObj(s.lessons) || !isObj(s.cards) || typeof s.xp !== "number" || !Number.isFinite(s.xp) || s.xp < 0) return null;
+
+  const cards: Record<string, StoredCard> = {};
+  for (const [k, c] of Object.entries(s.cards)) {
+    if (FORBIDDEN_KEYS.has(k)) continue;
+    if (!isObj(c) || typeof c.due !== "string" || typeof c.stability !== "number" || !Number.isFinite(c.stability)) return null;
+    if (c.difficulty !== undefined && (typeof c.difficulty !== "number" || !Number.isFinite(c.difficulty))) return null;
+    cards[k] = {
+      due: c.due,
+      stability: c.stability,
+      difficulty: typeof c.difficulty === "number" ? c.difficulty : 5,
+      scheduled_days: typeof c.scheduled_days === "number" && Number.isFinite(c.scheduled_days) ? c.scheduled_days : 0,
+      learning_steps: typeof c.learning_steps === "number" && Number.isFinite(c.learning_steps) ? c.learning_steps : 0,
+      reps: typeof c.reps === "number" && Number.isFinite(c.reps) ? c.reps : 0,
+      lapses: typeof c.lapses === "number" && Number.isFinite(c.lapses) ? c.lapses : 0,
+      state: c.state === 0 || c.state === 1 || c.state === 2 || c.state === 3 ? (c.state as State) : State.New,
+      ...(typeof c.last_review === "string" ? { last_review: c.last_review } : {}),
+    };
   }
-  if (s.decks !== undefined && !Array.isArray(s.decks)) return null;
-  return s as Partial<DataState>;
+
+  const lessons = cleanRecord<LessonProgress>(s.lessons, (v) => {
+    if (!isObj(v)) return null;
+    const entry: LessonProgress = {};
+    if (typeof v.learned === "boolean") entry.learned = v.learned;
+    if (typeof v.passed === "boolean") entry.passed = v.passed;
+    if (typeof v.best === "number" && Number.isFinite(v.best)) entry.best = v.best;
+    if (typeof v.stars === "number" && Number.isFinite(v.stars)) entry.stars = v.stars;
+    if (typeof v.updatedAt === "string") entry.updatedAt = v.updatedAt;
+    return entry;
+  });
+  if (!lessons) return null;
+
+  let decks: CustomDeck[] | undefined;
+  if (s.decks !== undefined) {
+    if (!Array.isArray(s.decks)) return null;
+    decks = [];
+    for (const d of s.decks) {
+      if (!isObj(d) || typeof d.id !== "string" || typeof d.name !== "string" || !Array.isArray(d.cards)) return null;
+      const validCards: CustomCard[] = [];
+      for (const card of d.cards) {
+        if (!isObj(card) || typeof card.id !== "string" || typeof card.front !== "string" || typeof card.back !== "string") return null;
+        validCards.push({
+          id: card.id,
+          front: card.front,
+          back: card.back,
+          ...(typeof card.pinyin === "string" ? { pinyin: card.pinyin } : {}),
+          ...(typeof card.note === "string" ? { note: card.note } : {}),
+        });
+      }
+      decks.push({
+        id: d.id,
+        name: d.name,
+        createdAt: typeof d.createdAt === "string" ? d.createdAt : new Date().toISOString(),
+        cards: validCards,
+      });
+    }
+  }
+
+  if (s.settings !== undefined && !isObj(s.settings)) return null;
+  if (s.saved !== undefined && !isObj(s.saved)) return null;
+  if (s.xpByDay !== undefined && !isObj(s.xpByDay)) return null;
+  if (s.reviewsByDay !== undefined && !isObj(s.reviewsByDay)) return null;
+  if (s.activity !== undefined && !isObj(s.activity)) return null;
+  if (s.skipped !== undefined && !isObj(s.skipped)) return null;
+  if (s.notebook !== undefined && typeof s.notebook !== "string") return null;
+
+  const numMap = (raw: unknown) =>
+    cleanRecord<number>(raw, (v) => (typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : null)) ?? {};
+  const strMap = (raw: unknown) =>
+    cleanRecord<string>(raw, (v) => (typeof v === "string" ? v : null)) ?? {};
+
+  const saved = s.saved
+    ? cleanRecord<SavedWord>(s.saved, (v) =>
+        isObj(v) && typeof v.id === "string" && typeof v.hz === "string" && typeof v.py === "string" && typeof v.vi === "string"
+          ? {
+              id: v.id,
+              hz: v.hz,
+              py: v.py,
+              vi: v.vi,
+              ...(typeof v.tr === "string" ? { tr: v.tr } : {}),
+              ...(typeof v.hv === "string" ? { hv: v.hv } : {}),
+            }
+          : null,
+      ) ?? {}
+    : undefined;
+
+  const activity = s.activity
+    ? cleanRecord<DayActivity>(s.activity, (v) => {
+        if (!isObj(v)) return null;
+        const n = (x: unknown) => (typeof x === "number" && Number.isFinite(x) && x >= 0 ? x : 0);
+        return {
+          review: n(v.review),
+          learn: n(v.learn),
+          read: n(v.read),
+          speak: n(v.speak),
+          pron: n(v.pron),
+          correct: n(v.correct),
+          answered: n(v.answered),
+        };
+      }) ?? {}
+    : undefined;
+
+  const skipped = s.skipped
+    ? cleanRecord<boolean>(s.skipped, (v) => (typeof v === "boolean" ? v : null)) ?? {}
+    : undefined;
+
+  const settings = isObj(s.settings)
+    ? ({
+        showPinyin: typeof s.settings.showPinyin === "boolean" ? s.settings.showPinyin : DEFAULT_SETTINGS.showPinyin,
+        toneColors: typeof s.settings.toneColors === "boolean" ? s.settings.toneColors : DEFAULT_SETTINGS.toneColors,
+        traditional: typeof s.settings.traditional === "boolean" ? s.settings.traditional : DEFAULT_SETTINGS.traditional,
+        frontSide: s.settings.frontSide === "vi" ? "vi" : "zh",
+        font: s.settings.font === "sm" || s.settings.font === "lg" ? s.settings.font : "md",
+        theme: s.settings.theme === "dark" || s.settings.theme === "system" ? s.settings.theme : "light",
+        dailyGoal:
+          typeof s.settings.dailyGoal === "number" && Number.isFinite(s.settings.dailyGoal) && s.settings.dailyGoal > 0
+            ? s.settings.dailyGoal
+            : DEFAULT_SETTINGS.dailyGoal,
+        rate:
+          typeof s.settings.rate === "number" && Number.isFinite(s.settings.rate) && s.settings.rate >= 0.5 && s.settings.rate <= 1.5
+            ? s.settings.rate
+            : DEFAULT_SETTINGS.rate,
+        beginnerMode: typeof s.settings.beginnerMode === "boolean" ? s.settings.beginnerMode : DEFAULT_SETTINGS.beginnerMode,
+      } satisfies Settings)
+    : undefined;
+
+  const lastLesson =
+    isObj(s.lastLesson) &&
+    typeof s.lastLesson.level === "number" &&
+    Number.isFinite(s.lastLesson.level) &&
+    typeof s.lastLesson.lesson === "number" &&
+    Number.isFinite(s.lastLesson.lesson)
+      ? {
+          level: Math.max(1, Math.min(7, Math.floor(s.lastLesson.level))),
+          lesson: Math.max(1, Math.floor(s.lastLesson.lesson)),
+        }
+      : undefined;
+
+  return {
+    version: 3,
+    lessons,
+    cards,
+    xp: s.xp,
+    ...(skipped ? { skipped } : {}),
+    ...(saved ? { saved } : {}),
+    ...(decks ? { decks } : {}),
+    ...(s.xpByDay ? { xpByDay: numMap(s.xpByDay) } : {}),
+    ...(s.reviewsByDay ? { reviewsByDay: numMap(s.reviewsByDay) } : {}),
+    ...(activity ? { activity } : {}),
+    ...(typeof s.notebook === "string" ? { notebook: s.notebook } : {}),
+    ...(settings ? { settings } : {}),
+    ...(lastLesson ? { lastLesson } : {}),
+    ...(typeof s.onboarded === "boolean" ? { onboarded: s.onboarded } : {}),
+    ...(s.goal === "giao-tiep" || s.goal === "hsk" || s.goal === "ca-hai" ? { goal: s.goal } : {}),
+    ...(typeof s.updatedAt === "string" ? { updatedAt: s.updatedAt } : {}),
+    ...(typeof s.notebookUpdatedAt === "string" ? { notebookUpdatedAt: s.notebookUpdatedAt } : {}),
+    ...(typeof s.settingsUpdatedAt === "string" ? { settingsUpdatedAt: s.settingsUpdatedAt } : {}),
+    ...(isObj(s.decksUpdatedAt) ? { decksUpdatedAt: strMap(s.decksUpdatedAt) } : {}),
+    ...(isObj(s.deletedCards) ? { deletedCards: strMap(s.deletedCards) } : {}),
+    ...(isObj(s.deletedDecks) ? { deletedDecks: strMap(s.deletedDecks) } : {}),
+  };
 }
 
 export function makeBackup(s: ProgressState) {

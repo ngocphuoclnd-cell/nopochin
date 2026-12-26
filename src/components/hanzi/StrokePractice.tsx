@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { X, RotateCcw, Play, Eye } from "lucide-react";
 import { useProgress } from "@/store/progress";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 
 interface Props { chars: string; onClose?: () => void; size?: number; inline?: boolean }
 
@@ -12,6 +13,8 @@ export function StrokePractice({ chars, onClose, size = 260, inline = false }: P
   const [mode, setMode] = useState<"watch" | "quiz">("watch");
   const [msg, setMsg] = useState("");
   const ref = useRef<HTMLDivElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(!inline, modalRef);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const writerRef = useRef<any>(null);
   const theme = useProgress((s) => s.settings.theme);
@@ -116,7 +119,7 @@ export function StrokePractice({ chars, onClose, size = 260, inline = false }: P
   if (inline) return body;
   return (
     <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-4" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-label="Luyện viết chữ" className="card !bg-surface p-5 shadow-2xl animate-pop relative" onClick={(e) => e.stopPropagation()}>
+      <div ref={modalRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Luyện viết chữ" className="card !bg-surface p-5 shadow-2xl animate-pop relative outline-none" onClick={(e) => e.stopPropagation()}>
         <button onClick={onClose} className="absolute right-3 top-3" aria-label="Đóng"><X size={18} /></button>
         <div className="font-bold mb-3">Luyện viết chữ</div>
         {body}

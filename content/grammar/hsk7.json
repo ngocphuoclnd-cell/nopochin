@@ -1,0 +1,381 @@
+[
+  {
+    "slug": "jianyu-youjianyuc",
+    "level": 7,
+    "order": 1,
+    "title": "鉴于 / 有鉴于此: xét thấy…, căn cứ vào tình hình…",
+    "titleZh": "“鉴于”与“有鉴于此”",
+    "focus": "Mở đầu câu văn viết/báo cáo/nghị luận bằng nguyên nhân hoặc bối cảnh khách quan để dẫn tới quyết định, giải pháp.",
+    "structures": ["鉴于 + Nguyên nhân / Bối cảnh，Chủ ngữ + Quyết định / Đề xuất", "Mệnh đề bối cảnh。有鉴于此，Mệnh đề giải pháp"],
+    "explain": [
+      "鉴于 (giám ư) tương đương “xét thấy / căn cứ vào” trong văn bản hành chính, báo cáo kinh tế và bài luận HSK 7–9 — trang trọng hơn hẳn 因为.",
+      "Sau 鉴于 thường là cụm danh từ hoặc mệnh đề nêu tình hình thực tế đã xảy ra hoặc xu hướng hiện tại.",
+      "有鉴于此 đứng đầu câu sau để nối với cả đoạn nguyên nhân trước đó (“Chính vì nhận thấy điều này, …”)."
+    ],
+    "examples": [
+      { "zh": "鉴于全球市场需求持续波动，公司决定调整出口战略。", "vi": "Xét thấy nhu cầu thị trường toàn cầu tiếp tục biến động, công ty quyết định điều chỉnh chiến lược xuất khẩu." },
+      { "zh": "鉴于时间紧迫，我们直接讨论核心条款吧。", "vi": "Xét thấy thời gian gấp rút, chúng ta bàn thẳng vào các điều khoản cốt lõi nhé." },
+      { "zh": "近年来塑料污染日益严峻，有鉴于此，各国纷纷出台限塑政策。", "vi": "Những năm gần đây ô nhiễm nhựa ngày càng nghiêm trọng; chính vì vậy, các quốc gia đồng loạt ban hành chính sách hạn chế đồ nhựa." }
+    ],
+    "mistakes": [
+      { "wrong": "鉴于他很饿，所以去吃饭了。", "right": "因为他很饿，所以去吃饭了。", "note": "鉴于 dùng cho ngữ cảnh trang trọng/văn viết, không dùng với chuyện sinh hoạt vụn vặt và không cần đi kèm 所以." }
+    ],
+    "quiz": [
+      { "q": "Chọn từ nối mở đầu câu báo cáo trang trọng: “___ 原材料价格大幅上涨，本季度生产成本有所增加。”", "options": ["因为", "鉴于", "既然"], "answer": 1, "explain": "鉴于 là lựa chọn văn viết chuẩn xác nhất cho báo cáo kinh tế/công việc." },
+      { "q": "Câu nào dùng 有鉴于此 tự nhiên nhất?", "options": ["天气很热，有鉴于此我买了冰淇淋。", "多项研究表明过度依赖算法会削弱独立思考能力，有鉴于此，教育界呼吁加强批判性思维训练。", "有鉴于此下雨，活动取消。"], "answer": 1, "explain": "有鉴于此 nối một đoạn phân tích học thuật/xã hội sang khuyến nghị chính sách." }
+    ]
+  },
+  {
+    "slug": "shangqie-hekuang",
+    "level": 7,
+    "order": 2,
+    "title": "尚且…何况…: ngay cả … còn …, huống chi là …",
+    "titleZh": "“尚且……何况……”",
+    "focus": "Lập luận tăng tiến từ trường hợp dễ/mạnh hơn (A) để suy ra trường hợp khó/yếu hơn (B) còn tất yếu hơn nhiều.",
+    "structures": ["A + 尚且 + Kết quả，何况 / 更何况 + B（呢）？", "连 + A + 尚且 + Kết quả，何况 + B？"],
+    "explain": [
+      "Tương đương “đến X còn …, huống hồ / phương chi Y?” trong nghị luận tiếng Việt.",
+      "Vế đầu nêu đối tượng có điều kiện tốt hơn hoặc mức độ nặng hơn nhưng vẫn gặp kết quả đó; vế sau dùng câu hỏi tu từ (thường kết bằng 呢？) để tăng sức thuyết phục.",
+      "Thường kết hợp với 连 ở đầu vế 1 và 更何况 ở vế 2."
+    ],
+    "examples": [
+      { "zh": "经验丰富的老专家尚且会犯错，何况刚入行的新手呢？", "vi": "Ngay cả chuyên gia lão luyện giàu kinh nghiệm còn mắc sai lầm, huống chi người mới vào nghề?" },
+      { "zh": "成年人尚且难以抵挡短视频的诱惑，更何况自控力较弱的青少年？", "vi": "Người trưởng thành còn khó cưỡng lại sức hút của video ngắn, huống hồ thanh thiếu niên có khả năng tự chủ yếu hơn?" },
+      { "zh": "连母语者尚且需要反复推敲措辞，学习者更应注重语境积累。", "vi": "Đến người bản xứ còn phải cân nhắc kỹ lưỡng câu chữ, người học càng nên chú trọng tích lũy ngữ cảnh." }
+    ],
+    "mistakes": [
+      { "wrong": "新手尚且会犯错，何况老专家呢？", "right": "老专家尚且会犯错，何况新手呢？", "note": "Vế 尚且 phải nêu trường hợp có ưu thế hơn/ít khả năng xảy ra hơn; đảo ngược sẽ sai logic lập luận." }
+    ],
+    "quiz": [
+      { "q": "Điền cặp từ lập luận: “这么复杂的合同，律师___要研究半天，___我们这些外行呢？”", "options": ["尚且…何况", "既然…就", "与其…不如"], "answer": 0, "explain": "Từ luật sư (chuyên môn cao) suy sang người ngoại đạo → 尚且…何况." },
+      { "q": "Trật tự vế câu nào đúng logic?", "options": ["小孩尚且觉得难，何况大人？", "大人尚且觉得难，何况小孩？", "大人何况觉得难，尚且小孩？"], "answer": 1, "explain": "Người lớn còn thấy khó → huống chi trẻ nhỏ." }
+    ]
+  },
+  {
+    "slug": "feidan-faner",
+    "level": 7,
+    "order": 3,
+    "title": "非但…反而…: không những không … mà trái lại còn …",
+    "titleZh": "“非但……反而……”",
+    "focus": "Nhấn mạnh kết quả thực tế đi ngược hoàn toàn với kỳ vọng (sắc thái văn viết mạnh hơn 不但…反而…).",
+    "structures": ["Chủ ngữ + 非但 + 不/没 + A，反而 + B", "非但 + Mệnh đề 1，反而 + Mệnh đề 2"],
+    "explain": [
+      "非但 (phi đãn) mang nghĩa tương đương 不但 trong văn viết trang trọng, rất hay đi cùng vế phủ định (非但没有…) rồi bẻ ngoặt bằng 反而 (trái lại).",
+      "Nếu hai vế cùng chủ ngữ, chủ ngữ đứng trước 非但; nếu khác chủ ngữ, 非但 đứng đầu câu."
+    ],
+    "examples": [
+      { "zh": "盲目加班非但没有提高效率，反而导致团队士气大幅下降。", "vi": "Tăng ca mù quáng không những không nâng cao hiệu suất, mà trái lại còn khiến tinh thần đội ngũ sụt giảm mạnh." },
+      { "zh": "这次危机非但没有击垮企业，反而促使管理层加速数字化转型。", "vi": "Cuộc khủng hoảng lần này không những không đánh gục doanh nghiệp, mà trái lại còn thúc đẩy ban lãnh đạo đẩy nhanh chuyển đổi số." },
+      { "zh": "他的解释非但未能平息质疑，反而引发了更广泛的讨论。", "vi": "Lời giải thích của anh ấy không những không dập tắt được nghi ngờ, mà trái lại còn châm ngòi cho cuộc thảo luận rộng rãi hơn." }
+    ],
+    "mistakes": [
+      { "wrong": "他非但聪明，反而很努力。", "right": "他非但聪明，而且很努力。", "note": "反而 chỉ dùng khi kết quả đi NGƯỢC kỳ vọng; hai ý tích cực cùng chiều phải dùng 而且." }
+    ],
+    "quiz": [
+      { "q": "Chọn cấu trúc phù hợp: “一味降价___难以稳住市场份额，___会损害品牌形象。”", "options": ["非但…反而", "虽然…但是", "只要…就"], "answer": 0, "explain": "Không giữ được thị phần mà trái lại còn hại thương hiệu → 非但…反而." },
+      { "q": "Vị trí chủ ngữ đúng khi hai vế cùng chủ ngữ:", "options": ["非但这项措施没有奏效，反而增加了负担。", "这项措施非但没有奏效，反而增加了负担。", "这项措施反而没有奏效，非但增加了负担。"], "answer": 1, "explain": "Cùng chủ ngữ “这项措施” đặt trước 非但." }
+    ]
+  },
+  {
+    "slug": "wufei-buwaihu",
+    "level": 7,
+    "order": 4,
+    "title": "无非 / 不外乎: chẳng qua chỉ là…, không ngoài…",
+    "titleZh": "“无非”与“不外乎”",
+    "focus": "Rút gọn bản chất vấn đề phức tạp về 1–2 nguyên nhân hoặc mục đích cốt lõi (giọng phân tích khách quan, sắc sảo).",
+    "structures": ["Chủ ngữ + 无非（是）+ Bản chất / Mục đích（罢了 / 而已）", "Chủ ngữ + 不外乎 + A、B（这几个方面）"],
+    "explain": [
+      "无非 (vô phi) nghĩa là “chẳng qua là / chỉ là”, thường đi kèm 是 và có thể kết câu bằng 罢了 hoặc 而已 để nhấn mạnh sự đơn giản của bản chất.",
+      "不外乎 (bất ngoại hồ) nghĩa là “không nằm ngoài (những lý do/yếu tố sau)”, rất hay dùng khi liệt kê 2–3 nguyên nhân cốt lõi trong bài nghị luận."
+    ],
+    "examples": [
+      { "zh": "他反复强调这些细节，无非是想争取更有利的合作条件罢了。", "vi": "Anh ấy lặp đi lặp lại những chi tiết này chẳng qua chỉ muốn tranh thủ điều kiện hợp tác có lợi hơn mà thôi." },
+      { "zh": "消费者选购商品时，关注的无非是性价比、品质与售后服务。", "vi": "Khi người tiêu dùng chọn mua hàng hóa, điều họ quan tâm chẳng qua chỉ là tỷ lệ hiệu năng/giá, chất lượng và dịch vụ hậu mãi." },
+      { "zh": "造成这一现象的原因，不外乎制度滞后与监管缺失两个方面。", "vi": "Nguyên nhân dẫn đến hiện tượng này không nằm ngoài hai phương diện: thể chế chậm đổi mới và thiếu hụt giám sát." }
+    ],
+    "mistakes": [
+      { "wrong": "他无非不是故意迟到的。", "right": "他无非是想早点出发罢了。", "note": "无非 bản thân đã mang nghĩa phủ định kép (“không gì khác ngoài”), không ghép thành 无非不是." }
+    ],
+    "quiz": [
+      { "q": "“Sự thành công của họ chẳng qua chỉ là kết quả của sự kiên trì bền bỉ.”", "options": ["他们的成功无非是长期坚持的结果。", "他们的成功不免是长期坚持的结果。", "他们的成功动辄是长期坚持的结果。"], "answer": 0, "explain": "无非是 = chẳng qua chỉ là." },
+      { "q": "Từ nào dùng tốt nhất khi liệt kê 2–3 nguyên nhân chính trong bài luận?", "options": ["不外乎", "未免", "姑且"], "answer": 0, "explain": "不外乎 = không nằm ngoài (các yếu tố sau)." }
+    ]
+  },
+  {
+    "slug": "weimian-bumian",
+    "level": 7,
+    "order": 5,
+    "title": "Phân biệt 未免 (có phần quá…) và 不免 (khó tránh khỏi…)",
+    "titleZh": "“未免”与“不免”辨析",
+    "focus": "未免 bày tỏ đánh giá chủ quan “có hơi quá/không thỏa đáng”; 不免 nêu hệ quả khách quan “khó tránh khỏi”.",
+    "structures": ["Chủ ngữ + 未免 + 太 / 过于 / 有些 + Tính từ", "Chủ ngữ + 不免 + Động từ / Cảm xúc khách quan"],
+    "explain": [
+      "未免 (vị miễn) luôn mang sắc thái phê bình nhẹ nhàng, uyển chuyển: “làm thế thì có phần hơi quá…”, thường đi trước 太, 过于, 有些.",
+      "不免 (bất miễn) tương đương 难免 (“khó tránh khỏi”), diễn tả trạng thái tâm lý hoặc kết quả tự nhiên xảy ra trong một hoàn cảnh nhất định (vd: 不免感到遗憾, 不免有些紧张)."
+    ],
+    "examples": [
+      { "zh": "仅凭一次测试就否定他的能力，未免过于武断了。", "vi": "Chỉ dựa vào một bài kiểm tra mà phủ nhận năng lực của cậu ấy thì có phần quá võ đoán." },
+      { "zh": "如此简短的准备时间，要求交出完美方案未免太苛刻了。", "vi": "Thời gian chuẩn bị ngắn như vậy mà đòi nộp phương án hoàn hảo thì hơi quá khắt khe." },
+      { "zh": "初次登上国际演讲台，他心里不免有些紧张。", "vi": "Lần đầu bước lên sân khấu diễn thuyết quốc tế, trong lòng anh ấy khó tránh khỏi có chút căng thẳng." }
+    ],
+    "mistakes": [
+      { "wrong": "长年在外工作，不免太想家了。(ý: hơi quá)", "right": "长年在外工作，不免有些想家。", "note": "不免 không đi với 太 theo nghĩa chê trách; muốn chê “có phần hơi quá” phải dùng 未免太…." }
+    ],
+    "quiz": [
+      { "q": "Điền từ đúng: “为了这点小事就大发雷霆，___太小题大做了。”", "options": ["不免", "未免", "以致"], "answer": 1, "explain": "Đánh giá chủ quan “có hơi quá đà” → 未免太…." },
+      { "q": "Điền từ đúng: “看到昔日繁华的老街如今冷清下来，人们心里___生出几分感慨。”", "options": ["未免", "不免", "无非"], "answer": 1, "explain": "Cảm xúc tự nhiên khó tránh khỏi → 不免." }
+    ]
+  },
+  {
+    "slug": "yizhi-yizhi-phan-biet",
+    "level": 7,
+    "order": 6,
+    "title": "Phân biệt 以致 (dẫn đến hậu quả xấu) và 以至 (đến mức / cho tới)",
+    "titleZh": "“以致”与“以至”辨析",
+    "focus": "以致 dẫn ra hậu quả tiêu cực/ngoài ý muốn; 以至 chỉ phạm vi mở rộng (“từ… cho tới…”) hoặc mức độ phát triển sâu rộng.",
+    "structures": ["Nguyên nhân，以致 + Hậu quả xấu / ngoài ý muốn", "A + 以至 + B (phạm vi từ nhỏ đến lớn / mức độ rất cao)"],
+    "explain": [
+      "以致 (dĩ trí — chữ 致 = gây ra): luôn nối nguyên nhân với KẾT QUẢ TIÊU CỰC hoặc không mong muốn (vd: 错失良机, 酿成大错).",
+      "以至 (dĩ chí — chữ 至 = tới/đến): có 2 nghĩa chính: (1) mở rộng phạm vi từ A cho đến tận B (vd: 社区、城市以至全国), (2) nhấn mạnh mức độ cao (không nhất thiết xấu)."
+    ],
+    "examples": [
+      { "zh": "由于前期调研不够充分，以致项目上线后暴露出诸多漏洞。", "vi": "Do khảo sát giai đoạn đầu chưa đủ kỹ lưỡng, dẫn đến sau khi triển khai dự án bộc lộ nhiều lỗ hổng." },
+      { "zh": "人工智能正在深刻重塑教育、医疗以至整个制造业的生态。", "vi": "Trí tuệ nhân tạo đang tái định hình sâu sắc hệ sinh thái giáo dục, y tế cho tới toàn bộ ngành chế tạo." },
+      { "zh": "他连续熬夜赶稿，以致在汇报会上体力不支。", "vi": "Anh ấy thức đêm viết bài liên tục, dẫn đến kiệt sức trong buổi báo cáo." }
+    ],
+    "mistakes": [
+      { "wrong": "这项技术已推广到东南亚以致全球。", "right": "这项技术已推广到东南亚以至全球。", "note": "Mở rộng phạm vi địa lý phải dùng 以至 (chữ 至 = đến)." }
+    ],
+    "quiz": [
+      { "q": "Điền từ đúng: “双方缺乏有效沟通，___合作最终破裂。”", "options": ["以至", "以致", "直至"], "answer": 1, "explain": "Hậu quả tiêu cực (hợp tác tan vỡ) → 以致." },
+      { "q": "Điền từ đúng: “这项政策影响了中小企业___整个供应链。”", "options": ["以致", "以至", "未免"], "answer": 1, "explain": "Mở rộng phạm vi từ doanh nghiệp nhỏ đến toàn chuỗi cung ứng → 以至." }
+    ]
+  },
+  {
+    "slug": "dongzhe-wangwang",
+    "level": 7,
+    "order": 7,
+    "title": "动辄: hễ mở miệng/động một chút là…, dễ dàng lên tới…",
+    "titleZh": "副词“动辄”",
+    "focus": "Nhấn mạnh một hành động hoặc con số rất dễ xảy ra ở mức độ lớn, thường mang sắc thái chê trách hoặc cảm thán sự quá mức.",
+    "structures": ["Chủ ngữ + 动辄 + Số lượng lớn / Hành động cực đoan", "动辄得咎 (thành ngữ: làm gì cũng dễ bị trách phạt)"],
+    "explain": [
+      "动辄 (động triếp) là phó từ văn viết cao cấp, nghĩa gốc là “cứ động một chút là ngay lập tức…”.",
+      "Rất hay đi trước số tiền/thời gian lớn (动辄上万元, 动辄耗时数月) hoặc hành vi thái quá (动辄指责他人, 动辄诉诸法律)."
+    ],
+    "examples": [
+      { "zh": "如今一款高端旗舰手机的价格动辄上万元人民币。", "vi": "Ngày nay giá một chiếc điện thoại cao cấp dễ dàng lên tới hàng chục nghìn nhân dân tệ." },
+      { "zh": "跨国科研项目动辄需要数年投入，绝非一朝一夕就能见效。", "vi": "Các dự án nghiên cứu đa quốc gia thường ngốn hàng năm trời đầu tư, tuyệt đối không thể thấy hiệu quả trong một sớm một chiều." },
+      { "zh": "遇到分歧应理性协商，切忌动辄情绪化指责对方。", "vi": "Gặp bất đồng nên thương lượng lý trí, tránh hễ chút là cảm tính chỉ trích đối phương." }
+    ],
+    "mistakes": [
+      { "wrong": "我动辄喜欢喝咖啡。", "right": "我平时经常喝咖啡。", "note": "动辄 chỉ dùng cho hành động/con số có tính cực đoan, tốn kém hoặc mang sắc thái phê phán/cảm thán." }
+    ],
+    "quiz": [
+      { "q": "Câu nào dùng 动辄 chuẩn sắc thái?", "options": ["他动辄很开心。", "这部古装大剧的制作成本动辄高达数亿元。", "我明天动辄去北京。"], "answer": 1, "explain": "动辄 đứng trước mức chi phí khổng lồ “高达数亿元”." },
+      { "q": "Nghĩa gần nhất của 动辄 trong “动辄辞职” là:", "options": ["Thỉnh thoảng mới nghỉ việc", "Hơi một chút là đòi nghỉ việc", "Không bao giờ nghỉ việc"], "answer": 1, "explain": "动辄 nhấn mạnh tần suất dễ xảy ra một cách thái quá." }
+    ]
+  },
+  {
+    "slug": "guqie-quanqie",
+    "level": 7,
+    "order": 8,
+    "title": "姑且 / 权且: tạm thời cứ coi như / tạm thời dùng cách…",
+    "titleZh": "“姑且”与“权且”",
+    "focus": "Thể hiện sự nhượng bộ tạm thời trong lập luận hoặc giải pháp tình thế khi chưa có phương án tối ưu.",
+    "structures": ["姑且 + 不论 / 不说 / 认为 / 听之", "权且 + 把 A 当作 B / 采取某方案"],
+    "explain": [
+      "姑且 (cô thả): tạm thời cứ cho là/tạm gác sang một bên để phân tích tiếp. Cụm vàng trong bài nghị luận: 姑且不论… (tạm chưa bàn tới…).",
+      "权且 (quyền thả): mang sắc thái “cực chẳng đã phải dùng tạm phương án thay thế” (quyền biến tạm thời)."
+    ],
+    "examples": [
+      { "zh": "姑且不论成本高低，这一方案在技术可行性上就存在明显缺陷。", "vi": "Tạm chưa bàn đến chi phí cao thấp, bản thân phương án này đã có khuyết điểm rõ rệt về tính khả thi kỹ thuật." },
+      { "zh": "我们可以姑且将这一假设作为实验的起点，再逐步验证。", "vi": "Chúng ta có thể tạm thời coi giả thuyết này là điểm xuất phát của thí nghiệm, rồi từng bước kiểm chứng." },
+      { "zh": "眼下人手紧张，这份草案权且作为过渡办法执行。", "vi": "Hiện tại nhân lực đang căng thẳng, bản dự thảo này tạm dùng làm giải pháp quá độ." }
+    ],
+    "mistakes": [
+      { "wrong": "我姑且一定要拿到第一名！", "right": "我一定要拿到第一名！", "note": "姑且 mang nghĩa nhượng bộ tạm thời, mâu thuẫn với ngữ khí kiên quyết 一定." }
+    ],
+    "quiz": [
+      { "q": "Điền cụm mở đầu luận điểm phản biện: “___短期收益，该政策对生态环境的长期破坏更令人担忧。”", "options": ["姑且不论", "综上所述", "不亚于"], "answer": 0, "explain": "姑且不论 = tạm gác chuyện lợi ích ngắn hạn sang một bên." },
+      { "q": "Từ nào nhấn mạnh giải pháp tình thế tạm dùng trong lúc thiếu điều kiện?", "options": ["权且", "动辄", "莫过于"], "answer": 0, "explain": "权且 mang nghĩa quyền biến tạm thời." }
+    ]
+  },
+  {
+    "slug": "moguoyu-buyayu",
+    "level": 7,
+    "order": 9,
+    "title": "莫过于 (không gì bằng…) và 不亚于 (không hề thua kém…)",
+    "titleZh": "“莫过于”与“不亚于”",
+    "focus": "Hai cấu trúc so sánh bậc cao cực kỳ đắt giá để nhấn mạnh mức độ cao nhất hoặc sự ngang tầm trong bài luận HSK 7–9.",
+    "structures": ["最 + Tính từ + 的，莫过于 + Đối tượng", "A + 不亚于 + B"],
+    "explain": [
+      "莫过于 (mạc quá ư = không có gì vượt qua được): tương đương “không gì … bằng …”. Vế trước thường có 最…的.",
+      "不亚于 (bất á ư = không kém hơn): dùng để so sánh A ngang tầm, thậm chí nổi bật không thua kém chuẩn mực lớn B."
+    ],
+    "examples": [
+      { "zh": "跨语言交流中最容易引发误解的，莫过于忽视文化语境。", "vi": "Trong giao tiếp liên ngôn ngữ, điều dễ gây hiểu lầm nhất không gì bằng việc bỏ qua bối cảnh văn hóa." },
+      { "zh": "人工智能给白领行业带来的冲击，丝毫不亚于当年工业革命。", "vi": "Tác động mà trí tuệ nhân tạo mang lại cho khối ngành văn phòng không hề thua kém cuộc cách mạng công nghiệp năm xưa." },
+      { "zh": "学习外语最有效的方法，莫过于在真实语境中高频输入与输出。", "vi": "Phương pháp học ngoại ngữ hiệu quả nhất không gì bằng nạp và xuất ngôn ngữ tần suất cao trong ngữ cảnh thực tế." }
+    ],
+    "mistakes": [
+      { "wrong": "他跑得莫过于我。", "right": "他跑得不亚于我。", "note": "So sánh trực tiếp A không kém B dùng 不亚于; 莫过于 dùng để chỉ ra điều nhất trong một phạm vi." }
+    ],
+    "quiz": [
+      { "q": "“Điều đáng quý nhất trong hợp tác lâu dài không gì bằng sự tin cậy lẫn nhau.”", "options": ["长期合作中最可贵的，莫过于彼此信任。", "长期合作中最可贵的，不亚于彼此信任。", "长期合作中最可贵的，以致彼此信任。"], "answer": 0, "explain": "最…的，莫过于… = điều … nhất không gì bằng…" },
+      { "q": "Điền từ so sánh ngang tầm: “这款国产芯片的算力___国际主流产品。”", "options": ["莫过于", "不亚于", "无非"], "answer": 1, "explain": "不亚于 = không thua kém." }
+    ]
+  },
+  {
+    "slug": "guigenjiedi-zongshangsuoshu",
+    "level": 7,
+    "order": 10,
+    "title": "归根结底 / 综上所述: suy cho cùng / tổng hợp những điều trên",
+    "titleZh": "“归根结底”与“综上所述”",
+    "focus": "Hai dấu hiệu chuyển đoạn “vàng” để chốt bản chất vấn đề và viết đoạn kết bài nghị luận HSK 7–9 mạch lạc.",
+    "structures": ["归根结底，Mệnh đề chốt bản chất", "综上所述，Chủ ngữ + Kết luận / Kiến nghị"],
+    "explain": [
+      "归根结底 (quy căn kết để — trở về tận gốc rễ): tương đương “suy cho cùng / xét đến tận gốc”, dùng khi muốn tổng kết nguyên nhân sâu xa nhất.",
+      "综上所述 (tổng thượng sở thuật — tổng hợp những gì đã trình bày ở trên): cụm kết bài kinh điển nhất trong văn nghị luận, báo cáo nghiên cứu và đề thi viết HSK 6–9."
+    ],
+    "examples": [
+      { "zh": "企业竞争归根结底是人才与创新能力的竞争。", "vi": "Cạnh tranh giữa các doanh nghiệp suy cho cùng là cạnh tranh về nhân tài và năng lực đổi mới." },
+      { "zh": "综上所述，推进绿色转型既是环保要求，更是经济高质量发展的必然选择。", "vi": "Tổng hợp những phân tích trên, thúc đẩy chuyển đổi xanh vừa là yêu cầu bảo vệ môi trường, vừa là lựa chọn tất yếu để kinh tế phát triển chất lượng cao." },
+      { "zh": "语言学习遇到瓶颈，归根结底往往源于缺乏真实语境的持续训练。", "vi": "Việc học ngôn ngữ gặp điểm nghẽn suy cho cùng thường bắt nguồn từ việc thiếu rèn luyện liên tục trong ngữ cảnh thực tế." }
+    ],
+    "mistakes": [
+      { "wrong": "综上所述，我今天先介绍一下背景。", "right": "首先，我介绍一下背景。……综上所述，我们建议采用方案二。", "note": "综上所述 chỉ đặt ở ĐOẠN KẾT sau khi đã trình bày xong các luận điểm." }
+    ],
+    "quiz": [
+      { "q": "Cụm từ nào thích hợp nhất để mở đầu đoạn kết luận của bài luận 600 chữ?", "options": ["综上所述", "姑且不论", "鉴于"], "answer": 0, "explain": "综上所述 tổng kết toàn bộ lập luận đã nêu phía trên." },
+      { "q": "“Suy cho cùng, mọi công nghệ đều phải phục vụ con người.”", "options": ["归根结底，一切技术都应服务于人。", "动辄，一切技术都应服务于人。", "未免，一切技术都应服务于人。"], "answer": 0, "explain": "归根结底 = suy cho cùng." }
+    ]
+  },
+  {
+    "slug": "wenyan-zhi-suo-yi-wei",
+    "level": 7,
+    "order": 11,
+    "title": "Hư từ văn ngôn thông dụng trong tiếng Trung hiện đại: 之, 所, 以…为…",
+    "titleZh": "现代书面语中的“之”“所”“以……为……”",
+    "focus": "Hiểu và dùng chính xác 3 hư từ văn ngôn xuất hiện dày đặc trong báo chí, hợp đồng, văn bản học thuật và thành ngữ HSK 7–9.",
+    "structures": ["Định ngữ + 之 + Danh từ (tương đương 的)", "Chủ ngữ + 所 + Động từ（+ 的 + N）", "以 + A + 为 + B (lấy A làm B)"],
+    "explain": [
+      "之 thay cho 的 trong cụm 4 chữ/văn viết cô đọng (vd: 换言之, 总而言之, 当务之急, 百分之八十) hoặc làm đại từ “nó/điều đó” (取而代之, 顺其自然).",
+      "所 đứng trước động từ biến động từ thành cụm danh từ chỉ đối tượng chịu tác động (vd: 众所周知 = mọi người đều biết, 力所能及 = trong khả năng, 如前所述 = như đã nêu trên).",
+      "以 A 为 B = lấy A làm B (vd: 以人为本, 以质量为前提, 引以为戒)."
+    ],
+    "examples": [
+      { "zh": "如前所述，数据安全已成为数字化时代的当务之急。", "vi": "Như đã trình bày ở trên, an toàn dữ liệu đã trở thành nhiệm vụ cấp bách hàng đầu của kỷ nguyên số." },
+      { "zh": "现代城市规划应坚持以人为本的理念，兼顾效率与宜居性。", "vi": "Quy hoạch đô thị hiện đại nên kiên trì triết lý lấy con người làm gốc, hài hòa giữa hiệu quả và độ đáng sống." },
+      { "zh": "众所周知，丝绸之路曾是东西方文明交流的重要纽带。", "vi": "Như mọi người đều biết, Con đường Tơ lụa từng là sợi dây kết nối quan trọng trong giao lưu văn minh Đông – Tây." }
+    ],
+    "mistakes": [
+      { "wrong": "以发展为经济核心。", "right": "以经济发展为核心。", "note": "A là đối tượng được chọn (经济发展), B là vai trò/mục tiêu (核心): 以 A 为 B." }
+    ],
+    "quiz": [
+      { "q": "“Lấy đổi mới sáng tạo làm động lực” diễn đạt chuẩn văn viết là:", "options": ["以创新为动力", "为创新以动力", "所创新之动力"], "answer": 0, "explain": "以 A 为 B: 以创新为动力." },
+      { "q": "Trong cụm “众所周知”, chữ 所 có chức năng gì?", "options": ["Chỉ nơi chốn (nhà ở)", "Đứng trước động từ 知 để danh từ hóa (“điều mà mọi người đều biết”)", "Từ nối chỉ nguyên nhân"], "answer": 1, "explain": "所 + V biểu thị đối tượng của hành động." }
+    ]
+  },
+  {
+    "slug": "wubu-mobu-weichangbu",
+    "level": 7,
+    "order": 12,
+    "title": "Phủ định kép văn viết: 无不, 莫不, 未尝不",
+    "titleZh": "书面语双重否定：“无不”“莫不”“未尝不”",
+    "focus": "Dùng phủ định kép để khẳng định tuyệt đối (“ai nấy đều…”, “không gì là không…”) hoặc khẳng định uyển chuyển sâu sắc (“không phải là không…”).",
+    "structures": ["Chủ ngữ + 无不 / 莫不 + Động từ / Tính từ", "Chủ ngữ + 未尝不 + Động từ / Tính từ"],
+    "explain": [
+      "无不 (vô bất) & 莫不 (mạc bất): nghĩa là “không ai/không điều gì là không…” → nhấn mạnh tính phổ quát 100%, trang trọng hơn 都.",
+      "未尝不 (vị thường bất): nghĩa là “chưa từng không / cũng không phải là không…”, dùng khi thừa nhận một sự thật tế nhị một cách điềm đạm, sâu sắc."
+    ],
+    "examples": [
+      { "zh": "凡是亲眼见过这座古城的人，无不为它的建筑奇迹所震撼。", "vi": "Bất cứ ai từng tận mắt chiêm ngưỡng cổ thành này đều không khỏi kinh ngạc trước kỳ tích kiến trúc của nó." },
+      { "zh": "他的每一篇评论都逻辑严密，读者莫不拍案叫绝。", "vi": "Mỗi bài bình luận của ông đều lập luận chặt chẽ, độc giả ai nấy đều tấm tắc khen ngợi." },
+      { "zh": "放慢脚步重新审视生活，未尝不是一种智慧。", "vi": "Chậm lại một nhịp để nhìn nhận lại cuộc sống, biết đâu chẳng phải là một loại trí tuệ." }
+    ],
+    "mistakes": [
+      { "wrong": "大家无不都不赞成这个提议。", "right": "大家无不赞成这个提议。", "note": "无不 đã là phủ định kép mang nghĩa khẳng định “tất cả đều”, thêm 都 hoặc 不 nữa sẽ bị thừa/đảo nghĩa." }
+    ],
+    "quiz": [
+      { "q": "Câu “听众无不动容” mang nghĩa nào?", "options": ["Khán giả không ai cảm động cả", "Khán giả ai nấy đều xúc động", "Khán giả không được di chuyển"], "answer": 1, "explain": "无不 = không ai là không → tất cả đều xúc động." },
+      { "q": "Chọn từ điền phù hợp: “把危机看作转机，___是一种积极的心态。”", "options": ["未尝不", "以致", "动辄"], "answer": 0, "explain": "未尝不是 = cũng chính là / không phải là không phải." }
+    ]
+  },
+  {
+    "slug": "chengran-raner",
+    "level": 7,
+    "order": 13,
+    "title": "诚然…然而…: quả thật / dĩ nhiên …, tuy nhiên …",
+    "titleZh": "“诚然……然而……”",
+    "focus": "Cấu trúc nhượng bộ học thuật mẫu mực để phản biện công bằng hai chiều trong bài luận HSK 7–9.",
+    "structures": ["诚然，Mệnh đề thừa nhận ưu điểm/sự thật；然而，Mệnh đề phản biện trọng tâm", "固然 + A，然而 / 但 + B"],
+    "explain": [
+      "Trong bài luận C1–C2, muốn ghi điểm tư duy phản biện cao, ta không bác bỏ cực đoan mà thừa nhận mặt hợp lý bằng 诚然 (thành nhiên = quả thực đúng là) rồi lật lại luận điểm chính bằng 然而 (nhiên nhi = tuy nhiên).",
+      "诚然 thường đứng độc lập đầu câu có dấu phẩy; 固然 thường đứng sau chủ ngữ."
+    ],
+    "examples": [
+      { "zh": "诚然，线上办公大幅节省了通勤时间；然而，它也削弱了团队面对面的信任感。", "vi": "Quả thật, làm việc trực tuyến tiết kiệm đáng kể thời gian đi lại; tuy nhiên, nó cũng làm suy yếu sự tin cậy trực diện trong đội ngũ." },
+      { "zh": "诚然，标准化考试便于大规模选拔；然而，过度应试却容易扼杀创造力。", "vi": "Đành rằng thi cử chuẩn hóa thuận tiện cho việc tuyển chọn quy mô lớn; tuy nhiên, học lệch vì thi lại dễ bóp nghẹt sức sáng tạo." },
+      { "zh": "资金投入固然不可或缺，然而制度创新才是激发活力的关键。", "vi": "Đầu tư vốn dĩ nhiên không thể thiếu, tuy nhiên đổi mới thể chế mới là chìa khóa khơi dậy sức sống." }
+    ],
+    "mistakes": [
+      { "wrong": "诚然人工智能很有用，所以我们必须推广它。", "right": "诚然人工智能很有用，然而其伦理风险同样不容忽视。", "note": "诚然 mở đầu vế nhượng bộ nên vế sau cần chuyển ngoặt tương phản bằng 然而 / 但是, không dùng 所以." }
+    ],
+    "quiz": [
+      { "q": "Cặp từ nối phản biện hai chiều chuẩn học thuật nhất là:", "options": ["诚然…然而…", "因为…所以…", "一边…一边…"], "answer": 0, "explain": "诚然 (thừa nhận mặt 1) → 然而 (phản biện mặt 2)." },
+      { "q": "Vị trí đúng của 诚然 và 固然:", "options": ["诚然 thường đứng đầu câu kèm dấu phẩy; 固然 thường đứng sau chủ ngữ", "Cả hai đều bắt buộc đứng cuối câu", "Không khác nhau gì về vị trí"], "answer": 0, "explain": "诚然，…；Chủ ngữ + 固然…." }
+    ]
+  },
+  {
+    "slug": "suowei-huanyanzhi",
+    "level": 7,
+    "order": 14,
+    "title": "所谓 (cái gọi là) và 换言之 (nói cách khác)",
+    "titleZh": "“所谓”与“换言之”",
+    "focus": "Định nghĩa khái niệm học thuật chính xác, hoặc diễn giải lại luận điểm phức tạp bằng cách nói súc tích hơn.",
+    "structures": ["所谓“Khái niệm”，是指 / 就是 + Định nghĩa", "Luận điểm gốc。换言之，Cách diễn giải rõ hơn"],
+    "explain": [
+      "所谓 (sở vị) dùng theo 2 sắc thái: (1) trung tính khi giải thích thuật ngữ chuyên môn (所谓“碳中和”，是指…), (2) hơi mỉa mai khi đặt trong ngoặc kép để chất vấn tính xác thực của một khái niệm.",
+      "换言之 (hoán ngôn chi = đổi lời mà nói) là phiên bản văn viết cô đọng của 换句话说 (“nói cách khác”)."
+    ],
+    "examples": [
+      { "zh": "所谓“内卷”，是指在资源有限的情况下，内部竞争不断加剧却未能带来整体增量。", "vi": "Cái gọi là “nội quyển” chỉ tình trạng khi nguồn lực hữu hạn, cạnh tranh nội bộ ngày càng gay gắt nhưng không tạo ra tăng trưởng tổng thể." },
+      { "zh": "这一条款赋予双方同等解约权。换言之，任何一方违约都将承担对等责任。", "vi": "Điều khoản này trao cho hai bên quyền chấm dứt hợp đồng ngang nhau. Nói cách khác, bất kỳ bên nào vi phạm đều chịu trách nhiệm tương đương." },
+      { "zh": "所谓“捷径”，往往隐藏着更高的隐性成本。", "vi": "Cái gọi là “đường tắt” thường ẩn giấu những chi phí chìm cao hơn nhiều." }
+    ],
+    "mistakes": [
+      { "wrong": "换言之说，我们需要重新评估预算。", "right": "换言之，我们需要重新评估预算。", "note": "换言之 bản thân đã có 言 (nói), không viết thừa thành 换言之说." }
+    ],
+    "quiz": [
+      { "q": "Cách viết đúng của “nói cách khác” ở văn viết trang trọng:", "options": ["换言之说", "换言之", "换之言"], "answer": 1, "explain": "换言之 là cụm văn ngôn cố định." },
+      { "q": "Khi giải thích thuật ngữ chuyên ngành ở mở bài luận, ta dùng:", "options": ["所谓“X”，是指……", "动辄“X”，是指……", "未免“X”，是指……"], "answer": 0, "explain": "所谓 + khái niệm + 是指…." }
+    ]
+  },
+  {
+    "slug": "chengyu-yu-sizige-xiezuo",
+    "level": 7,
+    "order": 15,
+    "title": "Dùng Thành ngữ 4 chữ & Cân đối Tiết tấu trong Văn nghị luận HSK 7–9",
+    "titleZh": "成语运用与四字格韵律",
+    "focus": "Nâng cấp câu văn rời rạc thành văn phong súc tích, cân đối đặc trưng của tiếng Trung cao cấp nhờ cụm 4 chữ và thành ngữ đúng ngữ pháp.",
+    "structures": ["Chủ ngữ + 不仅 + A（4 chữ），更 + B（4 chữ）", "Thành ngữ làm Vị ngữ / Định ngữ / Trạng ngữ đúng từ loại"],
+    "explain": [
+      "Tiếng Trung cao cấp cực kỳ ưa chuộng nhịp đối xứng 4 chữ (四字格): vd thay vì nói 非常重要且非常紧急 → 刻不容缓; thay vì nói 互相帮助一起进步 → 互利共赢 / 相得益彰.",
+      "Lỗi sai phổ biến nhất của người học HSK 7–9 khi dùng thành ngữ là dùng sai chức năng ngữ pháp (vd: 望尘莫及 không mang tân ngữ trực tiếp) hoặc lặp nghĩa với từ đứng trước (vd: thừa chữ 非常 trước 至关重要 hoặc 令人 trong 令人堪忧 — vì 堪 đã mang nghĩa đáng!)."
+    ],
+    "examples": [
+      { "zh": "传统工艺与现代设计的跨界融合，可谓相得益彰。", "vi": "Sự kết hợp xuyên lĩnh vực giữa thủ công truyền thống và thiết kế hiện đại quả thực bổ trợ nhau cùng tỏa sáng." },
+      { "zh": "面对瞬息万变的国际格局，坚持自主创新刻不容缓。", "vi": "Trước cục diện quốc tế biến đổi từng giây, kiên trì đổi mới tự chủ là việc cấp bách không thể chậm trễ." },
+      { "zh": "这项改革牵一发而动全身，必须审慎评估各方利益。", "vi": "Cuộc cải cách này chỉ cần động một sợi tóc là ảnh hưởng toàn thân, bắt buộc phải đánh giá thận trọng lợi ích các bên." }
+    ],
+    "mistakes": [
+      { "wrong": "当地的空气质量令人堪忧。", "right": "当地的空气质量令人担忧。/ 当地的空气质量堪忧。", "note": "堪忧 đã mang nghĩa “đáng lo ngại”, ghép thêm 令人 thành trùng lặp nghĩa." },
+      { "wrong": "这件事忍俊不禁地笑了起来。", "right": "这件事让人忍俊不禁。", "note": "忍俊不禁 bản thân đã có nghĩa “không nhịn được cười”, không thêm 笑了起来 phía sau." }
+    ],
+    "quiz": [
+      { "q": "Câu nào dùng thành ngữ KHÔNG bị lỗi lặp nghĩa?", "options": ["他的身体状况令人堪忧。", "观众听完相声忍俊不禁地大笑起来。", "古典园林与现代光影艺术结合，显得相得益彰。"], "answer": 2, "explain": "相得益彰 dùng chuẩn xác; hai câu còn lại đều lặp nghĩa (令人+堪忧, 忍俊不禁+大笑)." },
+      { "q": "Thay cụm khẩu ngữ “非常着急，一点儿也不能拖延” bằng thành ngữ văn viết chuẩn nhất:", "options": ["刻不容缓", "画蛇添足", "半途而废"], "answer": 0, "explain": "刻不容缓 = cấp bách từng giây, không thể chậm trễ." }
+    ]
+  }
+]

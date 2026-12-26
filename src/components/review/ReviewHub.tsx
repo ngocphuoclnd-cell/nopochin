@@ -1,7 +1,8 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Brain, Clock, Layers, Plus, Play, Trash2, Pencil, Sprout, Trees, BookCopy, Bookmark } from "lucide-react";
+import { Brain, Clock, Layers, Plus, Play, Trash2, Pencil, Sprout, Trees, BookCopy, Bookmark, Zap, Download, Upload } from "lucide-react";
 import { useProgress, type CustomDeck } from "@/store/progress";
 import { useMounted } from "@/lib/useMounted";
 import { isDue, State } from "@/lib/srs";
@@ -10,22 +11,27 @@ import { ReviewSession } from "./ReviewSession";
 import { DeckEditor } from "./DeckEditor";
 import { hardItems } from "@/lib/stats";
 import { useDisplayZh } from "@/components/common/Tone";
+import { buildDeckExport, parseCustomDeckImport, pickCramCards } from "@/lib/deckShare";
 
 export function ReviewHub() {
   const router = useRouter();
   const params = useSearchParams();
   const mounted = useMounted();
   const dzh = useDisplayZh();
+  const trad = useProgress((s) => s.settings.traditional);
   const cards = useProgress((s) => s.cards);
   const saved = useProgress((s) => s.saved);
   const decks = useProgress((s) => s.decks);
   const reviewsByDay = useProgress((s) => s.reviewsByDay);
   const deleteDeck = useProgress((s) => s.deleteDeck);
+  const upsertDeck = useProgress((s) => s.upsertDeck);
   const removeSavedWord = useProgress((s) => s.removeSavedWord);
   const addToReview = useProgress((s) => s.addToReview);
   const [session, setSession] = useState<{ ids: string[]; title: string } | null>(null);
   const [khoDismissed, setKhoDismissed] = useState(false);
   const [editing, setEditing] = useState<CustomDeck | "new" | null>(null);
+  const [deckNotice, setDeckNotice] = useState("");
+  const importRef = useRef<HTMLInputElement>(null);
 
   const khoParam = params.get("kho") === "1";
   const autoKhoSession = useMemo(() => {
@@ -78,16 +84,46 @@ export function ReviewHub() {
     setSession({ ids: due.length ? due : ids, title: d.name });
   };
 
+  const exportDeck = (d: CustomDeck) => {
+    const payload = buildDeckExport(d);
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `nopochin-deck-${d.name.replace(/[^\p{L}\p{N}-]+/gu, "-").slice(0, 32) || d.id}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+
+  const handleImportDeck = async (file: File) => {
+    try {
+      const parsed = parseCustomDeckImport(JSON.parse(await file.text()));
+      if (!parsed) {
+        setDeckNotice("Tệp không phải bộ thẻ NopoChin (.json) hợp lệ.");
+        return;
+      }
+      const id = `dk-${Date.now().toString(36)}`;
+      upsertDeck({ id, name: parsed.name, createdAt: new Date().toISOString(), cards: parsed.cards });
+      setDeckNotice(`✓ Đã nhập bộ thẻ “${parsed.name}” (${parsed.cards.length} thẻ).`);
+    } catch {
+      setDeckNotice("Không đọc được tệp JSON bộ thẻ.");
+    }
+  };
+
+  const startCram = () => {
+    const cramIds = pickCramCards(cards, 20);
+    if (cramIds.length) setSession({ ids: cramIds, title: `Ôn tăng cường (${cramIds.length} thẻ)` });
+  };
+
   return (
-    <div className="mx-auto max-w-5xl px-4 pt-8 space-y-8">
+    <div className="mx-auto max-w-5xl px-4 pt-8 space-y-8 overflow-x-clip">
       <div>
         <div className="text-xs font-bold tracking-[0.2em] text-primary uppercase">● Ôn tập thông minh · FSRS</div>
         <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mt-2">Ôn tập</h1>
         <p className="text-muted mt-2 max-w-2xl">Thuật toán FSRS tính thời điểm bạn sắp quên từng từ và nhắc ôn đúng lúc đó. Mỗi ngày dành 10 phút ôn thẻ đến hạn là cách nhớ lâu hiệu quả nhất.</p>
       </div>
 
-      <section className="rounded-[28px] bg-primary text-on-primary pattern-cloud p-6 md:p-8 grid md:grid-cols-[1fr_auto] gap-6 items-center">
-        <div>
+      <section className="rounded-[28px] bg-primary text-on-primary pattern-cloud p-5 sm:p-6 md:p-8 grid md:grid-cols-[1fr_auto] gap-5 items-center">
+        <div className="min-w-0">
           <div className="text-sm text-on-primary/70">Thẻ đến hạn hôm nay</div>
           <div className="text-6xl font-extrabold text-gold tabular-nums">{mounted ? stats.due.length : "–"}</div>
           <div className="text-sm text-on-primary/80 mt-1">
@@ -102,14 +138,26 @@ export function ReviewHub() {
           >
             <Play size={18} /> Ôn ngay {mounted && stats.due.length > 50 ? "(50 thẻ)" : ""}
           </button>
+          {mounted && stats.total > 0 && (
+            <button
+              type="button"
+              data-testid="cram-review-btn"
+              onClick={startCram}
+              className="btn border border-white/25 text-on-primary hover:bg-white/10 !px-5 !py-3 text-sm"
+            >
+              <Zap size={16} className="text-gold" /> Ôn tăng cường ({Math.min(20, stats.total)})
+            </button>
+          )}
         </div>
       </section>
 
-      {mounted && stats.total === 0 && (
-        <div className="card p-6 text-center text-muted">
-          Chưa có thẻ nào. Hãy học một bài trong <a href="/lo-trinh" className="text-primary font-semibold">Lộ trình</a>, bấm <b>+ Ôn tập</b> trong từ điển/bài đọc, hoặc tạo bộ thẻ riêng bên dưới.
+      {mounted && stats.total === 0 ? (
+        <div className="card p-6 text-center text-muted min-h-[76px]">
+          Chưa có thẻ nào. Hãy học một bài trong <Link href="/lo-trinh/" className="text-primary font-semibold">Lộ trình</Link>, bấm <b>+ Ôn tập</b> trong từ điển/bài đọc, hoặc tạo bộ thẻ riêng bên dưới.
         </div>
-      )}
+      ) : !mounted ? (
+        <div className="card p-6 min-h-[76px] animate-pulse bg-bg-soft/40" aria-hidden />
+      ) : null}
 
       <section className="grid grid-cols-2 md:grid-cols-5 gap-3">
         {[
@@ -131,13 +179,31 @@ export function ReviewHub() {
       </section>
 
       <section className="space-y-4">
-        <div className="flex items-center justify-between gap-3">
-          <div>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0">
             <h2 className="text-2xl font-extrabold">Bộ thẻ của bạn</h2>
-            <p className="text-sm text-muted">Tạo bộ thẻ từ giáo trình riêng: nhập tay, dán từ Word/Excel hoặc nhập file CSV.</p>
+            <p className="text-sm text-muted">Tạo bộ thẻ từ giáo trình riêng: nhập tay, dán từ Word/Excel hoặc nhập/xuất file JSON.</p>
           </div>
-          <button onClick={() => setEditing("new")} className="btn btn-primary shrink-0"><Plus size={16} /> Tạo bộ thẻ</button>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <button type="button" onClick={() => importRef.current?.click()} className="btn btn-ghost text-xs sm:text-sm">
+              <Upload size={15} /> Nhập JSON
+            </button>
+            <button type="button" onClick={() => setEditing("new")} className="btn btn-primary"><Plus size={16} /> Tạo bộ thẻ</button>
+          </div>
         </div>
+        <input
+          ref={importRef}
+          type="file"
+          accept="application/json,.json"
+          className="hidden"
+          data-testid="deck-import-input"
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            if (f) void handleImportDeck(f);
+            e.target.value = "";
+          }}
+        />
+        {deckNotice && <div className="text-xs font-semibold text-jade">{deckNotice}</div>}
         {mounted && decks.length === 0 && (
           <div className="card p-6 border-dashed text-center text-sm text-muted">
             <BookCopy className="mx-auto mb-2 text-muted" />
@@ -156,8 +222,9 @@ export function ReviewHub() {
                     <div className="text-xs text-muted">{d.cards.length} thẻ · {due} cần học</div>
                   </div>
                   <div className="flex gap-1">
-                    <button onClick={() => setEditing(d)} className="p-1.5 rounded-lg hover:bg-bg-soft" aria-label={`Sửa bộ thẻ ${d.name}`}><Pencil size={15} /></button>
-                    <button onClick={() => { if (confirm(`Xóa bộ thẻ “${d.name}”?`)) deleteDeck(d.id); }} className="p-1.5 rounded-lg hover:bg-danger-soft text-danger" aria-label={`Xóa bộ thẻ ${d.name}`}><Trash2 size={15} /></button>
+                    <button type="button" onClick={() => exportDeck(d)} className="p-1.5 rounded-lg hover:bg-bg-soft" aria-label={`Xuất JSON bộ thẻ ${d.name}`} title="Xuất file JSON để chia sẻ"><Download size={15} /></button>
+                    <button type="button" onClick={() => setEditing(d)} className="p-1.5 rounded-lg hover:bg-bg-soft" aria-label={`Sửa bộ thẻ ${d.name}`}><Pencil size={15} /></button>
+                    <button type="button" onClick={() => { if (confirm(`Xóa bộ thẻ “${d.name}”?`)) deleteDeck(d.id); }} className="p-1.5 rounded-lg hover:bg-danger-soft text-danger" aria-label={`Xóa bộ thẻ ${d.name}`}><Trash2 size={15} /></button>
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-1">
@@ -192,7 +259,7 @@ export function ReviewHub() {
               <div key={w.id} className="card p-3 flex items-center justify-between gap-2.5">
                 <div className="min-w-0">
                   <div className="flex items-baseline gap-2">
-                    <span className="han text-xl font-bold truncate">{w.tr ? dzh(w.hz) : dzh(w.hz)}</span>
+                    <span className="han text-xl font-bold truncate">{trad ? (w.tr ?? dzh(w.hz)) : w.hz}</span>
                     {w.py && <span className="text-xs text-muted truncate">{w.py}</span>}
                   </div>
                   <div className="text-xs text-muted truncate">{w.vi}</div>

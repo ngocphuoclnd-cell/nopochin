@@ -4,7 +4,7 @@
 import { registerExternalAudioStop, speak, stopSpeaking } from "@/lib/tts";
 
 const CDN_BASE = "https://cdn.jsdelivr.net/gh/davinfifield/mp3-chinese-pinyin-sound@master/mp3";
-export const PINYIN_AUDIO_CACHE = "nopochin-v7";
+export const PINYIN_AUDIO_CACHE = "nopochin-audio-v1";
 
 // 26 âm tiết hiếm không có file MP3 trong bộ gốc -> chuyển thẳng sang Web Speech API (tránh phát sinh HTTP 404)
 const NO_MP3 = new Set([

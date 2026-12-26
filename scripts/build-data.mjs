@@ -763,10 +763,12 @@ const charIndex = new Map();
 for (const [id, zh] of cmn) {
   const chars = [...zh];
   const hanCount = chars.filter((c) => /\p{Script=Han}/u.test(c)).length;
-  if (hanCount < 4 || hanCount > 20) continue;
+  const vi = vieLinks.get(id);
+  const hasViTrans = !!(vi || exVi[zh]);
+  // Nới trần lên 30 chữ cho các câu đã có bản dịch tiếng Việt chuẩn để nâng độ phủ ví dụ HSK 5–9
+  if (hanCount < 4 || hanCount > (hasViTrans ? 30 : 20)) continue;
   if (chars.some((c) => tradOnly.has(c))) continue;
   if (/[A-Za-z0-9]/.test(zh)) continue;
-  const vi = vieLinks.get(id);
   const en = eng.get(engLinks.get(id));
   if (!vi && !en) continue;
   let diff = 0;
@@ -854,6 +856,17 @@ const BEGINNER_EX_OVERRIDE = {
   鸭子: [{ zh: "几只鸭子在河里游来游去。", vi: "Mấy con vịt đang bơi lội tung tăng dưới sông." }],
   没法儿: [{ zh: "路上太堵了，我也没法儿准时到。", vi: "Đường tắc quá, tôi cũng chẳng có cách nào đến đúng giờ." }],
   小偷儿: [{ zh: "人多的时候要注意防小偷儿。", vi: "Chỗ đông người cần chú ý đề phòng kẻ trộm." }],
+  // Tinh lọc câu ví dụ HSK 2: thay thế câu vượt cấp (bóng đá/thuật ngữ/tiếng lóng Đài Loan) bằng câu giao tiếp thuần HSK 1–2
+  手: [{ zh: "吃饭前要洗手。", vi: "Trước khi ăn cơm phải rửa tay." }, { zh: "他的手里拿着一本书。", vi: "Trong tay anh ấy đang cầm một quyển sách." }],
+  每: [{ zh: "我每天七点起床。", vi: "Hằng ngày tôi thức dậy lúc bảy giờ." }, { zh: "每个学生都有中文书。", vi: "Mỗi học sinh đều có sách tiếng Trung." }],
+  万: [{ zh: "这辆车要十万块钱。", vi: "Chiếc xe này giá một trăm nghìn tệ." }, { zh: "这个学校有一万多个学生。", vi: "Ngôi trường này có hơn mười nghìn học sinh." }],
+  动: [{ zh: "别动，我给你拍照。", vi: "Đừng nhúc nhích, tôi chụp ảnh cho bạn." }, { zh: "天太冷了，我的手都冻得动不了。", vi: "Trời lạnh quá, tay tôi cóng đến mức không cử động được." }],
+  往: [{ zh: "一直往前走，学校就在左边。", vi: "Cứ đi thẳng về phía trước, trường học ở ngay bên trái." }, { zh: "请往这边走。", vi: "Xin mời đi về phía này." }],
+  楼: [{ zh: "我家住在三楼。", vi: "Nhà tôi ở tầng ba." }, { zh: "教学楼在图书馆旁边。", vi: "Tòa nhà giảng đường nằm bên cạnh thư viện." }],
+  右: [{ zh: "银行在商店的右边。", vi: "Ngân hàng nằm ở bên phải cửa hàng." }, { zh: "前面往右走就到了。", vi: "Phía trước rẽ phải đi một đoạn là tới." }],
+  慢: [{ zh: "请说慢一点儿，我听不懂。", vi: "Xin hãy nói chậm một chút, tôi nghe không hiểu." }, { zh: "你走得太慢了，快一点儿吧！", vi: "Bạn đi chậm quá rồi, nhanh lên một chút đi!" }],
+  过年: [{ zh: "过年的时候，我们全家人一起吃晚饭。", vi: "Vào dịp Tết, cả nhà chúng tôi cùng nhau ăn cơm tối." }, { zh: "祝你过年快乐！", vi: "Chúc bạn ăn Tết vui vẻ!" }],
+  奶茶: [{ zh: "我想喝一杯热奶茶。", vi: "Tôi muốn uống một cốc trà sữa nóng." }, { zh: "这家店的奶茶很好喝。", vi: "Trà sữa của quán này rất ngon." }],
 };
 
 const usedCount = new Map();
@@ -1129,17 +1142,20 @@ const dictCoreJson = JSON.stringify(dictCore);
 await writeFile(path.join(OUT, "dict-core.json"), dictCoreJson);
 log(`dict-core.json: ${dictCore.length} mục, ${(dictCoreJson.length / 1024 / 1024).toFixed(1)} MB`);
 
-// ---------- 10. Câu luyện shadowing theo cấp ----------
+// ---------- 10. Câu luyện shadowing theo cấp (HSK 1–6 + 60 câu HSK 7–9 = 420 câu) ----------
 const shadow = {};
-for (let lv = 1; lv <= 6; lv++) {
+for (let lv = 1; lv <= 7; lv++) {
+  const maxLen = lv === 7 ? 26 : 16;
   const pick = sentences
     .filter((s) => {
-      if (s.diff !== lv || s.len < 5 || s.len > 16) return false;
+      const matchLv = lv === 7 ? s.diff >= 7 : s.diff === lv;
+      if (!matchLv || s.len < 5 || s.len > maxLen) return false;
       const viText = s.vi ?? exVi[s.zh] ?? "";
+      if (!viText.trim()) return false;
       if (/(?<!lông\s)\bmày\b|\btao(?!\s+nhã)\b|\bcút đi\b/i.test(viText)) return false;
       return true;
     })
-    .sort((a, b) => (b.vi || exVi[b.zh] ? 1 : 0) - (a.vi || exVi[a.zh] ? 1 : 0) || a.len - b.len);
+    .sort((a, b) => a.len - b.len);
   const chosen = [];
   const seen = new Set();
   for (const s of pick) {
@@ -1147,7 +1163,7 @@ for (let lv = 1; lv <= 6; lv++) {
     seen.add(s.zh);
     const zhNorm = s.zh.replace(/\?$/, "？");
     const viVal = s.vi ?? exVi[s.zh];
-    chosen.push({ zh: zhNorm, py: pinyinZh(zhNorm), vi: viVal, en: viVal ? undefined : s.en });
+    chosen.push({ zh: zhNorm, py: pinyinZh(zhNorm), vi: viVal });
     if (chosen.length >= 60) break;
   }
   shadow[lv] = chosen;

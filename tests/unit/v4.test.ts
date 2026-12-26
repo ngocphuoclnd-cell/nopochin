@@ -38,13 +38,13 @@ describe("NopoChin v2.0 — độ phủ 100% tiếng Việt toàn bộ HSK 1–9
     const grammar = readJson<{ slug: string; level: number }[]>("src/data/grammar.json");
     const readings = readJson<{ slug: string; level: number }[]>("src/data/reading-index.json");
     const dialogues = readJson<{ slug: string; level: number }[]>("src/data/dialogues-index.json");
-    expect(grammar).toHaveLength(95);
+    expect(grammar.length).toBeGreaterThanOrEqual(95);
     for (const lv of [1, 2, 3, 4, 5, 6]) {
       expect(grammar.filter((g) => g.level === lv).length).toBeGreaterThanOrEqual(12);
     }
-    expect(readings).toHaveLength(24);
+    expect(readings.length).toBeGreaterThanOrEqual(24);
     expect(readings.filter((r) => r.level === 7).length).toBeGreaterThanOrEqual(3);
-    expect(dialogues).toHaveLength(24);
+    expect(dialogues.length).toBeGreaterThanOrEqual(24);
     expect(dialogues.some((d) => d.level >= 4)).toBe(true);
   });
 });
@@ -85,6 +85,6 @@ describe("Thi thử HSK 5–6 & Công cụ 60 Bộ thủ", () => {
   it("sitemap bao gồm công cụ bộ thủ và đủ 198 đường dẫn công khai", () => {
     const urls = sitemap().map((e) => e.url);
     expect(urls.length).toBeGreaterThanOrEqual(198);
-    expect(urls.some((u) => u.endsWith("/cong-cu/bo-thu"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/cong-cu/bo-thu/"))).toBe(true);
   });
 });

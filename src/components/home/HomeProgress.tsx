@@ -51,7 +51,23 @@ export function HomeProgress() {
   const xpByDay = useProgress((s) => s.xpByDay);
   const cards = useProgress((s) => s.cards);
   const goal = useProgress((s) => s.settings.dailyGoal);
-  if (!mounted) return <section className="card h-[300px] animate-pulse" />;
+  if (!mounted) {
+    return (
+      <section className="card p-5 md:p-7 grid lg:grid-cols-[1.4fr_1fr] gap-6 animate-pulse" aria-hidden>
+        <div className="space-y-5">
+          <div className="rounded-2xl bg-bg-soft/60 h-[222px]" />
+          <div className="rounded-2xl bg-bg-soft/60 h-[126px]" />
+        </div>
+        <div className="flex flex-col gap-4">
+          <div className="rounded-2xl bg-bg-soft/60 flex-1 min-h-[210px]" />
+          <div className="grid grid-cols-2 gap-3">
+            <div className="rounded-2xl bg-bg-soft/60 h-[112px]" />
+            <div className="rounded-2xl bg-bg-soft/60 h-[112px]" />
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   const { index, stage, next, pct } = stageOf(xp);
   const streak = computeStreak(xpByDay);
@@ -96,7 +112,13 @@ export function HomeProgress() {
       <div className="flex flex-col gap-4">
         <div className="relative rounded-2xl bg-bg border border-border flex-1 min-h-[180px] overflow-hidden">
           <div className="absolute inset-0 p-4"><BambooArt stage={index} /></div>
-          {index === 0 && <div className="absolute top-4 inset-x-0 text-center text-sm text-muted px-4">Học bài đầu tiên để gieo hạt — mỗi XP giúp cây trúc lớn thêm 🌱</div>}
+          {index === 0 && (
+            <div className="absolute top-4 inset-x-0 text-center text-sm text-muted px-4">
+              {xp === 0
+                ? "Học bài đầu tiên để gieo hạt — mỗi XP giúp cây trúc lớn thêm 🌱"
+                : `Hạt mầm đã nảy (${xp} XP)! Học đều mỗi ngày để cây trúc vươn chồi 🌱`}
+            </div>
+          )}
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div className="rounded-2xl border border-border p-3 flex items-center gap-3">

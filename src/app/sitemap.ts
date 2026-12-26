@@ -7,12 +7,15 @@ import { STARTER_DAYS } from "@/lib/starterCourse";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const entry = (path: string, priority = 0.7, changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] = "weekly"): MetadataRoute.Sitemap[number] => ({
-    url: `${SITE_URL}${path}`,
-    lastModified: now,
-    changeFrequency,
-    priority,
-  });
+  const entry = (path: string, priority = 0.7, changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] = "weekly"): MetadataRoute.Sitemap[number] => {
+    const norm = !path || path === "/" ? "/" : path.endsWith("/") ? path : `${path}/`;
+    return {
+      url: `${SITE_URL}${norm}`,
+      lastModified: now,
+      changeFrequency,
+      priority,
+    };
+  };
 
   const core: MetadataRoute.Sitemap = [
     entry("", 1.0, "daily"),
@@ -21,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/giao-tiep", 0.9),
     entry("/on-tap", 0.9),
     entry("/doc", 0.9),
+    entry("/doc/tu-nhap", 0.88),
     entry("/thi-thu", 0.9),
     entry("/lo-trinh/ngu-phap", 0.9),
     entry("/cong-cu", 0.85),
@@ -31,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/cong-cu/so-dem", 0.8, "monthly"),
     entry("/cong-cu/bo-thu", 0.85, "monthly"),
     entry("/cong-cu/tro-ly-ai", 0.88, "monthly"),
+    entry("/cong-cu/tu-dong-nghia", 0.86, "monthly"),
     entry("/cong-cu/luyen-viet", 0.8, "monthly"),
     entry("/cong-cu/tu-dien", 0.85, "monthly"),
     entry("/cong-cu/shadowing", 0.8, "monthly"),

@@ -1,13 +1,14 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Sparkles, Volume2, Mic, Square, KeyRound, CheckCircle2, AlertTriangle, Loader2 } from "lucide-react";
 import {
   checkSentenceOffline,
   getLocalGeminiKey,
+  loadPinyinFn,
   setLocalGeminiKey,
   type SentenceCheckOutput,
 } from "@/lib/aiTutor";
-import { getSupabase } from "@/lib/supabase";
+import { hasStoredSupabaseSession, loadSupabase } from "@/lib/supabase";
 import { speak } from "@/lib/tts";
 import { canRecord, recordOnce } from "@/lib/speech";
 import { commitTrailingPinyin } from "@/lib/ime";
@@ -22,6 +23,7 @@ const PRESET_TARGETS: { label: string; target: string; level: number; sample: st
   { label: "HSK 4 · 既然…就…", target: "既然…就…", level: 4, sample: "既然你已经决定了，我们就支持你。" },
   { label: "HSK 5 · 与其…不如…", target: "与其…不如…", level: 5, sample: "与其在家等消息，不如主动去问一下。" },
   { label: "HSK 6 · 固然…但…", target: "固然…但…", level: 6, sample: "经验固然重要，但不断学习更不可缺少。" },
+  { label: "HSK 7–9 · 鉴于…", target: "鉴于", level: 7, sample: "鉴于近期市场变化，双方决定调整合作方案。" },
 ];
 
 export function AiSentenceCoach({
@@ -29,15 +31,19 @@ export function AiSentenceCoach({
   grammarTitle,
   defaultLevel = 1,
   compact = false,
+  initialTarget,
+  initialLevel,
 }: {
   fixedTarget?: string;
   grammarTitle?: string;
   defaultLevel?: number;
   compact?: boolean;
+  initialTarget?: string;
+  initialLevel?: number;
 }) {
   const mounted = useMounted();
-  const [target, setTarget] = useState(fixedTarget ?? PRESET_TARGETS[0].target);
-  const [level, setLevel] = useState(defaultLevel);
+  const [target, setTarget] = useState(fixedTarget ?? initialTarget ?? PRESET_TARGETS[0].target);
+  const [level, setLevel] = useState(initialLevel ?? defaultLevel);
   const [sentence, setSentence] = useState("");
   const [busy, setBusy] = useState(false);
   const [recording, setRecording] = useState(false);
@@ -48,7 +54,14 @@ export function AiSentenceCoach({
   const [savedByok, setSavedByok] = useState(() => getLocalGeminiKey());
   const [keySavedMsg, setKeySavedMsg] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
+  const resultRef = useRef<HTMLDivElement>(null);
   const addXp = useProgress((s) => s.addXp);
+
+  useEffect(() => {
+    if (result) {
+      resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }, [result]);
 
   const handleGrade = async () => {
     const clean = commitTrailingPinyin(sentence).trim();
@@ -64,11 +77,13 @@ export function AiSentenceCoach({
       const headers: Record<string, string> = { "Content-Type": "application/json" };
       const localKey = getLocalGeminiKey();
       if (localKey) headers["x-user-gemini-key"] = localKey;
-      const sb = getSupabase();
-      if (sb) {
-        const { data } = await sb.auth.getSession();
-        if (data.session?.access_token) {
-          headers.authorization = `Bearer ${data.session.access_token}`;
+      if (hasStoredSupabaseSession()) {
+        const sb = await loadSupabase();
+        if (sb) {
+          const { data } = await sb.auth.getSession();
+          if (data.session?.access_token) {
+            headers.authorization = `Bearer ${data.session.access_token}`;
+          }
         }
       }
 
@@ -95,12 +110,13 @@ export function AiSentenceCoach({
       setResult(json);
       addXp(json.score >= 80 ? 5 : 2);
     } catch {
+      const pyFn = await loadPinyinFn().catch(() => undefined);
       const fb = checkSentenceOffline({
         sentence: clean,
         target: cleanTarget || undefined,
         grammarTitle,
         level,
-      });
+      }, pyFn);
       setResult(fb);
       addXp(2);
     } finally {
@@ -114,6 +130,7 @@ export function AiSentenceCoach({
       const { stop, result: recPromise } = await recordOnce(7000, () => setRecording(false));
       setStopFn(() => stop);
       const r = await recPromise;
+      if (r.url) URL.revokeObjectURL(r.url);
       if (r.transcript) setSentence((prev) => (prev ? `${prev}${r.transcript}` : r.transcript!));
     } catch {
       setRecording(false);
@@ -207,7 +224,11 @@ export function AiSentenceCoach({
               aria-label="Cấp độ HSK"
               className="rounded-xl border border-border bg-bg px-3 py-2 text-sm font-semibold whitespace-nowrap outline-none focus:border-primary"
             >
-              {[1, 2, 3, 4, 5, 6].map((lv) => <option key={lv} value={lv}>Trình độ HSK {lv}</option>)}
+              {[1, 2, 3, 4, 5, 6, 7].map((lv) => (
+                <option key={lv} value={lv}>
+                  {lv === 7 ? "Trình độ HSK 7–9" : `Trình độ HSK ${lv}`}
+                </option>
+              ))}
             </select>
           </div>
         </div>
@@ -271,7 +292,7 @@ export function AiSentenceCoach({
 
       {/* Kết quả chấm */}
       {result && (
-        <div className="rounded-2xl bg-bg border border-border p-4 space-y-3 animate-pop" data-testid="ai-sentence-result">
+        <div ref={resultRef} className="rounded-2xl bg-bg border border-border p-4 space-y-3 animate-pop" data-testid="ai-sentence-result">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span

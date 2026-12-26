@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Printer } from "lucide-react";
 import { loadChars } from "@/lib/data";
+import { useDisplayZh } from "@/components/common/Tone";
 import type { CharInfo } from "@/lib/types";
 
 const NEUTRAL_WORD_PY: Record<string, string> = {
@@ -66,6 +67,7 @@ function StrokeSteps({ ch }: { ch: string }) {
 
 export function WritingSheet() {
   const params = useSearchParams();
+  const dzh = useDisplayZh();
   const raw = params.get("chu") ?? "你好我是学生";
   const wordsParam = (params.get("tu") ?? "")
     .split(",")
@@ -114,7 +116,7 @@ export function WritingSheet() {
       </div>
       <div className="flex items-end justify-between border-b-2 border-[#8e1f2b] pb-2 mb-3">
         <div>
-          <div className="text-xl font-extrabold">{title}</div>
+          <h1 className="text-xl font-extrabold">{title}</h1>
           <div className="text-xs">Họ tên: ........................................ Ngày: ....../....../..........</div>
         </div>
         <div className="text-right text-xs"><b className="text-[#8e1f2b]">NopoChin</b><br />nopochin · luyện viết chữ Hán</div>
@@ -124,30 +126,33 @@ export function WritingSheet() {
           <b className="text-[#8e1f2b]">Từ vựng trong bài:</b>
           {wordsParam.map((w) => (
             <span key={w} className="han-sans">
-              <b>{w}</b> {wordPys[w] ? <span className="text-[#5c4f45]">({wordPys[w]})</span> : null}
+              <b>{dzh(w)}</b> {wordPys[w] ? <span className="text-[#5c4f45]">({wordPys[w]})</span> : null}
             </span>
           ))}
         </div>
       )}
       <div className="space-y-3 overflow-x-auto print:overflow-visible">
-        {chars.map((c) => (
-          <div key={c} className="break-inside-avoid">
-            <div className="flex items-center gap-3 text-xs mb-1 min-w-[680px] print:min-w-0">
-              <b className="text-sm">{py[c] ?? ""}</b>
-              {info[c]?.hv && <span className="uppercase">{info[c].hv}</span>}
-              {info[c]?.nv && <span className="text-[#7a6a5e] truncate">{info[c].nv}</span>}
-              <span className="ml-auto"><StrokeSteps ch={c} /></span>
+        {chars.map((c) => {
+          const disp = dzh(c);
+          return (
+            <div key={c} className="break-inside-avoid">
+              <div className="flex items-center gap-3 text-xs mb-1 min-w-[680px] print:min-w-0">
+                <b className="text-sm">{py[c] ?? ""}</b>
+                {(info[disp]?.hv || info[c]?.hv) && <span className="uppercase">{info[disp]?.hv || info[c]?.hv}</span>}
+                {(info[disp]?.nv || info[c]?.nv) && <span className="text-[#7a6a5e] truncate">{info[disp]?.nv || info[c]?.nv}</span>}
+                <span className="ml-auto"><StrokeSteps ch={disp} /></span>
+              </div>
+              <div className="flex">
+                {Array.from({ length: CELLS }).map((_, i) => (
+                  <Grid key={i} size={68}>
+                    {i === 0 && <span className="han text-[52px] leading-none">{disp}</span>}
+                    {i > 0 && i <= TRACE && <span className="han text-[52px] leading-none text-[#d9d2c5]">{disp}</span>}
+                  </Grid>
+                ))}
+              </div>
             </div>
-            <div className="flex">
-              {Array.from({ length: CELLS }).map((_, i) => (
-                <Grid key={i} size={68}>
-                  {i === 0 && <span className="han text-[52px] leading-none">{c}</span>}
-                  {i > 0 && i <= TRACE && <span className="han text-[52px] leading-none text-[#d9d2c5]">{c}</span>}
-                </Grid>
-              ))}
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

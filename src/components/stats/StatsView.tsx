@@ -11,6 +11,8 @@ import type { Word } from "@/lib/types";
 import { resolveItems } from "@/components/review/resolve";
 import { meaningOf } from "@/lib/quiz";
 import { useHz } from "@/components/common/Tone";
+import grammarIndex from "@/data/grammar-index.json";
+import { LEVELS, LEVEL_COLORS, levelLabel } from "@/lib/levels";
 
 function level(xp: number) {
   if (!xp) return "bg-bg-soft";
@@ -37,7 +39,20 @@ export function StatsView() {
     });
   }, [mounted, hard]);
 
-  if (!mounted) return <div className="card h-80 animate-pulse" />;
+  if (!mounted) {
+    return (
+      <div className="space-y-6 animate-pulse" aria-hidden>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          {Array.from({ length: 10 }).map((_, idx) => (
+            <div key={idx} className="card p-4 h-[108px] bg-bg-soft/40" />
+          ))}
+        </div>
+        <div className="card p-5 h-[360px] bg-bg-soft/40" />
+        <div className="card p-5 h-[220px] bg-bg-soft/40" />
+        <div className="card p-5 h-[140px] bg-bg-soft/40" />
+      </div>
+    );
+  }
 
   const cards = Object.values(s.cards);
   const learnedWords = Object.keys(s.cards).filter((k) => k.startsWith("w:")).length;
@@ -52,14 +67,28 @@ export function StatsView() {
   const visibleHard = resolvedDone ? hard.filter((id) => hardWords.has(id)) : hard;
   const grid = heatmapDays(15);
   const studyDays = Object.values(s.xpByDay).filter((v) => v > 0).length;
-  const mockHistory = Object.entries(s.lessons)
+
+  // Bản đồ chinh phục từng cấp HSK 1–9 (đã học qua bài hoặc thi vượt cấp)
+  const levelMastery = LEVELS.map((m) => {
+    const skipped = !!s.skipped[m.level];
+    const prefix = `h${m.level}-l`;
+    const passedInLv = skipped
+      ? m.lessonCount
+      : Object.entries(s.lessons).filter(([k, v]) => k.startsWith(prefix) && v.passed).length;
+    const pct = Math.min(100, Math.round((passedInLv / Math.max(1, m.lessonCount)) * 100));
+    return { ...m, passedInLv, skipped, pct };
+  });
+  const totalRoadmapLessons = LEVELS.reduce((a, m) => a + m.lessonCount, 0);
+  const totalRoadmapDone = levelMastery.reduce((a, m) => a + m.passedInLv, 0);
+  const overallMasteryPct = Math.min(100, Math.round((totalRoadmapDone / Math.max(1, totalRoadmapLessons)) * 100));
+  const allMocks = Object.entries(s.lessons)
     .filter(([k]) => k.startsWith("m:"))
     .map(([k, v]) => {
       const [, lvRaw = "hsk1", atRaw = "0"] = k.split(":");
       return { key: k, level: Number(lvRaw.replace("hsk", "")) || 1, at: Number(atRaw) || 0, best: v.best ?? 0, passed: !!v.passed };
     })
-    .sort((a, b) => b.at - a.at)
-    .slice(0, 8);
+    .sort((a, b) => b.at - a.at);
+  const mockHistory = allMocks.slice(0, 8);
 
   return (
     <div className="space-y-6">
@@ -72,7 +101,7 @@ export function StatsView() {
           [Target, "Chính xác 7 ngày", answered ? `${Math.round((correct / answered) * 100)}%` : "–", "text-jade"],
           [BookCheck, "Bài HSK đã qua", passedLessons, "text-ink"],
           [BookCheck, "Nhập môn 7 ngày", `${starterDays}/7`, "text-jade"],
-          [BookCheck, "Ngữ pháp đã học", `${grammarDone}/95`, "text-gold"],
+          [BookCheck, "Ngữ pháp đã học", `${grammarDone}/${grammarIndex.length}`, "text-gold"],
           [BookCheck, "Chặng đã đạt", chapters, "text-ink"],
           [BookCheck, "Bài đọc / giao tiếp", reads, "text-ink"],
         ].map(([Icon, label, val, cls]) => {
@@ -86,6 +115,43 @@ export function StatsView() {
           );
         })}
       </div>
+
+      <section className="card p-5 space-y-4" data-testid="mastery-map">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <div className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Hành trình Từ Số 0 → Max Level HSK 9</div>
+            <h2 className="text-xl font-extrabold mt-0.5">Bản đồ chinh phục 7 cấp HSK 3.0</h2>
+          </div>
+          <span className="pill bg-primary-soft text-primary font-bold tabular-nums">
+            Toàn trình: {overallMasteryPct}% ({totalRoadmapDone}/{totalRoadmapLessons} bài)
+          </span>
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-3">
+          <Link href="/lo-trinh/nhap-mon/" className="rounded-2xl border border-border bg-bg p-3 hover:border-primary transition space-y-1.5">
+            <div className="flex items-center justify-between text-xs font-bold">
+              <span>Chặng 0 · Nhập môn 7 ngày</span>
+              <span className="tabular-nums text-jade">{starterDays}/7 ngày</span>
+            </div>
+            <div className="h-2 rounded-full bg-bg-soft overflow-hidden">
+              <div className="h-full rounded-full bg-jade transition-all" style={{ width: `${Math.round((starterDays / 7) * 100)}%` }} />
+            </div>
+          </Link>
+          {levelMastery.map((m) => (
+            <Link key={m.level} href={`/lo-trinh/hsk/${m.level}/`} className="rounded-2xl border border-border bg-bg p-3 hover:border-primary transition space-y-1.5">
+              <div className="flex items-center justify-between text-xs font-bold gap-2">
+                <span className="truncate">{levelLabel(m.level)} · {m.short}</span>
+                <span className="tabular-nums shrink-0 text-muted">
+                  {m.skipped ? "Đã vượt cấp ✓" : `${m.passedInLv}/${m.lessonCount} bài (${m.pct}%)`}
+                </span>
+              </div>
+              <div className="h-2 rounded-full bg-bg-soft overflow-hidden">
+                <div className="h-full rounded-full transition-all" style={{ width: `${m.pct}%`, background: LEVEL_COLORS[m.level] }} />
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <section className="card p-5">
         <div className="flex items-end justify-between mb-3">
@@ -107,16 +173,16 @@ export function StatsView() {
 
       <section className="card p-5">
         <div className="flex items-center justify-between gap-3 mb-3">
-          <h2 className="text-xl font-extrabold flex items-center gap-2"><Trophy size={18} className="text-gold" /> Lịch sử thi thử HSK ({mockHistory.length})</h2>
+          <h2 className="text-xl font-extrabold flex items-center gap-2"><Trophy size={18} className="text-gold" /> Lịch sử thi thử HSK ({allMocks.length})</h2>
           <Link href="/thi-thu" className="btn btn-ghost !py-2">Thi thử ngay</Link>
         </div>
         {mockHistory.length === 0 ? (
-          <p className="text-sm text-muted">Chưa có bài thi thử nào. Thử sức với đề mô phỏng HSK 1–6 có tính giờ để kiểm tra cả Nghe, Đọc và Viết.</p>
+          <p className="text-sm text-muted">Chưa có bài thi thử nào. Thử sức với đề mô phỏng HSK 1–9 có tính giờ để kiểm tra cả Nghe, Đọc và Viết.</p>
         ) : (
           <div className="divide-y divide-border text-sm">
             {mockHistory.map((h) => (
               <div key={h.key} className="flex items-center justify-between py-2 gap-2">
-                <span><b>HSK {h.level}</b> · <span className="text-muted">{h.at ? new Date(h.at).toLocaleString("vi-VN") : "—"}</span></span>
+                <span><b>{levelLabel(h.level)}</b> · <span className="text-muted">{h.at ? new Date(h.at).toLocaleString("vi-VN") : "—"}</span></span>
                 <span className={`pill ${h.passed ? "bg-jade-soft text-jade" : "bg-danger-soft text-danger"}`}>{Math.round(h.best * 100)}% · {h.passed ? "Đạt" : "Chưa đạt"}</span>
               </div>
             ))}

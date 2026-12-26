@@ -1,8 +1,8 @@
 "use client";
 import { create } from "zustand";
 import type { User } from "@supabase/supabase-js";
-import { getSupabase, isSupabaseConfigured } from "@/lib/supabase";
-import { mergeProgress } from "@/lib/syncMerge";
+import { isSupabaseConfigured, loadSupabase } from "@/lib/supabase";
+import { compactStateForCloud, mergeProgress } from "@/lib/syncMerge";
 import { DEFAULT_SETTINGS, parseBackup, snapshot, useProgress, type DataState } from "@/store/progress";
 
 export type SyncStatus = "idle" | "syncing" | "synced" | "offline" | "error";
@@ -114,7 +114,7 @@ export const useAuth = create<AuthState>()((set, get) => ({
   setSyncStatus: (syncStatus, errorMsg) => set({ syncStatus, errorMsg }),
 
   signInWithPassword: async (email, password) => {
-    const sb = getSupabase();
+    const sb = await loadSupabase();
     if (!sb) return { ok: false, error: "Chưa cấu hình máy chủ đồng bộ." };
     const { data, error } = await sb.auth.signInWithPassword({ email: email.trim(), password });
     if (error) return { ok: false, error: translateAuthError(error.message) };
@@ -124,7 +124,7 @@ export const useAuth = create<AuthState>()((set, get) => ({
   },
 
   signUpWithPassword: async (email, password) => {
-    const sb = getSupabase();
+    const sb = await loadSupabase();
     if (!sb) return { ok: false, error: "Chưa cấu hình máy chủ đồng bộ." };
     const redirectTo = typeof window !== "undefined" ? `${window.location.origin}/auth/callback/` : undefined;
     const { data, error } = await sb.auth.signUp({
@@ -142,7 +142,7 @@ export const useAuth = create<AuthState>()((set, get) => ({
   },
 
   sendEmailOtp: async (email) => {
-    const sb = getSupabase();
+    const sb = await loadSupabase();
     if (!sb) return { ok: false, error: "Chưa cấu hình máy chủ đồng bộ." };
     const redirectTo = typeof window !== "undefined" ? `${window.location.origin}/auth/callback/` : undefined;
     const { error } = await sb.auth.signInWithOtp({
@@ -154,7 +154,7 @@ export const useAuth = create<AuthState>()((set, get) => ({
   },
 
   verifyEmailOtp: async (email, token) => {
-    const sb = getSupabase();
+    const sb = await loadSupabase();
     if (!sb) return { ok: false, error: "Chưa cấu hình máy chủ đồng bộ." };
     const cleanEmail = email.trim();
     const cleanToken = token.trim();
@@ -169,7 +169,7 @@ export const useAuth = create<AuthState>()((set, get) => ({
   },
 
   signInWithOAuth: async (provider) => {
-    const sb = getSupabase();
+    const sb = await loadSupabase();
     if (!sb) return { ok: false, error: "Chưa cấu hình máy chủ đồng bộ." };
     const redirectTo = typeof window !== "undefined" ? `${window.location.origin}/auth/callback/` : undefined;
     const { error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo } });
@@ -181,7 +181,7 @@ export const useAuth = create<AuthState>()((set, get) => ({
     if (syncInFlight) return syncInFlight;
     const myEpoch = authEpoch;
     syncInFlight = (async () => {
-      const sb = getSupabase();
+      const sb = await loadSupabase();
       if (!sb) return false;
       if (typeof navigator !== "undefined" && !navigator.onLine) {
         set({ syncStatus: "offline" });
@@ -203,61 +203,74 @@ export const useAuth = create<AuthState>()((set, get) => ({
       set({ syncStatus: "syncing", errorMsg: undefined });
 
       try {
-        const { data: row, error: selErr } = await sb
-          .from("user_progress")
-          .select("state, revision, updated_at")
-          .eq("user_id", sessionUser.id)
-          .maybeSingle();
+        // Vòng lặp khóa lạc quan (Optimistic CAS theo revision): nếu thiết bị khác ghi chen ngang sẽ tự đọc lại & gộp lại
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const { data: row, error: selErr } = await sb
+            .from("user_progress")
+            .select("state, revision, updated_at")
+            .eq("user_id", sessionUser.id)
+            .maybeSingle();
 
-        if (selErr) throw selErr;
-        if (myEpoch !== authEpoch) return false;
+          if (selErr) throw selErr;
+          if (myEpoch !== authEpoch) return false;
 
-        const localSnap = snapshot(useProgress.getState());
-        const localFp = stateFingerprint(localSnap);
+          const localSnap = snapshot(useProgress.getState());
+          const localFp = stateFingerprint(localSnap);
 
-        if (row && row.state) {
-          const remoteParsed = parseBackup(row.state);
-          if (remoteParsed) {
-            const merged = mergeProgress(localSnap, remoteParsed, { baseNotebook: lastBaseNotebook });
-            const mergedFp = stateFingerprint(merged);
-            const remoteFp = stateFingerprint({
-              ...merged,
-              ...remoteParsed,
-              settings: { ...DEFAULT_SETTINGS, ...(remoteParsed.settings ?? {}) },
-            } as DataState);
+          if (row && row.state) {
+            const remoteParsed = parseBackup(row.state);
+            const curRev = Number(row.revision ?? 1);
+            const nextRev = curRev + 1;
+            if (remoteParsed) {
+              const merged = mergeProgress(localSnap, remoteParsed, { baseNotebook: lastBaseNotebook });
+              const mergedFp = stateFingerprint(merged);
+              const remoteFp = stateFingerprint({
+                ...merged,
+                ...remoteParsed,
+                settings: { ...DEFAULT_SETTINGS, ...(remoteParsed.settings ?? {}) },
+              } as DataState);
 
-            if (mergedFp !== localFp) {
-              useProgress.getState().applyMergedState(merged);
-            }
-            if (mergedFp !== remoteFp) {
-              const nextRev = Number(row.revision ?? 1) + 1;
-              const { error: upErr } = await sb
+              if (mergedFp !== localFp) {
+                useProgress.getState().applyMergedState(merged);
+              }
+              if (mergedFp !== remoteFp) {
+                const { data: updated, error: upErr } = await sb
+                  .from("user_progress")
+                  .update({ user_id: sessionUser.id, state: compactStateForCloud(merged), revision: nextRev })
+                  .eq("user_id", sessionUser.id)
+                  .eq("revision", curRev)
+                  .select("revision");
+                if (upErr) throw upErr;
+                if (myEpoch !== authEpoch) return false;
+                if (Array.isArray(updated) && updated.length === 0 && attempt < 2) {
+                  continue; // revision vừa đổi bởi thiết bị khác -> đọc lại & gộp lại
+                }
+              }
+              lastSyncedFingerprint = mergedFp;
+              lastBaseNotebook = merged.notebook;
+            } else {
+              const { data: updated, error: upErr } = await sb
                 .from("user_progress")
-                .upsert({ user_id: sessionUser.id, state: merged, revision: nextRev }, { onConflict: "user_id" });
+                .update({ user_id: sessionUser.id, state: compactStateForCloud(localSnap), revision: nextRev })
+                .eq("user_id", sessionUser.id)
+                .eq("revision", curRev)
+                .select("revision");
               if (upErr) throw upErr;
               if (myEpoch !== authEpoch) return false;
+              if (Array.isArray(updated) && updated.length === 0 && attempt < 2) continue;
+              lastSyncedFingerprint = localFp;
+              lastBaseNotebook = localSnap.notebook;
             }
-            lastSyncedFingerprint = mergedFp;
-            lastBaseNotebook = merged.notebook;
           } else {
-            // Dòng từ xa rỗng `{}` -> ghi dữ liệu máy hiện tại lên
-            const { error: upErr } = await sb
+            const { error: insErr } = await sb
               .from("user_progress")
-              .upsert({ user_id: sessionUser.id, state: localSnap, revision: Number(row.revision ?? 0) + 1 }, { onConflict: "user_id" });
-            if (upErr) throw upErr;
+              .upsert({ user_id: sessionUser.id, state: compactStateForCloud(localSnap), revision: 1 }, { onConflict: "user_id" });
+            if (insErr) throw insErr;
             if (myEpoch !== authEpoch) return false;
             lastSyncedFingerprint = localFp;
             lastBaseNotebook = localSnap.notebook;
           }
-        } else {
-          // Lần đầu tiên đăng nhập tài khoản mới -> đưa tiến độ đang học trên máy lên mây
-          const { error: insErr } = await sb
-            .from("user_progress")
-            .upsert({ user_id: sessionUser.id, state: localSnap, revision: 1 }, { onConflict: "user_id" });
-          if (insErr) throw insErr;
-          if (myEpoch !== authEpoch) return false;
-          lastSyncedFingerprint = localFp;
-          lastBaseNotebook = localSnap.notebook;
+          break;
         }
 
         if (myEpoch !== authEpoch) return false;
@@ -277,7 +290,7 @@ export const useAuth = create<AuthState>()((set, get) => ({
   },
 
   overwriteCloudState: async (snap) => {
-    const sb = getSupabase();
+    const sb = await loadSupabase();
     if (!sb || !get().user) return false;
     if (typeof navigator !== "undefined" && !navigator.onLine) {
       set({ syncStatus: "offline" });
@@ -299,7 +312,7 @@ export const useAuth = create<AuthState>()((set, get) => ({
       const nextRev = Number(row?.revision ?? 0) + 1;
       const { error: upErr } = await sb
         .from("user_progress")
-        .upsert({ user_id: sessionUser.id, state: snap, revision: nextRev }, { onConflict: "user_id" });
+        .upsert({ user_id: sessionUser.id, state: compactStateForCloud(snap), revision: nextRev }, { onConflict: "user_id" });
       if (upErr) throw upErr;
       lastSyncedFingerprint = stateFingerprint(snap);
       lastBaseNotebook = snap.notebook;
@@ -313,7 +326,7 @@ export const useAuth = create<AuthState>()((set, get) => ({
   },
 
   signOut: async (opts) => {
-    const sb = getSupabase();
+    const sb = await loadSupabase();
     authEpoch++;
     lastSyncedFingerprint = "";
     lastBaseNotebook = undefined;
@@ -326,7 +339,7 @@ export const useAuth = create<AuthState>()((set, get) => ({
   },
 
   deleteCloudData: async () => {
-    const sb = getSupabase();
+    const sb = await loadSupabase();
     const u = get().user;
     if (!sb || !u) return { ok: false, error: "Bạn chưa đăng nhập." };
     const { error } = await sb.from("user_progress").delete().eq("user_id", u.id);

@@ -124,7 +124,7 @@ test.describe("NopoChin v3.5 (v7-operations) — Responsive, Phồn thể, Ẩn 
     await expect(page.locator("button .han-sans").first()).toHaveText("家");
 
     await page.goto("/cong-cu/shadowing/?text=" + encodeURIComponent("你好！") + "&vi=" + encodeURIComponent("Xin chào!"));
-    await expect(page.getByRole("link", { name: /Về kho 360 câu mẫu HSK 1–6/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Về kho 420 câu mẫu HSK 1–9/ })).toBeVisible();
     await expect(page.getByText("Xin chào!")).toBeVisible();
   });
 

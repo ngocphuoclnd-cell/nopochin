@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Volume2, Check, X as XIcon, ArrowRight, Eye, EyeOff } from "lucide-react";
-import { pinyin } from "pinyin-pro";
 import type { Question } from "@/lib/quiz";
 import { QTYPE_LABEL, meaningOf, checkOrder } from "@/lib/quiz";
 import { checkPinyin, redupNeutralPinyin, stripTones } from "@/lib/pinyin";
@@ -74,13 +73,31 @@ function applyNeutralToArray(hanStr: string, arr: string[]): string[] {
   return out;
 }
 
-/** Hiển thị câu hoặc cụm chữ Hán kèm ruby Pinyin phía trên (ưu tiên câu đầy đủ trước khi đục lỗ để giữ đúng chữ đa âm & biến điệu) */
+type PinyinArrayFn = (text: string, opts: { type: "array" }) => string[];
+let cachedQuizPy: PinyinArrayFn | null = null;
+
+/** Hiển thị câu hoặc cụm chữ Hán kèm ruby Pinyin phía trên (tải lười pinyin-pro khi bật Pinyin) */
 function HanziWithRuby({ text, fullZh, showPy }: { text: string; fullZh?: string; showPy: boolean }) {
-  if (!showPy) return <>{text}</>;
+  const [pyFn, setPyFn] = useState<PinyinArrayFn | null>(() => cachedQuizPy);
+  useEffect(() => {
+    if (!showPy || pyFn) return;
+    let active = true;
+    import("pinyin-pro")
+      .then((m) => {
+        cachedQuizPy = m.pinyin as unknown as PinyinArrayFn;
+        if (active) setPyFn(() => cachedQuizPy);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [showPy, pyFn]);
+
+  if (!showPy || !pyFn) return <>{text}</>;
   const chars = [...text];
   const refChars = fullZh && [...fullZh].length === chars.length ? [...fullZh] : chars;
   const hanOnly = refChars.filter((c) => /\p{Script=Han}/u.test(c)).join("");
-  const hanPy = hanOnly ? applyNeutralToArray(hanOnly, pinyin(hanOnly, { type: "array" })) : [];
+  const hanPy = hanOnly ? applyNeutralToArray(hanOnly, pyFn(hanOnly, { type: "array" })) : [];
   let hi = 0;
   return (
     <span className="leading-[2.3]">

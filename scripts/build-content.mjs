@@ -314,7 +314,17 @@ for (const f of (await readdir(gDir)).filter((f) => f.endsWith(".json")).sort())
   }
 }
 await writeFile(path.join(OUT, "grammar.json"), JSON.stringify(points, null, 1));
-console.log(`Điểm ngữ pháp: ${points.length}`);
+const grammarIndex = points.map((p) => ({
+  slug: p.slug,
+  level: p.level,
+  order: p.order,
+  title: p.title,
+  titleZh: p.titleZh,
+  focus: p.focus,
+  structures: p.structures,
+}));
+await writeFile(path.join(OUT, "grammar-index.json"), JSON.stringify(grammarIndex));
+console.log(`Điểm ngữ pháp: ${points.length} (index ${(Buffer.byteLength(JSON.stringify(grammarIndex)) / 1024).toFixed(1)} KB)`);
 
 // ---- giao tiếp theo tình huống ----
 const dDir = path.join(CONTENT, "dialogues");
@@ -324,10 +334,19 @@ const strip = (o) => JSON.stringify(o, (k, v) => (v === undefined ? undefined : 
 for (const f of (await readdir(dDir)).filter((f) => f.endsWith(".json")).sort()) {
   const d = JSON.parse(await readFile(path.join(dDir, f), "utf8"));
   const withTokens = (x) => ({ ...x, py: pinyinZh(x.zh), tokens: segment(x.zh, d.level) });
+  const inlinePy = (txt) => {
+    const segs = txt.match(/\p{Script=Han}+/gu);
+    return segs?.length ? segs.map((s) => pinyinZh(s)).join(" · ") : "";
+  };
   const out = {
     ...d,
     phrases: d.phrases.map(withTokens),
     dialogue: { ...d.dialogue, lines: d.dialogue.lines.map(withTokens) },
+    quiz: (d.quiz ?? []).map((q) => ({
+      ...q,
+      qPy: inlinePy(q.q),
+      optionsPy: q.options.map((o) => inlinePy(o)),
+    })),
     order_tasks: (d.order_tasks ?? []).map((item) => {
       const zh = typeof item === "string" ? item : item.zh;
       const vi = typeof item === "string" ? undefined : item.vi;

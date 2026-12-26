@@ -60,7 +60,7 @@ test.describe("NopoChin v3.0 — trọn bộ nâng cấp 3 lớp", () => {
 
   test("Lớp 3: Trợ lý AI chấm đặt câu bắt lỗi trật tự Việt -> Trung và đối thoại nhập vai HSK", async ({ page }) => {
     await page.goto("/cong-cu/tro-ly-ai/");
-    await expect(page.getByRole("heading", { level: 1, name: /Luyện đặt câu & Nhập vai AI/ })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: /Đặt câu.*Nhập vai/ })).toBeVisible();
 
     await page.getByTestId("ai-sentence-input").fill("我去北京明天");
     await page.getByTestId("ai-sentence-submit").click();

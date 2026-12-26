@@ -19,12 +19,21 @@ export function RolePlay({ roles, lines }: { roles: string[]; lines: RoleLine[] 
   const [heard, setHeard] = useState<Record<number, string>>({});
   const [audio, setAudio] = useState<Record<number, string>>({});
   const stopRef = useRef<() => void>(() => {});
+  const audioUrlsRef = useRef<Record<number, string>>({});
+  const rewardedRef = useRef(false);
   const showPinyin = useProgress((s) => s.settings.showPinyin);
   const dzh = useDisplayZh();
   const logActivity = useProgress((s) => s.logActivity);
   const addXp = useProgress((s) => s.addXp);
   const done = i >= lines.length;
   const line = lines[i];
+
+  const revokeAllAudio = () => {
+    for (const url of Object.values(audioUrlsRef.current)) {
+      URL.revokeObjectURL(url);
+    }
+    audioUrlsRef.current = {};
+  };
 
   // lượt của máy: đọc rồi tự chuyển sang lượt kế tiếp
   useEffect(() => {
@@ -34,7 +43,18 @@ export function RolePlay({ roles, lines }: { roles: string[]; lines: RoleLine[] 
     return () => { cancelled = true; };
   }, [me, i, done, line, lines]);
 
-  useEffect(() => () => stopSpeaking(), []);
+  // thưởng XP đúng 1 lần khi hoàn thành toàn bộ lượt hội thoại nhập vai
+  useEffect(() => {
+    if (done && me !== null && !rewardedRef.current) {
+      rewardedRef.current = true;
+      addXp(5);
+    }
+  }, [done, me, addXp]);
+
+  useEffect(() => () => {
+    stopSpeaking();
+    revokeAllAudio();
+  }, []);
 
   const record = async () => {
     try {
@@ -42,6 +62,8 @@ export function RolePlay({ roles, lines }: { roles: string[]; lines: RoleLine[] 
       const { stop, result } = await recordOnce(Math.max(4000, [...line.zh].length * 650), () => setRecording(false));
       stopRef.current = stop;
       const r = await result;
+      if (audioUrlsRef.current[i]) URL.revokeObjectURL(audioUrlsRef.current[i]);
+      audioUrlsRef.current[i] = r.url;
       setAudio((a) => ({ ...a, [i]: r.url }));
       logActivity("speak");
       if (r.transcript) {
@@ -56,7 +78,7 @@ export function RolePlay({ roles, lines }: { roles: string[]; lines: RoleLine[] 
   };
 
   const next = () => { setReveal(false); setI((x) => x + 1); };
-  const restart = () => { setI(0); setReveal(false); setScores({}); setHeard({}); setAudio({}); };
+  const restart = () => { revokeAllAudio(); rewardedRef.current = false; setI(0); setReveal(false); setScores({}); setHeard({}); setAudio({}); };
 
   if (me === null) {
     return (
@@ -85,7 +107,7 @@ export function RolePlay({ roles, lines }: { roles: string[]; lines: RoleLine[] 
           <p className="text-muted mt-2">Hãy luyện lại vài lần đến khi nói trôi chảy không cần nhìn câu.</p>
         )}
         <div className="flex justify-center gap-2 mt-5">
-          <button onClick={() => { restart(); addXp(5); }} className="btn btn-primary"><RotateCcw size={16} /> Luyện lại</button>
+          <button onClick={restart} className="btn btn-primary"><RotateCcw size={16} /> Luyện lại</button>
           <button onClick={() => { setMe(me === 0 ? 1 : 0); restart(); }} className="btn btn-ghost">Đổi vai</button>
         </div>
       </div>

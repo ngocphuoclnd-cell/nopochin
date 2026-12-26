@@ -1,15 +1,24 @@
 import { generateText, Output } from "ai";
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { createClient } from "@supabase/supabase-js";
-import { metric } from "@vercel/functions";
+import { ipAddress, metric } from "@vercel/functions";
 import { z } from "zod";
 import { pinyin } from "pinyin-pro";
 import {
   ROLEPLAY_SCENARIOS,
   checkSentenceOffline,
+  computeVerbatimOverlapPct,
+  countHanChars,
+  countWrittenConnectors,
+  gradeEssayOffline,
+  gradeTranslationOffline,
   replyRoleplayOffline,
+  type EssayInput,
+  type EssayTaskType,
   type RoleplayInput,
   type SentenceCheckInput,
+  type TranslationDirection,
+  type TranslationInput,
 } from "@/lib/aiTutor";
 
 // Bộ đếm hạn mức theo ngày trong bộ nhớ instance để bảo vệ khóa GEMINI_API_KEY chung của máy chủ
@@ -41,26 +50,32 @@ async function resolveActor(req: Request): Promise<{ actorKey: string; limit: nu
     }
   }
 
-  const forwarded = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  return { actorKey: `ip:${forwarded}`, limit: QUOTA_GUEST_PER_DAY };
+  const ip =
+    ipAddress(req) ||
+    req.headers.get("x-real-ip")?.trim() ||
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    "local";
+  return { actorKey: `ip:${ip}`, limit: QUOTA_GUEST_PER_DAY };
 }
 
-function peekQuota(actorKey: string, limit: number): { allowed: boolean; remaining: number } {
+/** Giữ chỗ hạn mức nguyên tử trước khi gọi Gemini để tránh race condition khi bắn nhiều request đồng thời */
+function reserveQuota(actorKey: string, limit: number): { allowed: boolean; remaining: number } {
   const day = todayUtc();
   if (quotaMap.size > 5000) quotaMap.clear();
   const cur = quotaMap.get(actorKey);
   const used = cur && cur.day === day ? cur.count : 0;
   if (used >= limit) return { allowed: false, remaining: 0 };
-  return { allowed: true, remaining: Math.max(0, limit - used) };
-}
-
-function consumeQuota(actorKey: string, limit: number): number {
-  const day = todayUtc();
-  const cur = quotaMap.get(actorKey);
-  const used = cur && cur.day === day ? cur.count : 0;
   const next = used + 1;
   quotaMap.set(actorKey, { day, count: next });
-  return Math.max(0, limit - next);
+  return { allowed: true, remaining: Math.max(0, limit - next) };
+}
+
+function refundQuota(actorKey: string): void {
+  const day = todayUtc();
+  const cur = quotaMap.get(actorKey);
+  if (cur && cur.day === day && cur.count > 0) {
+    quotaMap.set(actorKey, { day, count: cur.count - 1 });
+  }
 }
 
 function isAuthKeyError(err: unknown): boolean {
@@ -89,7 +104,44 @@ const roleplaySchema = z.object({
   correctionVi: z.string().optional(),
 });
 
+const translationSchema = z.object({
+  score: z.number().min(0).max(100),
+  accuracy: z.number().min(0).max(100),
+  fluency: z.number().min(0).max(100),
+  register: z.number().min(0).max(100),
+  referenceTarget: z.string(),
+  feedbackVi: z.string(),
+  notesVi: z.array(z.string()).max(5),
+  upgradedTerms: z
+    .array(z.object({ from: z.string(), to: z.string(), noteVi: z.string() }))
+    .max(4)
+    .optional(),
+});
+
+const essaySchema = z.object({
+  score: z.number().min(0).max(100),
+  content: z.number().min(0).max(100),
+  grammar: z.number().min(0).max(100),
+  vocabulary: z.number().min(0).max(100),
+  coherence: z.number().min(0).max(100),
+  feedbackVi: z.string(),
+  strengthsVi: z.array(z.string()).max(4),
+  issuesVi: z.array(z.string()).max(5),
+  polishedZh: z.string(),
+  writtenUpgrades: z
+    .array(z.object({ spoken: z.string(), written: z.string(), noteVi: z.string() }))
+    .max(5)
+    .optional(),
+});
+
 const CANDIDATE_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash"] as const;
+
+type TutorMode = "sentence" | "roleplay" | "translate" | "essay";
+
+function parseMode(raw: unknown): TutorMode {
+  if (raw === "roleplay" || raw === "translate" || raw === "essay") return raw;
+  return "sentence";
+}
 
 export async function POST(request: Request) {
   const startedAt = performance.now();
@@ -98,12 +150,13 @@ export async function POST(request: Request) {
     return Response.json({ error: "Dữ liệu gửi lên không hợp lệ." }, { status: 400 });
   }
 
-  const mode = body.mode === "roleplay" ? "roleplay" : "sentence";
+  const mode = parseMode(body.mode);
   const byokKey = (request.headers.get("x-user-gemini-key") ?? "").trim();
   const serverKey = (process.env.GEMINI_API_KEY ?? process.env.GOOGLE_GENERATIVE_AI_API_KEY ?? "").trim();
   const apiKey = byokKey || serverKey;
 
   try {
+    // ========== 1. CHẤM ĐẶT CÂU ==========
     if (mode === "sentence") {
       const sentence = typeof body.sentence === "string" ? body.sentence.trim().slice(0, 300) : "";
       const target = typeof body.target === "string" ? body.target.trim().slice(0, 80) : undefined;
@@ -116,16 +169,17 @@ export async function POST(request: Request) {
 
       if (!apiKey) {
         metric("ai_tutor.requests", 1, { mode, outcome: "offline_no_key" });
-        return Response.json(checkSentenceOffline(input));
+        return Response.json(checkSentenceOffline(input, pinyin));
       }
 
       let actor: { actorKey: string; limit: number } | undefined;
+      let reservedRemaining: number | undefined;
       if (!byokKey) {
         actor = await resolveActor(request);
-        const q = peekQuota(actor.actorKey, actor.limit);
+        const q = reserveQuota(actor.actorKey, actor.limit);
         if (!q.allowed) {
           metric("ai_tutor.requests", 1, { mode, outcome: "quota_exceeded" });
-          const fb = checkSentenceOffline(input);
+          const fb = checkSentenceOffline(input, pinyin);
           return Response.json({
             ...fb,
             quotaRemaining: 0,
@@ -135,12 +189,13 @@ export async function POST(request: Request) {
                 : "Bạn đã dùng hết 30 lượt AI miễn phí hôm nay — hệ thống tự chuyển sang chấm cấu trúc nhanh Offline.",
           });
         }
+        reservedRemaining = q.remaining;
       }
 
       const google = createGoogleGenerativeAI({ apiKey });
       const prompt = [
         "Bạn là giáo viên bản ngữ tiếng Trung chuyên dạy cho học viên người Việt Nam trên nền tảng NopoChin.",
-        `Cấp độ người học: HSK ${level}.`,
+        `Cấp độ người học: ${level === 7 ? "HSK 7–9 (C1–C2)" : `HSK ${level}`}.`,
         target ? `Từ vựng / cấu trúc bắt buộc sử dụng: ${target}${grammarTitle ? ` (${grammarTitle})` : ""}.` : "",
         `Câu của học viên: "${sentence}"`,
         "Nhiệm vụ:",
@@ -148,7 +203,7 @@ export async function POST(request: Request) {
         "2. Đưa ra câu sửa chuẩn tự nhiên bằng chữ Hán giản thể (correctedZh) và nghĩa tiếng Việt (meaningVi).",
         "3. Nhận xét ngắn gọn, khích lệ bằng tiếng Việt (praiseVi).",
         "4. Nếu học viên mắc lỗi tư duy dịch từng chữ từ tiếng Việt sang tiếng Trung (sai vị trí trạng ngữ thời gian/địa điểm, nhầm 不/没, dùng 是 trước tính từ, thiếu bổ ngữ sau 把, sai lượng từ...), hãy giải thích rõ ở vietnameseTrapVi; nếu câu đã hoàn hảo thì bỏ trống vietnameseTrapVi.",
-        "5. Gợi ý thêm 1 cách diễn đạt tự nhiên khác của người bản xứ phù hợp cấp độ ở alternativeZh.",
+        `5. Gợi ý thêm 1 cách diễn đạt tự nhiên khác phù hợp từ vựng tối đa ${level >= 6 ? "HSK 7–9" : `HSK ${level + 1}`} ở alternativeZh.`,
       ]
         .filter(Boolean)
         .join("\n");
@@ -164,7 +219,6 @@ export async function POST(request: Request) {
             temperature: 0.25,
             abortSignal: AbortSignal.timeout(9000),
           });
-          const remaining = actor ? consumeQuota(actor.actorKey, actor.limit) : undefined;
           metric("ai_tutor.requests", 1, { mode, outcome: "gemini_ok" });
           return Response.json({
             source: "gemini",
@@ -172,28 +226,226 @@ export async function POST(request: Request) {
             ...output,
             correctedPy: pinyin(output.correctedZh),
             alternativePy: output.alternativeZh ? pinyin(output.alternativeZh) : undefined,
-            quotaRemaining: remaining,
+            quotaRemaining: reservedRemaining,
           });
         } catch (err) {
           if (byokKey && isAuthKeyError(err)) {
             byokInvalid = true;
             break;
           }
-          // thử model dự phòng tiếp theo
         }
       }
 
+      if (actor) refundQuota(actor.actorKey);
       if (byokInvalid) {
         metric("ai_tutor.requests", 1, { mode, outcome: "byok_invalid" });
         return Response.json({ error: "Khóa Gemini cá nhân không hợp lệ hoặc đã hết hạn." }, { status: 401 });
       }
 
       metric("ai_tutor.requests", 1, { mode, outcome: "gemini_fallback_offline" });
-      return Response.json(checkSentenceOffline(input));
+      return Response.json(checkSentenceOffline(input, pinyin));
     }
 
-    // ---------- CHẾ ĐỘ HỘI THOẠI NHẬP VAI ----------
-    const userMessage = typeof body.userMessage === "string" ? body.userMessage.trim().slice(0, 300) : "";
+    // ========== 2. BIÊN – PHIÊN DỊCH VIỆT ↔ TRUNG ==========
+    if (mode === "translate") {
+      const direction: TranslationDirection = body.direction === "zh2vi" ? "zh2vi" : "vi2zh";
+      const sourceText = typeof body.sourceText === "string" ? body.sourceText.trim().slice(0, 600) : "";
+      const userTranslation = typeof body.userTranslation === "string" ? body.userTranslation.trim().slice(0, 800) : "";
+      const referenceTarget = typeof body.referenceTarget === "string" ? body.referenceTarget.trim().slice(0, 800) : undefined;
+      const keywords = Array.isArray(body.keywords)
+        ? (body.keywords as unknown[]).filter((k): k is string => typeof k === "string").slice(0, 8)
+        : undefined;
+      const level = Math.min(7, Math.max(1, Number(body.level) || 5));
+
+      if (!sourceText || !userTranslation) {
+        return Response.json({ error: "Vui lòng nhập đủ câu gốc và bản dịch của bạn." }, { status: 400 });
+      }
+
+      const input: TranslationInput = { direction, sourceText, userTranslation, referenceTarget, keywords, level };
+      if (!apiKey) {
+        metric("ai_tutor.requests", 1, { mode, outcome: "offline_no_key" });
+        return Response.json(gradeTranslationOffline(input, pinyin));
+      }
+
+      let actor: { actorKey: string; limit: number } | undefined;
+      let reservedRemaining: number | undefined;
+      if (!byokKey) {
+        actor = await resolveActor(request);
+        const q = reserveQuota(actor.actorKey, actor.limit);
+        if (!q.allowed) {
+          metric("ai_tutor.requests", 1, { mode, outcome: "quota_exceeded" });
+          return Response.json({
+            ...gradeTranslationOffline(input, pinyin),
+            quotaRemaining: 0,
+            noteVi: "Đã hết lượt AI miễn phí hôm nay — hệ thống tự chuyển sang chấm biên dịch nhanh Offline.",
+          });
+        }
+        reservedRemaining = q.remaining;
+      }
+
+      const google = createGoogleGenerativeAI({ apiKey });
+      const dirDesc =
+        direction === "vi2zh"
+          ? "Dịch từ TIẾNG VIỆT sang TIẾNG TRUNG GIẢN THỂ (ưu tiên tự nhiên bản xứ, tránh dịch word-by-word)."
+          : "Dịch từ TIẾNG TRUNG sang TIẾNG VIỆT (ưu tiên thoát ý, giữ đúng sắc thái văn phong chuyên ngành).";
+
+      const prompt = [
+        "Bạn là chuyên gia biên – phiên dịch cao cấp Trung – Việt (HSK 7–9 / C1–C2) trên nền tảng NopoChin.",
+        `Hướng dịch: ${dirDesc}`,
+        `Cấp độ mục tiêu: ${level === 7 ? "HSK 7–9 (C1–C2)" : `HSK ${level}`}.`,
+        `Văn bản gốc: "${sourceText}"`,
+        `Bản dịch của học viên: "${userTranslation}"`,
+        referenceTarget ? `Bản dịch tham khảo gợi ý (không bắt buộc giống hệt từng chữ): "${referenceTarget}"` : "",
+        "Hãy chấm theo 3 trục (thang 0..100): accuracy (độ chính xác nghĩa), fluency (độ tự nhiên ngôn ngữ đích), register (độ khớp văn phong khẩu ngữ/văn viết) và điểm tổng score.",
+        "Trả về referenceTarget là bản dịch chuẩn tự nhiên nhất, feedbackVi nhận xét tổng quan, notesVi (2–4 gạch đầu dòng chỉ rõ chỗ dịch sát quá hoặc chọn từ hay), và upgradedTerms (tối đa 4 cặp cụm từ cần nâng cấp).",
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      let byokInvalid = false;
+      for (const modelId of CANDIDATE_MODELS) {
+        try {
+          const { output } = await generateText({
+            model: google(modelId),
+            output: Output.object({ schema: translationSchema }),
+            prompt,
+            maxOutputTokens: 1200,
+            temperature: 0.25,
+            abortSignal: AbortSignal.timeout(11000),
+          });
+          metric("ai_tutor.requests", 1, { mode, outcome: "gemini_ok" });
+          return Response.json({
+            source: "gemini",
+            modelUsed: modelId,
+            ...output,
+            referencePy: direction === "vi2zh" ? pinyin(output.referenceTarget) : undefined,
+            quotaRemaining: reservedRemaining,
+          });
+        } catch (err) {
+          if (byokKey && isAuthKeyError(err)) {
+            byokInvalid = true;
+            break;
+          }
+        }
+      }
+
+      if (actor) refundQuota(actor.actorKey);
+      if (byokInvalid) {
+        metric("ai_tutor.requests", 1, { mode, outcome: "byok_invalid" });
+        return Response.json({ error: "Khóa Gemini cá nhân không hợp lệ hoặc đã hết hạn." }, { status: 401 });
+      }
+      metric("ai_tutor.requests", 1, { mode, outcome: "gemini_fallback_offline" });
+      return Response.json(gradeTranslationOffline(input, pinyin));
+    }
+
+    // ========== 3. VIẾT LUẬN HSK 4–9 & TÓM TẮT HSK 6 (缩写) ==========
+    if (mode === "essay") {
+      const taskType: EssayTaskType =
+        body.taskType === "hsk6_summary" || body.taskType === "hsk79_essay" ? body.taskType : "hsk45_para";
+      const title = typeof body.title === "string" ? body.title.trim().slice(0, 140) : "Bài viết tiếng Trung";
+      const promptVi = typeof body.promptVi === "string" ? body.promptVi.trim().slice(0, 400) : "";
+      const essay = typeof body.essay === "string" ? body.essay.trim().slice(0, 1600) : "";
+      const sourcePassage = typeof body.sourcePassage === "string" ? body.sourcePassage.trim().slice(0, 1600) : undefined;
+      const keywords = Array.isArray(body.keywords)
+        ? (body.keywords as unknown[]).filter((k): k is string => typeof k === "string").slice(0, 8)
+        : undefined;
+      const minChars = Number(body.minChars) || 80;
+      const maxChars = Number(body.maxChars) || 600;
+      const level = Math.min(7, Math.max(4, Number(body.level) || 6));
+
+      if (!essay) {
+        return Response.json({ error: "Vui lòng nhập bài viết tiếng Trung cần chấm." }, { status: 400 });
+      }
+
+      const input: EssayInput = { taskType, title, promptVi, essay, sourcePassage, keywords, minChars, maxChars, level };
+      const hanCharCount = countHanChars(essay);
+      const connectorsUsed = countWrittenConnectors(essay);
+      const verbatimOverlapPct =
+        taskType === "hsk6_summary" && sourcePassage ? computeVerbatimOverlapPct(essay, sourcePassage) : undefined;
+
+      if (!apiKey) {
+        metric("ai_tutor.requests", 1, { mode, outcome: "offline_no_key" });
+        return Response.json(gradeEssayOffline(input));
+      }
+
+      let actor: { actorKey: string; limit: number } | undefined;
+      let reservedRemaining: number | undefined;
+      if (!byokKey) {
+        actor = await resolveActor(request);
+        const q = reserveQuota(actor.actorKey, actor.limit);
+        if (!q.allowed) {
+          metric("ai_tutor.requests", 1, { mode, outcome: "quota_exceeded" });
+          return Response.json({
+            ...gradeEssayOffline(input),
+            quotaRemaining: 0,
+            noteVi: "Đã hết lượt AI miễn phí hôm nay — hệ thống tự chuyển sang chấm rubric bài viết Offline.",
+          });
+        }
+        reservedRemaining = q.remaining;
+      }
+
+      const google = createGoogleGenerativeAI({ apiKey });
+      const taskLabel =
+        taskType === "hsk6_summary"
+          ? "HSK 6 缩写 (Đọc văn bản rồi tóm tắt bằng lời của chính mình, không thêm bình luận ngoài bài, không chép nguyên văn)."
+          : taskType === "hsk79_essay"
+          ? "HSK 7–9 Nghị luận học thuật C1–C2 (lập luận sắc bén, dùng văn viết 书面语, kết cấu Mở–Thân–Kết rõ ràng)."
+          : "HSK 4–5 Đoạn văn ngắn kết hợp đủ các từ khóa cho trước.";
+
+      const prompt = [
+        "Bạn là giám khảo chấm thi viết HSK cấp cao (HSK 4–9) cho học viên Việt Nam trên NopoChin.",
+        `Dạng bài: ${taskLabel}`,
+        `Đề bài: ${title}. ${promptVi}`,
+        `Khung độ dài yêu cầu: ${minChars}–${maxChars} chữ Hán (học viên viết ${hanCharCount} chữ Hán).`,
+        keywords?.length ? `Từ khóa yêu cầu: ${keywords.join(", ")}` : "",
+        sourcePassage ? `Văn bản gốc (HSK 6 缩写): "${sourcePassage}"\nTỷ lệ trùng 4 chữ liên tiếp đo được: ${verbatimOverlapPct ?? 0}%.` : "",
+        `Bài viết của học viên:\n"""\n${essay}\n"""`,
+        "Hãy chấm thang 0..100 cho 4 tiêu chí: content (nội dung & bám đề), grammar (ngữ pháp & cấu trúc), vocabulary (từ vựng & văn viết 书面语), coherence (mạch lạc & bố cục), và điểm tổng score.",
+        "Trả về bằng tiếng Việt: feedbackVi, strengthsVi (2–3 điểm mạnh), issuesVi (2–4 lỗi cụ thể + cách sửa), writtenUpgrades (nâng cấp từ khẩu ngữ lên 书面语 nếu có), và polishedZh là phiên bản biên tập mượt chuẩn bản xứ bằng chữ Hán giản thể giữ đúng ý của học viên.",
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      let byokInvalid = false;
+      for (const modelId of CANDIDATE_MODELS) {
+        try {
+          const { output } = await generateText({
+            model: google(modelId),
+            output: Output.object({ schema: essaySchema }),
+            prompt,
+            maxOutputTokens: 2048,
+            temperature: 0.3,
+            abortSignal: AbortSignal.timeout(14000),
+          });
+          metric("ai_tutor.requests", 1, { mode, outcome: "gemini_ok" });
+          return Response.json({
+            source: "gemini",
+            modelUsed: modelId,
+            ...output,
+            hanCharCount,
+            verbatimOverlapPct,
+            connectorsUsed,
+            quotaRemaining: reservedRemaining,
+          });
+        } catch (err) {
+          if (byokKey && isAuthKeyError(err)) {
+            byokInvalid = true;
+            break;
+          }
+        }
+      }
+
+      if (actor) refundQuota(actor.actorKey);
+      if (byokInvalid) {
+        metric("ai_tutor.requests", 1, { mode, outcome: "byok_invalid" });
+        return Response.json({ error: "Khóa Gemini cá nhân không hợp lệ hoặc đã hết hạn." }, { status: 401 });
+      }
+      metric("ai_tutor.requests", 1, { mode, outcome: "gemini_fallback_offline" });
+      return Response.json(gradeEssayOffline(input));
+    }
+
+    // ========== 4. HỘI THOẠI NHẬP VAI (HỖ TRỢ ĐẾN 16 LƯỢT & HSK 7–9) ==========
+    const userMessage = typeof body.userMessage === "string" ? body.userMessage.trim().slice(0, 350) : "";
     const scenarioId = typeof body.scenarioId === "string" ? body.scenarioId : "ket-ban";
     const matchedScenario = ROLEPLAY_SCENARIOS.find((s) => s.id === scenarioId) ?? ROLEPLAY_SCENARIOS[0];
     const scenarioTitle = matchedScenario.title;
@@ -201,13 +453,13 @@ export async function POST(request: Request) {
     const level = Math.min(7, Math.max(1, Number(body.level) || matchedScenario.level));
     const history: { role: "user" | "assistant"; zh: string }[] = Array.isArray(body.history)
       ? (body.history as unknown[])
-          .slice(-6)
+          .slice(-16)
           .filter((m): m is { role: "user" | "assistant"; zh: string } => {
             if (!m || typeof m !== "object") return false;
             const rec = m as Record<string, unknown>;
             return (rec.role === "user" || rec.role === "assistant") && typeof rec.zh === "string";
           })
-          .map((m) => ({ role: m.role, zh: m.zh.slice(0, 220) }))
+          .map((m) => ({ role: m.role, zh: m.zh.slice(0, 320) }))
       : [];
 
     if (!userMessage) {
@@ -217,33 +469,40 @@ export async function POST(request: Request) {
 
     if (!apiKey) {
       metric("ai_tutor.requests", 1, { mode, outcome: "offline_no_key" });
-      return Response.json(replyRoleplayOffline(rpInput));
+      return Response.json(replyRoleplayOffline(rpInput, pinyin));
     }
 
     let rpActor: { actorKey: string; limit: number } | undefined;
+    let rpRemaining: number | undefined;
     if (!byokKey) {
       rpActor = await resolveActor(request);
-      const q = peekQuota(rpActor.actorKey, rpActor.limit);
+      const q = reserveQuota(rpActor.actorKey, rpActor.limit);
       if (!q.allowed) {
         metric("ai_tutor.requests", 1, { mode, outcome: "quota_exceeded" });
-        const fb = replyRoleplayOffline(rpInput);
+        const fb = replyRoleplayOffline(rpInput, pinyin);
         return Response.json({
           ...fb,
           quotaRemaining: 0,
           noteVi: "Đã hết lượt AI miễn phí trong ngày — đang phản hồi ở chế độ Offline.",
         });
       }
+      rpRemaining = q.remaining;
     }
 
     const google = createGoogleGenerativeAI({ apiKey });
     const transcript = history.map((h) => `${h.role === "assistant" ? "AI" : "Học viên"}: ${h.zh}`).join("\n");
+    const levelDesc =
+      level === 7
+        ? "HSK 7–9 (C1–C2 — cho phép dùng văn phong chuyên môn, thành ngữ và câu hỏi phản biện sâu 2–3 câu)"
+        : `HSK ${level} (câu ngắn gọn 1–2 câu, tự nhiên, chữ Hán giản thể)`;
+
     const prompt = [
       `Bạn đang nhập vai: ${aiPersona} trong tình huống "${scenarioTitle}".`,
-      `Giới hạn từ vựng & ngữ pháp ở mức HSK ${level} (câu ngắn gọn 1–2 câu, tự nhiên, chữ Hán giản thể).`,
-      transcript ? `Lịch sử hội thoại gần nhất:\n${transcript}` : "",
+      `Giới hạn từ vựng & ngữ pháp ở mức ${levelDesc}.`,
+      transcript ? `Lịch sử hội thoại gần nhất (${history.length} lượt):\n${transcript}` : "",
       `Học viên vừa nói: "${userMessage}"`,
       "Hãy trả về:",
-      "- replyZh: câu đáp lại tự nhiên đúng vai và gợi mở để cuộc trò chuyện tiếp tục.",
+      "- replyZh: câu đáp lại tự nhiên đúng vai và gợi mở/phản biện để cuộc trò chuyện tiếp tục có chiều sâu.",
       "- replyVi: bản dịch tiếng Việt tự nhiên của replyZh.",
       "- Nếu câu học viên vừa nói có lỗi ngữ pháp hoặc dùng từ chưa tự nhiên, điền câu sửa đúng vào correctionZh và giải thích ngắn gọn bằng tiếng Việt vào correctionVi; nếu câu đã tự nhiên thì để trống.",
     ]
@@ -257,11 +516,10 @@ export async function POST(request: Request) {
           model: google(modelId),
           output: Output.object({ schema: roleplaySchema }),
           prompt,
-          maxOutputTokens: 900,
+          maxOutputTokens: 1000,
           temperature: 0.45,
-          abortSignal: AbortSignal.timeout(9000),
+          abortSignal: AbortSignal.timeout(10000),
         });
-        const remaining = rpActor ? consumeQuota(rpActor.actorKey, rpActor.limit) : undefined;
         metric("ai_tutor.requests", 1, { mode, outcome: "gemini_ok" });
         return Response.json({
           source: "gemini",
@@ -270,24 +528,24 @@ export async function POST(request: Request) {
           replyVi: output.replyVi,
           correctionZh: output.correctionZh || undefined,
           correctionVi: output.correctionVi || undefined,
-          quotaRemaining: remaining,
+          quotaRemaining: rpRemaining,
         });
       } catch (err) {
         if (byokKey && isAuthKeyError(err)) {
           rpByokInvalid = true;
           break;
         }
-        // thử model dự phòng tiếp theo
       }
     }
 
+    if (rpActor) refundQuota(rpActor.actorKey);
     if (rpByokInvalid) {
       metric("ai_tutor.requests", 1, { mode, outcome: "byok_invalid" });
       return Response.json({ error: "Khóa Gemini cá nhân không hợp lệ hoặc đã hết hạn." }, { status: 401 });
     }
 
     metric("ai_tutor.requests", 1, { mode, outcome: "gemini_fallback_offline" });
-    return Response.json(replyRoleplayOffline(rpInput));
+    return Response.json(replyRoleplayOffline(rpInput, pinyin));
   } finally {
     metric("ai_tutor.duration_ms", Math.round(performance.now() - startedAt), { mode });
   }

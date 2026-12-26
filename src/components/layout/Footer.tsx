@@ -13,10 +13,11 @@ export function Footer() {
         </div>
         <div className="space-y-2">
           <div className="font-bold">Học</div>
-          <Link href="/lo-trinh" className="block text-muted hover:text-primary">Lộ trình HSK</Link>
-          <Link href="/lo-trinh/ngu-phap" className="block text-muted hover:text-primary">Ngữ pháp</Link>
-          <Link href="/on-tap" className="block text-muted hover:text-primary">Ôn tập</Link>
-          <Link href="/doc" className="block text-muted hover:text-primary">Đọc & Nghe</Link>
+          <Link href="/lo-trinh" className="block text-muted hover:text-primary">Lộ trình HSK 1–9</Link>
+          <Link href="/lo-trinh/ngu-phap" className="block text-muted hover:text-primary">Ngữ pháp (110 chuyên đề)</Link>
+          <Link href="/on-tap" className="block text-muted hover:text-primary">Ôn tập FSRS</Link>
+          <Link href="/doc/tu-nhap" className="block text-muted hover:text-primary">Phòng Đọc Mở</Link>
+          <Link href="/cong-cu/tro-ly-ai" className="block text-muted hover:text-primary">Trợ lý AI 4 Xưởng</Link>
         </div>
         <div className="space-y-2">
           <div className="font-bold">NopoChin</div>

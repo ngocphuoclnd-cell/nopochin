@@ -183,9 +183,9 @@ describe("Lớp 3 — Đo cao độ Thanh điệu (Web Audio F0) & Trợ lý AI 
   it("sitemap xuất đầy đủ đường dẫn khóa 7 Ngày Nhập Môn và Trợ lý AI (>= 207 URL)", () => {
     const urls = sitemap().map((e) => e.url);
     expect(urls.length).toBeGreaterThanOrEqual(207);
-    expect(urls.some((u) => u.endsWith("/lo-trinh/nhap-mon"))).toBe(true);
-    expect(urls.some((u) => u.endsWith("/lo-trinh/nhap-mon/7"))).toBe(true);
-    expect(urls.some((u) => u.endsWith("/cong-cu/tro-ly-ai"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/lo-trinh/nhap-mon/"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/lo-trinh/nhap-mon/7/"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/cong-cu/tro-ly-ai/"))).toBe(true);
   });
 
   it("chuẩn hóa 100% từ đa âm HSK, ký hiệu ü và âm Hán Việt ngữ cảnh (học sinh, kinh tế, hiệu trưởng, ngân hàng, âm nhạc / khoái lạc)", () => {

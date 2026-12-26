@@ -238,5 +238,25 @@
     "summary": "Đàm phán chiết khấu theo số lượng lớn, điều khoản thanh toán, điều kiện giao hàng quốc tế và trách nhiệm chậm trễ.",
     "phraseCount": 9,
     "lineCount": 10
+  },
+  {
+    "slug": "dam-phan-hop-dong-quoc-te",
+    "order": 25,
+    "level": 6,
+    "title": "Đàm phán điều khoản hợp đồng & rủi ro",
+    "titleZh": "国际合同条款谈判",
+    "summary": "Thương lượng điều khoản bất khả kháng, phạt chậm giao hàng, bảo mật và cơ chế giải quyết tranh chấp ở trình độ HSK 6–9.",
+    "phraseCount": 4,
+    "lineCount": 6
+  },
+  {
+    "slug": "hoi-thao-hoc-thuat-ai",
+    "order": 26,
+    "level": 6,
+    "title": "Thảo luận học thuật về AI & Giáo dục",
+    "titleZh": "人工智能与教育学术研讨",
+    "summary": "Luyện tranh luận học thuật, trình bày quan điểm phản biện hai chiều và tổng kết bằng văn viết C1–C2.",
+    "phraseCount": 4,
+    "lineCount": 6
   }
 ]

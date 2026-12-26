@@ -1,0 +1,26 @@
+{
+  "slug": "hsk7-04-shuzi-jingji",
+  "title": "数字经济与绿色转型",
+  "titleVi": "Kinh tế số và Chuyển đổi xanh",
+  "level": 7,
+  "topic": "Kinh tế vĩ mô",
+  "summary": "Bài nghị luận cấp HSK 7–9 phân tích mối quan hệ tương hỗ giữa chuyển đổi số, trí tuệ nhân tạo và phát triển bền vững carbon thấp.",
+  "paragraphs": [
+    {
+      "zh": "近年来，随着云计算、大数据与人工智能技术的持续演进，数字经济已从边缘配套跃升为全球增长的核心引擎。与此同时，气候变化引发的极端天气日益频发，推动经济社会向绿色低碳转型显得刻不容缓。",
+      "vi": "Những năm gần đây, cùng với sự tiến hóa liên tục của điện toán đám mây, dữ liệu lớn và trí tuệ nhân tạo, kinh tế số đã vươn từ vai trò phụ trợ trở thành động cơ tăng trưởng cốt lõi toàn cầu. Đồng thời, thời tiết cực đoan do biến đổi khí hậu ngày càng dày đặc khiến việc thúc đẩy chuyển đổi kinh tế – xã hội theo hướng xanh, carbon thấp trở nên cấp bách không thể chậm trễ."
+    },
+    {
+      "zh": "诚然，大型数据中心与算力集群的运转会消耗可观的电力；然而，从宏观产业链视角审视，数字技术非但不是减碳的障碍，反而为节能降耗提供了前所未有的精准工具。智能电网能够实时匹配风能、光伏等波动性清洁能源的供需，大幅减少弃风弃光现象。",
+      "vi": "Quả thật, quá trình vận hành các trung tâm dữ liệu lớn và cụm tính toán tiêu thụ lượng điện năng đáng kể; tuy nhiên, xét ở góc độ chuỗi ngành vĩ mô, công nghệ số không những không phải rào cản giảm phát thải mà trái lại còn cung cấp công cụ chính xác chưa từng có để tiết kiệm năng lượng. Lưới điện thông minh có thể khớp cung – cầu theo thời gian thực cho các nguồn năng lượng sạch có tính biến động như điện gió và điện mặt trời, giảm mạnh tình trạng lãng phí sản lượng."
+    },
+    {
+      "zh": "在制造业与跨境物流领域，数字孪生与算法调度同样展现出惊人潜力。企业借助全生命周期碳足迹追踪系统，可以精准定位高耗能环节并加以优化，从而在降低运营成本的同时满足国际绿色贸易门槛。",
+      "vi": "Trong lĩnh vực sản xuất chế tạo và logistics xuyên biên giới, bản sao số và điều phối bằng thuật toán cũng bộc lộ tiềm năng đáng kinh ngạc. Nhờ hệ thống truy vết dấu chân carbon xuyên suốt vòng đời sản phẩm, doanh nghiệp có thể định vị chuẩn xác khâu tiêu hao năng lượng cao để tối ưu hóa, từ đó vừa giảm chi phí vận hành vừa đáp ứng hàng rào thương mại xanh quốc tế."
+    },
+    {
+      "zh": "综上所述，数字化与绿色化并非两条平行线，而是相得益彰的双轮驱动。唯有以技术创新为支点、以制度规范为保障，各国才能在激烈竞争中兼顾经济韧性与生态可持续性。",
+      "vi": "Tổng hợp những phân tích trên, số hóa và xanh hóa không phải hai đường thẳng song song mà là hai bánh xe bổ trợ nhau cùng tiến. Chỉ khi lấy đổi mới công nghệ làm điểm tựa và lấy quy chuẩn thể chế làm bảo chứng, các quốc gia mới có thể dung hòa sức chống chịu kinh tế với tính bền vững sinh thái giữa cạnh tranh khốc liệt."
+    }
+  ]
+}

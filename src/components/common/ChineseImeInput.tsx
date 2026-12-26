@@ -102,19 +102,26 @@ export function ChineseImeInput({
     }, 120);
   };
 
+  const warmedRef = useRef(false);
+  const mountedRef = useRef(true);
   useEffect(() => {
-    let active = true;
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  const ensureImeWarmed = () => {
+    if (warmedRef.current) return;
+    warmedRef.current = true;
     warmImeIndex()
       .then(() => {
-        if (active) setDictVersion((v) => v + 1);
+        if (mountedRef.current) setDictVersion((v) => v + 1);
       })
       .catch(() => {
         // Nếu offline chưa cache dict-core thì vẫn hoạt động trên pool bài học
       });
-    return () => {
-      active = false;
-    };
-  }, []);
+  };
 
   const effectiveCursor = Math.min(cursor, value.length);
 
@@ -335,7 +342,14 @@ export function ChineseImeInput({
         e.preventDefault();
       }
     },
+    onFocus: () => {
+      ensureImeWarmed();
+    },
+    onPointerEnter: () => {
+      ensureImeWarmed();
+    },
     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      ensureImeWarmed();
       const rawVal = e.target.value;
       const sup = suppressCharRef.current;
       if (sup) {

@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Volume2, Plus, Check, PenLine, BookOpen } from "lucide-react";
+import { Volume2, Plus, Check, PenLine, BookOpen, Scale, Sparkles } from "lucide-react";
 import type { DictHit } from "@/lib/dict";
 import { grammarForWord } from "@/lib/crossLinks";
+import { synonymsForWord } from "@/lib/synonyms";
 import { loadChars } from "@/lib/data";
 import { speak } from "@/lib/tts";
 import { levelLabel } from "@/lib/levels";
@@ -65,6 +66,12 @@ export function WordDetail({ hit, compact = false }: { hit: DictHit; compact?: b
           {saved ? <Check size={14} /> : <Plus size={14} />} {saved ? "Đã lưu" : "Ôn tập"}
         </button>
         <button onClick={() => setStroke(true)} className="btn btn-ghost !py-1.5 !px-3 text-xs"><PenLine size={14} /> Viết</button>
+        <Link
+          href={`/cong-cu/tro-ly-ai/?tab=sentence&target=${encodeURIComponent(hit.simp)}&lv=${hit.lv ?? 3}`}
+          className="btn btn-ghost !py-1.5 !px-3 text-xs"
+        >
+          <Sparkles size={14} className="text-primary" /> Đặt câu AI
+        </Link>
       </div>
       {grammarForWord(hit.simp, hit.lv).length > 0 && (
         <div className="rounded-xl bg-primary-soft/35 border border-primary/20 p-2.5 space-y-1.5" data-testid="dict-grammar-links">
@@ -78,7 +85,25 @@ export function WordDetail({ hit, compact = false }: { hit: DictHit; compact?: b
                 href={`/lo-trinh/ngu-phap/${g.slug}/`}
                 className="pill bg-surface border border-border hover:border-primary text-xs font-semibold"
               >
-                HSK {g.level} · {g.title}
+                {levelLabel(g.level)} · {g.title}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+      {synonymsForWord(hit.simp).length > 0 && (
+        <div className="rounded-xl bg-gold-soft/60 border border-gold/40 p-2.5 space-y-1.5" data-testid="dict-synonym-links">
+          <div className="text-[11px] font-bold tracking-[0.14em] text-primary uppercase flex items-center gap-1">
+            <Scale size={12} /> Phân biệt từ dễ nhầm (近义词)
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {synonymsForWord(hit.simp).map((sg) => (
+              <Link
+                key={sg.id}
+                href={`/cong-cu/tu-dong-nghia/#${sg.id}`}
+                className="pill bg-surface border border-border hover:border-primary text-xs font-semibold han-sans"
+              >
+                {sg.title}
               </Link>
             ))}
           </div>

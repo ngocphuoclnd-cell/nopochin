@@ -198,7 +198,9 @@
       { "zh": "因为他病了，所以没来上课。", "vi": "Vì cậu ấy ốm nên không đến lớp." },
       { "zh": "我学汉语，是因为我喜欢中国文化。", "vi": "Tôi học tiếng Trung là vì tôi thích văn hóa Trung Quốc." }
     ],
-    "mistakes": [],
+    "mistakes": [
+      { "wrong": "因为今天下雨，但是我没去。", "right": "因为今天下雨，所以我没去。", "note": "因为 đi với 所以 (nguyên nhân–kết quả); không ghép 因为 với 但是." }
+    ],
     "quiz": [
       { "q": "Điền: ___ 太累了，___ 我想早点儿睡觉。", "options": ["虽然…但是", "因为…所以", "一边…一边"], "answer": 1, "explain": "Quan hệ nguyên nhân – kết quả." },
       { "q": "“Tôi đến muộn là vì tắc đường.”", "options": ["我来晚了，所以堵车。", "我来晚了，是因为堵车。", "因为我来晚了，所以堵车。"], "answer": 1, "explain": "Kết quả trước, 是因为 + nguyên nhân." }

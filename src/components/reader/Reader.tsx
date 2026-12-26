@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Eye, EyeOff, Languages, Mic, Pause, Play, Plus, Check, Volume2, X, Search, ClipboardCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, Eye, EyeOff, Languages, Mic, Pause, Play, Plus, Check, Volume2, X, Search, ClipboardCheck, Sparkles } from "lucide-react";
 import { speak, stopSpeaking } from "@/lib/tts";
 import { levelLabel } from "@/lib/levels";
 import { useProgress } from "@/store/progress";
@@ -256,6 +256,12 @@ export function Reader({ doc, next }: { doc: ReadingDoc; next?: { slug: string; 
                 <button onClick={() => speak(p.zh.replace(/^[^：:]{1,6}[：:]/, ""))} className="inline-flex items-center gap-1 hover:text-primary"><Volume2 size={13} /> Nghe câu</button>
                 <button onClick={() => speak(p.zh.replace(/^[^：:]{1,6}[：:]/, ""), { rate: 0.6 })} className="hover:text-primary">🐢 Chậm</button>
                 <Link href={`/cong-cu/shadowing/?text=${encodeURIComponent(p.zh.replace(/^[^：:]{1,6}[：:]/, ""))}&vi=${encodeURIComponent(p.vi.replace(/^[^：:]{1,8}[：:]\s*/, ""))}`} className="inline-flex items-center gap-1 hover:text-primary"><Mic size={13} /> Shadowing</Link>
+                <Link
+                  href={`/cong-cu/tro-ly-ai/?tab=translate&dir=zh2vi&source=${encodeURIComponent(p.zh.replace(/^[^：:]{1,6}[：:]/, "").slice(0, 320))}&lv=${doc.level}`}
+                  className="inline-flex items-center gap-1 hover:text-primary"
+                >
+                  <Sparkles size={13} /> Tự dịch AI
+                </Link>
                 {!showVi && <details className="inline"><summary className="cursor-pointer hover:text-primary list-none">Xem dịch</summary><span className="block text-muted mt-1">{p.vi}</span></details>}
               </div>
             </div>
@@ -354,6 +360,7 @@ export function Reader({ doc, next }: { doc: ReadingDoc; next?: { slug: string; 
                 {cards[itemId] ? <Check size={14} /> : <Plus size={14} />} {cards[itemId] ? "Đã lưu" : "Ôn tập"}
               </button>
               <Link href={`/cong-cu/tu-dien/?q=${encodeURIComponent(token.t)}`} className="btn btn-ghost !py-1.5 !px-3 text-xs"><Search size={14} /> Từ điển</Link>
+              <Link href={`/cong-cu/tro-ly-ai/?tab=sentence&target=${encodeURIComponent(token.t)}&lv=${token.lv ?? doc.level}`} className="btn btn-ghost !py-1.5 !px-3 text-xs"><Sparkles size={14} className="text-primary" /> Đặt câu AI</Link>
             </div>
           </div>
         </div>

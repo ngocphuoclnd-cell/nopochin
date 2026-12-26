@@ -9,9 +9,11 @@ import { MouthDiagram } from "./MouthDiagram";
 import { ToneContour } from "@/components/tools/ToneContour";
 import { PitchRecorder } from "@/components/tools/PitchRecorder";
 import { StrokePractice } from "@/components/hanzi/StrokePractice";
+import { useDisplayZh } from "@/components/common/Tone";
 import { useProgress } from "@/store/progress";
 
 export function StarterLessonView({ day }: { day: StarterDay }) {
+  const dzh = useDisplayZh();
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [submitted, setSubmitted] = useState(false);
   const [strokeChar, setStrokeChar] = useState<string | null>(null);
@@ -119,7 +121,7 @@ export function StarterLessonView({ day }: { day: StarterDay }) {
                   <Volume2 size={15} className="text-primary opacity-70 group-hover:opacity-100" />
                 </div>
                 <div className="flex items-center justify-between mt-1">
-                  <span className="han text-2xl">{s.hz}</span>
+                  <span className="han text-2xl">{dzh(s.hz)}</span>
                   <ToneContour tones={[s.tone]} width={58} height={26} />
                 </div>
                 <div className="text-xs text-muted mt-1">{s.vi}</div>
@@ -147,7 +149,7 @@ export function StarterLessonView({ day }: { day: StarterDay }) {
                   onClick={() => setStrokeChar(r.exampleHz)}
                   className="shrink-0 rounded-xl border border-primary/30 bg-surface hover:bg-primary-soft px-3 py-2 text-center transition"
                 >
-                  <span className="han text-2xl block text-primary leading-none">{r.exampleHz}</span>
+                  <span className="han text-2xl block text-primary leading-none">{dzh(r.exampleHz)}</span>
                   <span className="text-[10px] text-muted block mt-1">{r.exampleVi}</span>
                 </button>
               </div>
@@ -163,7 +165,7 @@ export function StarterLessonView({ day }: { day: StarterDay }) {
                     onClick={() => setStrokeChar(ch)}
                     className="w-12 h-12 rounded-xl border border-border bg-surface hover:border-primary hover:text-primary han text-2xl grid place-items-center transition"
                   >
-                    {ch}
+                    {dzh(ch)}
                   </button>
                 ))}
               </div>
@@ -180,7 +182,7 @@ export function StarterLessonView({ day }: { day: StarterDay }) {
             {day.phrases.map((p) => (
               <div key={p.hz} className="py-3 flex items-start justify-between gap-3">
                 <div>
-                  <div className="han text-2xl font-bold">{p.hz}</div>
+                  <div className="han text-2xl font-bold">{dzh(p.hz)}</div>
                   <div className="text-sm text-primary font-semibold">{p.py} <span className="text-xs text-muted font-normal ml-1">· Hán Việt: {p.hv}</span></div>
                   <div className="text-sm mt-0.5">{p.vi}</div>
                 </div>
@@ -274,9 +276,10 @@ export function StarterLessonView({ day }: { day: StarterDay }) {
           <div className={`rounded-2xl p-5 border ${passed ? "bg-jade-soft/60 border-jade" : "bg-gold-soft border-gold"} space-y-3`}>
             <div className="flex items-center justify-between gap-3">
               <div>
-                <div className="text-xl font-extrabold flex items-center gap-2">
+                <div className="text-xl font-extrabold flex flex-wrap items-center gap-2">
                   <Sparkles size={18} className="text-primary" />
-                  Kết quả: {correctCount}/{totalQ} câu đúng ({Math.round(score * 100)}%)
+                  <span>Kết quả: {correctCount}/{totalQ} câu đúng ({Math.round(score * 100)}%)</span>
+                  {passed && <span className="pill bg-jade text-white text-xs">+25 XP</span>}
                 </div>
                 <p className="text-sm text-muted mt-0.5">
                   {passed
@@ -309,6 +312,9 @@ export function StarterLessonView({ day }: { day: StarterDay }) {
                         ? `Học tiếp Ngày ${day.day + 1}`
                         : `Hoàn tất Ngày ${nextRemainingDay.day}`}{" "}
                     <ArrowRight size={16} />
+                  </Link>
+                  <Link href="/" className="btn btn-ghost">
+                    Về trang chủ
                   </Link>
                   {nextRemainingDay && day.day === 7 && (
                     <Link href="/lo-trinh/hsk/1/hoc/?bai=1" className="btn btn-ghost">

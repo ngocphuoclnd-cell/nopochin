@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
-import { getSupabase } from "@/lib/supabase";
+import { loadSupabase } from "@/lib/supabase";
 import { useAuth } from "@/store/auth";
 
 export default function AuthCallbackPage() {
@@ -10,14 +10,13 @@ export default function AuthCallbackPage() {
   const [err, setErr] = useState<string | null>(null);
 
   useEffect(() => {
-    const sb = getSupabase();
-    if (!sb) {
-      router.replace("/");
-      return;
-    }
-
     let cancelled = false;
     (async () => {
+      const sb = await loadSupabase();
+      if (!sb) {
+        if (!cancelled) router.replace("/");
+        return;
+      }
       try {
         const params = new URLSearchParams(window.location.search);
         const code = params.get("code");

@@ -116,9 +116,10 @@ describe("SEO sitemap & robots", () => {
     const urls = entries.map((e) => e.url);
     expect(entries.length).toBeGreaterThanOrEqual(135);
     expect(new Set(urls).size).toBe(urls.length);
-    expect(urls.some((u) => u.endsWith("/thi-thu"))).toBe(true);
-    expect(urls.some((u) => u.endsWith("/lo-trinh/ngu-phap/ba-xu-tri"))).toBe(true);
-    expect(urls.some((u) => u.endsWith("/doc/hsk6-01-cha-wenhua"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/thi-thu/"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/lo-trinh/ngu-phap/ba-xu-tri/"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/doc/hsk6-01-cha-wenhua/"))).toBe(true);
+    expect(urls.every((u) => u.endsWith("/"))).toBe(true);
     expect(urls.some((u) => u.includes("/in/"))).toBe(false);
   });
 

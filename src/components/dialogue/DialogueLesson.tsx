@@ -2,7 +2,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Volume2, Mic, Plus, Check, Play, Pause, Languages, Target, Lightbulb, MessageSquareQuote, Users, ClipboardCheck, Eye, EyeOff, Search, X } from "lucide-react";
-import { pinyin } from "pinyin-pro";
 import { speak, stopSpeaking } from "@/lib/tts";
 import { levelLabel } from "@/lib/levels";
 import { useProgress } from "@/store/progress";
@@ -21,7 +20,7 @@ export interface DialogueDoc {
   phrases: Sent[];
   dialogue: { context?: string; roles: string[]; lines: Line[] };
   culture?: string;
-  quiz: { q: string; options: string[]; answer: number; explain: string }[];
+  quiz: { q: string; qPy?: string; options: string[]; optionsPy?: string[]; answer: number; explain: string }[];
   order_tasks: { zh: string; vi?: string; tokens: string[] }[];
 }
 
@@ -63,13 +62,13 @@ function Tokens({
   );
 }
 
-export function DialogueLesson({ doc, total = 24, next }: { doc: DialogueDoc; total?: number; next?: { slug: string; title: string } }) {
+export function DialogueLesson({ doc, total = 26, next }: { doc: DialogueDoc; total?: number; next?: { slug: string; title: string } }) {
   const mounted = useMounted();
   const dzh = useDisplayZh();
   const [tab, setTab] = useState<Tab>("mau-cau");
   const settings = useProgress((s) => s.settings);
   const setSettings = useProgress((s) => s.setSettings);
-  const showPy = mounted && settings.showPinyin;
+  const showPy = mounted ? settings.showPinyin : true;
   const cards = useProgress((s) => s.cards);
   const addToReview = useProgress((s) => s.addToReview);
   const [showVi, setShowVi] = useState(true);
@@ -245,12 +244,6 @@ function extractHan(text: string): string {
   return (text.match(/[\p{Script=Han}，。！？、]+/gu) ?? []).join(" ").trim();
 }
 
-function inlinePinyinLine(text: string): string {
-  const segs = text.match(/\p{Script=Han}+/gu);
-  if (!segs?.length) return "";
-  return segs.map((s) => pinyin(s)).join(" · ");
-}
-
 function Exercises({ doc, next }: { doc: DialogueDoc; next?: { slug: string; title: string } }) {
   const [answers, setAnswers] = useState<(number | null)[]>(doc.quiz.map(() => null));
   const [orderResult, setOrderResult] = useState<QuizResult | null>(null);
@@ -287,7 +280,7 @@ function Exercises({ doc, next }: { doc: DialogueDoc; next?: { slug: string; tit
         <div className="mt-3 space-y-5">
           {doc.quiz.map((q, qi) => {
             const qHan = extractHan(q.q);
-            const qPy = showPinyin ? inlinePinyinLine(q.q) : "";
+            const qPy = showPinyin ? (q.qPy ?? "") : "";
             return (
               <div key={qi}>
                 <div className="flex items-start justify-between gap-2">
@@ -311,7 +304,7 @@ function Exercises({ doc, next }: { doc: DialogueDoc; next?: { slug: string; tit
                     const a = answers[qi];
                     const cls = a === null ? "border-border hover:border-primary" : oi === q.answer ? "border-jade bg-jade-soft" : oi === a ? "border-danger bg-danger-soft" : "border-border opacity-60";
                     const oHan = extractHan(o);
-                    const oPy = showPinyin ? inlinePinyinLine(o) : "";
+                    const oPy = showPinyin ? (q.optionsPy?.[oi] ?? "") : "";
                     return (
                       <div key={oi} className="flex items-center gap-1.5">
                         <button

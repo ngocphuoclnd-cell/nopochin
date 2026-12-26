@@ -1,9 +1,10 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Volume2, Plus, Check, PenLine, Maximize2, RotateCw, Lightbulb, Eye, BookOpen } from "lucide-react";
+import { Volume2, Plus, Check, PenLine, Maximize2, RotateCw, Lightbulb, Eye, BookOpen, Scale, Sparkles } from "lucide-react";
 import type { Word } from "@/lib/types";
 import { grammarForWord } from "@/lib/crossLinks";
+import { synonymsForWord } from "@/lib/synonyms";
 import { speak } from "@/lib/tts";
 import { checkPinyin } from "@/lib/pinyin";
 import { posLabel, levelLabel } from "@/lib/levels";
@@ -85,8 +86,9 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
     speak(word.hz);
   };
 
+  const keyHandlerRef = useRef<(e: KeyboardEvent) => void>(() => {});
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
+    keyHandlerRef.current = (e: KeyboardEvent) => {
       if (e.isComposing || e.keyCode === 229) return;
       if (e.key === "Escape") {
         if (stroke) { e.preventDefault(); setStroke(false); return; }
@@ -108,9 +110,13 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
         if (b) { e.preventDefault(); b.onClick(); }
       }
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
   });
+
+  useEffect(() => {
+    const listener = (e: KeyboardEvent) => keyHandlerRef.current(e);
+    window.addEventListener("keydown", listener);
+    return () => window.removeEventListener("keydown", listener);
+  }, []);
 
   const meaning = word.vi.length ? word.vi : word.en;
   const ex = word.ex?.[0];
@@ -149,7 +155,12 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
                 <div>
                   <ToneHanzi hz={text} py={word.py} className="han text-6xl font-bold leading-tight" />
                   {settings.showPinyin || showBackPy ? (
-                    <div className="text-xl mt-1"><TonePinyin py={word.py} /></div>
+                    <div
+                      className={`text-xl mt-1 transition ${zhFront && input.length > 0 && !revealed ? "blur-sm select-none opacity-60" : ""}`}
+                      title={zhFront && input.length > 0 && !revealed ? "Đang che tạm trong lúc bạn gõ nhớ Pinyin" : undefined}
+                    >
+                      <TonePinyin py={word.py} />
+                    </div>
                   ) : (
                     <button
                       type="button"
@@ -288,7 +299,25 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
                         href={`/lo-trinh/ngu-phap/${g.slug}/`}
                         className="pill bg-surface border border-border hover:border-primary text-xs font-semibold"
                       >
-                        HSK {g.level} · {g.title}
+                        {levelLabel(g.level)} · {g.title}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {synonymsForWord(word.hz).length > 0 && (
+                <div className="mt-3 rounded-2xl bg-gold-soft/60 border border-gold/40 p-3 space-y-1.5" data-testid="word-synonym-links">
+                  <div className="text-[11px] font-bold tracking-[0.15em] text-primary uppercase flex items-center gap-1.5">
+                    <Scale size={13} /> Phân biệt từ dễ nhầm (近义词)
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {synonymsForWord(word.hz).map((sg) => (
+                      <Link
+                        key={sg.id}
+                        href={`/cong-cu/tu-dong-nghia/#${sg.id}`}
+                        className="pill bg-surface border border-border hover:border-primary text-xs font-semibold han-sans"
+                      >
+                        {sg.title}
                       </Link>
                     ))}
                   </div>
@@ -315,6 +344,12 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
           {inReview ? <Check size={15} /> : <Plus size={15} />} {inReview ? "ĐÃ LƯU ÔN TẬP" : "ÔN TẬP"}
         </button>
         <button onClick={(e) => { e.currentTarget.blur(); setStroke(true); }} className="btn btn-ghost !bg-surface !text-ink !py-2 text-xs"><PenLine size={15} /> VIẾT CHỮ</button>
+        <Link
+          href={`/cong-cu/tro-ly-ai/?tab=sentence&target=${encodeURIComponent(word.hz)}&lv=${word.lv || 1}`}
+          className="btn btn-ghost !bg-surface !text-ink !py-2 text-xs"
+        >
+          <Sparkles size={15} className="text-primary" /> ĐẶT CÂU AI
+        </Link>
         <button onClick={(e) => { e.currentTarget.blur(); setZoom((z) => !z); }} className="btn btn-ghost !bg-surface !text-ink !py-2 text-xs"><Maximize2 size={15} /> {zoom ? "THU NHỎ" : "PHÓNG TO"}</button>
       </div>
 

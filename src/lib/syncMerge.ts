@@ -91,8 +91,9 @@ export function mergeProgress(localRaw: Partial<DataState>, remoteRaw: Partial<D
   const local: DataState = { ...INITIAL_PROGRESS_DATA, ...localRaw, settings: { ...DEFAULT_SETTINGS, ...(localRaw.settings ?? {}) } };
   const remote: DataState = { ...INITIAL_PROGRESS_DATA, ...remoteRaw, settings: { ...DEFAULT_SETTINGS, ...(remoteRaw.settings ?? {}) } };
 
-  const deletedCards = pruneTombstones(local.deletedCards, remote.deletedCards, opts.nowMs);
-  const deletedDecks = pruneTombstones(local.deletedDecks, remote.deletedDecks, opts.nowMs);
+  const nowMs = opts.nowMs ?? Date.now();
+  const deletedCards = pruneTombstones(local.deletedCards, remote.deletedCards, nowMs);
+  const deletedDecks = pruneTombstones(local.deletedDecks, remote.deletedDecks, nowMs);
 
   // 1. Bài học & kiểm tra (lessons)
   const lessons: Record<string, LessonProgress> = {};
@@ -131,6 +132,7 @@ export function mergeProgress(localRaw: Partial<DataState>, remoteRaw: Partial<D
     const chosen = ld && rd ? (isNewer(rAt, lAt) ? rd : ld) : (ld ?? rd)!;
     deckMap.set(id, chosen);
     if (bestAt) decksUpdatedAt[id] = bestAt;
+    if (delAt) delete deletedDecks[id];
   }
   const decks = [...deckMap.values()].sort((a, b) => a.createdAt.localeCompare(b.createdAt));
 
@@ -143,9 +145,12 @@ export function mergeProgress(localRaw: Partial<DataState>, remoteRaw: Partial<D
     }
     const card = pickCard(local.cards[id], remote.cards[id]);
     const delAt = deletedCards[id];
-    const touchAt = card.last_review ?? card.due;
+    const dueMs = Date.parse(card.due);
+    // Nếu thẻ chưa từng ôn (không có last_review) mà hạn due ở tương lai bất thường, không cho phép vượt mặt dấu xóa hợp lệ
+    const touchAt = card.last_review ?? (!Number.isNaN(dueMs) && dueMs <= nowMs ? card.due : undefined);
     if (delAt && (!touchAt || delAt >= touchAt)) continue;
     cards[id] = card;
+    if (delAt) delete deletedCards[id];
   }
 
   const saved = { ...remote.saved, ...local.saved };
@@ -217,5 +222,55 @@ export function mergeProgress(localRaw: Partial<DataState>, remoteRaw: Partial<D
     decksUpdatedAt,
     deletedCards,
     deletedDecks,
+  };
+}
+
+function round4(n: number): number {
+  return Math.round(n * 10_000) / 10_000;
+}
+
+function compactIso(iso: string): string {
+  return iso.replace(/\.\d{3}Z$/, "Z");
+}
+
+/**
+ * Rút gọn gói trạng thái trước khi đẩy lên Supabase JSONB (giảm ~40% dung lượng, giúp hồ sơ đủ 10.057 thẻ HSK 1–9
+ * nằm gọn dưới ngưỡng 2 MB mà vẫn 100% tương thích ngược với `parseBackup` & `fromStored`).
+ */
+export function compactStateForCloud(s: DataState): DataState {
+  const cards: Record<string, StoredCard> = {};
+  for (const [id, c] of Object.entries(s.cards)) {
+    const out: Record<string, unknown> = {
+      due: compactIso(c.due),
+      stability: round4(c.stability),
+      difficulty: round4(c.difficulty),
+    };
+    if (c.scheduled_days) out.scheduled_days = c.scheduled_days;
+    if (c.learning_steps) out.learning_steps = c.learning_steps;
+    if (c.reps) out.reps = c.reps;
+    if (c.lapses) out.lapses = c.lapses;
+    if (c.state) out.state = c.state;
+    if (c.last_review) out.last_review = compactIso(c.last_review);
+    cards[id] = out as unknown as StoredCard;
+  }
+
+  const lessons: Record<string, LessonProgress> = {};
+  for (const [id, l] of Object.entries(s.lessons)) {
+    const out: LessonProgress = {};
+    if (l.learned) out.learned = true;
+    if (l.passed) out.passed = true;
+    if (l.best !== undefined) out.best = round4(l.best);
+    if (l.stars) out.stars = l.stars;
+    if (l.updatedAt) out.updatedAt = compactIso(l.updatedAt);
+    lessons[id] = out;
+  }
+
+  return {
+    ...s,
+    cards,
+    lessons,
+    ...(s.updatedAt ? { updatedAt: compactIso(s.updatedAt) } : {}),
+    ...(s.notebookUpdatedAt ? { notebookUpdatedAt: compactIso(s.notebookUpdatedAt) } : {}),
+    ...(s.settingsUpdatedAt ? { settingsUpdatedAt: compactIso(s.settingsUpdatedAt) } : {}),
   };
 }

@@ -79,6 +79,7 @@ export function SettingsPopover() {
   );
 }
 
+const OFFLINE_CACHE_NAME = "nopochin-v11";
 const OFFLINE_URLS = [
   "/data/hsk/1.json",
   "/data/hsk/2.json",
@@ -92,6 +93,7 @@ const OFFLINE_URLS = [
   "/",
   "/lo-trinh/",
   "/lo-trinh/nhap-mon/",
+  "/lo-trinh/ngu-phap/",
   "/lo-trinh/hsk/1/",
   "/lo-trinh/hsk/1/hoc/",
   "/lo-trinh/hsk/1/bai-tap/",
@@ -102,12 +104,25 @@ const OFFLINE_URLS = [
   "/lo-trinh/hsk/3/hoc/",
   "/lo-trinh/hsk/3/bai-tap/",
   "/giao-tiep/",
+  "/giao-tiep/chao-hoi/",
+  "/giao-tiep/gioi-thieu/",
   "/on-tap/",
   "/doc/",
+  "/doc/tu-nhap/",
+  "/doc/hsk1-01-ni-hao/",
+  "/doc/hsk1-02-wo-de-jia/",
   "/thi-thu/",
   "/cong-cu/",
+  "/cong-cu/tu-dien/",
+  "/cong-cu/bang-pinyin/",
+  "/cong-cu/luyen-thanh-dieu/",
+  "/cong-cu/cap-am/",
+  "/cong-cu/so-dem/",
+  "/cong-cu/luyen-viet/",
   "/cong-cu/bo-thu/",
+  "/cong-cu/shadowing/",
   "/cong-cu/tro-ly-ai/",
+  "/cong-cu/tu-dong-nghia/",
 ];
 
 function BackupRow({ onOpenAccount }: { onOpenAccount: () => void }) {
@@ -123,7 +138,7 @@ function BackupRow({ onOpenAccount }: { onOpenAccount: () => void }) {
     setOfflineBusy(true);
     setMsg("Đang tải dữ liệu HSK 1–3…");
     try {
-      const cache = typeof caches !== "undefined" ? await caches.open("nopochin-v8") : null;
+      const cache = typeof caches !== "undefined" ? await caches.open(OFFLINE_CACHE_NAME) : null;
       let done = 0;
       for (const u of OFFLINE_URLS) {
         const res = await fetch(u, { redirect: "follow" });

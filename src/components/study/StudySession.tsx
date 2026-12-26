@@ -65,14 +65,25 @@ export function StudySession({ level }: { level: number }) {
 
   const hardest = useMemo(() => Object.entries(again).sort((a, b) => b[1] - a[1]).slice(0, 5), [again]);
 
-  if (!lesson) return <div className="mx-auto max-w-3xl px-4 pt-8"><div className="h-96 rounded-[28px] bg-bg-soft animate-pulse" /></div>;
+  if (!lesson) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 pt-6" aria-hidden>
+        <div className="flex items-center justify-between gap-3 mb-4 h-9">
+          <div className="h-8 w-44 rounded-full bg-bg-soft animate-pulse" />
+          <div className="h-8 w-36 rounded-full bg-bg-soft animate-pulse" />
+        </div>
+        <div className="h-2.5 rounded-full bg-bg-soft mb-5 animate-pulse" />
+        <div className="min-h-[560px] rounded-[28px] bg-bg-soft animate-pulse" />
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-3xl px-4 pt-6">
       <div className="flex items-center justify-between gap-3 mb-4">
         <div className="flex items-center gap-3 min-w-0">
           <Link href={`/lo-trinh/hsk/${level}`} className="btn btn-ghost !py-1.5 !px-3 text-xs"><X size={14} /> Thoát</Link>
-          <div className="text-sm font-semibold text-muted truncate">{levelLabel(level)} · Bài {lesson.index}<span className="hidden sm:inline"> · Học thẻ</span></div>
+          <h1 className="text-sm font-semibold text-muted truncate">{levelLabel(level)} · Bài {lesson.index}<span className="hidden sm:inline"> · Học thẻ</span></h1>
         </div>
         <FrontToggle />
       </div>

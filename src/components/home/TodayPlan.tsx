@@ -6,7 +6,8 @@ import { useMounted } from "@/lib/useMounted";
 import { isDue } from "@/lib/srs";
 import { todayKey } from "@/lib/date";
 import { resolveNextHskTarget } from "@/lib/nextLesson";
-import { computeTodayPlan } from "@/lib/todayPlan";
+import { computeTodayPlan, resolveLearningStage } from "@/lib/todayPlan";
+import { getNextStarterDay } from "@/lib/starterCourse";
 
 export function TodayPlan() {
   const mounted = useMounted();
@@ -16,11 +17,31 @@ export function TodayPlan() {
   const last = useProgress((s) => s.lastLesson);
   const goal = useProgress((s) => s.goal);
   const beginnerMode = useProgress((s) => s.settings.beginnerMode);
-  if (!mounted) return <section className="card h-48 animate-pulse" />;
+  if (!mounted) {
+    return (
+      <section className="card p-5 md:p-7 animate-pulse" aria-hidden>
+        <div className="flex items-end justify-between gap-3 mb-4">
+          <div className="space-y-2">
+            <div className="h-3.5 w-28 rounded bg-bg-soft" />
+            <div className="h-7 w-44 rounded bg-bg-soft" />
+          </div>
+          <div className="h-5 w-8 rounded bg-bg-soft" />
+        </div>
+        <div className="h-2 rounded-full bg-bg-soft mb-4" />
+        <div className="grid sm:grid-cols-2 gap-3">
+          {[0, 1, 2, 3].map((k) => (
+            <div key={k} className="rounded-2xl border border-border p-4 h-[74px] bg-bg-soft/40" />
+          ))}
+        </div>
+      </section>
+    );
+  }
 
   const now = new Date();
   const dueNow = Object.values(cards).filter((c) => isDue(c, now)).length;
   const target = resolveNextHskTarget(lessons, last);
+  const hasStarterLeft = !!(beginnerMode && getNextStarterDay(lessons));
+  const stageInfo = resolveLearningStage(target.level, hasStarterLeft);
   const tasks = computeTodayPlan({
     dueNow,
     totalCards: Object.keys(cards).length,
@@ -37,8 +58,11 @@ export function TodayPlan() {
     <section className="card p-5 md:p-7" data-testid="today-plan">
       <div className="flex items-end justify-between gap-3 mb-4">
         <div>
-          <div className="text-xs font-bold tracking-[0.18em] text-primary uppercase">Kế hoạch hôm nay</div>
-          <h2 className="text-2xl font-extrabold">{done === tasks.length ? "Xuất sắc! Bạn đã hoàn thành hôm nay 🎉" : "Học gì hôm nay?"}</h2>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-bold tracking-[0.18em] text-primary uppercase">Kế hoạch hôm nay</span>
+            <span className="pill bg-gold-soft text-ink !text-[10px]" data-testid="today-plan-stage">{stageInfo.badge}</span>
+          </div>
+          <h2 className="text-2xl font-extrabold mt-0.5">{done === tasks.length ? "Xuất sắc! Bạn đã hoàn thành hôm nay 🎉" : "Học gì hôm nay?"}</h2>
         </div>
         <div className="text-sm font-bold tabular-nums">{done}/{tasks.length}</div>
       </div>

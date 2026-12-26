@@ -12,21 +12,21 @@ import { DEFAULT_SETTINGS, INITIAL_PROGRESS_DATA, type DataState } from "@/store
 import type { DictEntry, Word } from "@/lib/types";
 
 describe("NopoChin v3.5 (v7-operations) — Dữ liệu, Phồn thể, IME, Từ điển, Số đếm & Sync", () => {
-  it("360/360 câu Shadowing đều có bản dịch tiếng Việt", () => {
+  it("420/420 câu Shadowing HSK 1–9 đều có bản dịch tiếng Việt", () => {
     const sents = JSON.parse(fs.readFileSync(path.resolve("public/data/sentences.json"), "utf8")) as Record<
       string,
       { zh: string; vi?: string; en?: string }[]
     >;
     const all = Object.values(sents).flat();
-    expect(all.length).toBe(360);
+    expect(all.length).toBeGreaterThanOrEqual(420);
     const missing = all.filter((s) => !s.vi || !s.vi.trim());
     expect(missing).toEqual([]);
   });
 
-  it("24/24 bài Giao tiếp đều có nghĩa tiếng Việt cho mọi order_tasks", () => {
+  it("toàn bộ bài Giao tiếp (>= 26 bài) đều có nghĩa tiếng Việt cho mọi order_tasks", () => {
     const dDir = path.resolve("src/data/dialogues");
     const files = fs.readdirSync(dDir).filter((f) => f.endsWith(".json"));
-    expect(files.length).toBe(24);
+    expect(files.length).toBeGreaterThanOrEqual(26);
     const missing: string[] = [];
     for (const f of files) {
       const d = JSON.parse(fs.readFileSync(path.join(dDir, f), "utf8"));

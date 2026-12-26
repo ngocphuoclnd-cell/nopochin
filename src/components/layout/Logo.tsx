@@ -8,7 +8,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
         <span className="absolute inset-[3px] rounded-[9px] border border-gold/50" />
       </span>
       {!compact && (
-        <span className="leading-tight">
+        <span className="leading-tight max-[370px]:hidden">
           <span className="block text-base sm:text-xl font-extrabold tracking-tight text-ink">
             Nopo<span className="text-primary">Chin</span><span className="text-gold">.</span>
           </span>

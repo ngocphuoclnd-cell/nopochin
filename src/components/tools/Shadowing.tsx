@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, Play, Mic, Square, ChevronLeft, ChevronRight, Repeat2, Headphones } from "lucide-react";
-import { loadSyllables } from "@/lib/data";
+import { levelLabel } from "@/lib/levels";
 import type { Sentence } from "@/lib/types";
 import { speak } from "@/lib/tts";
 import { canRecognize, canRecord, compareHanzi, recordOnce, type Recording } from "@/lib/speech";
@@ -38,17 +38,19 @@ export function Shadowing() {
   const stopRef = useRef<() => void>(() => {});
   const audioRef = useRef<HTMLAudioElement>(null);
   const prevUrlRef = useRef<string | null>(null);
+  const playTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const showPinyin = useProgress((s) => s.settings.showPinyin);
   const addXp = useProgress((s) => s.addXp);
   const logActivity = useProgress((s) => s.logActivity);
 
   useEffect(() => {
     return () => {
+      clearTimeout(playTimerRef.current);
       if (prevUrlRef.current) URL.revokeObjectURL(prevUrlRef.current);
     };
   }, []);
 
-  useEffect(() => { loadSentences().then(setAll); loadSyllables(); }, []);
+  useEffect(() => { loadSentences().then(setAll); }, []);
   const [customPy, setCustomPy] = useState("");
   useEffect(() => {
     if (custom) import("pinyin-pro").then(({ pinyin }) => setCustomPy(pinyin(custom)));
@@ -85,8 +87,13 @@ export function Shadowing() {
       setError("Không truy cập được micro. Hãy cho phép quyền micro trong trình duyệt.");
     }
   };
-  const playMine = () => audioRef.current?.play();
-  const playBoth = async () => { if (!s) return; await speak(s.zh, { rate }); setTimeout(() => audioRef.current?.play(), 300); };
+  const playMine = () => { audioRef.current?.play().catch(() => {}); };
+  const playBoth = async () => {
+    if (!s) return;
+    clearTimeout(playTimerRef.current);
+    await speak(s.zh, { rate });
+    playTimerRef.current = setTimeout(() => { audioRef.current?.play().catch(() => {}); }, 300);
+  };
 
   const cmp = rec?.transcript && s ? compareHanzi(s.zh, rec.transcript) : null;
   const hanChars = s ? [...dzh(s.zh)] : [];
@@ -97,14 +104,14 @@ export function Shadowing() {
       {custom ? (
         <div className="flex items-center justify-between gap-2">
           <Link href="/cong-cu/shadowing/" className="btn btn-ghost !py-1.5 !px-3 text-xs">
-            <ArrowLeft size={14} /> Về kho 360 câu mẫu HSK 1–6
+            <ArrowLeft size={14} /> Về kho 420 câu mẫu HSK 1–9
           </Link>
         </div>
       ) : (
         <div className="card p-3 flex flex-wrap gap-2 items-center justify-between">
           <div className="flex gap-1 flex-wrap">
-            {[1, 2, 3, 4, 5, 6].map((lv) => (
-              <button key={lv} onClick={() => goTo(0, lv)} className={`pill !px-3 !py-1.5 ${level === lv ? "bg-primary text-on-primary" : "bg-bg-soft"}`}>HSK {lv}</button>
+            {[1, 2, 3, 4, 5, 6, 7].map((lv) => (
+              <button key={lv} onClick={() => goTo(0, lv)} className={`pill !px-3 !py-1.5 ${level === lv ? "bg-primary text-on-primary" : "bg-bg-soft"}`}>{levelLabel(lv)}</button>
             ))}
           </div>
           <div className="text-sm text-muted">{list.length ? `Câu ${(i % list.length) + 1}/${list.length}` : "Đang tải câu mẫu…"}</div>

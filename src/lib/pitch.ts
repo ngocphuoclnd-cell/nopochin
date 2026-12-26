@@ -1,4 +1,4 @@
-// Tách tần số giọng nói cơ bản F0 (McLeod Pitch Method / NSDF) & chấm đường cao độ 4 thanh điệu tiếng Trung.
+// Tách tần số giọng nói cơ bản F0 (McLeod Pitch Method / NSDF) & chấm đường cao độ 4 thanh điệu + biến điệu cụm 2–3 âm tiết.
 // Chạy 100% trên trình duyệt, không tải mô hình nặng, 0% CPU khi không bấm thu âm.
 
 export interface PitchResult {
@@ -9,12 +9,132 @@ export interface PitchResult {
   meanHz: number;
 }
 
-const TARGET_CONTOURS: Record<1 | 2 | 3 | 4, (t: number) => number> = {
+export type SpokenTone = 1 | 2 | 3 | 4 | 5; // 5 = thanh nhẹ (轻声)
+
+export interface SandhiPhrase {
+  id: string;
+  zh: string;
+  rawPy: string;
+  spokenPy: string;
+  meaningVi: string;
+  rawTones: SpokenTone[];
+  spokenTones: SpokenTone[];
+  ruleVi: string;
+}
+
+export interface PhraseSegmentScore {
+  index: number;
+  targetTone: SpokenTone;
+  score: number;
+  ok: boolean;
+}
+
+export interface PhrasePitchResult {
+  points: [number, number][];
+  segments: PhraseSegmentScore[];
+  score: number;
+  feedbackVi: string;
+  meanHz: number;
+}
+
+export const SANDHI_PHRASES: SandhiPhrase[] = [
+  {
+    id: "nihao",
+    zh: "你好",
+    rawPy: "nǐ hǎo (3 + 3)",
+    spokenPy: "ní hǎo (2 + 3)",
+    meaningVi: "Xin chào",
+    rawTones: [3, 3],
+    spokenTones: [2, 3],
+    ruleVi: "Biến điệu Thanh 3: Hai thanh 3 đứng liền nhau → chữ đầu đọc thành Thanh 2 (35), chữ sau giữ Thanh 3 (214).",
+  },
+  {
+    id: "bushi",
+    zh: "不是",
+    rawPy: "bù shì (4 + 4)",
+    spokenPy: "bú shì (2 + 4)",
+    meaningVi: "Không phải",
+    rawTones: [4, 4],
+    spokenTones: [2, 4],
+    ruleVi: "Biến điệu 不: Trước Thanh 4, 不 đổi từ Thanh 4 (51) sang Thanh 2 (35) → bú shì.",
+  },
+  {
+    id: "yiding",
+    zh: "一定",
+    rawPy: "yī dìng (1 + 4)",
+    spokenPy: "yí dìng (2 + 4)",
+    meaningVi: "Nhất định",
+    rawTones: [1, 4],
+    spokenTones: [2, 4],
+    ruleVi: "Biến điệu 一: Trước Thanh 4, 一 đổi sang Thanh 2 (35) → yí dìng.",
+  },
+  {
+    id: "yige",
+    zh: "一个",
+    rawPy: "yī gè (1 + 4)",
+    spokenPy: "yí gè (2 + 4)",
+    meaningVi: "Một cái",
+    rawTones: [1, 4],
+    spokenTones: [2, 4],
+    ruleVi: "Biến điệu 一 trước lượng từ 个 (gốc Thanh 4): 一 đọc vút lên Thanh 2 (yí) rồi rơi gọn xuống gè.",
+  },
+  {
+    id: "yitian",
+    zh: "一天",
+    rawPy: "yī tiān (1 + 1)",
+    spokenPy: "yì tiān (4 + 1)",
+    meaningVi: "Một ngày",
+    rawTones: [1, 1],
+    spokenTones: [4, 1],
+    ruleVi: "Biến điệu 一 trước Thanh 1/2/3: 一 rơi xuống Thanh 4 (51) → yì tiān.",
+  },
+  {
+    id: "zhanlanguan",
+    zh: "展览馆",
+    rawPy: "zhǎn lǎn guǎn (3 + 3 + 3)",
+    spokenPy: "zhán lán guǎn (2 + 2 + 3)",
+    meaningVi: "Nhà triển lãm",
+    rawTones: [3, 3, 3],
+    spokenTones: [2, 2, 3],
+    ruleVi: "Biến điệu 3 Thanh 3 cấu trúc (2+1): Hai chữ đầu đọc thành Thanh 2 (35 + 35), chữ cuối giữ Thanh 3 (214).",
+  },
+  {
+    id: "meiguanxi",
+    zh: "没关系",
+    rawPy: "méi guān xì (2 + 1 + 4)",
+    spokenPy: "méi guān xi (2 + 1 + nhẹ)",
+    meaningVi: "Không sao đâu",
+    rawTones: [2, 1, 4],
+    spokenTones: [2, 1, 5],
+    ruleVi: "Thanh nhẹ cuối cụm: méi (vút lên 35) → guān (ngang cao 55) → xi (nhẹ, ngắn, hạ thấp tự nhiên).",
+  },
+];
+
+const TARGET_CONTOURS: Record<SpokenTone, (t: number) => number> = {
   1: () => 4.8,
   2: (t) => 2.6 + 2.3 * t,
   3: (t) => (t < 0.48 ? 2.4 - (t / 0.48) * 1.3 : 1.1 + ((t - 0.48) / 0.52) * 2.7),
   4: (t) => 4.9 - 3.8 * t,
+  5: (t) => 2.6 - 0.6 * t,
 };
+
+/** Tạo đường chuẩn tổng hợp [t, chao] cho cụm nhiều âm tiết để vẽ trên SVG */
+export function buildPhraseReferencePath(tones: SpokenTone[]): [number, number][] {
+  const k = Math.max(1, tones.length);
+  const pts: [number, number][] = [];
+  for (let i = 0; i < k; i++) {
+    const fn = TARGET_CONTOURS[tones[i]];
+    const start = i / k;
+    const width = 1 / k;
+    const steps = 6;
+    for (let s = 0; s <= steps; s++) {
+      const localT = s / steps;
+      const globalT = start + localT * width;
+      pts.push([Number(globalT.toFixed(3)), Number(fn(localT).toFixed(2))]);
+    }
+  }
+  return pts;
+}
 
 /** Ước lượng tần số cơ bản F0 (Hz) của 1 khung âm thanh bằng Normalized Autocorrelation (NSDF) */
 export function detectPitchHz(
@@ -102,7 +222,6 @@ export function hzSeriesToChao(frames: (number | null)[]): {
   });
   if (indexed.length < 4) return { points: [], meanHz: 0, spanSemitones: 0 };
 
-  // Lọc trung vị 3 điểm để loại bỏ gai nhiễu đơn lẻ
   const smoothed = indexed.map((item, i) => {
     const prev = indexed[Math.max(0, i - 1)].hz;
     const next = indexed[Math.min(indexed.length - 1, i + 1)].hz;
@@ -124,7 +243,6 @@ export function hzSeriesToChao(frames: (number | null)[]): {
     const st = semitones[i];
     let chao: number;
     if (span < 2.0) {
-      // Giọng giữ phẳng đều (đặc trưng Thanh 1): đặt quanh bậc cao 4.7 và giữ nguyên độ dao động nhỏ
       chao = 4.7 + st * 0.35;
     } else {
       const effSpan = Math.max(5.0, span);
@@ -137,7 +255,7 @@ export function hzSeriesToChao(frames: (number | null)[]): {
   return { points, meanHz, spanSemitones: Number(span.toFixed(2)) };
 }
 
-/** Phân loại thanh điệu & chấm điểm độ khớp kèm lời khuyên sửa khẩu hình/cao độ bằng tiếng Việt */
+/** Phân loại thanh điệu & chấm điểm độ khớp cho 1 âm tiết đơn */
 export function evaluateToneContour(
   targetTone: 1 | 2 | 3 | 4,
   frames: (number | null)[],
@@ -179,7 +297,6 @@ export function evaluateToneContour(
     detected = 1;
   }
 
-  // Sai số trung bình so với đường chuẩn mục tiêu
   const targetFn = TARGET_CONTOURS[targetTone];
   const mae =
     points.reduce((acc, [t, y]) => acc + Math.abs(y - targetFn(t)), 0) / points.length;
@@ -217,4 +334,60 @@ export function evaluateToneContour(
   }
 
   return { points, detectedTone: detected, score, feedbackVi, meanHz };
+}
+
+/**
+ * Chấm đường cao độ liên thanh / biến điệu (Sandhi) cho cụm 2–3 âm tiết.
+ * Chia đều cửa sổ thời gian chuẩn hóa [0..1] theo số âm tiết mục tiêu và so khớp từng đoạn với TARGET_CONTOURS.
+ */
+export function evaluatePhraseContour(
+  spokenTones: SpokenTone[],
+  frames: (number | null)[],
+): PhrasePitchResult {
+  const { points, meanHz } = hzSeriesToChao(frames);
+  const k = Math.max(1, spokenTones.length);
+
+  if (points.length < k * 3) {
+    return {
+      points: [],
+      segments: spokenTones.map((t, idx) => ({ index: idx, targetTone: t, score: 0, ok: false })),
+      score: 0,
+      meanHz: 0,
+      feedbackVi: `Chưa thu đủ độ dài cho cụm ${k} âm tiết. Hãy đọc liền mạch, rõ ràng cả cụm trong khoảng 2–3 giây.`,
+    };
+  }
+
+  const segments: PhraseSegmentScore[] = spokenTones.map((targetTone, idx) => {
+    const start = idx / k;
+    const end = (idx + 1) / k;
+    const segPts = points.filter(([t]) => t >= start && (idx === k - 1 ? t <= end : t < end));
+    if (segPts.length < 2) {
+      return { index: idx, targetTone, score: 45, ok: false };
+    }
+    const fn = TARGET_CONTOURS[targetTone];
+    const mae =
+      segPts.reduce((acc, [t, y]) => {
+        const localT = Math.max(0, Math.min(1, (t - start) / (end - start)));
+        return acc + Math.abs(y - fn(localT));
+      }, 0) / segPts.length;
+    const segScore = Math.round(Math.max(20, Math.min(98, 100 - mae * 23)));
+    return { index: idx, targetTone, score: segScore, ok: segScore >= 72 };
+  });
+
+  const score = Math.round(segments.reduce((a, s) => a + s.score, 0) / segments.length);
+  const missed = segments.filter((s) => !s.ok);
+
+  let feedbackVi: string;
+  if (missed.length === 0 && score >= 80) {
+    feedbackVi = "Tuyệt vời! Bạn chuyển thanh & nối biến điệu rất mượt, độ cao từng âm tiết đều khớp chuẩn 5 bậc.";
+  } else if (missed.length > 0) {
+    const labels = missed
+      .map((m) => `âm tiết ${m.index + 1} (${m.targetTone === 5 ? "thanh nhẹ" : `Thanh ${m.targetTone}`})`)
+      .join(", ");
+    feedbackVi = `Khá ổn! Hãy chú ý chỉnh lại đường cao độ ở ${labels} — nghe lại mẫu rồi đọc liền mạch không ngắt quãng giữa các chữ nhé.`;
+  } else {
+    feedbackVi = "Mạch biến điệu đã đúng hướng, thử kéo rõ độ tương phản cao–thấp thêm chút nữa để đạt trên 80%!";
+  }
+
+  return { points, segments, score, feedbackVi, meanHz };
 }

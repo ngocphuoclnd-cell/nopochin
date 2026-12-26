@@ -214,5 +214,23 @@
     "topic": "Xã hội & Lối sống",
     "charCount": 1013,
     "summary": "Phân tích tâm lý chạy đua kiệt sức (“nội quyển”) nơi đô thị hiện đại và làn sóng tìm về sự cân bằng (“thả lỏng”, “cuộc sống chậm”), từ đó gợi mở cách sống tỉnh thức thay vì cực đoan."
+  },
+  {
+    "slug": "hsk7-04-shuzi-jingji",
+    "title": "数字经济与绿色转型",
+    "titleVi": "Kinh tế số và Chuyển đổi xanh",
+    "level": 7,
+    "topic": "Kinh tế vĩ mô",
+    "charCount": 339,
+    "summary": "Bài nghị luận cấp HSK 7–9 phân tích mối quan hệ tương hỗ giữa chuyển đổi số, trí tuệ nhân tạo và phát triển bền vững carbon thấp."
+  },
+  {
+    "slug": "hsk7-05-kua-wenhua-goutong",
+    "title": "跨文化沟通中的隐性规则",
+    "titleVi": "Quy tắc ngầm trong giao tiếp liên văn hóa",
+    "level": 7,
+    "topic": "Xã hội & Giao tiếp cao cấp",
+    "charCount": 365,
+    "summary": "Phân tích sự khác biệt giữa văn hóa ngữ cảnh cao và ngữ cảnh thấp, nghệ thuật diễn đạt uyển chuyển và cách tránh hiểu lầm trong đàm phán quốc tế."
   }
 ]

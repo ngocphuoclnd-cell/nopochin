@@ -1,8 +1,9 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X, Cloud, RefreshCw, LogOut, Trash2, Mail, KeyRound, ShieldCheck, Loader2, WifiOff, Check, AlertTriangle } from "lucide-react";
 import { useAuth } from "@/store/auth";
 import { useProgress } from "@/store/progress";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 
 type Tab = "signin" | "signup" | "otp";
 
@@ -38,6 +39,8 @@ export function AccountModal() {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null);
   const [wipeLocal, setWipeLocal] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(open, dialogRef);
 
   useEffect(() => {
     if (!open) return;
@@ -125,10 +128,12 @@ export function AccountModal() {
       onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}
     >
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label="Tài khoản & Đồng bộ"
-        className="card !bg-surface w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl p-5 space-y-4 animate-pop"
+        className="card !bg-surface w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl p-5 space-y-4 animate-pop outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-3">

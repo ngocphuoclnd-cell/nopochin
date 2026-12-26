@@ -13,13 +13,14 @@ import { Onboarding } from "@/components/home/Onboarding";
 import { SITE_URL } from "@/lib/site";
 
 const vn = Be_Vietnam_Pro({ subsets: ["latin", "latin-ext", "vietnamese"], weight: ["400", "500", "600", "700", "800"], variable: "--font-vn", display: "swap" });
-const hanSerif = Noto_Serif_SC({ weight: ["500", "700"], variable: "--font-han-serif", display: "swap", preload: false });
-const hanSans = Noto_Sans_SC({ weight: ["400", "500", "700"], variable: "--font-han-sans", display: "swap", preload: false });
+const hanSerif = Noto_Serif_SC({ weight: "variable", variable: "--font-han-serif", display: "swap", preload: false });
+const hanSans = Noto_Sans_SC({ weight: "variable", variable: "--font-han-sans", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "./" },
   title: { default: "NopoChin — Học tiếng Trung HSK cho người Việt", template: "%s · NopoChin" },
-  description: "Lộ trình HSK 3.0 từ 1 đến 9, flashcard có Hán Việt, ôn tập thông minh FSRS, giao tiếp thực tế, luyện thanh điệu, viết chữ Hán, đọc hiểu, shadowing và thi thử HSK — miễn phí.",
+  description: "Lộ trình HSK 3.0 từ con số 0 đến HSK 9 (C1–C2): 10.057 từ có Hán Việt, ôn tập FSRS, 110 ngữ pháp, Phòng Đọc Mở 122k từ, phân biệt từ đồng nghĩa, 4 xưởng AI viết luận & biên dịch, thi thử HSK 1–9 — miễn phí.",
   applicationName: "NopoChin",
   keywords: ["học tiếng Trung", "HSK", "HSK 3.0", "thi thử HSK", "flashcard tiếng Trung", "Hán Việt", "pinyin", "chữ Hán"],
   manifest: "/manifest.webmanifest",
@@ -49,11 +50,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-screen flex flex-col">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-primary focus:text-on-primary focus:font-bold focus:shadow-lg"
+        >
+          Chuyển tới nội dung chính
+        </a>
         <ClientEffects />
         <CloudSyncEffects />
         <SwRegister />
         <Header />
-        <main className="flex-1 pb-28 lg:pb-12">{children}</main>
+        <main id="main-content" tabIndex={-1} className="flex-1 pb-28 lg:pb-12 outline-none">{children}</main>
         <Footer />
         <FloatingTools />
         <MobileNav />

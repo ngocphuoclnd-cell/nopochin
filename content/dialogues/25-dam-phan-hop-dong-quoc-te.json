@@ -1,0 +1,57 @@
+{
+  "slug": "dam-phan-hop-dong-quoc-te",
+  "order": 25,
+  "level": 6,
+  "title": "Đàm phán điều khoản hợp đồng & rủi ro",
+  "titleZh": "国际合同条款谈判",
+  "summary": "Thương lượng điều khoản bất khả kháng, phạt chậm giao hàng, bảo mật và cơ chế giải quyết tranh chấp ở trình độ HSK 6–9.",
+  "goals": [
+    "Dùng cấu trúc văn viết thương mại (鉴于, 未免, 诚然…然而…) để phản biện lịch sự",
+    "Thương lượng điều khoản bất khả kháng (不可抗力) và tỷ lệ đặt cọc thanh toán",
+    "Xác lập nguyên tắc quyền lợi – nghĩa vụ tương xứng (权利义务对等) trong hợp đồng B2B"
+  ],
+  "phrases": [
+    { "zh": "鉴于近期航运周期波动，我们建议在合同中明确不可抗力条款。", "vi": "Xét thấy chu kỳ vận tải biển gần đây biến động, chúng tôi đề nghị nêu rõ điều khoản bất khả kháng trong hợp đồng.", "note": "鉴于 = xét thấy (mở đầu đề xuất trang trọng trong văn bản thương mại)" },
+    { "zh": "这一违约金比例未免过高，希望贵方能酌情下调。", "vi": "Tỷ lệ tiền phạt vi phạm này có phần quá cao, mong quý công ty cân nhắc điều chỉnh giảm hợp lý.", "note": "未免 + tính từ = có phần hơi…, cách chê/phản đối uyển chuyển" },
+    { "zh": "双方权利义务应当对等，这样才能保障长期互利共赢。", "vi": "Quyền lợi và nghĩa vụ hai bên nên tương xứng, như vậy mới bảo đảm hợp tác lâu dài đôi bên cùng thắng." },
+    { "zh": "若履行过程中出现分歧，优先通过友好协商解决。", "vi": "Nếu phát sinh bất đồng trong quá trình thực hiện, ưu tiên giải quyết thông qua thương lượng hữu nghị." }
+  ],
+  "dialogue": {
+    "context": "Giám đốc đối tác Trung Quốc và Trưởng đoàn thương mại Việt Nam rà soát điều khoản cuối trước khi ký hợp đồng đại lý độc quyền.",
+    "roles": ["Giám đốc Đối tác (Bắc Kinh)", "Trưởng đoàn Thương mại (Việt Nam)"],
+    "lines": [
+      { "role": 0, "zh": "林总您好，关于这份年度独家代理协议，贵方对第五条的交付期限还有哪些顾虑？", "vi": "Chào Giám đốc Lâm, về bản hợp đồng đại lý độc quyền hằng năm này, phía quý công ty còn băn khoăn gì ở Điều 5 về thời hạn giao hàng?" },
+      { "role": 1, "zh": "张总您好。诚然，我们非常认同贵方对时效的重视；然而，若因极端天气导致清关延误就按日扣款，未免过于严苛了。", "vi": "Chào Giám đốc Trương. Quả thật chúng tôi rất đồng tình với việc quý công ty coi trọng tiến độ; tuy nhiên nếu chỉ vì thời tiết cực đoan làm chậm thông quan mà phạt theo ngày thì có phần quá khắt khe." },
+      { "role": 0, "zh": "您说得有道理。我们可以增设不可抗力免责条款，但前提是贵方须在二十四小时内书面告知并提供凭证。", "vi": "Ngài nói có lý. Chúng tôi có thể bổ sung điều khoản miễn trừ bất khả kháng, nhưng với điều kiện phía ngài phải thông báo bằng văn bản trong vòng 24 giờ kèm chứng từ." },
+      { "role": 1, "zh": "这个条件非常公平。此外，关于首批货款的支付方式，能否改为三成定金、七成见提单副本结算？", "vi": "Điều kiện này rất công bằng. Ngoài ra, về phương thức thanh toán lô hàng đầu, có thể đổi thành đặt cọc 30% và thanh toán 70% khi có bản sao vận đơn không?" },
+      { "role": 0, "zh": "考虑到这是双方首次大额合作，权且按四六比例执行，后续信用记录良好再逐步放宽，您看如何？", "vi": "Xét đây là lần hợp tác giá trị lớn đầu tiên của hai bên, tạm thời thực hiện theo tỷ lệ 40–60, sau khi lịch sử tín dụng tốt sẽ nới lỏng dần, ngài thấy thế nào?" },
+      { "role": 1, "zh": "没问题，互让一步才能行稳致远。那请法务团队今天修订最终文本吧。", "vi": "Không vấn đề gì, mỗi bên nhường một bước mới có thể đi vững và đi xa. Vậy nhờ đội ngũ pháp chế hôm nay chỉnh sửa bản cuối cùng nhé." }
+    ]
+  },
+  "culture": "Trong văn hóa đàm phán thương mại Trung Quốc, tránh bác bỏ trực diện bằng 不行 hoặc 太贵了. Người đàm phán cấp cao thường thừa nhận thiện chí trước (诚然…), sau đó chuyển ý bằng 然而 và làm mềm mức độ bằng 未免 (có phần hơi…), cuối cùng nhấn mạnh tinh thần 互利共赢 (đôi bên cùng thắng).",
+  "quiz": [
+    {
+      "q": "Trong đàm phán hợp đồng, cụm nào diễn đạt \"xét thấy tình hình gần đây...\" trang trọng nhất?",
+      "options": ["鉴于近期…", "因为最近…", "觉得最近…"],
+      "answer": 0,
+      "explain": "鉴于 là giới từ văn viết trang trọng (HSK 7–9), thường mở đầu văn bản thương mại và pháp lý."
+    },
+    {
+      "q": "Điều khoản \"bất khả kháng\" trong hợp đồng tiếng Trung gọi là gì?",
+      "options": ["违约金", "不可抗力条款", "提单副本"],
+      "answer": 1,
+      "explain": "不可抗力条款 = điều khoản bất khả kháng (thiên tai, dịch bệnh, sự cố ngoài tầm kiểm soát)."
+    },
+    {
+      "q": "Phó từ 未免 trong câu 这一违约金比例未免过高 mang sắc thái gì?",
+      "options": ["Khen ngợi rất cao", "Nhận xét uyển chuyển rằng mức phạt có phần hơi quá cao", "Đồng ý vô điều kiện"],
+      "answer": 1,
+      "explain": "未免 + tính từ dùng để nhận xét điều gì đó hơi quá mức một cách lịch sự, rất hợp khi đàm phán."
+    }
+  ],
+  "order_tasks": [
+    { "zh": "双方权利义务应当对等", "vi": "Quyền lợi và nghĩa vụ hai bên nên tương xứng." },
+    { "zh": "鉴于近期航运波动我们建议明确不可抗力条款", "vi": "Xét thấy biến động vận tải gần đây, chúng tôi đề nghị nêu rõ điều khoản bất khả kháng." },
+    { "zh": "优先通过友好协商解决分歧", "vi": "Ưu tiên giải quyết bất đồng thông qua thương lượng hữu nghị." }
+  ]
+}

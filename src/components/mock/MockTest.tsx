@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Clock, Volume2, ChevronLeft, ChevronRight, Send, Trophy, RotateCcw, Headphones, BookOpen, PenLine, Check, X } from "lucide-react";
 import { pinyin } from "pinyin-pro";
 import { loadLevel } from "@/lib/data";
+import { levelLabel } from "@/lib/levels";
 import { speak } from "@/lib/tts";
 import { buildMockTest, isCorrect, KIND_LABEL, MOCK_CONFIG, scoreMock, SECTION_LABEL, type MockQ, type MockScore, type MockSection, type MockSource } from "@/lib/mockTest";
 import { commitTrailingPinyin } from "@/lib/ime";
@@ -144,8 +145,8 @@ export function MockTest() {
         </div>
         <div className="card p-6 space-y-5">
           <div className="flex flex-wrap gap-2">
-            {[1, 2, 3, 4, 5, 6].map((lv) => (
-              <button key={lv} onClick={() => setLevel(lv)} className={`rounded-2xl border-2 px-5 py-3 font-extrabold ${level === lv ? "border-primary bg-primary text-on-primary" : "border-border hover:border-primary"}`}>HSK {lv}</button>
+            {[1, 2, 3, 4, 5, 6, 7].map((lv) => (
+              <button key={lv} onClick={() => setLevel(lv)} className={`rounded-2xl border-2 px-5 py-3 font-extrabold ${level === lv ? "border-primary bg-primary text-on-primary" : "border-border hover:border-primary"}`}>{levelLabel(lv)}</button>
             ))}
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
@@ -157,7 +158,7 @@ export function MockTest() {
             <li>Đạt khi tổng điểm ≥ 60%. Hết giờ hệ thống tự nộp bài.</li>
             <li>Đây là đề luyện tập do NopoChin tự sinh, không phải đề thi chính thức.</li>
           </ul>
-          <button onClick={start} disabled={loading} className="btn btn-primary !px-8 !py-3">{loading ? "Đang tạo đề…" : `Bắt đầu thi HSK ${level}`}</button>
+          <button onClick={start} disabled={loading} className="btn btn-primary !px-8 !py-3">{loading ? "Đang tạo đề…" : `Bắt đầu thi ${levelLabel(level)}`}</button>
         </div>
         {history.length > 0 && (
           <div className="card p-5">
@@ -165,7 +166,7 @@ export function MockTest() {
             <div className="divide-y divide-border text-sm">
               {history.map((h) => (
                 <div key={h.at} className="flex items-center justify-between py-2">
-                  <span>HSK {h.level} · {new Date(h.at).toLocaleString("vi-VN")}</span>
+                  <span>{levelLabel(h.level)} · {new Date(h.at).toLocaleString("vi-VN")}</span>
                   <span className={`pill ${h.passed ? "bg-jade-soft text-jade" : "bg-danger-soft text-danger"}`}>{Math.round(h.best * 100)}% · {h.passed ? "Đạt" : "Chưa đạt"}</span>
                 </div>
               ))}
@@ -182,7 +183,7 @@ export function MockTest() {
       <div className="space-y-5">
         <div className="card p-6 md:p-8 text-center animate-pop">
           <Trophy className={`mx-auto ${result.passed ? "text-gold" : "text-muted"}`} size={48} />
-          <h1 className="text-3xl font-extrabold mt-2">Kết quả thi thử HSK {level}</h1>
+          <h1 className="text-3xl font-extrabold mt-2">Kết quả thi thử {levelLabel(level)}</h1>
           <div className="text-6xl font-extrabold mt-3 tabular-nums" style={{ color: result.passed ? "var(--jade)" : "var(--danger)" }}>{result.total}<span className="text-2xl text-muted">/{result.max}</span></div>
           <div className={`pill mt-2 ${result.passed ? "bg-jade-soft text-jade" : "bg-danger-soft text-danger"}`}>{result.passed ? "ĐẠT" : "CHƯA ĐẠT"} · cần ≥ {Math.round(result.max * 0.6)} điểm</div>
           <div className="grid grid-cols-3 gap-3 mt-6 max-w-lg mx-auto">
@@ -253,7 +254,7 @@ export function MockTest() {
   return (
     <div className="space-y-4">
       <div className="card p-3 flex flex-wrap items-center gap-3 sticky top-[4.25rem] z-30">
-        <span className="font-extrabold">HSK {level}</span>
+        <span className="font-extrabold">{levelLabel(level)}</span>
         <div className="flex gap-1">
           {SECTIONS.map((s) => {
             const first = qs.findIndex((x) => x.section === s);

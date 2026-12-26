@@ -15,7 +15,7 @@ export function FloatingTools() {
 
   const pathname = usePathname();
   // chỉ hiện ở các trang học để không che nội dung, luôn ẩn trên trang in (/in/*)
-  const show = !pathname.startsWith("/in") && /\/(hoc|bai-tap|vuot-cap|on-tap|doc|ngu-phap|shadowing|luyen-viet)(\/|$)/.test(pathname);
+  const show = !pathname.startsWith("/in") && /\/(hoc|bai-tap|vuot-cap|on-tap|doc|giao-tiep|ngu-phap|shadowing|luyen-viet|tu-dong-nghia|tro-ly-ai)(\/|$)/.test(pathname);
 
   useEffect(() => {
     document.body.classList.toggle("zen", zen && show);

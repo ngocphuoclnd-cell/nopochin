@@ -362,7 +362,9 @@
       { "zh": "你累了吧？休息一下吧。", "vi": "Bạn mệt rồi nhỉ? Nghỉ một chút đi." },
       { "zh": "他是你哥哥吧？", "vi": "Anh ấy là anh trai bạn phải không?" }
     ],
-    "mistakes": [],
+    "mistakes": [
+      { "wrong": "你是学生吗吧？", "right": "你是学生吧？ / 你是学生吗？", "note": "Không dùng đồng thời 吗 và 吧 ở cuối một câu hỏi." }
+    ],
     "quiz": [
       { "q": "“Chúng ta ăn cơm thôi!”", "options": ["我们吃饭吗！", "我们吃饭吧！", "我们吃饭呢！"], "answer": 1, "explain": "Đề nghị dùng 吧." },
       { "q": "Câu nào là phỏng đoán?", "options": ["你是学生吗？", "你是学生吧？", "你是不是学生？"], "answer": 1, "explain": "吧 diễn tả người nói đã đoán trước." }
@@ -384,7 +386,9 @@
       { "zh": "我喜欢喝咖啡，你呢？——我喜欢喝茶。", "vi": "Tôi thích cà phê, còn bạn? — Tôi thích trà." },
       { "zh": "妈妈呢？——她在厨房。", "vi": "Mẹ đâu rồi? — Mẹ ở trong bếp." }
     ],
-    "mistakes": [],
+    "mistakes": [
+      { "wrong": "你喜欢喝茶呢？", "right": "你喜欢喝茶吗？", "note": "Câu hỏi Có/Không mới tinh dùng 吗, không dùng 呢; 呢 chỉ dùng để hỏi lại theo ngữ cảnh trước hoặc hỏi vị trí." }
+    ],
     "quiz": [
       { "q": "“Tôi 20 tuổi, còn bạn?”", "options": ["我二十岁，你吗？", "我二十岁，你呢？", "我二十岁，你吧？"], "answer": 1, "explain": "Hỏi lại người khác dùng 呢." },
       { "q": "我的书呢？ nghĩa là:", "options": ["Sách của tôi à?", "Sách của tôi đâu rồi?", "Sách của tôi đẹp không?"], "answer": 1, "explain": "N + 呢 hỏi vị trí." }

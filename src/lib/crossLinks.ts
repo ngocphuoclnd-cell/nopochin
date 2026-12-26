@@ -1,5 +1,5 @@
 // Chỉ mục liên kết chéo 4 chiều: Từ vựng <-> Ngữ pháp <-> Giao tiếp <-> Bài đọc.
-import grammar from "@/data/grammar.json";
+import grammar from "@/data/grammar-index.json";
 import dialoguesIndex from "@/data/dialogues-index.json";
 import readingIndex from "@/data/reading-index.json";
 
@@ -78,7 +78,7 @@ const WORD_TO_GRAMMAR: Map<string, GrammarLink[]> = (() => {
 export function grammarForWord(hz: string, wordLevel?: number, limit = 3): GrammarLink[] {
   const clean = hz.trim();
   if (!clean) return [];
-  const maxLv = wordLevel ? Math.min(6, wordLevel + 1) : 6;
+  const maxLv = wordLevel ? Math.min(7, wordLevel + 1) : 7;
   const allow = (g: GrammarLink) => g.level <= maxLv;
 
   const exact = (WORD_TO_GRAMMAR.get(clean) ?? []).filter(allow);
@@ -123,7 +123,7 @@ export function keywordsForGrammar(g: { title: string; titleZh: string; structur
 
 /** Gợi ý bài Giao tiếp phù hợp với cấp độ HSK & số thứ tự chặng */
 export function dialoguesForLevel(level: number, chapterIndex = 0, limit = 2): DialogueLink[] {
-  const targetLv = Math.min(5, Math.max(1, level));
+  const targetLv = Math.min(6, Math.max(1, level));
   let pool = dialoguesIndex.filter((d) => d.level === targetLv);
   if (pool.length < limit) {
     pool = [...pool, ...dialoguesIndex.filter((d) => Math.abs(d.level - targetLv) === 1)];

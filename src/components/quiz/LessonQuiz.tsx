@@ -84,7 +84,7 @@ export function LessonQuiz({ level }: { level: number }) {
     <div className="mx-auto max-w-3xl px-4 pt-6">
       <div className="flex items-center gap-3 mb-4">
         <Link href={`/lo-trinh/hsk/${level}`} className="btn btn-ghost !py-1.5 !px-3 text-xs"><X size={14} /> Thoát</Link>
-        <div className="text-sm font-semibold text-muted">{levelLabel(level)} · Bài {lesson.index} · {dictation ? "Nghe viết" : "Bài tập"}</div>
+        <h1 className="text-sm font-semibold text-muted">{levelLabel(level)} · Bài {lesson.index} · {dictation ? "Nghe viết" : "Bài tập"}</h1>
       </div>
       {result ? (
         <QuizResultCard

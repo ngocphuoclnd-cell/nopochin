@@ -1,12 +1,68 @@
 "use client";
 // Phát âm tiếng Trung bằng Web Speech API (miễn phí, chạy trong trình duyệt).
+// Hỗ trợ chia đoạn tự động theo câu cho văn bản dài (HSK 6–9 & Phòng Đọc Mở) để tránh lỗi Chrome tự ngắt sau ~15s.
 
 let cachedVoice: SpeechSynthesisVoice | null | undefined;
 let activeUtterance: SpeechSynthesisUtterance | null = null;
+let speakSessionId = 0;
 const externalStops = new Set<() => void>();
 
 export function registerExternalAudioStop(fn: () => void): void {
   externalStops.add(fn);
+}
+
+/** Tách văn bản tiếng Trung dài thành từng đoạn ngắn <= maxChunk ký tự theo dấu ngắt câu tự nhiên */
+export function splitSentencesForTts(text: string, maxChunk = 110): string[] {
+  const cleaned = text.replace(/\r\n/g, "\n").trim();
+  if (!cleaned) return [];
+  if (cleaned.length <= maxChunk) return [cleaned];
+
+  const rawPieces = cleaned
+    .split(/(?<=[。！？；!?;\n])/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const chunks: string[] = [];
+  let current = "";
+
+  const pushPiece = (piece: string) => {
+    if (piece.length <= maxChunk) {
+      if (!current) {
+        current = piece;
+      } else if (current.length + piece.length <= maxChunk) {
+        current += piece;
+      } else {
+        chunks.push(current);
+        current = piece;
+      }
+      return;
+    }
+
+    // Nếu 1 câu đơn lẻ dài hơn maxChunk, tách tiếp theo dấu phẩy
+    if (current) {
+      chunks.push(current);
+      current = "";
+    }
+    const subParts = piece.split(/(?<=[，,、：:])/).map((s) => s.trim()).filter(Boolean);
+    for (const sub of subParts) {
+      if (sub.length > maxChunk) {
+        for (let i = 0; i < sub.length; i += maxChunk) {
+          chunks.push(sub.slice(i, i + maxChunk));
+        }
+      } else if (!current) {
+        current = sub;
+      } else if (current.length + sub.length <= maxChunk) {
+        current += sub;
+      } else {
+        chunks.push(current);
+        current = sub;
+      }
+    }
+  };
+
+  for (const piece of rawPieces) pushPiece(piece);
+  if (current) chunks.push(current);
+  return chunks;
 }
 
 function readStoredRate(): number {
@@ -66,30 +122,50 @@ export interface SpeakOptions { rate?: number; onEnd?: () => void }
 export async function speak(text: string, opts: SpeakOptions = {}): Promise<void> {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   externalStops.forEach((fn) => fn());
+  const session = ++speakSessionId;
   const voice = await getChineseVoice();
+  if (session !== speakSessionId) return;
+
   const synth = window.speechSynthesis;
   synth.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  activeUtterance = u;
-  if (voice) u.voice = voice;
-  u.lang = voice?.lang ?? "zh-CN";
+
+  const chunks = splitSentencesForTts(text, 110);
+  if (!chunks.length) {
+    opts.onEnd?.();
+    return;
+  }
+
   const baseRate = readStoredRate();
-  u.rate = opts.rate !== undefined ? Math.min(1.4, Math.max(0.5, opts.rate * (baseRate / 0.9))) : baseRate;
-  return new Promise((resolve) => {
-    u.onend = () => {
-      if (activeUtterance === u) activeUtterance = null;
-      opts.onEnd?.();
-      resolve();
-    };
-    u.onerror = () => {
-      if (activeUtterance === u) activeUtterance = null;
-      resolve();
-    };
-    synth.speak(u);
-  });
+  const effectiveRate =
+    opts.rate !== undefined ? Math.min(1.4, Math.max(0.5, opts.rate * (baseRate / 0.9))) : baseRate;
+
+  for (const chunk of chunks) {
+    if (session !== speakSessionId) return;
+    await new Promise<void>((resolve) => {
+      const u = new SpeechSynthesisUtterance(chunk);
+      activeUtterance = u;
+      if (voice) u.voice = voice;
+      u.lang = voice?.lang ?? "zh-CN";
+      u.rate = effectiveRate;
+      u.onend = () => {
+        if (activeUtterance === u) activeUtterance = null;
+        resolve();
+      };
+      u.onerror = () => {
+        if (activeUtterance === u) activeUtterance = null;
+        resolve();
+      };
+      synth.speak(u);
+    });
+  }
+
+  if (session === speakSessionId) {
+    opts.onEnd?.();
+  }
 }
 
 export function stopSpeaking() {
+  speakSessionId++;
   externalStops.forEach((fn) => fn());
   activeUtterance = null;
   if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();

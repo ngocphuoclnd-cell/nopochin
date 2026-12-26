@@ -22,11 +22,11 @@ export function ResourceLibrary({ items }: { items: Item[] }) {
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm học liệu…" className="w-full rounded-xl border border-border bg-bg pl-9 pr-3 py-2 outline-none focus:border-primary" />
         </div>
-        <select value={group} onChange={(e) => setGroup(e.target.value)} className="rounded-xl border border-border bg-bg px-3 py-2">
+        <select aria-label="Lọc theo nhóm học liệu" value={group} onChange={(e) => setGroup(e.target.value)} className="rounded-xl border border-border bg-bg px-3 py-2">
           <option value="">Tất cả nhóm</option>
           {groups.map((g) => <option key={g}>{g}</option>)}
         </select>
-        <select value={format} onChange={(e) => setFormat(e.target.value)} className="rounded-xl border border-border bg-bg px-3 py-2">
+        <select aria-label="Lọc theo định dạng" value={format} onChange={(e) => setFormat(e.target.value)} className="rounded-xl border border-border bg-bg px-3 py-2">
           <option value="">Mọi định dạng</option>
           {formats.map((f) => <option key={f}>{f}</option>)}
         </select>

@@ -1,5 +1,6 @@
-// Service Worker NopoChin v8 — hỗ trợ học offline khi mất mạng (trailingSlash chuẩn), Network-First cho mọi /data/, bỏ qua Supabase & API động.
-const CACHE = "nopochin-v8";
+// Service Worker NopoChin v11 — hỗ trợ học offline khi mất mạng (trailingSlash chuẩn), tách kho âm thanh bền vững, Network-First cho /data/, bỏ qua Supabase & API động.
+const CACHE = "nopochin-v11";
+const AUDIO_CACHE = "nopochin-audio-v1";
 const PRECACHE = [
   "/",
   "/lo-trinh/",
@@ -7,8 +8,11 @@ const PRECACHE = [
   "/giao-tiep/",
   "/on-tap/",
   "/doc/",
+  "/doc/tu-nhap/",
   "/thi-thu/",
   "/cong-cu/",
+  "/cong-cu/tu-dien/",
+  "/cong-cu/tu-dong-nghia/",
   "/thong-ke/",
   "/manifest.webmanifest",
   "/icon.svg",
@@ -34,7 +38,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== AUDIO_CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -65,8 +69,12 @@ self.addEventListener("fetch", (event) => {
   if (url.hostname.endsWith(".supabase.co") || url.pathname.startsWith("/auth/") || url.pathname.startsWith("/api/")) return;
 
   if (isCacheFirst(url)) {
+    const targetCache =
+      url.hostname === "cdn.jsdelivr.net" && url.pathname.endsWith(".mp3")
+        ? AUDIO_CACHE
+        : CACHE;
     event.respondWith(
-      caches.open(CACHE).then(async (cache) => {
+      caches.open(targetCache).then(async (cache) => {
         const hit = await cache.match(req);
         if (hit) return hit;
         const res = await fetch(req);
