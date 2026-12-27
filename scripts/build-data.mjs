@@ -2,7 +2,7 @@
 // Chạy: npm run data:build  (cần chạy data:fetch trước)
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
-import { loadAdvancedExamples } from "./advanced-examples.mjs";
+import { loadSupplementalExamples } from "./advanced-examples.mjs";
 import Bunzip from "seek-bzip";
 import { pinyin } from "pinyin-pro";
 
@@ -888,11 +888,12 @@ const segmenter = new Intl.Segmenter("zh", { granularity: "word" });
 const byLevelFreq = [...words].sort((a, b) => a.lv - b.lv || (a.fq ?? 1e9) - (b.fq ?? 1e9));
 for (const w of byLevelFreq) {
   if (reviewed[w.hz]) {
-    const [marked, vi] = reviewed[w.hz];
+    const [marked, vi, tk] = reviewed[w.hz];
     const at = marked.indexOf(`[${w.hz}]`);
     if (at < 0 || !vi) throw new Error(`Ví dụ chưa đánh dấu đúng: ${w.hz}`);
     const zh = marked.replace(`[${w.hz}]`, w.hz);
-    w.ex = [{ zh, py: pinyinZh(zh, w, at), vi, at }];
+    if (tk && tk.join("") !== zh.replace(/\p{P}/gu, "")) throw new Error(`Tách từ sai: ${zh}`);
+    w.ex = [{ zh, py: pinyinZh(zh, w, at), vi, ...(tk ? { tk } : {}), at }];
     continue;
   }
   if (BEGINNER_EX_OVERRIDE[w.hz]) {
@@ -945,15 +946,19 @@ for (const w of words) {
   }
 }
 
-const advancedWords = new Map(words.filter((w) => w.lv === 7).map((w) => [w.hz, w]));
-for (const [hz, example] of await loadAdvancedExamples()) {
-  const word = advancedWords.get(hz);
-  if (!word || word.ex?.length) throw new Error(`Không thể bổ sung ví dụ HSK 7–9 cho ${hz}`);
+const supplementalWords = new Map(words.filter((w) => w.lv >= 5).map((w) => [w.hz, w]));
+for (const [hz, example] of await loadSupplementalExamples()) {
+  const word = supplementalWords.get(hz);
+  if (!word || word.ex?.length) throw new Error(`Không thể bổ sung ví dụ HSK 5–9 cho ${hz}`);
   word.ex = [example];
 }
 
 // ---------- 6. Chia bài ----------
-for (const w of words) for (const e of w.ex ?? []) { const tk = segmentSentence(e.zh); if (tk && tk.length >= 3 && tk.length <= 8) e.tk = tk; }
+for (const w of words) for (const e of w.ex ?? []) {
+  if (e.tk) continue;
+  const tk = segmentSentence(e.zh);
+  if (tk && tk.length >= 3 && tk.length <= 8) e.tk = tk;
+}
 const LEVEL_NAMES = {
   1: ["HSK 1", "Nhập môn", "Chào hỏi, số đếm, gia đình, thời gian — đặt nền phát âm và chữ Hán cơ bản."],
   2: ["HSK 2", "Sơ cấp", "Mua sắm, ăn uống, đi lại — giao tiếp đơn giản hằng ngày."],

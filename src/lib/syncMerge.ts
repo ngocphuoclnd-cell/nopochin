@@ -59,14 +59,22 @@ function mergeNotebook(
   const lt = localText ?? "";
   const rt = remoteText ?? "";
   const at = maxIso(localAt, remoteAt);
-  if (!lt.trim()) return { notebook: rt, notebookUpdatedAt: at };
-  if (!rt.trim()) return { notebook: lt, notebookUpdatedAt: at };
   if (lt.trim() === rt.trim()) return { notebook: isNewer(localAt, remoteAt) ? lt : rt, notebookUpdatedAt: at };
 
-  // Nếu có bản gốc lần đồng bộ trước và 1 phía chưa đổi -> phía kia vừa sửa/xóa chủ đích
+  // A blank notebook without an edit timestamp is an uninitialized device.
+  // With a common ancestor, a concurrent text edit takes precedence over a deletion.
+  if (!lt.trim() || !rt.trim()) {
+    const [text, editedAt, deletedAt] = !lt.trim() ? [rt, remoteAt, localAt] : [lt, localAt, remoteAt];
+    const changedElsewhere = !!baseNotebook?.trim() && text !== baseNotebook;
+    if (!changedElsewhere && isNewer(deletedAt, editedAt)) {
+      return { notebook: "", notebookUpdatedAt: deletedAt };
+    }
+    return { notebook: text, notebookUpdatedAt: at };
+  }
+
   if (baseNotebook !== undefined) {
-    if (lt === baseNotebook && rt !== baseNotebook) return { notebook: rt, notebookUpdatedAt: remoteAt ?? at };
-    if (rt === baseNotebook && lt !== baseNotebook) return { notebook: lt, notebookUpdatedAt: localAt ?? at };
+    if (lt === baseNotebook) return { notebook: rt, notebookUpdatedAt: remoteAt ?? at };
+    if (rt === baseNotebook) return { notebook: lt, notebookUpdatedAt: localAt ?? at };
   }
 
   // Nếu bản này bao hàm bản kia -> giữ bản đầy đủ (đảm bảo tính lũy đẳng khi gộp lặp lại)

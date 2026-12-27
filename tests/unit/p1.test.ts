@@ -54,10 +54,11 @@ describe("P1 · định vị và chấm điểm", () => {
 });
 
 describe("P1 · ranh giới từ", () => {
-  const reviewed = read<Record<string, [string, string]>>("content/reviewed-examples.json");
+  const reviewed = read<Record<string, [string, string, string[]?]>>("content/reviewed-examples.json");
+  const intermediate = read<[string, string, string][]>("content/intermediate-examples.json");
   const advanced = read<[string, string, string][]>("content/advanced-examples.json");
   const targets = new Map<string, string>();
-  for (const [marked, vi, py] of advanced) {
+  for (const [marked, vi, py] of [...intermediate, ...advanced]) {
     const zh = marked.replace(/[\[\]]/g, "");
     for (const [, hz] of marked.matchAll(/\[([^\]]+)\]/g)) {
       if (reviewed[hz]) throw new Error(`Trùng từ đích ${hz}`);
@@ -66,11 +67,11 @@ describe("P1 · ranh giới từ", () => {
     }
   }
 
-  it("HSK 7–9 có đủ ví dụ, dịch, phiên âm và chỉ che từ đích của từng thẻ mới", () => {
-    const level = read<LevelData>("public/data/hsk/7.json");
+  it("HSK 5–9 có đủ ví dụ, dịch, phiên âm và chỉ che từ đích của từng thẻ mới", () => {
+    const levels = [5, 6, 7].map(lv => read<LevelData>(`public/data/hsk/${lv}.json`));
     const checked = new Set<string>();
-    expect(level.lessons.flatMap((l) => l.words)).toHaveLength(4876);
-    for (const lesson of level.lessons) {
+    expect(levels.map(level => level.lessons.flatMap(l => l.words).length)).toEqual([1547, 1684, 4876]);
+    for (const lesson of levels.flatMap(level => level.lessons)) {
       const sentences = new Set<string>();
       for (const word of lesson.words) {
         const ex = word.ex?.[0];
@@ -87,8 +88,11 @@ describe("P1 · ranh giới từ", () => {
         expect(syllables.length + rhotic.length).toBe([...ex.zh].length);
       }
     }
-    expect(checked.size).toBe(2628);
+    expect(checked.size).toBe(2628 + 688);
     expect(checked.size).toBe(targets.size);
+    expect(reviewed["升温"][0]).toContain("开始[升温]");
+    expect(reviewed["日前"][0]).toContain("于[日前]");
+    expect(reviewed["动力"][0]).toContain("提供[动力]");
   });
 
   it("giữ ví dụ mới ở các mục đã phát hiện lỗi và chỉ che đúng một vị trí đã duyệt", () => {

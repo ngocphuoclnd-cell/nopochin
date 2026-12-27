@@ -92,13 +92,13 @@ export interface ProgressState {
   openOnboarding: () => void;
   closeOnboarding: () => void;
   importBackup: (data: unknown) => boolean;
-  markLearned: (lessonId: string, wordIds: string[]) => void;
+  markLearned: (lessonId: string, wordIds: string[], studyXp?: number) => void;
   recordQuiz: (lessonId: string, score: number) => { stars: number; passed: boolean };
   skipLevel: (level: number) => void;
   addToReview: (itemId: string, word?: SavedWord) => void;
   removeFromReview: (itemId: string) => void;
   removeSavedWord: (itemId: string) => void;
-  reviewCard: (itemId: string, grade: Grade) => void;
+  reviewCard: (itemId: string, grade: Grade, xp?: number) => void;
   setSettings: (s: Partial<Settings>) => void;
   setNotebook: (t: string) => void;
   setLastLesson: (level: number, lesson: number) => void;
@@ -157,9 +157,40 @@ export function starsFor(score: number): number {
 
 const nowIso = () => new Date().toISOString();
 
+const STORAGE_KEY = "nopochin-progress";
+let lastStored: string | null = null;
+
+// Read the latest snapshot before an action even if the tab was suspended
+// and its storage event hasn't been dispatched yet. Hydration does not write.
+function refreshFromStorage(): void {
+  if (typeof window === "undefined" || !useProgress.persist) return;
+  if (window.localStorage.getItem(STORAGE_KEY) !== lastStored) {
+    void useProgress.persist.rehydrate();
+  }
+}
+
+// Serialize ratings and the theme switch across same-origin tabs where supported.
+// Keep actions synchronous inside the lock so the next tab sees the complete write.
+export function withProgressLock(action: (state: ProgressState) => void) {
+  const run = () => {
+    refreshFromStorage();
+    action(useProgress.getState());
+  };
+  if (typeof navigator !== "undefined" && navigator.locks) return navigator.locks.request(STORAGE_KEY, run);
+  run();
+}
+
+type WriteProgress = (change: Partial<ProgressState> | ((state: ProgressState) => Partial<ProgressState>)) => void;
+function withLatestProgress(createState: (set: WriteProgress, get: () => ProgressState) => ProgressState) {
+  return (write: WriteProgress, read: () => ProgressState) => createState(
+    change => { refreshFromStorage(); write(change); },
+    () => { refreshFromStorage(); return read(); },
+  );
+}
+
 export const useProgress = create<ProgressState>()(
   persist(
-    (set, get) => ({
+    withLatestProgress((set, get) => ({
       ...INITIAL_PROGRESS_DATA,
 
       addXp: (n) => set((s) => ({ ...accrue(s, todayKey(), { xp: n }), updatedAt: nowIso() })),
@@ -197,7 +228,7 @@ export const useProgress = create<ProgressState>()(
           version: 3,
           updatedAt: t,
           settingsUpdatedAt: t,
-          notebookUpdatedAt: parsed.notebook ? (parsed.notebookUpdatedAt ?? t) : undefined,
+          notebookUpdatedAt: parsed.notebookUpdatedAt ?? (parsed.notebook ? t : undefined),
         });
         return true;
       },
@@ -209,7 +240,9 @@ export const useProgress = create<ProgressState>()(
         return { studyDrafts };
       }),
 
-      markLearned: (lessonId, wordIds) => set((s) => {
+      markLearned: (lessonId, wordIds, studyXp = 0) => set((s) => {
+        const studyDrafts = { ...s.studyDrafts };
+        if (studyXp) delete studyDrafts[lessonId];
         const t = nowIso();
         const cards = { ...s.cards };
         const deletedCards = { ...(s.deletedCards ?? {}) };
@@ -221,7 +254,8 @@ export const useProgress = create<ProgressState>()(
         return {
           cards,
           deletedCards,
-          ...accrue(s, todayKey(), { learn: 1 }),
+          studyDrafts,
+          ...accrue(s, todayKey(), { learn: 1, xp: studyXp }),
           lessons: { ...s.lessons, [lessonId]: { ...s.lessons[lessonId], learned: true, updatedAt: t } },
           updatedAt: t,
         };
@@ -285,11 +319,11 @@ export const useProgress = create<ProgressState>()(
         return { cards, saved, deletedCards: { ...(s.deletedCards ?? {}), [itemId]: t }, updatedAt: t };
       }),
 
-      reviewCard: (itemId, grade) => set((s) => {
+      reviewCard: (itemId, grade, xp = 0) => set((s) => {
         const cur = s.cards[itemId] ?? newCard();
         return {
           cards: { ...s.cards, [itemId]: srsReview(cur, grade) },
-          ...accrue(s, todayKey(), { review: 1, reviews: 1 }),
+          ...accrue(s, todayKey(), { review: 1, reviews: 1, xp }),
           updatedAt: nowIso(),
         };
       }),
@@ -360,19 +394,39 @@ export const useProgress = create<ProgressState>()(
         resetWriter();
         set({ ...INITIAL_PROGRESS_DATA, onboarded: true });
       },
-    }),
+    })),
     {
-      name: "nopochin-progress",
+      name: STORAGE_KEY,
       version: 3,
       // chỉ dùng localStorage ở trình duyệt (khi build tĩnh trên Node thì bỏ qua)
       storage: createJSONStorage(() => {
         if (typeof window === "undefined") throw new Error("no localStorage");
-        return window.localStorage;
+        const storage = window.localStorage;
+        return {
+          getItem(key) {
+            lastStored = storage.getItem(key);
+            return lastStored;
+          },
+          setItem(key, value) {
+            storage.setItem(key, value);
+            lastStored = value;
+          },
+          removeItem(key) {
+            storage.removeItem(key);
+            lastStored = null;
+          },
+        };
       }),
       // Phiên dở dang chỉ thuộc thiết bị này, không đưa vào gói đồng bộ.
       partialize: (s) => ({ ...snapshot(s), studyDrafts: s.studyDrafts }),
       merge: (persisted, current) => {
-        const state = { ...current, ...(persisted as Partial<ProgressState>) };
+        // A replacement (reset, sign-out, backup) may omit cleared fields.
+        const saved = persisted as Partial<ProgressState> | undefined;
+        const state = {
+          ...current, ...INITIAL_PROGRESS_DATA, ...saved,
+          settings: { ...DEFAULT_SETTINGS, ...saved?.settings },
+          onboardingOpen: current.onboardingOpen,
+        };
         state.lessons = earnedLessons(state.lessons, state.skipped);
         return state;
       },
@@ -391,6 +445,14 @@ export const useProgress = create<ProgressState>()(
     },
   ),
 );
+
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", (event) => {
+    if (event.key === STORAGE_KEY || event.key === null) refreshFromStorage();
+  });
+  window.addEventListener("pageshow", refreshFromStorage);
+  window.addEventListener("focus", refreshFromStorage);
+}
 
 /** Chuỗi ngày học liên tiếp (ngày có XP > 0). Hôm nay chưa học vẫn giữ chuỗi tới hôm qua. */
 export function computeStreak(xpByDay: Record<string, number>, today = todayKey()): number {

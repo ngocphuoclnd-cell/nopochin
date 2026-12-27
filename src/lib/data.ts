@@ -3,20 +3,31 @@ import type { CharInfo, DictEntry, LevelData, Word } from "@/lib/types";
 
 const cache = new Map<string, Promise<unknown>>();
 
-function load<T>(url: string): Promise<T> {
+function load<T>(url: string, validate?: (value: T) => boolean): Promise<T> {
   if (!cache.has(url)) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 60_000);
     cache.set(
       url,
-      fetch(url).then((r) => {
+      fetch(url, { signal: controller.signal }).then(async (r) => {
         if (!r.ok) throw new Error(`Không tải được ${url}`);
-        return r.json();
-      }).catch((e) => { cache.delete(url); throw e; }),
+        const value: T = await r.json();
+        if (validate && !validate(value)) throw new Error(`Học liệu không hợp lệ: ${url}`);
+        return value;
+      }).catch((e) => { cache.delete(url); throw e; })
+        .finally(() => clearTimeout(timer)),
     );
   }
   return cache.get(url) as Promise<T>;
 }
 
-export const loadLevel = (level: number) => load<LevelData>(`/data/hsk/${level}.json`);
+export const loadLevel = (level: number) => load<LevelData>(`/data/hsk/${level}.json`, data =>
+  data?.level === level && Array.isArray(data.lessons) && data.lessons.length > 0 &&
+  data.lessons.every((lesson, i) => lesson?.index === i + 1 && typeof lesson.id === "string" &&
+    Array.isArray(lesson.words) && lesson.words.length > 0 &&
+    lesson.words.every(w => typeof w?.id === "string" && typeof w.hz === "string" && w.hz &&
+      typeof w.py === "string" && w.py && Array.isArray(w.vi) && typeof w.vi[0] === "string"))
+);
 export const loadChars = () => load<Record<string, CharInfo>>("/data/chars.json");
 export const loadSyllables = () => load<Record<string, Record<string, string>>>("/data/syllables.json");
 export const loadDictCore = () => load<DictEntry[]>("/data/dict-core.json");

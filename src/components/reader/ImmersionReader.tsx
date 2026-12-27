@@ -394,7 +394,7 @@ export function ImmersionReader() {
                     </span>
                   ))}
                 </div>
-                <div className="flex flex-wrap gap-3 mt-1.5 text-xs text-muted opacity-75 group-hover:opacity-100 transition">
+                <div className="flex flex-wrap gap-3 mt-1.5 text-xs text-muted transition">
                   <button type="button" onClick={() => speak(p.zh)} className="inline-flex items-center gap-1 hover:text-primary">
                     <Volume2 size={13} /> Nghe đoạn
                   </button>

@@ -7,20 +7,16 @@ import { dialoguesForLevel, readingsForLevel } from "@/lib/crossLinks";
 import { speak } from "@/lib/tts";
 import { useHz } from "@/components/common/Tone";
 import { stripTones } from "@/lib/pinyin";
-import { LEVELS, LEVEL_COLORS, LEVEL_TEXT_COLORS, levelLabel, chapterKey } from "@/lib/levels";
+import { isUnlocked, LEVELS, LEVEL_COLORS, LEVEL_TEXT_COLORS, levelLabel, chapterKey } from "@/lib/levels";
 import type { LevelData, LevelMeta, Lesson } from "@/lib/types";
 import { useProgress, type LessonProgress } from "@/store/progress";
 import { useMounted } from "@/lib/useMounted";
 import { useLevelStats } from "./LevelOverview";
 import { RoadmapTabs } from "./RoadmapTabs";
 
-const CHAPTER = 10;
+export { isUnlocked } from "@/lib/levels";
 
-export function isUnlocked(lessons: Record<string, LessonProgress>, levelData: LevelData, idx: number, skipped: boolean) {
-  if (idx === 1 || skipped) return true;
-  const prev = levelData.lessons[idx - 2];
-  return !!lessons[prev.id]?.passed;
-}
+const CHAPTER = 10;
 
 function SidebarItem({ meta, active }: { meta: LevelMeta; active: boolean }) {
   const mounted = useMounted();
@@ -318,7 +314,7 @@ function LessonCard({ lesson, unlocked, progress, isCurrent }: { lesson: Lesson;
   const base = `/lo-trinh/hsk/${lesson.level}`;
   const stars = progress?.stars ?? 0;
   return (
-    <div className={`rounded-2xl border p-4 transition ${isCurrent ? "border-primary/50 bg-primary-soft/40 shadow-sm" : "border-border bg-surface"} ${!unlocked ? "opacity-70" : ""}`}>
+    <div className={`rounded-2xl border p-4 transition ${isCurrent ? "border-primary/50 bg-primary-soft/40 shadow-sm" : "border-border bg-surface"}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 flex-wrap">
           <span className="font-extrabold">

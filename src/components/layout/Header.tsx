@@ -6,7 +6,7 @@ import { Logo } from "./Logo";
 import { NAV, isActive } from "./nav";
 import { SettingsPopover } from "./SettingsPopover";
 import { AccountButton } from "@/components/auth/AccountButton";
-import { useProgress, computeStreak } from "@/store/progress";
+import { useProgress, computeStreak, withProgressLock } from "@/store/progress";
 import { useMounted } from "@/lib/useMounted";
 
 export function Header() {
@@ -15,20 +15,18 @@ export function Header() {
   const xp = useProgress((s) => s.xp);
   const xpByDay = useProgress((s) => s.xpByDay);
   const theme = useProgress((s) => s.settings.theme);
-  const setSettings = useProgress((s) => s.setSettings);
   const streak = mounted ? computeStreak(xpByDay) : 0;
   const isDark =
     mounted &&
     (theme === "dark" ||
       (theme === "system" && typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches));
 
-  const toggleTheme = () => {
+  const toggleTheme = () => withProgressLock(({ settings: { theme }, setSettings }) => {
     const currentlyDark =
-      document.documentElement.dataset.theme === "dark" ||
       theme === "dark" ||
       (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
     setSettings({ theme: currentlyDark ? "light" : "dark" });
-  };
+  });
 
   return (
     <header className="sticky top-0 z-[45] bg-bg/95 backdrop-blur border-b border-border/80">

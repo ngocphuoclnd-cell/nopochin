@@ -57,6 +57,7 @@ export function stateFingerprint(s: DataState): string {
     xpByDay: s.xpByDay,
     reviewsByDay: s.reviewsByDay,
     notebook: s.notebook,
+    notebookUpdatedAt: s.notebookUpdatedAt,
     settings: s.settings,
     lastLesson: s.lastLesson,
     activity: s.activity,

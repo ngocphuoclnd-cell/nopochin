@@ -99,7 +99,7 @@ export function HomeProgress() {
           </div>
           <div className="grid grid-cols-6 gap-1 mt-3">
             {BAMBOO_STAGES.map((s, i) => (
-              <div key={s.name} className={`text-center text-[10px] font-semibold ${i <= index ? "text-jade" : "text-muted/75"}`}>
+              <div key={s.name} className={`text-center text-[10px] font-semibold ${i <= index ? "text-jade" : "text-muted"}`}>
                 <div className={`mx-auto mb-1 w-6 h-6 rounded-full grid place-items-center han text-xs ${i <= index ? "bg-jade text-white" : "bg-white/70 dark:bg-surface/90 dark:border dark:border-border/80 text-muted"}`}>{s.han}</div>
                 {s.name}
               </div>

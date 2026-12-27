@@ -1,5 +1,12 @@
 import levelsJson from "@/data/levels.json";
-import type { LevelMeta } from "@/lib/types";
+import type { LevelData, LevelMeta } from "@/lib/types";
+import type { LessonProgress } from "@/store/progress";
+
+export function isUnlocked(lessons: Record<string, LessonProgress>, levelData: LevelData, idx: number, skipped: boolean) {
+  if (idx === 1 || skipped) return true;
+  const prev = levelData.lessons[idx - 2];
+  return !!lessons[prev.id]?.passed;
+}
 
 export const LEVELS = levelsJson as LevelMeta[];
 export const levelLabel = (lv: number) => (lv === 7 ? "HSK 7–9" : `HSK ${lv}`);

@@ -9,6 +9,24 @@ const makeState = (patch: Partial<DataState>): DataState => ({
 });
 
 describe("hợp nhất tiến độ đa thiết bị (mergeProgress)", () => {
+  it("giữ thao tác xóa sổ tay sau nhiều lần đồng bộ, bảo vệ chỉnh sửa đồng thời", () => {
+    const baseNotebook = "Ghi chú A";
+    const old = makeState({ notebook: baseNotebook, notebookUpdatedAt: "2026-12-19T09:00:00Z" });
+    const cleared = makeState({ notebook: "", notebookUpdatedAt: "2026-12-19T10:00:00Z" });
+    const changed = makeState({ notebook: "Ghi chú B", notebookUpdatedAt: "2026-12-19T09:30:00Z" });
+    for (const [a, b] of [[old, cleared], [cleared, old]]) {
+      const result = mergeProgress(a, b, { baseNotebook });
+      expect(result.notebook).toBe("");
+      expect(result.notebookUpdatedAt).toBe(cleared.notebookUpdatedAt);
+      expect(mergeProgress(old, result).notebook).toBe("");
+      expect(mergeProgress(result, old).notebook).toBe("");
+      expect(mergeProgress(result, old, { baseNotebook: "" }).notebook).toBe("");
+    }
+    expect(mergeProgress(cleared, changed, { baseNotebook }).notebook).toBe(changed.notebook);
+    expect(mergeProgress(changed, cleared, { baseNotebook }).notebook).toBe(changed.notebook);
+    expect(mergeProgress(old, makeState({})).notebook).toBe(baseNotebook);
+  });
+
   it("gộp bài học, điểm cao nhất và XP theo ngày có tính giao hoán & lũy đẳng", () => {
     const laptop = makeState({
       xp: 60,

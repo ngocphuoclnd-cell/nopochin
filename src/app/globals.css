@@ -9,7 +9,7 @@
   --surface: #fffdf8;
   --border: #e6dccb;
   --ink: #2a211c;          /* mực */
-  --muted: #7a6a5e;
+  --muted: #655447;
   --primary: #8e1f2b;      /* đỏ táo tàu 枣红 */
   --primary-strong: #6f1520;
   --primary-fg: #8e1f2b;
@@ -17,19 +17,19 @@
   --on-primary: #fff8ef;
   --gold: #c9a54a;         /* vàng kim 金 */
   --gold-soft: #f4ead0;
-  --jade: #3e8e7e;         /* đúng / đã nhớ */
+  --jade: #236c5e;         /* đúng / đã nhớ */
   --jade-soft: #dcefe9;
   --danger: #c2410c;
   --danger-soft: #fbe6da;
   --tone1: #c0392b;
-  --tone2: #d68910;
-  --tone3: #1e8449;
+  --tone2: #92600a;
+  --tone3: #176b3c;
   --tone4: #2471a3;
-  --tone5: #8a8a8a;
+  --tone5: #646464;
   --lv1: #c0392b; --lv1-fg: #c0392b;
-  --lv2: #d35400; --lv2-fg: #d35400;
-  --lv3: #b7950b; --lv3-fg: #9a7b08;
-  --lv4: #3e8e7e; --lv4-fg: #2f7769;
+  --lv2: #ab4100; --lv2-fg: #ab4100;
+  --lv3: #806408; --lv3-fg: #806408;
+  --lv4: #236c5e; --lv4-fg: #2f7769;
   --lv5: #2471a3; --lv5-fg: #1d5f8a;
   --lv6: #6c3483; --lv6-fg: #6c3483;
   --lv7: #2a211c; --lv7-fg: #2a211c;

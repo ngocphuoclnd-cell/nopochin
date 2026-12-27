@@ -3,10 +3,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { X } from "lucide-react";
-import { loadLevel } from "@/lib/data";
+import { LevelResource } from "@/components/roadmap/LevelResource";
 import { levelLabel } from "@/lib/levels";
-import { buildDictation, buildLessonQuiz, type Question } from "@/lib/quiz";
-import type { LevelData, Lesson } from "@/lib/types";
+import { buildDictation, buildLessonQuiz } from "@/lib/quiz";
+import type { LevelData } from "@/lib/types";
 import { useProgress, starsFor } from "@/store/progress";
 import { Rating } from "@/lib/srs";
 import { QuizRunner, type QuizResult } from "./QuizRunner";
@@ -17,11 +17,23 @@ export function LessonQuiz({ level }: { level: number }) {
   const rawBai = Number(params.get("bai"));
   const bai = Number.isFinite(rawBai) && rawBai >= 1 ? Math.floor(rawBai) : 1;
   const dictation = params.get("mode") === "nghe";
-  const [data, setData] = useState<LevelData | null>(null);
-  const [lesson, setLesson] = useState<Lesson | null>(null);
-  const [questions, setQuestions] = useState<Question[]>([]);
+  return <LevelResource key={level} level={level} lesson={bai}>
+    {(data, index) => <LessonRound key={`${index}-${dictation}`} data={data} index={index} dictation={dictation} />}
+  </LevelResource>;
+}
+
+function LessonRound({ data, index, dictation }: { data: LevelData; index: number; dictation: boolean }) {
+  const level = data.level;
+  const lesson = data.lessons[index - 1];
+  const makeQuestions = () => {
+    const from = Math.max(0, index - 4);
+    const to = level === 1 && index <= 3 ? index : Math.min(data.lessons.length, index + 3);
+    const pool = data.lessons.slice(from, to).flatMap(l => l.words);
+    return dictation ? buildDictation(lesson.words, pool)
+      : buildLessonQuiz(lesson.words, pool, Math.max(12, Math.round(lesson.words.length * 1.5)));
+  };
+  const [questions, setQuestions] = useState(makeQuestions);
   const [result, setResult] = useState<(QuizResult & { stars: number; passed: boolean; xp: number }) | null>(null);
-  const [round, setRound] = useState(0);
   const recordQuiz = useProgress((s) => s.recordQuiz);
   const markLearned = useProgress((s) => s.markLearned);
   const addXp = useProgress((s) => s.addXp);
@@ -30,23 +42,10 @@ export function LessonQuiz({ level }: { level: number }) {
   const setLastLesson = useProgress((s) => s.setLastLesson);
 
   useEffect(() => {
-    loadLevel(level).then((d) => {
-      setData(d);
-      const clampedIdx = Math.min(d.lessons.length, Math.max(1, bai));
-      const l = d.lessons[clampedIdx - 1] ?? d.lessons[0];
-      setLesson(l);
-      // Ở các bài đầu HSK 1 (Bài 1–3), chỉ lấy từ nhiễu trong các bài đã học tới bài hiện tại để không ném từ chưa học vào mặt người mới
-      const from = Math.max(0, l.index - 4);
-      const to = level === 1 && l.index <= 3 ? Math.max(1, l.index) : Math.min(d.lessons.length, l.index + 3);
-      const pool = d.lessons.slice(from, to).flatMap((x) => x.words);
-      setQuestions(dictation ? buildDictation(l.words, pool) : buildLessonQuiz(l.words, pool, Math.max(12, Math.round(l.words.length * 1.5))));
-      setResult(null);
-      setLastLesson(level, l.index);
-    });
-  }, [level, bai, dictation, round, setLastLesson]);
+    setLastLesson(level, index);
+  }, [level, index, setLastLesson]);
 
   const onComplete = (r: QuizResult) => {
-    if (!lesson) return;
     const score = r.correct / r.total;
     let stars = 0, passed = score >= 0.8, bonus = 0;
     if (!dictation) {
@@ -64,7 +63,7 @@ export function LessonQuiz({ level }: { level: number }) {
       const starDelta = Math.max(0, starsFor(score) - prevStars);
       bonus = passBonus + starDelta * 5;
       if (bonus) addXp(bonus);
-      if (passed && data) {
+      if (passed) {
         if (lesson.index < data.lessons.length) setLastLesson(level, lesson.index + 1);
         else if (level < 7) setLastLesson(level + 1, 1);
       }
@@ -77,7 +76,6 @@ export function LessonQuiz({ level }: { level: number }) {
     setResult({ ...r, stars: dictation ? 0 : stars || starsFor(score), passed, xp: r.correct * 2 + bonus });
   };
 
-  if (!lesson || !data) return <div className="mx-auto max-w-3xl px-4 pt-8"><div className="h-96 rounded-[28px] bg-bg-soft animate-pulse" /></div>;
   const hasNext = lesson.index < data.lessons.length;
 
   return (
@@ -97,13 +95,13 @@ export function LessonQuiz({ level }: { level: number }) {
           passMark={0.8}
           wrong={result.wrong}
           xp={result.xp}
-          nextHref={hasNext ? `/lo-trinh/hsk/${level}/hoc/?bai=${lesson.index + 1}` : `/lo-trinh/hsk/${level}`}
-          nextLabel={hasNext ? `Học Bài ${lesson.index + 1}` : "Hoàn thành cấp độ"}
+          nextHref={dictation ? `/lo-trinh/hsk/${level}/bai-tap/?bai=${index}` : hasNext ? `/lo-trinh/hsk/${level}/hoc/?bai=${lesson.index + 1}` : `/lo-trinh/hsk/${level}`}
+          nextLabel={dictation ? "Làm bài tập" : hasNext ? `Học Bài ${lesson.index + 1}` : "Hoàn thành cấp độ"}
           backHref={`/lo-trinh/hsk/${level}`}
-          onRetry={() => setRound((r) => r + 1)}
+          onRetry={() => { setQuestions(makeQuestions()); setResult(null); }}
         />
       ) : (
-        questions.length > 0 && <QuizRunner key={round} questions={questions} onComplete={onComplete} />
+        questions.length > 0 && <QuizRunner questions={questions} onComplete={onComplete} />
       )}
     </div>
   );

@@ -1,6 +1,6 @@
 import { clozeText } from "./cloze";
 import type { Word } from "@/lib/types";
-import { stripTones, tonesOf } from "@/lib/pinyin";
+import { stripTones, tonesOf, toNumeric } from "@/lib/pinyin";
 
 export type QType = "zh2vi" | "vi2zh" | "audio2zh" | "pinyin" | "tone" | "cloze" | "dictation" | "order" | "typing";
 
@@ -137,7 +137,13 @@ export function buildQuestion(word: Word, type: QType, pool: Word[], idx: number
     case "vi2zh":
     case "audio2zh": {
       const answer = word.hz;
-      return { id, type, word, answer, options: shuffle([answer, ...pickDistractors(word, pool, (w) => w.hz)]), pool };
+      const cue = type === "audio2zh"
+        ? (w: Word) => toNumeric(w.py.normalize("NFC").toLowerCase()).replace(/5/g, "")
+        : meaningOf;
+      const target = cue(word);
+      const choices = pickDistractors(word, pool, w => cue(w) === target ? "" : w.hz);
+      if (choices.length < 3) return buildQuestion(word, "zh2vi", pool, idx);
+      return { id, type, word, answer, options: shuffle([answer, ...choices]), pool };
     }
     case "cloze": {
       const blank = "＿".repeat(Math.max(1, [...word.hz].length));

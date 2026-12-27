@@ -1,12 +1,12 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { X, ShieldCheck } from "lucide-react";
-import { loadLevel } from "@/lib/data";
+import { LevelResource } from "@/components/roadmap/LevelResource";
 import { levelLabel, CHAPTER_SIZE, chapterKey } from "@/lib/levels";
-import { buildChapterTest, type Question } from "@/lib/quiz";
-import type { Lesson } from "@/lib/types";
+import { buildChapterTest } from "@/lib/quiz";
+import type { LevelData } from "@/lib/types";
 import { useProgress } from "@/store/progress";
 import { Rating } from "@/lib/srs";
 import { QuizRunner, type QuizResult } from "./QuizRunner";
@@ -18,30 +18,23 @@ export function ChapterTest({ level }: { level: number }) {
   const params = useSearchParams();
   const rawChang = Number(params.get("chang"));
   const chapter = Number.isFinite(rawChang) && rawChang >= 1 ? Math.floor(rawChang) : 1;
-  const [totalChapters, setTotalChapters] = useState(1);
-  const [lessons, setLessons] = useState<Lesson[]>([]);
-  const [questions, setQuestions] = useState<Question[]>([]);
+  return <LevelResource key={level} level={level}>
+    {data => <ChapterRound key={chapter} data={data} chapter={chapter} />}
+  </LevelResource>;
+}
+
+function ChapterRound({ data, chapter }: { data: LevelData; chapter: number }) {
+  const level = data.level;
+  const clampedChapter = Math.min(chapter, Math.ceil(data.lessons.length / CHAPTER_SIZE));
+  const lessons = data.lessons.slice((clampedChapter - 1) * CHAPTER_SIZE, clampedChapter * CHAPTER_SIZE);
+  const makeQuestions = () => buildChapterTest(lessons.flatMap(l => l.words), 20);
+  const [questions, setQuestions] = useState(makeQuestions);
   const [started, setStarted] = useState(false);
   const [result, setResult] = useState<(QuizResult & { passed: boolean; xp: number }) | null>(null);
-  const [round, setRound] = useState(0);
   const recordQuiz = useProgress((s) => s.recordQuiz);
   const addXp = useProgress((s) => s.addXp);
   const addToReview = useProgress((s) => s.addToReview);
   const reviewCard = useProgress((s) => s.reviewCard);
-
-  useEffect(() => {
-    loadLevel(level).then((d) => {
-      const maxChap = Math.max(1, Math.ceil(d.lessons.length / CHAPTER_SIZE));
-      setTotalChapters(maxChap);
-      const clamped = Math.min(maxChap, Math.max(1, chapter));
-      const ls = d.lessons.slice((clamped - 1) * CHAPTER_SIZE, clamped * CHAPTER_SIZE);
-      setLessons(ls);
-      setQuestions(buildChapterTest(ls.flatMap((l) => l.words), 20));
-      setResult(null);
-    });
-  }, [level, chapter, round]);
-
-  const clampedChapter = Math.min(totalChapters, Math.max(1, chapter));
 
   const onComplete = (r: QuizResult) => {
     const score = r.correct / r.total;
@@ -87,10 +80,10 @@ export function ChapterTest({ level }: { level: number }) {
           nextHref={`/lo-trinh/hsk/${level}`}
           nextLabel="Về lộ trình"
           backHref={`/lo-trinh/hsk/${level}`}
-          onRetry={() => { setRound((r) => r + 1); }}
+          onRetry={() => { setQuestions(makeQuestions()); setResult(null); }}
         />
       ) : (
-        <QuizRunner key={round} questions={questions} onComplete={onComplete} />
+        <QuizRunner questions={questions} onComplete={onComplete} />
       )}
     </div>
   );

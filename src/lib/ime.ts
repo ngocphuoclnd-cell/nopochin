@@ -1,5 +1,5 @@
 import type { DictEntry, Word } from "@/lib/types";
-import { getCoreDictIndex } from "@/lib/dict";
+import { loadDictCore } from "@/lib/data";
 import { numStringToMarks, stripTones } from "@/lib/pinyin";
 
 export interface ImeCandidate {
@@ -341,9 +341,10 @@ function buildImeCacheFromEntries(entries: DictEntry[]): ImeDictCache {
 export function warmImeIndex(): Promise<ImeDictCache> {
   if (resolvedCache) return Promise.resolve(resolvedCache);
   if (!cachePromise) {
-    cachePromise = getCoreDictIndex()
-      .then((idx) => {
-        resolvedCache = buildImeCacheFromEntries(idx.entries);
+    // The IME needs only dictionary entries, never the Han-Viet character table.
+    cachePromise = loadDictCore()
+      .then((entries) => {
+        resolvedCache = buildImeCacheFromEntries(entries);
         return resolvedCache;
       })
       .catch((err) => {

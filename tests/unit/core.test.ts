@@ -62,6 +62,28 @@ const words = [
 ];
 
 describe("quiz", () => {
+  it.each([
+    ["他", "她", "tā"], ["像", "向", "xiàng"], ["急", "极", "jí"],
+    ["敢", "感", "gǎn"], ["有力", "有利", "yǒu lì"], ["捅", "筒", "tǒng"],
+  ])("không dùng %s và %s làm hai đáp án cùng âm trong câu nghe", (hz, alt, py) => {
+    const correct = mk(21, hz, py, "đúng");
+    const twin = mk(22, alt, py.toUpperCase().normalize("NFD"), "đồng âm");
+    const pool = [correct, twin, words[0], words[1], words[3]];
+    const q = buildQuestion(correct, "audio2zh", pool, 0);
+    expect(q.type).toBe("audio2zh");
+    expect(q.options).toHaveLength(4);
+    expect(q.options).not.toContain(alt);
+    expect(buildQuestion(correct, "audio2zh", pool.slice(0, 4), 0).type).toBe("zh2vi");
+  });
+
+  it("giữ thanh khác và bỏ cách viết thanh nhẹ bằng số 5", () => {
+    const target = mk(20, "吗", "ma", "không");
+    const pool = [target, mk(21, "嘛", "ma5", "mà"), mk(22, "妈", "mā", "mẹ"), ...words.slice(0, 2)];
+    const q = buildQuestion(target, "audio2zh", pool, 0);
+    expect(q.options).toContain("妈");
+    expect(q.options).not.toContain("嘛");
+  });
+
   it("câu trắc nghiệm có 4 phương án không trùng, đúng 1 đáp án", () => {
     for (const type of ["zh2vi", "vi2zh", "audio2zh"] as const) {
       const q = buildQuestion(words[0], type, words, 0);

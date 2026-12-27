@@ -3,10 +3,10 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { X, PartyPopper, Zap } from "lucide-react";
-import { loadLevel } from "@/lib/data";
+import { LevelResource } from "@/components/roadmap/LevelResource";
 import { levelLabel } from "@/lib/levels";
 import type { Lesson } from "@/lib/types";
-import { useProgress, type StudyDraft } from "@/store/progress";
+import { useProgress, withProgressLock, type StudyDraft } from "@/store/progress";
 import { Flashcard } from "@/components/flashcard/Flashcard";
 import { useHz } from "@/components/common/Tone";
 import { FrontToggle } from "./FrontToggle";
@@ -28,47 +28,39 @@ export function StudySession({ level }: { level: number }) {
   const params = useSearchParams();
   const rawBai = Number(params.get("bai"));
   const bai = Number.isFinite(rawBai) && rawBai >= 1 ? Math.floor(rawBai) : 1;
-  const [lesson, setLesson] = useState<Lesson | null>(null);
-  const draft = useProgress((s) => lesson && s.studyDrafts?.[lesson.id]);
+  return <LevelResource key={level} level={level} lesson={bai}>
+    {(data, index) => <StudyCards key={index} level={level} lesson={data.lessons[index - 1]} />}
+  </LevelResource>;
+}
+
+function StudyCards({ level, lesson }: { level: number; lesson: Lesson }) {
+  const draft = useProgress((s) => s.studyDrafts?.[lesson.id]);
   const saveDraft = useProgress((s) => s.saveStudyDraft);
-  const { queue, again } = useMemo(() => lesson
-    ? restore(lesson, draft ?? undefined)
-    : { queue: [], again: {} as Record<string, number> }, [lesson, draft]);
+  const { queue, again } = useMemo(() => restore(lesson, draft), [lesson, draft]);
   const [step, setStep] = useState(0);
   const [done, setDone] = useState(false);
-  const markLearned = useProgress((s) => s.markLearned);
-  const addXp = useProgress((s) => s.addXp);
   const setLastLesson = useProgress((s) => s.setLastLesson);
   const hz = useHz();
 
   useEffect(() => {
-    let active = true;
-    loadLevel(level).then((d) => {
-      if (!active) return;
-      const clampedIdx = Math.min(d.lessons.length, Math.max(1, bai));
-      const l = d.lessons[clampedIdx - 1] ?? d.lessons[0];
-      setLesson(l);
-      setDone(false);
-      setLastLesson(level, l.index);
-    });
-    return () => { active = false; };
-  }, [level, bai, setLastLesson]);
+    setLastLesson(level, lesson.index);
+  }, [level, lesson.index, setLastLesson]);
 
-  const total = lesson?.words.length ?? 0;
+  const total = lesson.words.length;
   const known = done ? total : total - queue.length;
   const current = queue[0];
 
-  const rate = (remember: boolean) => {
-    if (!current || !lesson || done) return;
+  const rate = (remember: boolean) => withProgressLock((state) => {
+    if (!current || done) return;
+    // Reject clicks on a card that another tab has already graded or cleared.
+    if (JSON.stringify(state.studyDrafts?.[lesson.id]) !== JSON.stringify(draft)) return;
     setStep((s) => s + 1);
     const remaining = queue.slice(1).map((word) => word.id);
     const words = lesson.words.map((word) => word.id);
     if (!remember) remaining.splice(Math.min(3, remaining.length), 0, current.id);
     if (!remaining.length) {
       setFinalAgain(again);
-      saveDraft(lesson.id);
-      markLearned(lesson.id, words);
-      addXp(10 + total);
+      state.markLearned(lesson.id, words, 10 + total);
       setDone(true);
       return;
     }
@@ -76,23 +68,10 @@ export function StudySession({ level }: { level: number }) {
       words, remaining,
       again: remember ? again : { ...again, [current.id]: (again[current.id] ?? 0) + 1 },
     });
-  };
+  });
 
   const [finalAgain, setFinalAgain] = useState<Record<string, number>>({});
   const hardest = useMemo(() => Object.entries(finalAgain).sort((a, b) => b[1] - a[1]).slice(0, 5), [finalAgain]);
-
-  if (!lesson) {
-    return (
-      <div className="mx-auto max-w-3xl px-4 pt-6" aria-hidden>
-        <div className="flex items-center justify-between gap-3 mb-4 h-9">
-          <div className="h-8 w-44 rounded-full bg-bg-soft animate-pulse" />
-          <div className="h-8 w-36 rounded-full bg-bg-soft animate-pulse" />
-        </div>
-        <div className="h-2.5 rounded-full bg-bg-soft mb-5 animate-pulse" />
-        <div className="min-h-[560px] rounded-[28px] bg-bg-soft animate-pulse" />
-      </div>
-    );
-  }
 
   return (
     <div className="mx-auto max-w-3xl px-4 pt-6">

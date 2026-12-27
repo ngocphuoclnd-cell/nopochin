@@ -82,7 +82,7 @@ export function ChineseImeInput({
   const [mode, setMode] = useState<"zh" | "en">(defaultMode);
   const [cursor, setCursor] = useState<number>(value.length);
   const [isComposing, setIsComposing] = useState(false);
-  const [dictVersion, setDictVersion] = useState(0);
+  const [dictionary, setDictionary] = useState<"idle" | "loading" | "ready" | "failed">("idle");
   const [pageState, setPageState] = useState<{ token: string; page: number }>({ token: "", page: 0 });
 
   const elRef = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
@@ -114,12 +114,14 @@ export function ChineseImeInput({
   const ensureImeWarmed = () => {
     if (warmedRef.current) return;
     warmedRef.current = true;
+    setDictionary("loading");
     warmImeIndex()
       .then(() => {
-        if (mountedRef.current) setDictVersion((v) => v + 1);
+        if (mountedRef.current) setDictionary("ready");
       })
       .catch(() => {
-        // Nếu offline chưa cache dict-core thì vẫn hoạt động trên pool bài học
+        // Keep lesson candidates usable until the user retries.
+        if (mountedRef.current) setDictionary("failed");
       });
   };
 
@@ -132,15 +134,15 @@ export function ChineseImeInput({
 
   const imeResult = useMemo(() => {
     if (!trailing) return null;
-    // dictVersion kích hoạt tính lại ngay khi kho 30.000 từ nạp xong
-    void dictVersion;
+    // Recompute as soon as the shared dictionary becomes available.
+    void dictionary;
     return queryIme(trailing.token, {
       pool,
       presetCandidates,
       targetWord,
       limit: 50,
     });
-  }, [trailing, dictVersion, pool, presetCandidates, targetWord]);
+  }, [trailing, dictionary, pool, presetCandidates, targetWord]);
 
   const allCandidates = imeResult?.candidates ?? [];
   const totalPages = Math.max(1, Math.ceil(allCandidates.length / PAGE_SIZE));
@@ -483,6 +485,22 @@ export function ChineseImeInput({
                   <span className="han text-lg sm:text-xl font-bold leading-none">{dzh(cand.hanzi)}</span>
                 </button>
               ))}
+            </div>
+          ) : dictionary === "loading" ? (
+            <div role="status" className="text-xs text-muted px-1">Đang tải từ điển Pinyin…</div>
+          ) : dictionary === "failed" ? (
+            <div role="alert" className="text-sm text-muted px-1">
+              Chưa tải được từ điển Pinyin.{" "}
+              <button
+                type="button"
+                className="text-primary font-semibold underline"
+                onMouseDown={e => e.preventDefault()}
+                onClick={() => {
+                  warmedRef.current = false;
+                  ensureImeWarmed();
+                  elRef.current?.focus();
+                }}
+              >Thử tải lại từ điển</button>
             </div>
           ) : (
             <div className="text-xs text-muted px-1">

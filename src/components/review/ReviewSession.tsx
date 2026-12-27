@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { X, PartyPopper } from "lucide-react";
 import type { Word } from "@/lib/types";
-import { useProgress } from "@/store/progress";
+import { useProgress, withProgressLock } from "@/store/progress";
 import { previewIntervals, Rating, newCard, type Grade } from "@/lib/srs";
 import { Flashcard } from "@/components/flashcard/Flashcard";
 import { FrontToggle } from "@/components/study/FrontToggle";
@@ -15,8 +15,9 @@ export function ReviewSession({ ids, title, onExit }: { ids: string[]; title: st
   const [counts, setCounts] = useState<Record<number, number>>({});
   const [step, setStep] = useState(0);
   const cards = useProgress((s) => s.cards);
-  const reviewCard = useProgress((s) => s.reviewCard);
-  const addXp = useProgress((s) => s.addXp);
+  // Keep the version seen at session start, including for not-yet-created deck cards.
+  const [expected, setExpected] = useState(() => new Map(ids.map(id => [id, cards[id]])));
+  const [skipped, setSkipped] = useState(0);
 
   const removeFromReview = useProgress((s) => s.removeFromReview);
 
@@ -36,11 +37,19 @@ export function ReviewSession({ ids, title, onExit }: { ids: string[]; title: st
   const word = currentId ? items?.get(currentId) : undefined;
   const intervals = useMemo(() => (currentId ? previewIntervals(cards[currentId] ?? newCard()) : null), [currentId, cards]);
 
-  const rate = (g: Grade) => {
+  const rate = (g: Grade) => withProgressLock((state) => {
     if (!currentId) return;
-    reviewCard(currentId, g);
+    const prev = expected.get(currentId);
+    const latest = state.cards[currentId];
+    if (prev?.reps !== latest?.reps || prev?.due !== latest?.due || prev?.last_review !== latest?.last_review) {
+      setQueue(queue.slice(1));
+      setSkipped(n => n + 1);
+      return;
+    }
+    state.reviewCard(currentId, g, 1);
+    const next = useProgress.getState().cards[currentId];
+    setExpected(old => new Map(old).set(currentId, next));
     setStep((s) => s + 1);
-    addXp(1);
     setCounts((c) => ({ ...c, [g]: (c[g] ?? 0) + 1 }));
     const rest = queue.slice(1);
     // "Lại" -> gặp lại trong phiên này
@@ -51,7 +60,7 @@ export function ReviewSession({ ids, title, onExit }: { ids: string[]; title: st
       setQueue(rest);
       setDone((d) => d + 1);
     }
-  };
+  });
 
   const total = items ? ids.filter((id) => items.has(id)).length : ids.length;
 
@@ -66,11 +75,12 @@ export function ReviewSession({ ids, title, onExit }: { ids: string[]; title: st
       </div>
       <div className="flex items-center gap-3 mb-5">
         <div className="flex-1 h-2.5 rounded-full bg-bg-soft overflow-hidden">
-          <div className="h-full bg-primary rounded-full transition-all" style={{ width: `${total ? (done / total) * 100 : 0}%` }} />
+          <div className="h-full bg-primary rounded-full transition-all" style={{ width: `${total ? ((done + skipped) / total) * 100 : 0}%` }} />
         </div>
-        <div className="text-xs font-bold text-muted tabular-nums">{done}/{total}</div>
+        <div className="text-xs font-bold text-muted tabular-nums">{done + skipped}/{total}</div>
       </div>
 
+      {skipped > 0 && <p role="status" className="mb-3 text-muted">Đã bỏ qua {skipped} thẻ được cập nhật hoặc xóa ở phiên khác.</p>}
       {!items ? (
         <div className="h-96 rounded-[28px] bg-bg-soft animate-pulse" />
       ) : word && intervals ? (

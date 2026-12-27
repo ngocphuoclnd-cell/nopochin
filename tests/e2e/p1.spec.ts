@@ -39,7 +39,8 @@ test("giữ thứ tự thẻ cần ôn, 9/10 thẻ đã nhớ và chỉ thưởn
   await rate("2");
   const before = (await state(page)).studyDrafts;
   await page.goto(study + "2");
-  await expect(progress).toHaveText("0/10");
+  await expect(page.getByRole("heading", { name: "Bài 2 đang khóa" })).toBeVisible();
+  await expect(progress).toHaveCount(0);
   await page.goto(study + "1");
   await expect(progress).toHaveText("1/10");
   expect((await state(page)).studyDrafts).toEqual(before);
