@@ -7,6 +7,8 @@ import { z } from "zod";
 import { pinyin } from "pinyin-pro";
 import {
   ROLEPLAY_SCENARIOS,
+  PRESET_TARGETS,
+  SENTENCE_FULL_XP_SCORE,
   checkSentenceOffline,
   extractRequiredTokens,
   computeVerbatimOverlapPct,
@@ -143,7 +145,8 @@ export async function POST(request: Request) {
         return Response.json({ error: "Vui lòng nhập câu tiếng Trung cần chấm." }, { status: 400 });
       }
       const input: SentenceCheckInput = { sentence, target, grammarTitle, level };
-      const missing = extractRequiredTokens(target).filter(token => !sentence.includes(token));
+      const required = extractRequiredTokens(target);
+      const missing = required.filter(token => !sentence.includes(token));
 
       if (!apiKey) {
         metric("ai_tutor.requests", 1, { mode, outcome: "offline_no_key" });
@@ -216,17 +219,33 @@ export async function POST(request: Request) {
           metric("ai_tutor.requests", 1, { mode, outcome: "gemini_ok" });
           const naturalButOffTarget = output.isNatural && missing.length > 0;
           const correctedZh = output.isNatural ? sentence : output.correctedZh.trim();
+          let alternativeZh = output.alternativeZh;
+          if (missing.length) {
+            // An example for a missed target must actually demonstrate it.
+            let pos = 0;
+            for (const token of required) {
+              const at = alternativeZh?.indexOf(token, pos) ?? -1;
+              if (at < 0) {
+                alternativeZh = PRESET_TARGETS.find(p => p.target === target)?.sample;
+                break;
+              }
+              pos = at + token.length;
+            }
+          }
           return Response.json({
             source: "gemini",
             modelUsed: modelId,
             ...output,
+            score: missing.length ? Math.min(output.score, SENTENCE_FULL_XP_SCORE - 1) : output.score,
             ...(naturalButOffTarget && {
               praiseVi: `Câu của bạn tự nhiên nhưng chưa dùng “${missing.join("”, “")}” theo yêu cầu của bài.`,
               vietnameseTrapVi: undefined,
             }),
             correctedZh,
             correctedPy: pinyin(correctedZh),
-            alternativePy: output.alternativeZh ? pinyin(output.alternativeZh) : undefined,
+            alternativeZh,
+            targetExample: missing.length && alternativeZh ? true : undefined,
+            alternativePy: alternativeZh ? pinyin(alternativeZh) : undefined,
             quotaRemaining: reservedRemaining,
           });
         } catch (err) {

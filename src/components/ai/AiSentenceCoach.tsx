@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { Sparkles, Volume2, Mic, Square, KeyRound, CheckCircle2, AlertTriangle, Loader2 } from "lucide-react";
 import {
   checkSentenceOffline,
+  PRESET_TARGETS,
+  SENTENCE_FULL_XP_SCORE,
   getLocalGeminiKey,
   loadPinyinFn,
   setLocalGeminiKey,
@@ -15,16 +17,6 @@ import { commitTrailingPinyin } from "@/lib/ime";
 import { ChineseImeInput } from "@/components/common/ChineseImeInput";
 import { useMounted } from "@/lib/useMounted";
 import { useProgress } from "@/store/progress";
-
-const PRESET_TARGETS: { label: string; target: string; level: number; sample: string }[] = [
-  { label: "HSK 1 · Câu chữ 是", target: "是", level: 1, sample: "我是越南大学生。" },
-  { label: "HSK 2 · So sánh 比", target: "比", level: 2, sample: "今天比昨天热一点儿。" },
-  { label: "HSK 3 · Câu chữ 把", target: "把", level: 3, sample: "请把那本书放在桌子上。" },
-  { label: "HSK 4 · 既然…就…", target: "既然…就…", level: 4, sample: "既然你已经决定了，我们就支持你。" },
-  { label: "HSK 5 · 与其…不如…", target: "与其…不如…", level: 5, sample: "与其在家等消息，不如主动去问一下。" },
-  { label: "HSK 6 · 固然…但…", target: "固然…但…", level: 6, sample: "经验固然重要，但不断学习更不可缺少。" },
-  { label: "HSK 7–9 · 鉴于…", target: "鉴于", level: 7, sample: "鉴于近期市场变化，双方决定调整合作方案。" },
-];
 
 export function AiSentenceCoach({
   fixedTarget,
@@ -108,7 +100,7 @@ export function AiSentenceCoach({
       }
       const json = (await res.json()) as SentenceCheckOutput;
       setResult(json);
-      if (json.source === "gemini" && json.score !== null) addXp(json.score >= 80 ? 5 : 2);
+      if (json.source === "gemini" && json.score !== null) addXp(json.score >= SENTENCE_FULL_XP_SCORE ? 5 : 2);
     } catch {
       const pyFn = await loadPinyinFn().catch(() => undefined);
       const fb = checkSentenceOffline({
@@ -298,7 +290,7 @@ export function AiSentenceCoach({
               {result.source === "gemini" && result.score !== null && (
                 <span
                   className="text-2xl font-extrabold tabular-nums"
-                  style={{ color: result.score >= 80 ? "var(--jade)" : result.score >= 60 ? "var(--gold)" : "var(--danger)" }}
+                  style={{ color: result.score >= SENTENCE_FULL_XP_SCORE ? "var(--jade)" : result.score >= 60 ? "var(--gold)" : "var(--danger)" }}
                 >
                   {result.score}/100
                 </span>
@@ -340,7 +332,7 @@ export function AiSentenceCoach({
 
           {result.alternativeZh && (
             <div className="rounded-xl bg-jade-soft/45 border border-jade/30 p-3 space-y-0.5">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-jade">Cách nói tự nhiên khác của người bản xứ</div>
+              <div className="text-[11px] font-bold uppercase tracking-wider text-jade">{result.targetExample ? "Ví dụ dùng cấu trúc mục tiêu" : "Cách nói tự nhiên khác của người bản xứ"}</div>
               <div className="flex items-center justify-between gap-2">
                 <span className="han text-lg font-bold">{result.alternativeZh}</span>
                 <button type="button" onClick={() => speak(result.alternativeZh!, { rate: 0.88 })} className="text-jade hover:opacity-80">

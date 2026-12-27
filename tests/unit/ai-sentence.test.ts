@@ -42,9 +42,22 @@ it("hoàn một lượt và bỏ điểm khi tất cả mô hình báo sai nhưn
 
 it("giữ nguyên câu diễn tả ý muốn dù thiếu từ mục tiêu", async () => {
   const sentence = "我昨天不想去学校。";
-  generate.mockResolvedValue({ output: { isNatural: true, correctedZh: sentence, score: 60 } });
+  generate.mockResolvedValue({ output: { isNatural: true, correctedZh: sentence, score: 85, alternativeZh: "昨天我不想去学校。" } });
   const result = await grade(sentence, "是");
   expect(result).toMatchObject({ source: "gemini", isNatural: true, correctedZh: sentence });
   expect(result.praiseVi).toContain("是");
+  expect(result.score).toBe(79);
+  expect(result.targetExample).toBe(true);
+  expect(result.alternativeZh).toContain("是");
+  expect(result.alternativePy).toContain("shì");
   expect(generate).toHaveBeenCalledTimes(1);
+});
+
+it("không đưa ví dụ sai trật tự mục tiêu tự nhập và không nâng điểm thấp", async () => {
+  const sentence = "我今天去学校。";
+  generate.mockResolvedValue({ output: { isNatural: true, correctedZh: sentence, score: 55, alternativeZh: "就算下雨，既然决定了也要去。" } });
+  const result = await grade(sentence, "既然…就");
+  expect(result.score).toBe(55);
+  expect(result.alternativeZh).toBeUndefined();
+  expect(result.alternativePy).toBeUndefined();
 });

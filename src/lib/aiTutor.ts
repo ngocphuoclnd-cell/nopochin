@@ -12,6 +12,17 @@ export async function loadPinyinFn(): Promise<PinyinFn> {
   return cachedPinyinFn;
 }
 
+export const SENTENCE_FULL_XP_SCORE = 80;
+export const PRESET_TARGETS: { label: string; target: string; level: number; sample: string }[] = [
+  { label: "HSK 1 · Câu chữ 是", target: "是", level: 1, sample: "我是越南大学生。" },
+  { label: "HSK 2 · So sánh 比", target: "比", level: 2, sample: "今天比昨天热一点儿。" },
+  { label: "HSK 3 · Câu chữ 把", target: "把", level: 3, sample: "请把那本书放在桌子上。" },
+  { label: "HSK 4 · 既然…就…", target: "既然…就…", level: 4, sample: "既然你已经决定了，我们就支持你。" },
+  { label: "HSK 5 · 与其…不如…", target: "与其…不如…", level: 5, sample: "与其在家等消息，不如主动去问一下。" },
+  { label: "HSK 6 · 固然…但…", target: "固然…但…", level: 6, sample: "经验固然重要，但不断学习更不可缺少。" },
+  { label: "HSK 7–9 · 鉴于…", target: "鉴于", level: 7, sample: "鉴于近期市场变化，双方决定调整合作方案。" },
+];
+
 export interface SentenceCheckInput {
   sentence: string;
   target?: string;      // từ vựng hoặc cấu trúc mục tiêu, vd: "把", "既然…就…"
@@ -31,6 +42,7 @@ export interface SentenceCheckOutput {
   vietnameseTrapVi?: string;
   alternativeZh?: string;
   alternativePy?: string;
+  targetExample?: boolean;
   quotaRemaining?: number;
   noteVi?: string;
 }
