@@ -229,7 +229,15 @@ export function buildLessonQuiz(words: Word[], pool: Word[], count = 15): Questi
   shuffle(words).forEach((w, i) => plan.push([w, mainTypes[i % mainTypes.length]]));
   const extra: QType[] = ["typing", "cloze", "order", "tone", "typing", "zh2vi", "audio2zh", "pinyin", "vi2zh"];
   let k = 0;
-  for (const w of shuffle(words)) {
+  const extras = shuffle(words);
+  const canFill = (w: Word) => !!w.ex?.some(e => clozeText(e, w.hz, "＿"));
+  // Preserve the word reserved for sentence ordering, even when it is also a cloze candidate.
+  const eligible = extras.findIndex((w, i) => i !== 2 && canFill(w));
+  // Swap into the cloze slot instead of dropping the type or duplicating a word.
+  if (eligible >= 0 && extras.length > 1 && !canFill(extras[1]) && count >= plan.length + 2) {
+    [extras[1], extras[eligible]] = [extras[eligible], extras[1]];
+  }
+  for (const w of extras) {
     if (plan.length >= count) break;
     let t = extra[k++ % extra.length];
     if (t === "cloze" && !w.ex?.some((e) => clozeText(e, w.hz, "＿"))) t = "tone";

@@ -371,5 +371,7 @@ for (const r of index) {
   for (const p of full.paragraphs) if ([...p.zh].filter(isHan).length >= 12) mock.passages.push({ level: r.level, zh: p.zh, vi: p.vi });
 }
 await mkdir(path.resolve("public/data"), { recursive: true });
+const readingSets = JSON.parse(await readFile(path.join(CONTENT, "mock-reading.json"), "utf8"));
+mock.passages.push(...readingSets);
 await writeFile(path.resolve("public/data/mock-src.json"), JSON.stringify(mock));
 console.log(`Thi thử: ${mock.dialogues.length} hội thoại, ${mock.passages.length} đoạn văn`);

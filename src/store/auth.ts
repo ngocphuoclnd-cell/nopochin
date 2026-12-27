@@ -64,6 +64,7 @@ export function stateFingerprint(s: DataState): string {
     decksUpdatedAt: s.decksUpdatedAt,
     lastLesson: s.lastLesson,
     activity: s.activity,
+    sounds: s.sounds,
     contributions: s.contributions,
     onboarded: s.onboarded,
     goal: s.goal,

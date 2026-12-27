@@ -270,7 +270,10 @@ function Exercises({ doc, next }: { doc: DialogueDoc; next?: { slug: string; tit
     const total = doc.quiz.length + r.total;
     const score = (mcCorrect + r.correct) / total;
     recordQuiz(`d:${doc.slug}`, score);
-    if (!wasDone && score >= 0.8) { addXp(20); logActivity("read"); }
+    if (score >= 0.8) {
+      logActivity("dialogue");
+      if (!wasDone) { addXp(20); logActivity("read"); }
+    }
     setFinished({ score });
   };
 

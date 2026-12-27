@@ -259,7 +259,7 @@ export function ReviewHub() {
               <h2 className="text-2xl font-extrabold flex items-center gap-2">
                 <Bookmark size={20} className="text-primary" /> Từ đã lưu ({savedList.length})
               </h2>
-              <p className="text-sm text-muted">Các từ & mẫu câu bạn bấm lưu từ Từ điển, Bài đọc hoặc Giao tiếp.</p>
+              <p className="text-sm text-muted">Các từ & mẫu câu bạn bấm lưu từ Đề cương, Từ điển, Bài đọc hoặc Giao tiếp.</p>
             </div>
             <button
               type="button"

@@ -16,7 +16,8 @@ export interface PlanInput {
   totalCards: number;
   today?: Partial<DayActivity>;
   nextLesson: { level: number; lesson: number };
-  nextStep?: "study" | "quiz";
+  heard?: number;
+  nextStep?: "study" | "quiz" | "complete";
   goal?: "giao-tiep" | "hsk" | "ca-hai";
   beginnerMode?: boolean;
   lessons?: Record<string, LessonProgress>;
@@ -30,7 +31,7 @@ export function resolveLearningStage(level: number, hasStarterLeft: boolean): {
   if (hasStarterLeft) return { stage: 0, badge: "Chặng 0 · Nhập môn từ số 0" };
   if (level <= 3) return { stage: 1, badge: "Chặng 1 · Nền tảng HSK 1–3" };
   if (level <= 5) return { stage: 2, badge: "Chặng 2 · Tăng tốc HSK 4–5" };
-  return { stage: 3, badge: "Chặng 3 · Đỉnh cao C1–C2 (HSK 6–9)" };
+  return { stage: 3, badge: "Chặng 3 · Nâng cao HSK 6–9" };
 }
 
 /** Kế hoạch học trong ngày thích ứng 4 chặng: ôn FSRS → bài mới → đầu vào ngữ cảnh → đầu ra chủ động */
@@ -46,38 +47,41 @@ export function computeTodayPlan(p: PlanInput): PlanTask[] {
   const isQuizStep = p.nextStep === "quiz";
 
   // Nhiệm vụ 3 (Đầu vào & Ngữ cảnh) thích ứng theo chặng
-  const talkTask: PlanTask =
-    stage === 3
-      ? {
-          id: "talk",
-          title: "Đọc Mở (Immersion) hoặc Văn viết 书面语",
-          detail: "Dán bài báo thật tra 1 chạm hoặc nâng cấp 18 cặp khẩu ngữ → văn viết",
-          href: p.goal === "giao-tiep" ? "/giao-tiep/dam-phan-hop-dong-quoc-te/" : "/doc/tu-nhap/",
-          done: (t.read ?? 0) >= 1,
-        }
-      : stage === 2
-        ? {
-            id: "talk",
-            title: p.goal === "giao-tiep" ? "Giao tiếp công sở & Phân biệt từ gần nghĩa" : "Đọc hiểu HSK 4–5 & Phân biệt 近义词",
-            detail: "Chạm tra ngữ cảnh, tránh nhầm sắc thái các cặp từ đồng nghĩa",
-            href: p.goal === "giao-tiep" ? "/giao-tiep/" : "/cong-cu/tu-dong-nghia/",
-            done: (t.read ?? 0) >= 1,
-          }
-        : stage === 0
-          ? {
-              id: "talk",
-              title: "Nghe Bảng Pinyin (400+ âm tiết)",
-              detail: "Làm quen thanh mẫu, vận mẫu và 4 thanh chuẩn Bắc Kinh",
-              href: "/cong-cu/bang-pinyin/",
-              done: (t.read ?? 0) >= 1 || (t.pron ?? 0) >= 5,
-            }
-          : {
-              id: "talk",
-              title: p.goal === "hsk" ? "Đọc 1 bài hoặc 1 bài giao tiếp" : "1 bài giao tiếp hoặc bài đọc",
-              detail: "Học câu trong ngữ cảnh, nhập vai nói theo",
-              href: p.goal === "hsk" ? "/doc/" : "/giao-tiep/",
-              done: (t.read ?? 0) >= 1,
-            };
+  const heard = Math.min(5, p.heard ?? 0);
+  let talkTask: PlanTask;
+  if (stage === 0) {
+    talkTask = {
+      id: "talk", title: "Nghe 5 âm tiết khác nhau trên Bảng Pinyin",
+      detail: "Chọn 5 ô và nghe phát âm. Các thanh của cùng một âm tiết chỉ tính một lần.",
+      href: "/cong-cu/bang-pinyin/", done: heard >= 5, progress: [heard, 5],
+    };
+  } else if (stage >= 2 && p.goal === "giao-tiep") {
+    talkTask = {
+      id: "talk", title: "Đạt 80% trong một bài giao tiếp",
+      detail: stage === 3 ? "Gợi ý luyện đàm phán hợp đồng quốc tế" : "Chọn một hội thoại và làm bài tập cuối bài",
+      href: stage === 3 ? "/giao-tiep/dam-phan-hop-dong-quoc-te/" : "/giao-tiep/",
+      done: (t.dialogue ?? 0) >= 1,
+    };
+  } else if (stage === 3) {
+    talkTask = {
+      id: "talk", title: "Hoàn tất 1 bài Đọc Mở",
+      detail: "Dán một đoạn tiếng Trung và đánh dấu đã đọc",
+      href: "/doc/tu-nhap/", done: (t.immersion ?? 0) >= 1,
+    };
+  } else if (stage === 2) {
+    talkTask = {
+      id: "talk", title: "Chọn đúng 1 câu phân biệt từ gần nghĩa",
+      detail: "So sánh sắc thái và chọn từ phù hợp với ngữ cảnh",
+      href: "/cong-cu/tu-dong-nghia/", done: (t.synonym ?? 0) >= 1,
+    };
+  } else {
+    talkTask = {
+      id: "talk", title: "Hoàn tất 1 bài đọc hoặc bài giao tiếp",
+      detail: "Đọc trong ngữ cảnh hoặc đạt 80% bài tập hội thoại",
+      href: p.goal === "hsk" ? "/doc/" : "/giao-tiep/",
+      done: !!(t.read || t.dialogue),
+    };
+  }
 
   // Nhiệm vụ 4 (Phát âm / Đầu ra chủ động) thích ứng theo chặng
   const options = [{ count: pronCount, goal: 10, unit: "lượt nói hoặc phát âm" }];
@@ -92,7 +96,7 @@ export function computeTodayPlan(p: PlanInput): PlanTask[] {
     stage === 3
       ? {
           id: "pron",
-          title: "Đầu ra C1–C2: Viết luận / Dịch AI hoặc Đàm thoại",
+          title: "Viết luận / Dịch AI hoặc Đàm thoại",
           detail: `1 bài viết hoặc 2 bản dịch đạt ≥ 50 điểm, hoặc 10 lượt nói/phát âm · ${best.unit}`,
           href: p.goal === "giao-tiep" ? "/cong-cu/tro-ly-ai/?tab=roleplay" : "/cong-cu/tro-ly-ai/?tab=essay",
           ...output,
@@ -116,24 +120,30 @@ export function computeTodayPlan(p: PlanInput): PlanTask[] {
   return [
     {
       id: "review",
-      title: p.totalCards === 0 ? "Ôn tập (chưa có thẻ)" : p.dueNow > 0 ? `Ôn ${p.dueNow} thẻ đến hạn` : "Ôn tập",
-      detail: p.totalCards === 0 ? "Thẻ sẽ xuất hiện sau khi bạn học bài đầu tiên" : p.dueNow > 0 ? "Ôn đúng lúc sắp quên giúp nhớ lâu nhất" : "Đã ôn hết thẻ đến hạn hôm nay",
-      href: "/on-tap/",
-      done: p.totalCards > 0 && p.dueNow === 0,
+      title: p.totalCards === 0 ? "Khởi động · Trả lời đúng 1 câu" : p.dueNow > 0 ? `Ôn ${p.dueNow} thẻ đến hạn` : "Ôn tập",
+      detail: p.totalCards === 0 ? "Thử luyện số đếm. Khi có thẻ, bạn sẽ ôn theo lịch." : p.dueNow > 0 ? "Ôn đúng lúc sắp quên giúp nhớ lâu nhất" : "Đã ôn hết thẻ đến hạn hôm nay",
+      href: p.totalCards === 0 ? "/cong-cu/so-dem/" : "/on-tap/",
+      done: p.totalCards === 0 ? (t.correct ?? 0) >= 1 : p.dueNow === 0,
     },
     starterNext
       ? {
           id: "learn",
-          title: `Nhập môn Ngày ${starterNext.day}/7 · ${starterNext.badge.split("·")[1]?.trim() ?? ""}`,
-          detail: learnedToday ? `Đã hoàn thành bài mới hôm nay · bấm để học tiếp Ngày ${starterNext.day}` : starterNext.title,
+          title: learnedToday ? "Đã đạt mục tiêu bài mới hôm nay" : `Nhập môn Ngày ${starterNext.day}/7 · ${starterNext.badge.split("·")[1]?.trim() ?? ""}`,
+          detail: learnedToday ? `Học tiếp Ngày ${starterNext.day}` : starterNext.title,
           href: `/lo-trinh/nhap-mon/${starterNext.day}/`,
           done: learnedToday,
         }
-      : {
+      : p.nextStep === "complete" ? {
           id: "learn",
-          title: isQuizStep ? `Làm bài tập HSK ${lvLabel} · Bài ${safeLesson}` : `Học HSK ${lvLabel} · Bài ${safeLesson}`,
+          title: "Đã hoàn tất lộ trình · Làm đề tổng hợp",
+          detail: "Nộp một đề có câu trả lời và xem lại những câu sai",
+          href: "/thi-thu/",
+          done: (t.mock ?? 0) >= 1,
+        } : {
+          id: "learn",
+          title: learnedToday ? "Đã đạt mục tiêu bài mới hôm nay" : isQuizStep ? `Làm bài tập HSK ${lvLabel} · Bài ${safeLesson}` : `Học HSK ${lvLabel} · Bài ${safeLesson}`,
           detail: learnedToday
-            ? `Đã hoàn thành mục tiêu bài mới hôm nay · tiếp theo: Bài ${safeLesson}`
+            ? `Học tiếp HSK ${lvLabel} · Bài ${safeLesson}`
             : isQuizStep
               ? "Bạn đã học thẻ — đạt ≥ 80% bài tập để mở bài tiếp theo"
               : `${wordsInLesson(safeLevel, safeLesson)} từ mới · học thẻ rồi làm bài tập`,

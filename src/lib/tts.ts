@@ -117,7 +117,7 @@ export async function hasChineseVoice(): Promise<boolean> {
   return (await getChineseVoice()) !== null;
 }
 
-export interface SpeakOptions { rate?: number; onEnd?: () => void }
+export interface SpeakOptions { rate?: number; onEnd?: () => void; onStart?: () => void }
 
 export async function speak(text: string, opts: SpeakOptions = {}): Promise<void> {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -147,6 +147,7 @@ export async function speak(text: string, opts: SpeakOptions = {}): Promise<void
       if (voice) u.voice = voice;
       u.lang = voice?.lang ?? "zh-CN";
       u.rate = effectiveRate;
+      if (opts.onStart) u.onstart = opts.onStart;
       u.onend = () => {
         if (activeUtterance === u) activeUtterance = null;
         resolve();

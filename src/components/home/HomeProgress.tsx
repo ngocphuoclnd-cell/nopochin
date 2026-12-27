@@ -30,6 +30,9 @@ export function ContinueButton() {
 
   if (mounted) {
     const target = resolveNextHskTarget(lessons, last, skipped, startLevel ?? (beginnerMode ? 1 : undefined));
+    if (target.step === "complete") {
+      return <Link href="/on-tap/?kho=1" className="btn btn-gold">Đã hoàn tất lộ trình · Ôn thẻ khó <ArrowRight size={16} /></Link>;
+    }
     if (target.hasStarted || beginnerMode) {
       const lvStr = target.level === 7 ? "7–9" : String(target.level);
       return (

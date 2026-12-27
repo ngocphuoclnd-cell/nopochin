@@ -55,6 +55,7 @@ export function SynonymExplorer() {
     logAnswer(ok);
     if (ok) {
       addXp(3);
+      useProgress.getState().logActivity("synonym");
     } else {
       const targetWord = curGroup.words.find((w) => w.hz === curGroup.quiz.answer);
       if (targetWord) {

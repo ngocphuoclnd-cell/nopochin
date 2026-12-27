@@ -8,6 +8,7 @@ const OFFLINE_URLS = [
   "/data/syllables.json",
   "/data/sentences.json",
   "/data/mock-src.json",
+  "/data/syllabus.json",
   "/data/dict-core.json",
   "/",
   "/lo-trinh/",

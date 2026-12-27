@@ -15,6 +15,7 @@ export interface MockQ {
   audio?: string;      // câu được đọc (phần nghe)
   audioPy?: string;    // pinyin ngữ cảnh đã chuẩn hóa cho phần nghe
   text?: string;       // câu/đoạn hiển thị
+  prompt?: string;
   textPy?: string;     // pinyin ngữ cảnh cho câu hiển thị
   hint?: string;       // gợi ý (pinyin, nghĩa)
   options?: string[];
@@ -49,7 +50,7 @@ export const KIND_LABEL: Record<MockKind, string> = {
 
 export interface MockSource {
   dialogues: { level: number; lines: { role: number; zh: string; vi: string }[] }[];
-  passages: { level: number; zh: string; vi: string }[];
+  passages: { level: number; zh: string; vi: string; questions?: { prompt: string; options: string[]; why: string }[] }[];
 }
 
 /** bộ sinh số ngẫu nhiên có seed (để test lặp lại được) */
@@ -73,7 +74,21 @@ function pickDistinct(pool: string[], exclude: string, n: number, r: () => numbe
 
 interface Sent { fill?: string; zh: string; py?: string; vi: string; tk?: string[]; word: Word }
 
-export function buildMockTest(level: number, words: Word[], src: MockSource, seed = Date.now()): MockQ[] {
+// Keep only the last few local exams. Store source strings, never the learner's answers.
+export function mockHistory(qs: MockQ[], previous: string[]) {
+  const keys = qs.map(q => {
+    if (q.kind === "read-fill") return q.text?.replace("（　）", q.answer);
+    if (q.kind === "write-hanzi") return q.answer;
+    if (q.kind === "write-order") return q.explain;
+    return q.audio ?? q.text;
+  }).filter((key): key is string => !!key);
+  return [...new Set([...keys, ...previous])].slice(0, 400);
+}
+
+export function buildMockTest(level: number, words: Word[], src: MockSource, seed = Date.now(), recent: string[] = []): MockQ[] {
+  const priority = new Map(recent.map((key, index) => [key, index]));
+  const recency = (key: string) => priority.get(key) ?? Infinity;
+  const olderFirst = (a: { zh: string }, b: { zh: string }) => recency(b.zh) - recency(a.zh) || 0;
   const r = rng(seed);
   const cfg = MOCK_CONFIG[level] ?? MOCK_CONFIG[1];
   const advanced = level === 7;
@@ -105,6 +120,7 @@ export function buildMockTest(level: number, words: Word[], src: MockSource, see
   }
   // ưu tiên câu của đúng cấp
   const main = shuffle(sents.filter((s) => s.word.lv === level), r).concat(shuffle(sents.filter((s) => s.word.lv < level), r));
+  if (recent.length) main.sort(olderFirst);
   const viPool = sents.map((s) => s.vi);
   const lvDialogues = src.dialogues.filter((d) => advanced ? d.level === 7 : d.level <= level);
   const activeDialogues = advanced || lvDialogues.length >= 2 ? lvDialogues : src.dialogues.filter((d) => d.level <= Math.max(level, 2));
@@ -140,6 +156,7 @@ export function buildMockTest(level: number, words: Word[], src: MockSource, see
   };
   // ---- NGHE ----
   const shuffledPairs = shuffle(pairs, r);
+  if (recent.length) shuffledPairs.sort((a, b) => olderFirst(a.q, b.q));
   for (let i = 0; i < cfg.nghe; i++) {
     const kind = (["listen-meaning", "listen-tf", "listen-reply"] as const)[i % 3];
     if (kind === "listen-reply") {
@@ -162,10 +179,19 @@ export function buildMockTest(level: number, words: Word[], src: MockSource, see
   }
   // ---- ĐỌC ----
   const hzPool = lvWords.map((w) => w.hz);
-  const shuffledPassages = shuffle(passages, r);
+  const sets = shuffle(passages.filter(p => p.level === level && p.questions?.length === 2), r).sort(olderFirst);
+  const pair = sets[0];
+  const shuffledPassages = shuffle(passages.filter(p => !p.questions), r).sort(olderFirst);
   const allPassageVi = passages.map((x) => x.vi);
   for (let i = 0; i < cfg.doc; i++) {
-    const kind = level >= 3 ? (["read-fill", "read-reply", "read-passage", "read-fill"] as const)[i % 4] : (["read-fill", "read-reply"] as const)[i % 2];
+    // Pair two consecutive inference questions. Move the displaced fill to slot 7.
+    if (pair && (i === 2 || i === 3)) {
+      const item = pair.questions![i - 2];
+      qs.push({ id: id(), section: "doc", kind: "read-passage", text: pair.zh,
+        prompt: item.prompt, options: shuffle(item.options, r), answer: item.options[0], explain: item.why });
+      continue;
+    }
+    const kind = pair && i === 6 ? "read-fill" : level >= 3 ? (["read-fill", "read-reply", "read-passage", "read-fill"] as const)[i % 4] : (["read-fill", "read-reply"] as const)[i % 2];
     if (kind === "read-reply") {
       const p = takePair(shuffledPairs);
       if (p) {
@@ -215,7 +241,7 @@ export function buildMockTest(level: number, words: Word[], src: MockSource, see
       }
     }
     const maxWordLen = level >= 5 ? 4 : 2;
-    const w = shuffle(lvWords.filter((x) => [...x.hz].length <= maxWordLen && x.lv >= Math.max(1, level - 1)), r).find((x) => !used.has(x.hz));
+    const w = shuffle(lvWords.filter((x) => [...x.hz].length <= maxWordLen && x.lv >= Math.max(1, level - 1)), r).sort((a, b) => recency(b.hz) - recency(a.hz) || 0).find((x) => !used.has(x.hz));
     if (!w) continue;
     used.add(w.hz);
     qs.push({ id: id(), section: "viet", kind: "write-hanzi", hint: w.py, text: w.vi[0] ?? w.en[0], answer: w.hz, explain: `${w.hz} (${w.py})` });

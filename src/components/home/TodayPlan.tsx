@@ -19,6 +19,7 @@ export function TodayPlan() {
   const last = useProgress((s) => s.lastLesson);
   const goal = useProgress((s) => s.goal);
   const beginnerMode = useProgress((s) => s.settings.beginnerMode);
+  const heard = useProgress(s => s.sounds?.date === todayKey() ? s.sounds.keys.length : 0);
   if (!mounted) {
     return (
       <section className="card p-5 md:p-7 animate-pulse" aria-hidden>
@@ -47,6 +48,7 @@ export function TodayPlan() {
   const tasks = computeTodayPlan({
     dueNow,
     totalCards: Object.keys(cards).length,
+    heard,
     today: activity[todayKey()],
     nextLesson: { level: target.level, lesson: target.lesson },
     nextStep: target.step,

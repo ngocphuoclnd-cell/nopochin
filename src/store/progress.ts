@@ -1,7 +1,7 @@
 "use client";
 // Kho tiến độ người học (v3): lưu tức thì vào localStorage (Offline-first) và hỗ trợ hợp nhất đám mây qua Supabase.
 import { LESSON_PASS, normalizeMock, passedMock } from "@/lib/assessment";
-import { accrue, resetWriter, parseContributions, type ActivityKey, type DayActivity, type Contributions } from "@/lib/activityCounters";
+import { accrue, accrueStarter, resetWriter, parseContributions, type ActivityKey, type DayActivity, type Contributions } from "@/lib/activityCounters";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { newCard, review as srsReview, State, type Grade, type StoredCard } from "@/lib/srs";
@@ -73,6 +73,9 @@ export interface ProgressState {
   settings: Settings;
   lastLesson?: { level: number; lesson: number };
   activity: Record<string, DayActivity>;
+  sounds?: { date: string; keys: string[] };
+  hearSyllable: (key: string) => void;
+  submitStarter: (id: string, correct: number, total: number) => boolean;
   contributions?: Contributions;
   onboarded: boolean;
   onboardingOpen?: boolean;
@@ -127,6 +130,7 @@ export const INITIAL_PROGRESS_DATA = {
   version: 3,
   contributions: {} as Contributions,
   activity: {} as Record<string, DayActivity>,
+  sounds: undefined as ProgressState["sounds"],
   onboarded: false,
   onboardingOpen: false,
   goal: undefined as LearnGoal | undefined,
@@ -197,6 +201,29 @@ export const useProgress = create<ProgressState>()(
 
       addXp: (n) => set((s) => ({ ...accrue(s, todayKey(), { xp: n }), updatedAt: nowIso() })),
 
+      hearSyllable: key => {
+        if (!/^[a-z]{1,8}$/.test(key)) return;
+        const date = todayKey();
+        const prev = get().sounds;
+        const keys = prev?.date === date ? prev.keys : [];
+        if (keys.length < 5 && !keys.includes(key)) set({ sounds: { date, keys: [...keys, key] }, updatedAt: nowIso() });
+      },
+      submitStarter: (id, correct, total) => {
+        if (!/^starter-[1-7]$/.test(id) || !Number.isInteger(total) || !Number.isInteger(correct) ||
+            total < 1 || correct < 0 || correct > total) return false;
+        const s = get(), prev = s.lessons[id], t = nowIso();
+        const score = correct / total;
+        const award = !prev?.passed && score >= LESSON_PASS;
+        set({
+          ...accrueStarter(s, todayKey(), id, correct, total, award),
+          lessons: { ...s.lessons, [id]: {
+            ...prev, learned: true, passed: !!prev?.passed || award,
+            best: Math.max(prev?.best ?? 0, score), stars: Math.max(prev?.stars ?? 0, starsFor(score)), updatedAt: t,
+          } },
+          updatedAt: t,
+        });
+        return award;
+      },
       logActivity: (key, n = 1) => set((s) => ({ ...accrue(s, todayKey(), { [key]: n }), updatedAt: nowIso() })),
 
       logAnswer: (correct) => set((s) => ({
@@ -607,6 +634,7 @@ export function parseBackup(data: unknown): Partial<DataState> | null {
           read: n(v.read),
           speak: n(v.speak),
           pron: n(v.pron),
+          synonym: n(v.synonym), dialogue: n(v.dialogue), immersion: n(v.immersion), mock: n(v.mock),
           translation: n(v.translation),
           essay: n(v.essay),
           correct: n(v.correct),
@@ -667,6 +695,9 @@ export function parseBackup(data: unknown): Partial<DataState> | null {
     ...(s.xpByDay ? { xpByDay: numMap(s.xpByDay) } : {}),
     ...(s.reviewsByDay ? { reviewsByDay: numMap(s.reviewsByDay) } : {}),
     ...(activity ? { activity } : {}),
+    ...(isObj(s.sounds) && typeof s.sounds.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.sounds.date) &&
+      Array.isArray(s.sounds.keys) ? { sounds: { date: s.sounds.date, keys: [...new Set(s.sounds.keys.filter(
+        (k): k is string => typeof k === "string" && /^[a-z]{1,8}$/.test(k)))].slice(0, 5) } } : {}),
     ...(typeof s.notebook === "string" ? { notebook: s.notebook } : {}),
     ...(settings ? { settings } : {}),
     ...(lastLesson ? { lastLesson } : {}),

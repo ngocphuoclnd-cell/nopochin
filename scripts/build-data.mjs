@@ -888,7 +888,7 @@ const reviewed = JSON.parse(await readFile(path.resolve("content/reviewed-exampl
 const segmenter = new Intl.Segmenter("zh", { granularity: "word" });
 const byLevelFreq = [...words].sort((a, b) => a.lv - b.lv || (a.fq ?? 1e9) - (b.fq ?? 1e9));
 for (const w of byLevelFreq) {
-  if (reviewed[w.hz]) {
+  if (reviewed[w.hz] && !reviewed[w.hz][3]) {
     const [marked, vi, tk] = reviewed[w.hz];
     const at = marked.indexOf(`[${w.hz}]`);
     if (at < 0 || !vi) throw new Error(`Ví dụ chưa đánh dấu đúng: ${w.hz}`);
@@ -959,6 +959,21 @@ for (const w of words) for (const e of w.ex ?? []) {
   if (e.tk) continue;
   const tk = segmentSentence(e.zh);
   if (tk && tk.length >= 3 && tk.length <= 8) e.tk = tk;
+}
+// Fourth field: approve an existing sentence in place without replacing the other examples.
+for (const w of words) {
+  const [marked, vi, , inPlace] = reviewed[w.hz] ?? [];
+  if (!inPlace) continue;
+  const target = `[${w.hz}]`;
+  if (inPlace === "first") {
+    const at = marked.indexOf(target);
+    const zh = marked.replace(target, w.hz);
+    w.ex[0] = { zh, vi, at, py: pinyinZh(zh, w, at), tk: reviewed[w.hz][2] };
+    continue;
+  }
+  const ex = w.ex?.find(e => e.zh === marked.replace(target, w.hz) && e.vi === vi);
+  if (!ex || !marked.includes(target)) throw new Error(`Câu đã duyệt thay đổi: ${w.hz}`);
+  ex.at = marked.indexOf(target);
 }
 applyReadings(words);
 const LEVEL_NAMES = {
@@ -1032,6 +1047,8 @@ for (let lv = 1; lv <= 7; lv++) {
   log(`${name}: ${byFreq.length} từ, ${lessons.length} bài, ${(json.length / 1024).toFixed(0)} KB`);
 }
 await writeFile(path.join(SRC_DATA, "levels.json"), JSON.stringify(meta, null, 2));
+
+await import("./build-syllabus.mjs");
 
 // ---------- 7. Thông tin chữ (ưu tiên nghĩa hiện đại dễ hiểu cho người học trước từ điển cổ Thiều Chửu) ----------
 const MORPHEME_NV_OVERRIDE = {

@@ -127,7 +127,15 @@ export interface PlacementResult {
   summaryVi: string;
 }
 
-// Chỉ được bỏ qua một cấp nếu đã trả lời đúng câu nền tảng của chính cấp đó.
+/** Check a surprising early miss once, using the other prompt at that level. */
+export function placementConfirmation(answers: (number | null)[], questions: PlacementQuestion[]) {
+  if (questions.length !== PLACEMENT_QUESTIONS.length || answers.length !== questions.length || answers.includes(null)) return;
+  const hits = questions.map((q, i) => answers[i] === q.answer);
+  const gap = hits.indexOf(false);
+  if (gap < 0 || hits.filter(Boolean).length < 4 || hits.slice(gap + 1).filter(Boolean).length < 2) return;
+  return questions[gap].id === ALTERNATES[gap].id ? PLACEMENT_QUESTIONS[gap] : ALTERNATES[gap];
+}
+
 export function computePlacementLevel(
   answers: (number | null)[],
   questions = PLACEMENT_QUESTIONS,
@@ -135,35 +143,17 @@ export function computePlacementLevel(
   const total = questions.length;
   const correct = questions.map((q, i) => answers[i] === q.answer);
   const correctCount = correct.filter(Boolean).length;
-  const firstMiss = correct.indexOf(false);
-  const level = Math.max(1, Math.min(correctCount, firstMiss < 0 ? total : firstMiss + 1));
-
-  const skipLevels = Array.from({ length: Math.max(0, level - 1) }, (_, i) => i + 1);
-
-  const badgeMap: Record<number, string> = {
-    1: "Nền tảng · HSK 1",
-    2: "Sơ cấp · HSK 2",
-    3: "Sơ – Trung cấp · HSK 3",
-    4: "Trung cấp · HSK 4",
-    5: "Trung – Cao cấp · HSK 5",
-    6: "Cao cấp C1–C2 · HSK 6–9",
-  };
-
-  const summaryMap: Record<number, string> = {
-    1: "Bạn nên bắt đầu chắc từ HSK 1 (hoặc Nhập môn 7 ngày nếu chưa vững Pinyin & thanh điệu).",
-    2: "Bạn đã nắm nền tảng HSK 1! Hệ thống sẽ tự mở khóa HSK 1 để bạn đi thẳng vào HSK 2.",
-    3: "Nền tảng sơ cấp rất tốt! Hệ thống mở khóa HSK 1–2 để bạn chinh phục HSK 3 và câu chữ 把/被.",
-    4: "Trình độ Trung cấp vững! Hệ thống mở khóa HSK 1–3 để bạn tăng tốc HSK 4, Đọc hiểu & Đồng nghĩa.",
-    5: "Trình độ khá cao! Hệ thống mở khóa HSK 1–4 để bạn tập trung HSK 5, Văn viết 书面语 & Biên dịch AI.",
-    6: "Xuất sắc 6/6! Hệ thống mở khóa HSK 1–5 để bạn tiến thẳng vào HSK 6–9 (Phòng Đọc Mở, 缩写 & Nghị luận C1–C2).",
-  };
-
+  const n = PLACEMENT_QUESTIONS.length;
+  const baseline = correct.slice(0, n);
+  const ceiling = baseline.filter(Boolean).length;
+  const check = placementConfirmation(answers.slice(0, n), questions.slice(0, n));
+  if (check && questions[n]?.id === check.id && correct[n]) baseline[baseline.indexOf(false)] = true;
+  const gap = baseline.indexOf(false);
+  const level = Math.max(1, Math.min(ceiling, gap < 0 ? n : gap + 1));
   return {
-    level,
-    correctCount,
-    total,
-    skipLevels,
-    badgeVi: badgeMap[level],
-    summaryVi: summaryMap[level],
+    level, correctCount, total,
+    skipLevels: Array.from({ length: level - 1 }, (_, i) => i + 1),
+    badgeVi: level === 1 ? "Gợi ý từ Nền tảng · HSK 1" : `Gợi ý bắt đầu ở HSK ${level}`,
+    summaryVi: "Bài ngắn này chỉ kiểm tra một số kỹ năng đọc và dùng từ. Kết quả chưa đánh giá nghe, nói hay viết. Bạn có thể đổi mốc mà vẫn giữ tiến độ.",
   };
 }

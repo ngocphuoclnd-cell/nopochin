@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SyllabusDeck } from "@/components/roadmap/SyllabusDeck";
 import { LevelOverview } from "@/components/roadmap/LevelOverview";
 import { RoadmapTabs } from "@/components/roadmap/RoadmapTabs";
 
@@ -18,6 +19,7 @@ export default function RoadmapPage() {
         </div>
         <RoadmapTabs active="vocab" />
       </div>
+      <SyllabusDeck />
       <LevelOverview />
     </div>
   );

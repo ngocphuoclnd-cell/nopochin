@@ -10,17 +10,14 @@ import { ToneContour } from "@/components/tools/ToneContour";
 import { PitchRecorder } from "@/components/tools/PitchRecorder";
 import { StrokePractice } from "@/components/hanzi/StrokePractice";
 import { useDisplayZh } from "@/components/common/Tone";
-import { useProgress } from "@/store/progress";
+import { useProgress, withProgressLock } from "@/store/progress";
 
 export function StarterLessonView({ day }: { day: StarterDay }) {
   const dzh = useDisplayZh();
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [submitted, setSubmitted] = useState(false);
   const [strokeChar, setStrokeChar] = useState<string | null>(null);
-  const recordQuiz = useProgress((s) => s.recordQuiz);
-  const addXp = useProgress((s) => s.addXp);
-  const logActivity = useProgress((s) => s.logActivity);
-  const logAnswer = useProgress((s) => s.logAnswer);
+  const [awarded, setAwarded] = useState(false);
   const lessons = useProgress((s) => s.lessons);
   const alreadyPassed = !!lessons[day.id]?.passed;
   const nextRemainingDay = getNextStarterDay(lessons);
@@ -32,12 +29,11 @@ export function StarterLessonView({ day }: { day: StarterDay }) {
   const passed = score >= 0.8;
 
   const handleSubmit = () => {
-    if (answeredCount < totalQ) return;
-    setSubmitted(true);
-    day.quiz.forEach((q, idx) => logAnswer(answers[idx] === q.answer));
-    recordQuiz(day.id, score);
-    if (passed) logActivity("learn", 1);
-    addXp(passed ? 25 : 10);
+    if (submitted || answeredCount < totalQ) return;
+    void withProgressLock(state => {
+      setAwarded(state.submitStarter(day.id, correctCount, totalQ));
+      setSubmitted(true);
+    });
   };
 
   const handleRetry = () => {
@@ -282,15 +278,16 @@ export function StarterLessonView({ day }: { day: StarterDay }) {
                 <div className="text-xl font-extrabold flex flex-wrap items-center gap-2">
                   <Sparkles size={18} className="text-primary" />
                   <span>Kết quả: {correctCount}/{totalQ} câu đúng ({Math.round(score * 100)}%)</span>
-                  {passed && <span className="pill bg-jade text-white text-xs">+25 XP</span>}
+                  {awarded && <span className="pill bg-jade text-white text-xs">+25 XP</span>}
+                  {passed && !awarded && <span className="text-sm text-muted">Ôn lại · không cộng thêm XP</span>}
                 </div>
                 <p className="text-sm text-muted mt-0.5">
                   {passed
                     ? !nextRemainingDay
                       ? "Chúc mừng bạn đã tốt nghiệp trọn khóa Nhập môn 7 ngày! Giờ bạn đã sẵn sàng chinh phục HSK 1 · Bài 1."
-                      : day.day < 7
+                      : nextRemainingDay.day === day.day + 1
                         ? `Xuất sắc! Bạn đã hoàn thành Ngày ${day.day} và mở khóa Ngày ${day.day + 1}.`
-                        : `Xuất sắc! Bạn đã hoàn thành Ngày 7. Hãy học nốt Ngày ${nextRemainingDay.day} để trọn vẹn cả 7 ngày nền tảng nhé!`
+                        : `Bạn đã hoàn thành Ngày ${day.day}. Hãy học nốt Ngày ${nextRemainingDay.day} để trọn vẹn cả 7 ngày nền tảng nhé!`
                     : "Cần đạt từ 80% để hoàn thành bài học. Xem lại lời giải phía trên rồi làm lại nhé!"}
                 </p>
               </div>
@@ -303,7 +300,7 @@ export function StarterLessonView({ day }: { day: StarterDay }) {
                     href={
                       !nextRemainingDay
                         ? "/lo-trinh/hsk/1/hoc/?bai=1"
-                        : day.day < 7
+                        : nextRemainingDay.day === day.day + 1
                           ? `/lo-trinh/nhap-mon/${day.day + 1}/`
                           : `/lo-trinh/nhap-mon/${nextRemainingDay.day}/`
                     }
@@ -311,7 +308,7 @@ export function StarterLessonView({ day }: { day: StarterDay }) {
                   >
                     {!nextRemainingDay
                       ? "Bắt đầu HSK 1 · Bài 1"
-                      : day.day < 7
+                      : nextRemainingDay.day === day.day + 1
                         ? `Học tiếp Ngày ${day.day + 1}`
                         : `Hoàn tất Ngày ${nextRemainingDay.day}`}{" "}
                     <ArrowRight size={16} />

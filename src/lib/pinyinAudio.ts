@@ -53,11 +53,12 @@ export async function playPinyinSyllable(
   tone: string | number,
   fallbackHanzi?: string,
   rate = 0.9,
+  onStart?: () => void,
 ): Promise<"mp3" | "tts"> {
   if (typeof window === "undefined") return "tts";
   const url = pinyinAudioUrl(syllableKey, tone);
   if (!url) {
-    if (fallbackHanzi) await speak(fallbackHanzi, { rate });
+    if (fallbackHanzi) await speak(fallbackHanzi, { rate, onStart });
     return "tts";
   }
 
@@ -68,9 +69,11 @@ export async function playPinyinSyllable(
     audio.playbackRate = Math.min(1.25, Math.max(0.65, rate));
     activeAudio = audio;
     await audio.play();
+    onStart?.();
     return "mp3";
-  } catch {
-    if (fallbackHanzi) await speak(fallbackHanzi, { rate });
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError") return "tts";
+    if (fallbackHanzi) await speak(fallbackHanzi, { rate, onStart });
     return "tts";
   }
 }

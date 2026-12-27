@@ -28,7 +28,7 @@ describe("đề thi thử HSK 1–4 (buildMockTest & scoreMock)", () => {
       for (const q of qs) {
         expect(ids.has(q.id)).toBe(false);
         ids.add(q.id);
-        const key = `${q.kind}:${q.audio ?? q.text ?? q.hint}`;
+        const key = `${q.kind}:${q.audio ?? q.text ?? q.hint}:${q.prompt ?? ""}`;
         expect(prompts.has(key)).toBe(false);
         prompts.add(key);
 

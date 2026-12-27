@@ -1,0 +1,272 @@
+[
+  {
+    "level": 3,
+    "zh": "以前小王每天坐公共汽车去学校，路上要一个小时。上个月他买了一辆自行车。虽然骑车只要半个小时，他却每天比以前早十分钟出门。同学们都觉得很奇怪。原来，学校旁边有一个公园，他想在上课前去那里跑步。下雨的时候，他还是坐公共汽车，直接去上课。",
+    "vi": "小王换了上学的方式，还给自己留出了运动时间。",
+    "questions": [
+      {
+        "prompt": "Vì sao Tiểu Vương đi sớm hơn?",
+        "options": [
+          "Để có thời gian tập thể dục",
+          "Xe buýt đổi giờ",
+          "Trường chuyển đi xa",
+          "Giờ học bắt đầu sớm hơn"
+        ],
+        "why": "Quãng đường mất ít thời gian hơn nhưng cậu muốn chạy bộ trước giờ học."
+      },
+      {
+        "prompt": "Ngày mưa có gì khác?",
+        "options": [
+          "Cậu thường bỏ buổi chạy ở công viên",
+          "Cậu đạp xe lâu hơn",
+          "Cậu tập trong lớp",
+          "Cậu đến công viên bằng xe buýt"
+        ],
+        "why": "直接去上课 cho thấy cậu đi thẳng đến lớp."
+      }
+    ]
+  },
+  {
+    "level": 3,
+    "zh": "小李想请朋友们星期天来家里吃饭。她问了大家，有两个人不吃肉，还有一个人不能喝牛奶。妈妈说，可以给每个人做不同的菜。小李看了看时间，最后只买了青菜、西红柿、鸡蛋和米。朋友们到了以后，大家一起做饭，桌上的菜每个人都能吃。",
+    "vi": "小李和朋友们一起做了一顿大家都能吃的饭。",
+    "questions": [
+      {
+        "prompt": "Vì sao Tiểu Lý chỉ mua vài loại thực phẩm?",
+        "options": [
+          "Để làm món dùng chung cho cả nhóm",
+          "Cửa hàng hết thịt",
+          "Cô không đủ tiền mua sữa",
+          "Mọi người chỉ muốn ăn trứng"
+        ],
+        "why": "Danh sách mua tránh cả thịt lẫn sữa."
+      },
+      {
+        "prompt": "Điểm nào khác với đề xuất của mẹ?",
+        "options": [
+          "Cả nhóm cùng nấu món chung",
+          "Mỗi người mang một món",
+          "Mẹ nấu từng phần riêng",
+          "Bạn bè đến nhà hàng"
+        ],
+        "why": "一起做饭 và 每个人都能吃 cho biết cả cách làm và kết quả."
+      }
+    ]
+  },
+  {
+    "level": 4,
+    "zh": "学校图书馆过去晚上八点关门。很多学生希望能多开两个小时。学校先试了一个月，结果发现晚上九点以后，只有考试前的那几天座位才不够。平时来的人很少，有的学生只是来还书的。于是，图书馆在门外放了一台随时可以还书的机器，又决定每次考试前两周把关门时间改到晚上十点。",
+    "vi": "学校根据试行期间的实际需要调整了图书馆的服务。",
+    "questions": [
+      {
+        "prompt": "Vì sao trường chọn kéo dài giờ mở cửa theo đợt?",
+        "options": [
+          "Nhu cầu chỗ ngồi tăng chủ yếu gần kỳ thi",
+          "Máy trả sách chỉ hoạt động ban ngày",
+          "Mọi sinh viên đều ở lại đến 10 giờ",
+          "Thư viện thiếu sách vào ngày thường"
+        ],
+        "why": "Sau 9 giờ tối, chỉ những ngày sát kỳ thi mới thiếu chỗ."
+      },
+      {
+        "prompt": "Ai hưởng lợi trực tiếp nhất từ chiếc máy mới?",
+        "options": [
+          "Người chỉ cần trả sách sau giờ đóng cửa",
+          "Người cần mượn thêm sách mới",
+          "Người cần chỗ học qua đêm",
+          "Người muốn đặt chỗ trước"
+        ],
+        "why": "Máy chỉ được mô tả là nhận trả sách bất cứ lúc nào."
+      }
+    ]
+  },
+  {
+    "level": 4,
+    "zh": "一家饭店常常收到客人对等菜时间的意见。经理请人记下每桌点菜和上菜的时间，发现最慢的几道菜都需要半小时以上。后来服务员会在客人点这些菜时先说明情况，也会介绍几道很快就能做好的菜。一个月后，厨房做菜的速度跟以前一样，客人却很少再说等得太久了。",
+    "vi": "饭店让客人提前了解需要等待的时间。",
+    "questions": [
+      {
+        "prompt": "Thay đổi nào có thể giải thích việc ít phàn nàn hơn?",
+        "options": [
+          "Khách chủ động chọn theo thời gian có thể đợi",
+          "Nhà hàng đổi đầu bếp",
+          "Mọi món đều được nấu sẵn",
+          "Nhà hàng bỏ các món nấu lâu"
+        ],
+        "why": "Tốc độ trong bếp giữ nguyên, khách được thông báo trước và có lựa chọn khác."
+      },
+      {
+        "prompt": "Nên xem số liệu nào để biết khách có đổi lựa chọn không?",
+        "options": [
+          "Tỷ lệ gọi món nấu lâu trước và sau thay đổi",
+          "Số ghế trong nhà hàng",
+          "Tuổi của quản lý",
+          "Tiền thuê bếp mỗi tháng"
+        ],
+        "why": "Muốn biết hành vi lựa chọn phải so sánh các món thực sự được đặt."
+      }
+    ]
+  },
+  {
+    "level": 5,
+    "zh": "一家书店决定每周六请作家来和读者交流。活动开始后，周六的销售额增加了三成，店长非常满意。可是会计把整个月的账单放在一起看，发现总收入几乎没有变化。原来，不少老顾客把原本准备在工作日买的书留到周六再买。考虑到举办活动还要付出额外的费用，店长决定再试两个月，同时记录第一次来店的顾客人数，以及他们后来是否还会来买书。",
+    "vi": "Hiệu quả của sự kiện cần được xem xét trên cả tháng và qua hành vi quay lại của khách mới.",
+    "questions": [
+      {
+        "prompt": "为什么周六的销售额不足以说明活动成功？",
+        "options": [
+          "原有的消费可能只是换了时间",
+          "会计漏掉了工作日的收入",
+          "周六出售的图书都降了价",
+          "参加活动的人不能买书"
+        ],
+        "why": "Khách quen dời giao dịch sang thứ Bảy nên doanh thu ngày tăng nhưng cả tháng gần như không đổi."
+      },
+      {
+        "prompt": "店长接下来最想了解什么？",
+        "options": [
+          "活动能否带来持续的新需求",
+          "作家能否缩短交流时间",
+          "老顾客最喜欢哪种付款方式",
+          "周六能否减少营业时间"
+        ],
+        "why": "Theo dõi khách mới và lượt quay lại giúp nhận biết nhu cầu tăng thêm."
+      }
+    ]
+  },
+  {
+    "level": 5,
+    "zh": "某小区把一块空地改成了菜园，居民可以申请一小块地种菜。开始时，报名的人很多，到了夏天却有一半的地没人管理。负责这件事的老陈没有马上把地分给别人，而是给退出的居民打了电话。有人说出差时没人帮忙浇水，有人说种的菜一直长不好。第二年，每块地由三家共同负责，每月还有一次免费的种菜课。虽然报名的家庭比去年少，到了秋天，整个菜园却几乎没有空地。",
+    "vi": "Số hộ đăng ký chưa phản ánh được mức độ tham gia lâu dài.",
+    "questions": [
+      {
+        "prompt": "老陈为什么没有马上重新分地？",
+        "options": [
+          "他想先弄清居民放弃的原因",
+          "他准备关闭菜园",
+          "他打算提高报名费",
+          "他认为空地太少"
+        ],
+        "why": "Việc gọi người đã rút cho thấy ông muốn biết nguyên nhân trước khi phân lại đất."
+      },
+      {
+        "prompt": "哪项变化最能说明新办法的效果？",
+        "options": [
+          "经过夏天仍有人照顾的地更多了",
+          "报名家庭的总数增加了",
+          "每家可以单独管理三块地",
+          "所有居民都学会了种菜"
+        ],
+        "why": "Kết quả thể hiện ở việc duy trì chăm sóc đến mùa thu dù số hộ đăng ký giảm."
+      }
+    ]
+  },
+  {
+    "level": 6,
+    "zh": "为了减少早高峰期间的交通压力，某市允许部分机关的工作人员在一小时内自行选择上班时间。三个月后，试点单位门前道路最拥挤的十五分钟里，经过的车辆减少了两成。有人据此建议立即在全市推广。研究人员却发现，同一时段附近学校刚好调整了到校时间，原先集中在这条路上的接送车辆有一部分转到了另一条街。此外，把观察范围扩大到整个早晨，试点单位停车场的进车总量并没有明显变化。研究团队建议再选择几处学校作息不变的区域进行比较，并把周边道路的通行时间也纳入记录。",
+    "vi": "Nhóm nghiên cứu muốn tách ảnh hưởng của giờ vào học và sự dịch chuyển lưu lượng khỏi tác động của giờ làm linh hoạt.",
+    "questions": [
+      {
+        "prompt": "研究团队对推广建议持保留态度，主要因为哪一点？",
+        "options": [
+          "局部变化未必全由试点引起",
+          "试点单位拒绝提交停车记录",
+          "错峰上班必然延长通勤时间",
+          "学校调整作息与交通无关"
+        ],
+        "why": "Trường gần đó đổi giờ cùng lúc, tạo ra một nguyên nhân khác có thể giải thích mức giảm."
+      },
+      {
+        "prompt": "停车场的数据最能支持哪项判断？",
+        "options": [
+          "高峰可能分散了，开车上班的总量却未必减少",
+          "所有车辆都改走了另一条街",
+          "试点使公交乘客减少两成",
+          "早晨各时段的车流完全一致"
+        ],
+        "why": "Tổng lượt xe trong buổi sáng và lượng xe ở 15 phút cao điểm đo hai điều khác nhau."
+      }
+    ]
+  },
+  {
+    "level": 6,
+    "zh": "一家企业为刚入职的员工开设了网上培训课程。第一年，课程以长达两小时的讲座为主。第二年，培训部门把讲座拆成十分钟左右的小节，并允许员工跳过已经掌握的内容。系统显示，人均学习时间比上年少了近一半，按时完成课程的比例却明显提高。有人担心员工只顾着把进度条拉到最后。培训负责人没有急着恢复原来的安排，而是请两批员工在相同条件下处理几起从未在课堂上出现过的客户投诉，并让不了解分组情况的主管根据统一的标准给出评价。",
+    "vi": "Doanh nghiệp muốn kiểm tra khả năng vận dụng kiến thức vào tình huống mới.",
+    "questions": [
+      {
+        "prompt": "为什么选择课堂上没有出现过的投诉？",
+        "options": [
+          "考察员工能否灵活运用所学",
+          "保证两批员工都无法完成",
+          "统计每段视频的播放时间",
+          "让员工熟悉培训系统"
+        ],
+        "why": "Tình huống mới giúp phân biệt vận dụng với nhớ lại ví dụ cũ."
+      },
+      {
+        "prompt": "主管不了解分组情况有什么好处？",
+        "options": [
+          "减少对不同培训方式的成见对评分的影响",
+          "确保每个人的工作经验完全相同",
+          "取消统一评价标准",
+          "缩短培训课程的总时间"
+        ],
+        "why": "Người chấm không biết nhóm nên ít bị kỳ vọng về phương pháp tác động."
+      }
+    ]
+  },
+  {
+    "level": 7,
+    "zh": "某沿海城市把一片长期闲置的仓库改造成文化街区，随后公布的报告显示，街区内小型商户的平均营业额连续三年上升。报告据此断言，改造显著改善了原有经营者的处境。研究者调阅租赁档案后发现，随着租金上涨，一批利润较薄的老店陆续迁出，接替它们的多是客单价较高的连锁品牌。若只考察三年间始终在此经营的店铺，营业额的增幅便相当有限。即便如此，也不能据此断定迁出的商户都遭受了损失，因为其中一些在邻近社区找到了成本更低的铺面。要回答最初的问题，研究者认为有必要以改造前的商户名单为起点，追踪其后续经营状况，并将租金等支出的变化一并计入。",
+    "vi": "Mức trung bình của khu phố thay đổi khi thành phần cửa hàng thay đổi. Cần theo dõi nhóm ban đầu và chi phí của họ.",
+    "questions": [
+      {
+        "prompt": "报告的推断忽略了哪一关键前提？",
+        "options": [
+          "不同年份纳入统计的经营者应具有可比性",
+          "连锁品牌的租期必须短于老店",
+          "营业额增长必然导致租金下降",
+          "迁出街区的商户应视为停止营业"
+        ],
+        "why": "Đối tượng cần đánh giá là người kinh doanh ban đầu, còn mẫu thống kê theo địa điểm đã đổi."
+      },
+      {
+        "prompt": "只追踪一直留在街区的店铺仍有何局限？",
+        "options": [
+          "无法反映迁出者的得失，收入也未扣除成本",
+          "无法核实街区内是否有连锁店",
+          "会把邻近社区的商户全部纳入",
+          "会重复计算所有迁出者的租金"
+        ],
+        "why": "Theo dõi cửa hàng còn trụ lại bỏ sót nhóm đã rời đi và doanh thu không đồng nghĩa với lợi nhuận."
+      }
+    ]
+  },
+  {
+    "level": 7,
+    "zh": "一座博物馆尝试用数字模型复原一件残缺的古代器物。出土记录对器身的尺寸有明确记载，纹饰却只剩下几块不相连的碎片。设计团队参照同时期其他地区的器物补全了图案。模型展出后，许多观众把屏幕上连贯的纹饰当成了考古发现本身。策展人起初打算在入口处增加一段文字说明，后来却改变了主意。他们保留了完整模型，同时让观众可以逐层关闭推测出来的部分，查看每块残片的原始照片及其出处。对于存在两种合理解释的区域，系统还允许观众在不同方案之间切换。策展人强调，展示推理过程并不会削弱复原的价值，反而能让观众理解一项结论在什么条件下可能被修正。",
+    "vi": "Bảo tàng cho phép phân biệt phần có chứng cứ trực tiếp và phần suy dựng.",
+    "questions": [
+      {
+        "prompt": "策展人改变展示方式，主要是为了解决什么问题？",
+        "options": [
+          "视觉上的完整性掩盖了证据强弱的差异",
+          "器身尺寸完全依赖其他地区的资料",
+          "观众无法接受任何形式的数字展示",
+          "原始残片的照片与出土记录互相矛盾"
+        ],
+        "why": "Hình ảnh liền mạch khiến người xem tưởng toàn bộ hoa văn đã được tìm thấy."
+      },
+      {
+        "prompt": "允许切换复原方案体现了怎样的认识？",
+        "options": [
+          "现有证据有时容许多种解释，结论可以修订",
+          "不同方案的可信度在任何情况下都相等",
+          "只要保留照片就无需说明推理过程",
+          "新发现只能补充细节，不能改变原有判断"
+        ],
+        "why": "Các giả thuyết hợp lý cùng tồn tại vì chứng cứ chưa đầy đủ."
+      }
+    ]
+  }
+]

@@ -51,6 +51,7 @@ export function ImmersionReader() {
   const cards = useProgress((s) => s.cards);
   const savedWords = useProgress((s) => s.saved);
   const addToReview = useProgress((s) => s.addToReview);
+  const [finished, setFinished] = useState(false);
   const addXp = useProgress((s) => s.addXp);
   const logActivity = useProgress((s) => s.logActivity);
 
@@ -97,8 +98,7 @@ export function ImmersionReader() {
       ]);
       const parsed = segmentCustomText(textToParse, coreIdx, chars, pinyin);
       setParagraphs(parsed);
-      addXp(5);
-      logActivity("read", 1);
+      setFinished(false);
     } finally {
       setBusy(false);
     }
@@ -414,6 +414,12 @@ export function ImmersionReader() {
               </div>
             ))}
           </div>
+          <button className="btn btn-primary" type="button" disabled={finished} onClick={() => {
+            setFinished(true);
+            addXp(5);
+            logActivity("read");
+            logActivity("immersion");
+          }}>{finished ? "Đã hoàn tất bài đọc" : "Đánh dấu đã đọc"}</button>
         </div>
       )}
 

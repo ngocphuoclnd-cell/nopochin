@@ -1,6 +1,8 @@
 "use client";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { Volume2, Download, CheckCircle2 } from "lucide-react";
+import { useProgress } from "@/store/progress";
+import { todayKey } from "@/lib/date";
 import { loadSyllables } from "@/lib/data";
 import { numToMark } from "@/lib/pinyin";
 import { playPinyinSyllable, prefetchCorePinyinAudio } from "@/lib/pinyinAudio";
@@ -26,6 +28,7 @@ function spell(ini: string, fin: string): [string, string] | null {
     const s = ZERO[fin] ?? fin;
     return [s, s];
   }
+  if ("jqx".includes(ini) && fin.startsWith("u")) return null;
   if (fin.startsWith("ü")) {
     if ("jqx".includes(ini)) { const s = ini + fin.replace("ü", "u"); return [s, s]; }
     if (ini === "n" || ini === "l") return [ini + fin.replace("ü", "v"), ini + fin];
@@ -39,13 +42,14 @@ function spell(ini: string, fin: string): [string, string] | null {
 export function PinyinChart() {
   const [syl, setSyl] = useState<Record<string, Record<string, string>> | null>(null);
   const [sel, setSel] = useState<{ key: string; label: string } | null>({ key: "ma", label: "ma" });
+  const heard = useProgress(s => s.sounds?.date === todayKey() ? s.sounds.keys.length : 0);
   const [dlState, setDlState] = useState<string>("");
   const [dlBusy, setDlBusy] = useState(false);
   useEffect(() => { loadSyllables().then(setSyl); }, []);
 
   const play = (key: string, tone: string) => {
     const ch = syl?.[key]?.[tone];
-    playPinyinSyllable(key, tone, ch, 0.9);
+    void playPinyinSyllable(key, tone, ch, 0.9, () => useProgress.getState().hearSyllable(key));
   };
 
   const handlePrefetch = async () => {
@@ -80,6 +84,8 @@ export function PinyinChart() {
             {dlBusy ? dlState : "Lưu gói âm chuẩn Offline"}
           </button>
         </div>
+        <p className="text-sm text-muted">Sau j, q, x, âm ü bỏ hai chấm khi viết. Tìm ju, qu, xu ở nhóm ü. Phân biệt lu/lü và nu/nü.</p>
+        <p className="text-sm font-semibold text-jade" data-testid="heard-count">Hôm nay đã nghe {heard}/5 âm tiết khác nhau</p>
         {dlState && !dlBusy && <div className="text-[11px] text-jade">{dlState}</div>}
         <div className={`grid grid-cols-2 ${selTones?.["5"] ? "sm:grid-cols-5" : "sm:grid-cols-4"} gap-2.5`}>
           {(selTones?.["5"] ? ["1", "2", "3", "4", "5"] : ["1", "2", "3", "4"]).map((t) => {
@@ -120,7 +126,7 @@ export function PinyinChart() {
                 <Fragment key={g.name}>
                   <tr><td colSpan={INITIALS.length + 1} className="pt-2 pb-1 text-[10px] uppercase tracking-wider text-muted font-bold sticky left-0">{g.name}</td></tr>
                   {g.finals.map((f) => (
-                    <tr key={f}>
+                    <tr key={f} data-final={f}>
                       <th className="sticky left-0 bg-surface px-1.5 font-extrabold text-primary text-left">{f}</th>
                       {INITIALS.map((ini) => {
                         const sp = spell(ini, f);

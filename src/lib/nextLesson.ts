@@ -4,7 +4,7 @@ import type { LessonProgress } from "@/store/progress";
 export interface NextHskTarget {
   level: number;
   lesson: number;
-  step: "study" | "quiz";
+  step: "study" | "quiz" | "complete";
   href: string;
   hasStarted: boolean;
 }
@@ -35,52 +35,21 @@ export function resolveNextHskTarget(
   const start = clampLessonPosition(lastLesson?.level ?? startLevel, lastLesson?.lesson);
   const omit = (lv: number) => startLevel ? lv < startLevel : skipped[lv];
 
-  for (let lv = start.level; lv <= 7; lv++) {
-    if (omit(lv)) continue;
-    const meta = LEVELS.find((x) => x.level === lv);
-    const count = meta?.lessonCount ?? 29;
-    const fromLesson = lv === start.level ? start.lesson : 1;
-    for (let idx = fromLesson; idx <= count; idx++) {
-      const prog = lessons[lessonId(lv, idx)];
-      if (!prog?.passed) {
-        const step = prog?.learned ? "quiz" : "study";
-        return {
-          level: lv,
-          lesson: idx,
-          step,
-          href: `/lo-trinh/hsk/${lv}/${step === "quiz" ? "bai-tap" : "hoc"}/?bai=${idx}`,
-          hasStarted,
-        };
-      }
+  // Keep the active lesson first. Scan the entire level before graduating,
+  // including holes preceding the cursor in imported progress.
+  const ordered = [...LEVELS.filter(x => x.level >= start.level), ...LEVELS.filter(x => x.level < start.level)];
+  for (const { level, lessonCount } of ordered) {
+    if (omit(level)) continue;
+    const current = level === start.level && !lessons[lessonId(level, start.lesson)]?.passed ? start.lesson : 1;
+    for (let lesson = current; lesson <= lessonCount; lesson++) {
+      const progress = lessons[lessonId(level, lesson)];
+      if (progress?.passed) continue;
+      const step = progress?.learned ? "quiz" : "study";
+      return {
+        level, lesson, step, hasStarted,
+        href: `/lo-trinh/hsk/${level}/${step === "quiz" ? "bai-tap" : "hoc"}/?bai=${lesson}`,
+      };
     }
   }
-
-  for (let lv = 1; lv < start.level; lv++) {
-    if (omit(lv)) continue;
-    const meta = LEVELS.find((x) => x.level === lv);
-    const count = meta?.lessonCount ?? 29;
-    for (let idx = 1; idx <= count; idx++) {
-      const prog = lessons[lessonId(lv, idx)];
-      if (!prog?.passed) {
-        const step = prog?.learned ? "quiz" : "study";
-        return {
-          level: lv,
-          lesson: idx,
-          step,
-          href: `/lo-trinh/hsk/${lv}/${step === "quiz" ? "bai-tap" : "hoc"}/?bai=${idx}`,
-          hasStarted,
-        };
-      }
-    }
-  }
-
-  const lastMeta = LEVELS.find((x) => x.level === 7);
-  const finalLesson = lastMeta?.lessonCount ?? 488;
-  return {
-    level: 7,
-    lesson: finalLesson,
-    step: "study",
-    href: `/lo-trinh/hsk/7/hoc/?bai=${finalLesson}`,
-    hasStarted: true,
-  };
+  return { level: 7, lesson: LEVELS[LEVELS.length - 1].lessonCount, step: "complete", href: "/thi-thu/", hasStarted: true };
 }

@@ -174,6 +174,11 @@ export function mergeProgress(localRaw: Partial<DataState>, remoteRaw: Partial<D
 
   // 5. XP & hoạt động theo ngày (lũy đẳng, giao hoán)
   const counters = mergeCounters(local, remote);
+  const soundDay = [local.sounds?.date, remote.sounds?.date].sort().reverse().find(Boolean);
+  const sounds = soundDay ? {
+    date: soundDay,
+    keys: [...new Set([local.sounds, remote.sounds].flatMap(s => s?.date === soundDay ? s.keys : []))].sort().slice(0, 5),
+  } : undefined;
 
   // 6. Sổ tay, Cài đặt & vị trí học gần nhất
   const { notebook, notebookUpdatedAt } = mergeNotebook(
@@ -206,6 +211,7 @@ export function mergeProgress(localRaw: Partial<DataState>, remoteRaw: Partial<D
     saved,
     decks,
     ...counters,
+    sounds,
     notebook,
     settings,
     lastLesson,

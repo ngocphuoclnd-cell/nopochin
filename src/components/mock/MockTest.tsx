@@ -6,7 +6,7 @@ import { pinyin } from "pinyin-pro";
 import { AdvancedPractice, AdvancedScope } from "./AdvancedPractice";
 import { levelLabel } from "@/lib/levels";
 import { speak } from "@/lib/tts";
-import { buildMockTest, isCorrect, KIND_LABEL, MOCK_CONFIG, scoreMock, SECTION_LABEL, type MockQ, type MockScore, type MockSection, type MockSource } from "@/lib/mockTest";
+import { mockHistory, buildMockTest, isCorrect, KIND_LABEL, MOCK_CONFIG, scoreMock, SECTION_LABEL, type MockQ, type MockScore, type MockSection, type MockSource } from "@/lib/mockTest";
 import { commitTrailingPinyin } from "@/lib/ime";
 import { ImeCandidateInput } from "@/components/quiz/ImeCandidateInput";
 import { useProgress } from "@/store/progress";
@@ -79,10 +79,19 @@ export function MockTest() {
       ]);
       if (controller.signal.aborted) throw new Error("Hết thời gian tải đề");
       const words = datas.flatMap(d => d.lessons.flatMap(l => l.words));
-      const test = buildMockTest(level, words, src);
+      const historyKey = `nopochin-mock-recent-${level}`;
+      let history: string[] = [];
+      try {
+        const parsed: unknown = JSON.parse(localStorage.getItem(historyKey) ?? "[]");
+        if (Array.isArray(parsed)) history = parsed.filter(k => typeof k === "string").slice(0, 400);
+      } catch { /* Storage can be unavailable in private browsing. */ }
+      const test = buildMockTest(level, words, src, Date.now(), history);
       const cfg = MOCK_CONFIG[level];
       if (test.length !== cfg.nghe + cfg.doc + cfg.viet) throw new Error("Đề thiếu câu hỏi");
 
+      try {
+        localStorage.setItem(historyKey, JSON.stringify(mockHistory(test, history)));
+      } catch { /* Quota limits must not block practice. */ }
       submittedRef.current = false;
       setPoolWords(words);
       setQs(test); setI(0); setAnswers({}); setPlays({}); setBuilt({}); setResult(null);
@@ -137,6 +146,7 @@ export function MockTest() {
     if (!qs || submittedRef.current) return;
     submittedRef.current = true;
     const finalAnswers = resolveAllWriteAnswers(answers, qs);
+    if (qs.some(q => finalAnswers[q.id]?.trim())) useProgress.getState().logActivity("mock");
     setAnswers(finalAnswers);
     const sc = scoreMock(qs, finalAnswers);
     // Câu bỏ trống vẫn tính vào mẫu số. Chỉ một lượt ôn thật mới thay đổi lịch FSRS.
@@ -185,6 +195,7 @@ export function MockTest() {
             {SECTIONS.map((s) => { const I = SECTION_ICON[s]; return <div key={s} className="rounded-2xl bg-bg p-3"><I className="mx-auto text-primary" size={20} /><div className="font-bold mt-1">{cfg[s]} câu</div><div className="text-xs text-muted">{SECTION_LABEL[s]}</div></div>; })}
             <div className="rounded-2xl bg-gold-soft p-3"><Clock className="mx-auto text-ink" size={20} /><div className="font-bold mt-1">{cfg.minutes} phút</div><div className="text-xs text-muted">Thời gian</div></div>
           </div>
+          <p className="text-sm text-muted">Ưu tiên câu chưa gặp trong các đề gần đây trên thiết bị này.</p>
           {level === 7 && <AdvancedScope />}
           <ul className="text-sm text-muted list-disc list-inside space-y-1">
             <li>Phần nghe: mỗi câu được nghe tối đa {MAX_PLAYS} lần (bấm loa). Cần bật âm thanh.</li>
@@ -260,6 +271,7 @@ export function MockTest() {
                   {q.text && (
                     <div className="mt-1">
                       <div className="han-sans">{dzh(q.text)}</div>
+                      {q.prompt && <p className="font-bold">{dzh(q.prompt)}</p>}
                       {textPy && <div className="text-xs text-muted">{textPy}</div>}
                     </div>
                   )}
@@ -333,6 +345,7 @@ export function MockTest() {
               </div>
             </div>
           )}
+          {q.prompt && <p className="font-bold text-left" data-testid="inference">{dzh(q.prompt)}</p>}
           {q.kind === "write-hanzi" && <div className="text-3xl font-bold">{q.hint}</div>}
           {q.text && <div className={`${q.kind === "read-passage" ? "text-left han-sans text-lg leading-relaxed" : q.kind.startsWith("listen") || q.kind.startsWith("write") ? "text-xl font-semibold" : "han-sans text-2xl"}`}>{q.kind === "listen-tf" || q.kind === "write-order" || q.kind === "write-hanzi" ? q.text : dzh(q.text)}</div>}
         </div>

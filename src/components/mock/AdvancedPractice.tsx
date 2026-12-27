@@ -18,18 +18,28 @@ export function AdvancedScope() {
 
 const tasks = [
   {
+    name: "Diễn đạt lại", prompt: "Viết lại trong 35–55 chữ Hán, giữ điều kiện và mức độ chắc chắn. 如果只看周末的销量，我们可能以为促销很成功，但整个月的收入并没有明显增加。",
+    sample: "仅凭周末的销售数据，促销似乎成效显著，然而当月总收入并未明显上升。",
+    accuracy: ["Giữ cả hai mốc thời gian.", "Phân biệt doanh số và thu nhập.", "Giữ cả phạm vi dữ liệu và sắc thái phỏng đoán."],
+    depth: ["Xác định điều dễ bị hiểu nhầm.", "Nêu được sự đối lập.", "Chỉ rõ giới hạn của suy luận từ số liệu cuối tuần."],
+    criterion: "Mức độ diễn đạt lại", feedback: ["Thử thay cấu trúc thay vì chép câu gốc.", "Đổi cách nối hai vế.", "Dùng cấu trúc mới tự nhiên mà không thêm kết luận."],
+  },
+  {
+    criterion: "Văn phong bản dịch", feedback: ["Thay cách dịch từng chữ bằng cụm tự nhiên.", "Thống nhất thuật ngữ và cách gọi nhóm khảo sát.", "Giữ giọng báo cáo khách quan, phân biệt rõ dữ liệu với kết luận."],
     name: "Biên dịch", prompt: "Dịch sang tiếng Trung cho một báo cáo nghiên cứu. Dù số người tham gia khảo sát đã tăng gấp đôi, vẫn chưa thể kết luận rằng dịch vụ được cải thiện, bởi phần lớn phản hồi đến từ khách hàng lâu năm.",
     sample: "尽管参加调查的人数翻了一番，但由于大部分反馈来自老客户，目前尚不能断定服务已有改善。",
     accuracy: ["Kiểm tra lại con số và chủ thể.", "Đúng số lượng, cần giữ rõ mức độ dè dặt.", "翻了一番, 尚不能断定 và nguyên nhân đều được chuyển tải chính xác."],
     depth: ["Nối lại các ý rời rạc.", "Có nhượng bộ nhưng cần làm rõ quan hệ nhân quả.", "Bố cục làm rõ giới hạn của mẫu khảo sát, văn phong báo cáo tự nhiên."],
   },
   {
+    criterion: "Phản biện", feedback: ["Nêu một ý kiến trái chiều.", "Giải thích vì sao ý kiến đó hợp lý.", "Đáp lại bằng chứng cứ và chỉ ra điều kiện khiến bạn đổi ý."],
     name: "Nói", prompt: "Trình bày bằng tiếng Trung trong 2 phút. Một thư viện muốn chuyển toàn bộ ngân sách sách in sang tài liệu số. Hãy bảo vệ quan điểm của bạn và trả lời một ý kiến phản đối.",
     sample: "数字资源便于检索，但设备成本可能把部分读者挡在门外。不妨先试行半年，再根据不同年龄段的借阅数据调整预算。",
     accuracy: ["Nghe lại các chỗ ngắt làm đổi nghĩa.", "Ý chính rõ, còn vấp ở thuật ngữ hoặc thanh điệu.", "Phát âm, nhịp ngắt và cách dùng từ giúp người nghe theo dõi trọn lập luận."],
     depth: ["Bổ sung lý do cho lựa chọn.", "Có ví dụ nhưng chưa phản hồi ý kiến đối lập.", "Cân nhắc cả chi phí lẫn quyền tiếp cận và đưa ra cách kiểm chứng đề xuất."],
   },
   {
+    criterion: "Lập luận", feedback: ["Nêu rõ luận điểm chính.", "Nối mỗi luận cứ với một ví dụ cụ thể.", "Phân tích phản ví dụ và dùng tiêu chí đo lường để bảo vệ đề xuất."],
     name: "Viết dài", prompt: "Viết bài nghị luận 400–600 chữ Hán. Một thành phố muốn giới hạn khách du lịch để bảo tồn phố cổ. Hãy phân tích lợi ích, hệ quả đối với cư dân và đề xuất một phương án có thể đánh giá sau một năm.",
     sample: "限制客流固然有助于保护古迹，却未必能改善居民的生活。与其一刀切，不如分时预约，并跟踪商户收入和建筑损耗的变化。",
     accuracy: ["Rà lại câu thiếu chủ ngữ và lỗi dùng từ.", "Câu đúng ý nhưng liên kết đoạn hoặc thuật ngữ chưa nhất quán.", "Từ ngữ chính xác, quan hệ nhượng bộ và điều kiện rõ xuyên suốt bài."],
@@ -104,6 +114,7 @@ function PracticeTask({ task }: { task: typeof tasks[number] }) {
       <details><summary className="cursor-pointer text-primary">Xem gợi ý diễn đạt</summary><p lang="zh" className="text-lg">{dzh(task.sample)}</p></details>
       <Rubric label="Độ chính xác" descriptions={task.accuracy} />
       <Rubric label="Chiều sâu" descriptions={task.depth} />
+      <Rubric label={task.criterion} descriptions={task.feedback} />
     </div>
   </details>;
 }

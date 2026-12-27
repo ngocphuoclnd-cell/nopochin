@@ -41,10 +41,12 @@ export const POS_VI: Record<string, string> = {
   d: "phó từ", dg: "phó từ", r: "đại từ", rg: "đại từ", m: "số từ", q: "lượng từ",
   p: "giới từ", c: "liên từ", u: "trợ từ", e: "thán từ", y: "trợ từ ngữ khí", o: "từ tượng thanh",
   f: "phương vị từ", s: "từ chỉ nơi chốn", t: "từ chỉ thời gian", tg: "từ chỉ thời gian",
+  z: "từ chỉ trạng thái", qv: "động lượng từ", qt: "lượng từ thời gian", mq: "cụm số lượng",
+  cc: "liên từ đẳng lập", Mg: "ngữ tố số từ", Rg: "ngữ tố đại từ",
   i: "thành ngữ", l: "cụm cố định", j: "viết tắt", h: "tiền tố", k: "hậu tố", g: "ngữ tố", x: "khác",
 };
 
-export const posLabel = (pos?: string[]) => (pos?.length ? [...new Set(pos.map((p) => POS_VI[p] ?? p))].slice(0, 2).join(" · ") : "");
+export const posLabel = (pos?: string[]) => (pos?.length ? [...new Set(pos.map((p) => Object.hasOwn(POS_VI, p) ? POS_VI[p] : "").filter(Boolean))].slice(0, 2).join(" · ") : "");
 
 // The final lesson absorbs the remainder, including groups smaller than five.
 export function wordsInLesson(level: number, index: number) {

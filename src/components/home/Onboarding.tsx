@@ -6,7 +6,7 @@ import { Sprout, BookOpen, MessagesSquare, GraduationCap, Layers, Clock, Sparkle
 import { useProgress, type LearnGoal } from "@/store/progress";
 import { useMounted } from "@/lib/useMounted";
 import { useFocusTrap } from "@/lib/useFocusTrap";
-import { createPlacement, PLACEMENT_QUESTIONS, computePlacementLevel, type PlacementResult } from "@/lib/placement";
+import { placementConfirmation, createPlacement, PLACEMENT_QUESTIONS, computePlacementLevel, type PlacementResult } from "@/lib/placement";
 import { levelLabel } from "@/lib/levels";
 
 const TIME: [number, string, string][] = [
@@ -104,9 +104,16 @@ export function Onboarding() {
     (document.activeElement as HTMLElement | null)?.blur();
     const nextAns = diagAnswers.map((a, i) => (i === diagIdx ? optIdx : a));
     setDiagAnswers(nextAns);
-    if (diagIdx + 1 < PLACEMENT_QUESTIONS.length) {
+    if (diagIdx + 1 < questions.length) {
       setDiagIdx(diagIdx + 1);
     } else {
+      const check = placementConfirmation(nextAns, questions);
+      if (check) {
+        setQuestions([...questions, check]);
+        setDiagAnswers([...nextAns, null]);
+        setDiagIdx(questions.length);
+        return;
+      }
       const res = computePlacementLevel(nextAns, questions);
       setDiagResult(res);
       setTier(res.level === 1 ? "zero" : res.level === 2 ? "basic" : res.level <= 4 ? "mid" : "advanced");
@@ -143,7 +150,7 @@ export function Onboarding() {
           <div className="space-y-4" data-testid="placement-quiz">
             <div className="flex items-center justify-between text-xs text-muted">
               <span className="pill bg-primary text-on-primary font-bold">
-                Chẩn đoán 60s · Câu {diagIdx + 1}/{PLACEMENT_QUESTIONS.length} ({questions[diagIdx].levelTag})
+                {diagIdx === PLACEMENT_QUESTIONS.length ? "Xác nhận kiến thức nền" : "Gợi ý điểm bắt đầu"} · Câu {diagIdx + 1}/{questions.length} ({questions[diagIdx].levelTag})
               </span>
               <button type="button" onClick={() => setDiagMode(false)} className="hover:text-ink font-semibold">
                 ← Quay lại
@@ -152,7 +159,7 @@ export function Onboarding() {
             <div className="h-1.5 rounded-full bg-bg-soft overflow-hidden">
               <div
                 className="h-full bg-primary transition-all"
-                style={{ width: `${((diagIdx + 1) / PLACEMENT_QUESTIONS.length) * 100}%` }}
+                style={{ width: `${((diagIdx + 1) / questions.length) * 100}%` }}
               />
             </div>
             <div>
@@ -188,12 +195,12 @@ export function Onboarding() {
               <>
                 <div className="han text-4xl text-primary">欢迎!</div>
                 <h2 className="text-2xl font-extrabold mt-1">Chào mừng đến NopoChin</h2>
-                <p className="text-muted mt-1 text-sm">Chọn mốc trình độ hiện tại hoặc làm nhanh 6 câu chẩn đoán 60 giây để nhảy đúng chặng HSK 1–9.</p>
+                <p className="text-muted mt-1 text-sm">Chọn mốc trình độ hiện tại hoặc trả lời 6 câu đọc hiểu để nhận gợi ý điểm bắt đầu. Có thể thêm 1 câu xác nhận.</p>
                 <div className="grid gap-2 mt-4">
                   <Opt active={tier === "zero"} onClick={() => { setTier("zero"); setDiagResult(null); }} icon={<Sprout size={20} />} title="Tôi mới bắt đầu (Từ số 0)" desc="Chưa biết Pinyin, thanh điệu — vào khóa 7 Ngày Nhập Môn" />
                   <Opt active={tier === "basic"} onClick={() => { setTier("basic"); setDiagResult(null); }} icon={<BookOpen size={20} />} title="Sơ cấp (HSK 1–2)" desc="Đã biết Pinyin & vài trăm từ cơ bản" />
                   <Opt active={tier === "mid"} onClick={() => { setTier("mid"); setDiagResult(null); }} icon={<Compass size={20} />} title="Trung cấp (HSK 3–4)" desc="Mở khóa HSK 1–2, học thẳng HSK 3–4 & Từ đồng nghĩa" />
-                  <Opt active={tier === "advanced"} onClick={() => { setTier("advanced"); setDiagResult(null); }} icon={<Trophy size={20} />} title="Cao cấp (HSK 5–9 · C1–C2)" desc="Mở khóa HSK 1–4, vào thẳng HSK 5–9, Đọc Mở & Viết luận AI" />
+                  <Opt active={tier === "advanced"} onClick={() => { setTier("advanced"); setDiagResult(null); }} icon={<Trophy size={20} />} title="Cao cấp (HSK 5–9)" desc="Mở khóa HSK 1–4, vào thẳng HSK 5–9, Đọc Mở & Viết luận AI" />
                 </div>
                 <button
                   type="button"
@@ -206,7 +213,7 @@ export function Onboarding() {
                   }}
                   className="mt-3 w-full rounded-2xl border border-gold/60 bg-gold-soft/65 hover:bg-gold-soft px-4 py-2.5 text-xs sm:text-sm font-bold text-ink flex items-center justify-center gap-2 transition"
                 >
-                  <Sparkles size={15} className="text-primary" /> Không chắc trình độ? Làm bài chẩn đoán nhanh 60 giây (6 câu)
+                  <Sparkles size={15} className="text-primary" /> Không chắc trình độ? Làm bài chẩn đoán nhanh (6–7 câu)
                 </button>
               </>
             )}
@@ -216,9 +223,10 @@ export function Onboarding() {
                 {diagResult && (
                   <div className="mb-4 rounded-2xl bg-jade-soft/55 border border-jade/40 p-3.5 text-xs space-y-1" data-testid="placement-result-banner">
                     <div className="font-extrabold text-jade text-sm">
-                      ✓ Kết quả chẩn đoán: {diagResult.correctCount}/{diagResult.total} câu đúng → {diagResult.badgeVi}
+                      ✓ {diagResult.correctCount}/{diagResult.total} câu đúng → {diagResult.badgeVi}
                     </div>
                     <p className="text-ink/90">{diagResult.summaryVi}</p>
+                    <button type="button" className="underline font-bold py-2" onClick={() => { setDiagResult(null); setStep(0); }}>Tự chọn lại mốc bắt đầu</button>
                   </div>
                 )}
                 <h2 className="text-2xl font-extrabold">Mục tiêu của bạn?</h2>
