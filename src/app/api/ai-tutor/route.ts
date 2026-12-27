@@ -66,8 +66,8 @@ function isAuthKeyError(err: unknown): boolean {
 
 const sentenceSchema = z.object({
   score: z.number().min(0).max(100).describe("Điểm số nguyên trên thang 0 đến 100 (ví dụ: 65, 92; không chấm thang 10)"),
-  isNatural: z.boolean(),
-  correctedZh: z.string(),
+  isNatural: z.boolean().describe("Chỉ đúng khi câu gốc không cần sửa ngữ pháp hoặc cách dùng từ"),
+  correctedZh: z.string().describe("Giữ nguyên câu tự nhiên. Nếu có lỗi, phải trả về câu đã sửa lỗi đó."),
   meaningVi: z.string(),
   praiseVi: z.string(),
   vietnameseTrapVi: z.string().optional(),
@@ -185,8 +185,10 @@ export async function POST(request: Request) {
         "1. Chấm điểm độ đúng ngữ pháp và tự nhiên từ 0 đến 100 (nếu chưa dùng đúng từ/cấu trúc mục tiêu thì trừ điểm rõ).",
         "2. Đánh giá isNatural theo chính câu đã viết, độc lập với việc đáp ứng mục tiêu. Nếu câu tự nhiên, giữ nguyên câu trong correctedZh và dịch câu gốc trong meaningVi. Nếu sai, sửa tự nhiên bằng chữ Hán giản thể và dịch câu đã sửa.",
         missing.length ? "Câu thiếu thành phần mục tiêu. Không chèn từ bắt buộc một cách gượng ép vào câu đúng, không coi thiếu mục tiêu là lỗi ngữ pháp. Hãy đưa ví dụ riêng dùng đúng cấu trúc ở alternativeZh." : "",
+        "Khi kể một hành động đã không xảy ra trong quá khứ, phân biệt 没(有) với 不 chỉ ý muốn, thói quen hoặc sự từ chối. Ví dụ 我昨天不去学校。 khi kể sự việc cần sửa thành 我昨天没去学校。 nhưng 我昨天不想去学校。 là tự nhiên.",
         "3. Nhận xét ngắn gọn, khích lệ bằng tiếng Việt (praiseVi).",
         "4. Nếu học viên mắc lỗi tư duy dịch từng chữ từ tiếng Việt sang tiếng Trung (sai vị trí trạng ngữ thời gian/địa điểm, nhầm 不/没, dùng 是 trước tính từ, thiếu bổ ngữ sau 把, sai lượng từ...), hãy giải thích rõ ở vietnameseTrapVi; nếu câu đã hoàn hảo thì bỏ trống vietnameseTrapVi.",
+        "Chỉ ghi vietnameseTrapVi khi thực sự cần sửa câu. Khi đó isNatural phải là false và correctedZh phải thể hiện chính xác cách sửa. Nếu chỉ thiếu mục tiêu, để trống vietnameseTrapVi.",
         `5. Gợi ý thêm 1 cách diễn đạt tự nhiên khác phù hợp từ vựng tối đa ${level >= 6 ? "HSK 7–9" : `HSK ${level + 1}`} ở alternativeZh.`,
       ]
         .filter(Boolean)
@@ -203,9 +205,17 @@ export async function POST(request: Request) {
             temperature: 0.25,
             abortSignal: AbortSignal.timeout(9000),
           });
+          // Inconsistent feedback is not a grade. Retry within the same quota reservation.
+          const content = (s: string) => s.replace(/\s+/gu, "").replace(/[。.!！?？]+$/u, "");
+          const changed = content(output.correctedZh) !== content(sentence);
+          if (output.isNatural
+            ? output.vietnameseTrapVi?.trim() || changed
+            : !changed || !/\p{Script=Han}/u.test(output.correctedZh)) {
+            continue;
+          }
           metric("ai_tutor.requests", 1, { mode, outcome: "gemini_ok" });
           const naturalButOffTarget = output.isNatural && missing.length > 0;
-          const correctedZh = naturalButOffTarget ? sentence : output.correctedZh;
+          const correctedZh = output.isNatural ? sentence : output.correctedZh.trim();
           return Response.json({
             source: "gemini",
             modelUsed: modelId,

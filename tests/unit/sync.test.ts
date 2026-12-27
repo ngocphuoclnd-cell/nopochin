@@ -1,11 +1,31 @@
 import { describe, expect, it } from "vitest";
 import { compactStateForCloud, mergeProgress } from "@/lib/syncMerge";
+import { pendingCloudUpdate } from "@/store/auth";
 import { newCard } from "@/lib/srs";
 import { INITIAL_PROGRESS_DATA, useProgress, type DataState } from "@/store/progress";
 
 const makeState = (patch: Partial<DataState>): DataState => ({
   ...INITIAL_PROGRESS_DATA,
   ...patch,
+});
+
+describe("đồng bộ trạng thái Supabase", () => {
+  it("ghi âm Pinyin đầu tiên khi bản sao từ máy chủ chưa có trường sounds", () => {
+    const remote = { xp: 0, lessons: {}, cards: {} };
+    const sounds = { date: "2026-12-27", keys: ["ma"] };
+    const merged = mergeProgress(makeState({ sounds }), remote);
+    expect(pendingCloudUpdate(merged, remote)?.sounds).toEqual(sounds);
+    expect(pendingCloudUpdate(merged, { ...remote, sounds })).toBeNull();
+  });
+
+  it("phân biệt thay đổi thẻ thật với làm tròn FSRS và đổi thứ tự khóa JSONB", () => {
+    const card = { ...newCard(), stability: 2.719283 };
+    const local = makeState({ cards: { b: card, a: card } });
+    const remote = compactStateForCloud(makeState({ cards: { a: card, b: card } }));
+    expect(pendingCloudUpdate(local, remote)).toBeNull();
+    local.cards.b = { ...card, reps: 1 };
+    expect(pendingCloudUpdate(local, remote)?.cards.b.reps).toBe(1);
+  });
 });
 
 describe("hợp nhất tiến độ đa thiết bị (mergeProgress)", () => {

@@ -3,7 +3,7 @@ import { create } from "zustand";
 import type { User } from "@supabase/supabase-js";
 import { isSupabaseConfigured, loadSupabase } from "@/lib/supabase";
 import { compactStateForCloud, mergeProgress } from "@/lib/syncMerge";
-import { DEFAULT_SETTINGS, parseBackup, snapshot, useProgress, type DataState } from "@/store/progress";
+import { DEFAULT_SETTINGS, INITIAL_PROGRESS_DATA, parseBackup, snapshot, useProgress, type DataState } from "@/store/progress";
 
 export type SyncStatus = "idle" | "syncing" | "synced" | "offline" | "error";
 
@@ -46,7 +46,13 @@ export function getLastSyncedFingerprint(): string {
   return lastSyncedFingerprint;
 }
 
-export function stateFingerprint(s: DataState): string {
+// Supabase JSONB can reorder object keys. Preserve array order (decks, words).
+function sortedObject(_key: string, value: unknown) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return value;
+  return Object.fromEntries(Object.entries(value).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
+}
+
+export function stateFingerprint(s: DataState, canonical = false): string {
   return JSON.stringify({
     lessons: s.lessons,
     skipped: s.skipped,
@@ -70,7 +76,20 @@ export function stateFingerprint(s: DataState): string {
     goal: s.goal,
     deletedCards: s.deletedCards,
     deletedDecks: s.deletedDecks,
-  });
+  }, canonical ? sortedObject : undefined);
+}
+
+// Use the server's own defaults. Borrowing missing fields from the merge
+// makes a first change (e.g. Pinyin practice) look like it was already saved.
+export function pendingCloudUpdate(merged: DataState, parsed: Partial<DataState>): DataState | null {
+  const remote = {
+    ...INITIAL_PROGRESS_DATA,
+    ...parsed,
+    settings: { ...DEFAULT_SETTINGS, ...parsed.settings },
+  };
+  const payload = compactStateForCloud(merged);
+  const previous = compactStateForCloud(remote);
+  return stateFingerprint(payload, true) === stateFingerprint(previous, true) ? null : payload;
 }
 
 export function toAuthUser(u: User | null): AuthUser | null {
@@ -234,19 +253,15 @@ export const useAuth = create<AuthState>()((set, get) => ({
             if (remoteParsed) {
               const merged = mergeProgress(localSnap, remoteParsed, { baseNotebook: lastBaseNotebook });
               const mergedFp = stateFingerprint(merged);
-              const remoteFp = stateFingerprint({
-                ...merged,
-                ...remoteParsed,
-                settings: { ...DEFAULT_SETTINGS, ...(remoteParsed.settings ?? {}) },
-              } as DataState);
+              const payload = pendingCloudUpdate(merged, remoteParsed);
 
               if (mergedFp !== localFp) {
                 useProgress.getState().applyMergedState(merged);
               }
-              if (mergedFp !== remoteFp) {
+              if (payload) {
                 const { data: updated, error: upErr } = await sb
                   .from("user_progress")
-                  .update({ user_id: sessionUser.id, state: compactStateForCloud(merged), revision: nextRev })
+                  .update({ user_id: sessionUser.id, state: payload, revision: nextRev })
                   .eq("user_id", sessionUser.id)
                   .eq("revision", curRev)
                   .select("revision");
