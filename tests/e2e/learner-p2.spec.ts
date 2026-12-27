@@ -41,6 +41,31 @@ test("Bảng Pinyin có đủ ô ngay cả khi không thể tải tệp âm ti�
   await expect(page.locator('tr[data-final="ü"]').getByRole("button", { name: "ju", exact: true })).toHaveCount(1);
 });
 
+test("Khởi động số đếm chỉ tạo một câu khi chuyển chế độ", async ({ page }) => {
+  await profile(page);
+  await page.goto("/");
+  await page.getByTestId("task-review").click();
+  await expect(page.getByPlaceholder(/VD: 42/)).toBeVisible();
+  await page.evaluate(() => {
+    const observer = new MutationObserver(() => {
+      const n = document.querySelector("div.text-5xl.tabular-nums")?.textContent;
+      if (n && !document.body.dataset.firstNumber) document.body.dataset.firstNumber = n;
+    });
+    observer.observe(document.body, { childList: true, characterData: true, subtree: true });
+  });
+  await page.getByText("Nhìn → chọn cách đọc").click();
+  const display = page.locator("div.text-5xl.tabular-nums");
+  await expect(display).toBeVisible();
+  const n = Number(await page.locator("body").getAttribute("data-first-number"));
+  const digits = "零一二三四五六七八九";
+  const answer = (n >= 20 ? digits[Math.floor(n / 10)] : "") + "十" + (n % 10 ? digits[n % 10] : "");
+  await page.getByRole("button", { name: answer, exact: true }).click({ timeout: 5000 });
+  await expect(page.getByText("Chính xác!", { exact: true })).toBeVisible();
+  await expect(display).toHaveText(String(n));
+  await page.goto("/");
+  await expect(page.getByTestId("task-review")).toHaveAttribute("data-done", "true");
+});
+
 test("Chỉ thưởng lần đạt đầu, không đánh dấu ngày kế tiếp", async ({ page }) => {
   await profile(page, { settings: { beginnerMode: true } });
   await page.goto("/lo-trinh/nhap-mon/1/");

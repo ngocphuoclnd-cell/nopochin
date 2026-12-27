@@ -106,14 +106,28 @@ export function NumberTrainer() {
   const logActivity = useProgress((s) => s.logActivity);
   const logAnswer = useProgress((s) => s.logAnswer);
 
-  const next = useCallback((m: Mode = mode, r: number = range, d: Dir = dir) => {
+  const pendingAudio = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const pendingFocus = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const next = useCallback((m: Mode, r: number, d: Dir) => {
+    clearTimeout(pendingAudio.current);
+    clearTimeout(pendingFocus.current);
     const nq = makeQ(m, r);
     setQ(nq); setInput(""); setResult(null); setPicked(null);
-    if (d === "nghe") { setTimeout(() => speak(nq.zh, { rate: 0.85 }), 150); setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 100); }
-  }, [mode, range, dir]);
+    if (d === "nghe") {
+      pendingAudio.current = setTimeout(() => speak(nq.zh, { rate: 0.85 }), 150);
+      pendingFocus.current = setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 100);
+    }
+  }, []);
 
   // khởi tạo câu đầu tiên sau khi mount (setState trong callback hẹn giờ, không đồng bộ trong effect)
-  useEffect(() => { const t = setTimeout(() => next(), 0); return () => clearTimeout(t); }, [next]);
+  useEffect(() => {
+    const t = setTimeout(() => next("so", 1, "nghe"), 0);
+    return () => {
+      clearTimeout(t);
+      clearTimeout(pendingAudio.current);
+      clearTimeout(pendingFocus.current);
+    };
+  }, [next]);
 
   const grade = (ok: boolean) => {
     setResult(ok);
@@ -159,7 +173,7 @@ export function NumberTrainer() {
               <button onClick={() => speak(q.zh, { rate: 0.85 })} className="w-24 h-24 rounded-full bg-primary text-on-primary grid place-items-center shadow-lg hover:scale-105 transition mx-auto" aria-label="Nghe"><Volume2 size={40} /></button>
               <button onClick={() => speak(q.zh, { rate: 0.55 })} className="mt-3 text-sm text-muted hover:text-primary inline-flex items-center gap-1"><Turtle size={15} /> Nghe chậm</button>
               <div className="flex gap-2 max-w-sm mx-auto mt-6">
-                <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { if (result === null) submit(); else next(); } }}
+                <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { if (result === null) submit(); else next(mode, range, dir); } }}
                   disabled={result !== null} placeholder={q.hint} inputMode={mode === "ngay" || mode === "gio" ? "text" : "decimal"}
                   className={`flex-1 min-w-0 rounded-2xl border-2 px-4 py-3 text-lg text-center bg-surface outline-none ${result === true ? "border-jade" : result === false ? "border-danger" : "border-border focus:border-primary"}`} />
                 <button onClick={submit} disabled={result !== null} className="btn btn-primary">Kiểm tra</button>
@@ -182,7 +196,7 @@ export function NumberTrainer() {
               <div className="text-2xl font-extrabold tabular-nums mt-1">{q.display}</div>
               <div className="han-sans text-xl mt-1">{dzh(q.zh)}</div>
               <div className="text-xs text-muted mt-0.5">{pinyin(q.zh)}</div>
-              <button onClick={() => next()} className="btn btn-primary mt-3">Câu tiếp (Enter)</button>
+              <button onClick={() => next(mode, range, dir)} className="btn btn-primary mt-3">Câu tiếp (Enter)</button>
             </div>
           )}
         </div>
