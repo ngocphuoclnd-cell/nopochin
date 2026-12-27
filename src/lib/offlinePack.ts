@@ -86,12 +86,25 @@ export async function saveOfflinePack(progress: (percent: number) => void) {
   if (!controller) throw new Error("No controller");
   const cache = await caches.open(OFFLINE_CACHE_NAME);
   const assets = new Set<string>();
+  const fonts = new Set<string>();
   const download = async (url: string) => {
+    // Font URLs are content-hashed. A second download can reuse the existing files.
+    if (fonts.has(url) && await cache.match(url)) return;
     const response = await fetch(url, { cache: "no-store", redirect: "error",
       headers: { "X-Nopo-Offline": "1" }, signal: AbortSignal.timeout(30000) });
     if (!response.ok || response.redirected) throw new Error(url);
     if (url.endsWith("/")) {
       for (const path of pageAssets(await response.clone().text())) assets.add(path);
+    } else if (/\.css(\?|$)/.test(url)) {
+      if (!response.headers.get("content-type")?.includes("text/css")) throw new Error(url);
+      // Next preloads only a few subsets. Han characters can select other subsets at runtime.
+      const css = await response.clone().text();
+      for (const match of css.matchAll(/url\(\s*["']?([^"')\s]+\.woff2?(?:\?[^"')\s]*)?)["']?\s*\)/gi)) {
+        const font = new URL(match[1], response.url);
+        if (font.origin === location.origin && font.pathname.startsWith("/_next/static/")) {
+          fonts.add(font.pathname + font.search);
+        }
+      }
     } else if (url.endsWith(".json")) {
       const data = await response.clone().json();
       const level = url.match(/\/hsk\/(\d+)\.json$/)?.[1];
@@ -108,11 +121,12 @@ export async function saveOfflinePack(progress: (percent: number) => void) {
     }
   }
   await batch(OFFLINE_URLS, 0, 45);
-  await batch([...assets], 45, 99);
+  await batch([...assets], 45, 70);
+  await batch([...fonts].filter(path => !assets.has(path)), 70, 99);
   // Also load the lazy pronunciation module used when the learner enables ruby.
   await import("pinyin-pro");
   const saved = new Set((await cache.keys()).map(req => req.url));
-  if (controller !== sw.controller || [...OFFLINE_URLS, ...assets].some(path => !saved.has(new URL(path, location.origin).href))) {
+  if (controller !== sw.controller || [...OFFLINE_URLS, ...assets, ...fonts].some(path => !saved.has(new URL(path, location.origin).href))) {
     throw new Error("Incomplete offline pack");
   }
 }

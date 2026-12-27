@@ -125,6 +125,11 @@ test("không báo thành công khi tệp bị 503, thử lại và nộp bài 3 
   await expect(page.getByText(/Không tải đủ dữ liệu/)).toBeVisible({ timeout: 35000 });
   await download.click();
   await expect(page.getByText(/Đã tải dữ liệu HSK/)).toBeVisible({ timeout: 95000 });
+  const missing: string[] = [];
+  page.on("requestfailed", request => {
+    const url = new URL(request.url());
+    if (url.pathname.startsWith("/_next/static/")) missing.push(url.pathname);
+  });
   await context.setOffline(true);
   for (const lv of [1, 2, 3]) {
     await page.goto(`${root}${lv}/bai-tap/?bai=1`);
@@ -132,7 +137,9 @@ test("không báo thành công khi tệp bị 503, thử lại và nộp bài 3 
     for (let i = 0; i < 15; i++) await step(page);
     await expect(page.getByText(/Kết quả Bài 1/)).toBeVisible();
     expect((await state(page)).lessons[`h${lv}-l001`].best).toBeDefined();
+    await page.evaluate(() => document.fonts.ready.then(() => true));
   }
+  expect(missing).toEqual([]);
 });
 
 test("nghĩa dài của 地 không đẩy đáp án hoặc nút tiếp tục ra khỏi màn hình", async ({ page }) => {
