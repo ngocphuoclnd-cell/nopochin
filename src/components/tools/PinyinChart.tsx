@@ -1,9 +1,9 @@
 "use client";
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useState } from "react";
 import { Volume2, Download, CheckCircle2 } from "lucide-react";
 import { useProgress } from "@/store/progress";
 import { todayKey } from "@/lib/date";
-import { loadSyllables } from "@/lib/data";
+import syllables from "../../../public/data/syllables.json";
 import { numToMark } from "@/lib/pinyin";
 import { playPinyinSyllable, prefetchCorePinyinAudio } from "@/lib/pinyinAudio";
 import { ToneContour } from "./ToneContour";
@@ -39,16 +39,17 @@ function spell(ini: string, fin: string): [string, string] | null {
   return [s, s];
 }
 
+// Render every cell with the page, even when a separate data request would fail.
+const syl: Record<string, Record<string, string>> = syllables;
+
 export function PinyinChart() {
-  const [syl, setSyl] = useState<Record<string, Record<string, string>> | null>(null);
   const [sel, setSel] = useState<{ key: string; label: string } | null>({ key: "ma", label: "ma" });
   const heard = useProgress(s => s.sounds?.date === todayKey() ? s.sounds.keys.length : 0);
   const [dlState, setDlState] = useState<string>("");
   const [dlBusy, setDlBusy] = useState(false);
-  useEffect(() => { loadSyllables().then(setSyl); }, []);
 
   const play = (key: string, tone: string) => {
-    const ch = syl?.[key]?.[tone];
+    const ch = syl[key]?.[tone];
     void playPinyinSyllable(key, tone, ch, 0.9, () => useProgress.getState().hearSyllable(key));
   };
 
@@ -67,7 +68,7 @@ export function PinyinChart() {
     }
   };
 
-  const selTones = useMemo(() => (sel && syl?.[sel.key] ? syl[sel.key] : null), [sel, syl]);
+  const selTones = sel ? syl[sel.key] : null;
 
   return (
     <section className="space-y-4">
@@ -130,13 +131,13 @@ export function PinyinChart() {
                       <th className="sticky left-0 bg-surface px-1.5 font-extrabold text-primary text-left">{f}</th>
                       {INITIALS.map((ini) => {
                         const sp = spell(ini, f);
-                        const exists = sp && syl?.[sp[0]];
+                        const exists = sp && syl[sp[0]];
                         if (!sp || !exists) return <td key={ini} className="w-9 xl:w-11 h-7" />;
                         const active = sel?.key === sp[0];
                         return (
                           <td key={ini}>
                             <button
-                              onClick={() => { setSel({ key: sp[0], label: sp[1] }); const t = Object.keys(syl?.[sp[0]] ?? {})[0]; if (t) play(sp[0], t); }}
+                              onClick={() => { setSel({ key: sp[0], label: sp[1] }); const t = Object.keys(syl[sp[0]] ?? {})[0]; if (t) play(sp[0], t); }}
                               className={`w-full min-w-[2.15rem] h-7 px-0.5 rounded-md font-semibold transition ${active ? "bg-primary text-on-primary" : "bg-bg hover:bg-primary-soft"}`}
                             >
                               {sp[1]}

@@ -32,6 +32,15 @@ test("Pinyin đúng hàng, nghe 5 âm khác nhau và lưu qua tải lại", asyn
   await expect(page.getByTestId("task-talk")).toHaveAttribute("data-done", "true");
 });
 
+test("Bảng Pinyin có đủ ô ngay cả khi không thể tải tệp âm tiết riêng", async ({ page }) => {
+  await profile(page);
+  await page.route("**/data/syllables.json", route => route.abort());
+  await page.goto("/cong-cu/bang-pinyin/");
+  await expect(page.locator("table button").first()).toBeVisible();
+  expect(await page.locator("table button").count()).toBeGreaterThan(390);
+  await expect(page.locator('tr[data-final="ü"]').getByRole("button", { name: "ju", exact: true })).toHaveCount(1);
+});
+
 test("Chỉ thưởng lần đạt đầu, không đánh dấu ngày kế tiếp", async ({ page }) => {
   await profile(page, { settings: { beginnerMode: true } });
   await page.goto("/lo-trinh/nhap-mon/1/");
