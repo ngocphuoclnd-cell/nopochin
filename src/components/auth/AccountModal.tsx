@@ -12,6 +12,10 @@ const ENABLE_GOOGLE_OAUTH = process.env.NEXT_PUBLIC_SUPABASE_OAUTH_GOOGLE === "1
 
 export function AccountModal() {
   const open = useAuth((s) => s.modalOpen);
+  return open ? <AccountDialog /> : null;
+}
+
+function AccountDialog() {
   const setOpen = useAuth((s) => s.setModalOpen);
   const configured = useAuth((s) => s.configured);
   const user = useAuth((s) => s.user);
@@ -40,18 +44,15 @@ export function AccountModal() {
   const [msg, setMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null);
   const [wipeLocal, setWipeLocal] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
-  useFocusTrap(open, dialogRef);
+  useFocusTrap(true, dialogRef);
 
   useEffect(() => {
-    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, setOpen]);
-
-  if (!open) return null;
+  }, [setOpen]);
 
   const switchTab = (next: Tab) => {
     setTab(next);
@@ -199,6 +200,7 @@ export function AccountModal() {
             <button
               onClick={async () => {
                 setBusy(true);
+                setMsg(null);
                 const ok = await syncNow();
                 setBusy(false);
                 setMsg(ok ? { type: "ok", text: "✓ Đã đồng bộ tiến độ mới nhất." } : null);
@@ -219,6 +221,7 @@ export function AccountModal() {
               <label className="flex items-start gap-2 text-xs text-muted cursor-pointer select-none">
                 <input
                   type="checkbox"
+                  disabled={busy}
                   checked={wipeLocal}
                   onChange={(e) => setWipeLocal(e.target.checked)}
                   className="mt-0.5 accent-[var(--primary)]"
@@ -227,7 +230,16 @@ export function AccountModal() {
               </label>
               <div className="grid grid-cols-2 gap-2">
                 <button
-                  onClick={() => signOut({ wipeLocal })}
+                  disabled={busy}
+                  onClick={async () => {
+                    setBusy(true);
+                    setMsg(null);
+                    try {
+                      await signOut({ wipeLocal });
+                    } finally {
+                      setBusy(false);
+                    }
+                  }}
                   className="btn btn-ghost justify-center text-xs"
                 >
                   <LogOut size={14} /> Đăng xuất

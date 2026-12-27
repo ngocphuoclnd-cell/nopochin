@@ -346,7 +346,28 @@ export const useAuth = create<AuthState>()((set, get) => ({
   },
 
   signOut: async (opts) => {
+    const epoch = authEpoch;
     const sb = await loadSupabase();
+    if (epoch !== authEpoch || !get().user) return;
+    // A direct logout can beat the 1.5 s background upload. Leave a deliberately
+    // deleted cloud copy alone and never wipe pending edits without a warning.
+    const dirty = () => stateFingerprint(snapshot(useProgress.getState())) !== lastSyncedFingerprint;
+    if (get().syncStatus !== "idle" && (syncInFlight || dirty())) {
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      try {
+        await Promise.race([
+          get().syncNow().catch(() => false),
+          new Promise<boolean>((resolve) => { timer = setTimeout(() => resolve(false), 10_000); }),
+        ]);
+      } finally {
+        clearTimeout(timer);
+      }
+      if (epoch !== authEpoch || !get().user) return;
+      if (opts?.wipeLocal && dirty() &&
+          !window.confirm("Còn thay đổi chưa đồng bộ. Nếu xóa dữ liệu trên máy này, bạn có thể mất các thay đổi đó. Vẫn xóa và đăng xuất?")) {
+        return;
+      }
+    }
     authEpoch++;
     lastSyncedFingerprint = "";
     lastBaseNotebook = undefined;

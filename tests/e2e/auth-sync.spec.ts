@@ -176,11 +176,42 @@ test("đăng nhập đồng bộ đám mây: gộp tiến độ khách + mây, �
   await page.getByRole("button", { name: "Tài khoản & trạng thái đồng bộ" }).click();
   await expect(page.getByTestId("auth-user-email")).toHaveText("hocvien@nopochin.test");
   await expect(page.getByTestId("sync-badge-synced")).toBeVisible();
+  await dlg.getByRole("button", { name: "Đồng bộ ngay" }).click();
+  const success = dlg.getByText("Đã đồng bộ tiến độ mới nhất.", { exact: false });
+  await expect(success).toBeVisible();
+  await dlg.getByRole("button", { name: "Đóng hộp thoại tài khoản" }).click();
+  const account = page.getByRole("button", { name: "Tài khoản & trạng thái đồng bộ" });
+  await account.click();
+  await expect(success).toHaveCount(0);
+  await dlg.getByRole("button", { name: "Đóng hộp thoại tài khoản" }).click();
+
+  // Declining a wipe while offline must keep the session and the unpushed change.
+  await page.context().setOffline(true);
+  await page.getByTestId("theme-toggle").click();
+  await account.click();
   await page.getByRole("checkbox").check();
-  await page.getByRole("button", { name: "Đăng xuất" }).click();
+  let warning = "";
+  page.once("dialog", async dialog => {
+    warning = dialog.message();
+    await dialog.dismiss();
+  });
+  await dlg.getByRole("button", { name: "Đăng xuất" }).click();
+  await expect.poll(() => warning).toContain("chưa đồng bộ");
+  await expect(dlg).toBeVisible();
+  expect(signOutScope).toBeNull();
+  await dlg.getByRole("button", { name: "Đóng hộp thoại tài khoản" }).click();
+  await page.context().setOffline(false);
+  await expect.poll(() => (cloudRow?.state.settings as { theme: string }).theme).toBe("light");
+
+  // Sign out immediately after editing, before the debounce timer fires.
+  await page.getByTestId("theme-toggle").click();
+  await account.click();
+  await page.getByRole("checkbox").check();
+  await dlg.getByRole("button", { name: "Đăng xuất" }).click();
   await expect(page.locator("header")).toContainText("0 XP");
 
   await expect.poll(() => signOutScope).toBe("local");
+  expect((cloudRow.state.settings as { theme: string }).theme).toBe("dark");
 
   // 4. Đăng nhập lại trên máy trống -> toàn bộ 130 XP và bài học được kéo từ mây về đầy đủ
   await page.getByRole("button", { name: "Đăng nhập đồng bộ" }).click();
