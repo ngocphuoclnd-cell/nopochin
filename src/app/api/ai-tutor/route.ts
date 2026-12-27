@@ -2,6 +2,7 @@ import { generateText, Output } from "ai";
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { createClient } from "@supabase/supabase-js";
 import { ipAddress, metric } from "@vercel/functions";
+import { reserveQuota, type QuotaActor } from "@/lib/aiQuota";
 import { z } from "zod";
 import { pinyin } from "pinyin-pro";
 import {
@@ -22,16 +23,11 @@ import {
   type TranslationInput,
 } from "@/lib/aiTutor";
 
-// Bộ đếm hạn mức theo ngày trong bộ nhớ instance để bảo vệ khóa GEMINI_API_KEY chung của máy chủ
+// Keep in sync with the daily limits in shared_ai_quota.sql.
 const QUOTA_AUTH_PER_DAY = 30;
 const QUOTA_GUEST_PER_DAY = 6;
-const quotaMap = new Map<string, { day: string; count: number }>();
 
-function todayUtc(): string {
-  return new Date().toISOString().slice(0, 10);
-}
-
-async function resolveActor(req: Request): Promise<{ actorKey: string; limit: number }> {
+async function resolveActor(req: Request): Promise<QuotaActor> {
   const authHeader = req.headers.get("authorization") ?? "";
   const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
   const sbUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -57,26 +53,6 @@ async function resolveActor(req: Request): Promise<{ actorKey: string; limit: nu
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     "local";
   return { actorKey: `ip:${ip}`, limit: QUOTA_GUEST_PER_DAY };
-}
-
-/** Giữ chỗ hạn mức nguyên tử trước khi gọi Gemini để tránh race condition khi bắn nhiều request đồng thời */
-function reserveQuota(actorKey: string, limit: number): { allowed: boolean; remaining: number } {
-  const day = todayUtc();
-  if (quotaMap.size > 5000) quotaMap.clear();
-  const cur = quotaMap.get(actorKey);
-  const used = cur && cur.day === day ? cur.count : 0;
-  if (used >= limit) return { allowed: false, remaining: 0 };
-  const next = used + 1;
-  quotaMap.set(actorKey, { day, count: next });
-  return { allowed: true, remaining: Math.max(0, limit - next) };
-}
-
-function refundQuota(actorKey: string): void {
-  const day = todayUtc();
-  const cur = quotaMap.get(actorKey);
-  if (cur && cur.day === day && cur.count > 0) {
-    quotaMap.set(actorKey, { day, count: cur.count - 1 });
-  }
 }
 
 function isAuthKeyError(err: unknown): boolean {
@@ -174,11 +150,16 @@ export async function POST(request: Request) {
         return Response.json(checkSentenceOffline(input, pinyin));
       }
 
-      let actor: { actorKey: string; limit: number } | undefined;
+      let refund: (() => Promise<void>) | undefined;
       let reservedRemaining: number | undefined;
       if (!byokKey) {
-        actor = await resolveActor(request);
-        const q = reserveQuota(actor.actorKey, actor.limit);
+        const actor = await resolveActor(request);
+        const q = await reserveQuota(actor).catch(() => null);
+        if (!q) {
+          metric("ai_tutor.requests", 1, { mode, outcome: "quota_unavailable" });
+          return Response.json({ error: "Tạm thời chưa kiểm tra được hạn mức AI." }, { status: 503 });
+        }
+        refund = q.refund;
         if (!q.allowed) {
           metric("ai_tutor.requests", 1, { mode, outcome: "quota_exceeded" });
           const fb = checkSentenceOffline(input, pinyin);
@@ -246,7 +227,7 @@ export async function POST(request: Request) {
         }
       }
 
-      if (actor) refundQuota(actor.actorKey);
+      await refund?.();
       if (byokInvalid) {
         metric("ai_tutor.requests", 1, { mode, outcome: "byok_invalid" });
         return Response.json({ error: "Khóa Gemini cá nhân không hợp lệ hoặc đã hết hạn." }, { status: 401 });
@@ -277,11 +258,16 @@ export async function POST(request: Request) {
         return Response.json(gradeTranslationOffline(input, pinyin));
       }
 
-      let actor: { actorKey: string; limit: number } | undefined;
+      let refund: (() => Promise<void>) | undefined;
       let reservedRemaining: number | undefined;
       if (!byokKey) {
-        actor = await resolveActor(request);
-        const q = reserveQuota(actor.actorKey, actor.limit);
+        const actor = await resolveActor(request);
+        const q = await reserveQuota(actor).catch(() => null);
+        if (!q) {
+          metric("ai_tutor.requests", 1, { mode, outcome: "quota_unavailable" });
+          return Response.json({ error: "Tạm thời chưa kiểm tra được hạn mức AI." }, { status: 503 });
+        }
+        refund = q.refund;
         if (!q.allowed) {
           metric("ai_tutor.requests", 1, { mode, outcome: "quota_exceeded" });
           return Response.json({
@@ -339,7 +325,7 @@ export async function POST(request: Request) {
         }
       }
 
-      if (actor) refundQuota(actor.actorKey);
+      await refund?.();
       if (byokInvalid) {
         metric("ai_tutor.requests", 1, { mode, outcome: "byok_invalid" });
         return Response.json({ error: "Khóa Gemini cá nhân không hợp lệ hoặc đã hết hạn." }, { status: 401 });
@@ -378,11 +364,16 @@ export async function POST(request: Request) {
         return Response.json(gradeEssayOffline(input));
       }
 
-      let actor: { actorKey: string; limit: number } | undefined;
+      let refund: (() => Promise<void>) | undefined;
       let reservedRemaining: number | undefined;
       if (!byokKey) {
-        actor = await resolveActor(request);
-        const q = reserveQuota(actor.actorKey, actor.limit);
+        const actor = await resolveActor(request);
+        const q = await reserveQuota(actor).catch(() => null);
+        if (!q) {
+          metric("ai_tutor.requests", 1, { mode, outcome: "quota_unavailable" });
+          return Response.json({ error: "Tạm thời chưa kiểm tra được hạn mức AI." }, { status: 503 });
+        }
+        refund = q.refund;
         if (!q.allowed) {
           metric("ai_tutor.requests", 1, { mode, outcome: "quota_exceeded" });
           return Response.json({
@@ -445,7 +436,7 @@ export async function POST(request: Request) {
         }
       }
 
-      if (actor) refundQuota(actor.actorKey);
+      await refund?.();
       if (byokInvalid) {
         metric("ai_tutor.requests", 1, { mode, outcome: "byok_invalid" });
         return Response.json({ error: "Khóa Gemini cá nhân không hợp lệ hoặc đã hết hạn." }, { status: 401 });
@@ -482,11 +473,16 @@ export async function POST(request: Request) {
       return Response.json(replyRoleplayOffline(rpInput, pinyin));
     }
 
-    let rpActor: { actorKey: string; limit: number } | undefined;
+    let refund: (() => Promise<void>) | undefined;
     let rpRemaining: number | undefined;
     if (!byokKey) {
-      rpActor = await resolveActor(request);
-      const q = reserveQuota(rpActor.actorKey, rpActor.limit);
+      const rpActor = await resolveActor(request);
+      const q = await reserveQuota(rpActor).catch(() => null);
+      if (!q) {
+        metric("ai_tutor.requests", 1, { mode, outcome: "quota_unavailable" });
+        return Response.json({ error: "Tạm thời chưa kiểm tra được hạn mức AI." }, { status: 503 });
+      }
+      refund = q.refund;
       if (!q.allowed) {
         metric("ai_tutor.requests", 1, { mode, outcome: "quota_exceeded" });
         const fb = replyRoleplayOffline(rpInput, pinyin);
@@ -549,7 +545,7 @@ export async function POST(request: Request) {
       }
     }
 
-    if (rpActor) refundQuota(rpActor.actorKey);
+    await refund?.();
     if (rpByokInvalid) {
       metric("ai_tutor.requests", 1, { mode, outcome: "byok_invalid" });
       return Response.json({ error: "Khóa Gemini cá nhân không hợp lệ hoặc đã hết hạn." }, { status: 401 });

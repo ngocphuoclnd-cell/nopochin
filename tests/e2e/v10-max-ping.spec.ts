@@ -51,7 +51,7 @@ test.describe("NopoChin v4.5 (v10-max-ping) — Chẩn đoán 60s, Cầu nối A
     // Deep link cầu nối Đặt câu AI từ Từ điển / Flashcard
     await page.goto("/cong-cu/tro-ly-ai/?tab=sentence&target=%E9%89%B4%E4%BA%8E&lv=7");
     await expect(page.getByTestId("ai-sentence-coach")).toBeVisible();
-    await expect(page.locator('input[placeholder*="Từ vựng"]')).toHaveValue("鉴于");
+    await expect(page.getByTestId("ai-target-input")).toHaveValue("鉴于");
   });
 
   test("Kho Ôn tập Chủ động (/on-tap/): mở nút Ôn tăng cường (Cram) ngay cả khi 0 thẻ đến hạn", async ({ page }) => {
