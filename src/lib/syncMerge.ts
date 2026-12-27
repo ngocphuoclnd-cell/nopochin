@@ -13,16 +13,23 @@ import type { StoredCard } from "@/lib/srs";
 
 const NINETY_DAYS_MS = 90 * 86_400_000;
 
+// Older snapshots omit milliseconds, so lexical ordering can reverse two edits in one second.
+function compareIso(a: string, b: string): number {
+  if (a === b) return 0;
+  const diff = Date.parse(a) - Date.parse(b);
+  return Number.isNaN(diff) ? a.localeCompare(b) : diff;
+}
+
 function maxIso(a?: string, b?: string): string | undefined {
   if (!a) return b;
   if (!b) return a;
-  return a >= b ? a : b;
+  return compareIso(a, b) >= 0 ? a : b;
 }
 
 function isNewer(a?: string, b?: string): boolean {
   if (!a) return false;
   if (!b) return true;
-  return a > b;
+  return compareIso(a, b) > 0;
 }
 
 function pruneTombstones(a?: Record<string, string>, b?: Record<string, string>, nowMs = Date.now()): Record<string, string> {
@@ -43,10 +50,9 @@ function pickCard(a?: StoredCard, b?: StoredCard): StoredCard {
   const ra = a.reps ?? 0;
   const rb = b.reps ?? 0;
   if (ra !== rb) return ra > rb ? a : b;
-  const la = a.last_review ?? "";
-  const lb = b.last_review ?? "";
-  if (la !== lb) return la > lb ? a : b;
-  return (a.due ?? "") >= (b.due ?? "") ? a : b;
+  if (isNewer(a.last_review, b.last_review)) return a;
+  if (isNewer(b.last_review, a.last_review)) return b;
+  return isNewer(b.due, a.due) ? b : a;
 }
 
 function mergeNotebook(
@@ -136,7 +142,7 @@ export function mergeProgress(localRaw: Partial<DataState>, remoteRaw: Partial<D
     const rAt = remote.decksUpdatedAt?.[id] ?? rd?.createdAt;
     const bestAt = maxIso(lAt, rAt);
     const delAt = deletedDecks[id];
-    if (delAt && (!bestAt || delAt >= bestAt)) continue;
+    if (delAt && !isNewer(bestAt, delAt)) continue;
     const chosen = ld && rd ? (isNewer(rAt, lAt) ? rd : ld) : (ld ?? rd)!;
     deckMap.set(id, chosen);
     if (bestAt) decksUpdatedAt[id] = bestAt;
@@ -156,7 +162,7 @@ export function mergeProgress(localRaw: Partial<DataState>, remoteRaw: Partial<D
     const dueMs = Date.parse(card.due);
     // Nếu thẻ chưa từng ôn (không có last_review) mà hạn due ở tương lai bất thường, không cho phép vượt mặt dấu xóa hợp lệ
     const touchAt = card.last_review ?? (!Number.isNaN(dueMs) && dueMs <= nowMs ? card.due : undefined);
-    if (delAt && (!touchAt || delAt >= touchAt)) continue;
+    if (delAt && !isNewer(touchAt, delAt)) continue;
     cards[id] = card;
     if (delAt) delete deletedCards[id];
   }
@@ -213,7 +219,7 @@ function round4(n: number): number {
 }
 
 function compactIso(iso: string): string {
-  return iso.replace(/\.\d{3}Z$/, "Z");
+  return iso.replace(/\.000Z$/, "Z");
 }
 
 /**

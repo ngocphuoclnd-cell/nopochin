@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mergeProgress } from "@/lib/syncMerge";
+import { compactStateForCloud, mergeProgress } from "@/lib/syncMerge";
 import { newCard } from "@/lib/srs";
 import { INITIAL_PROGRESS_DATA, useProgress, type DataState } from "@/store/progress";
 
@@ -9,6 +9,28 @@ const makeState = (patch: Partial<DataState>): DataState => ({
 });
 
 describe("hợp nhất tiến độ đa thiết bị (mergeProgress)", () => {
+  it("so sánh đúng thời gian cũ không có mili giây với chỉnh sửa và xóa cùng giây", () => {
+    const before = "2026-12-19T10:00:00Z";
+    const after = "2026-12-19T10:00:00.720Z";
+    const original = makeState({
+      notebook: "A", notebookUpdatedAt: before, settingsUpdatedAt: before,
+      cards: { a: newCard(new Date(before)) },
+    });
+    original.cards.a.due = before;
+    const changed = compactStateForCloud(makeState({
+      notebook: "", notebookUpdatedAt: after, settingsUpdatedAt: after,
+      settings: { ...INITIAL_PROGRESS_DATA.settings, theme: "dark" },
+      deletedCards: { a: after },
+    }));
+    expect(changed.notebookUpdatedAt).toBe(after);
+    for (const [a, b] of [[original, changed], [changed, original]]) {
+      const result = mergeProgress(a, b, { nowMs: Date.parse(after) + 1000 });
+      expect(result.notebook).toBe("");
+      expect(result.settings.theme).toBe("dark");
+      expect(result.cards.a).toBeUndefined();
+    }
+  });
+
   it("giữ thao tác xóa sổ tay sau nhiều lần đồng bộ, bảo vệ chỉnh sửa đồng thời", () => {
     const baseNotebook = "Ghi chú A";
     const old = makeState({ notebook: baseNotebook, notebookUpdatedAt: "2026-12-19T09:00:00Z" });

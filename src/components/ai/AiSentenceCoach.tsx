@@ -42,7 +42,7 @@ export function AiSentenceCoach({
   initialLevel?: number;
 }) {
   const mounted = useMounted();
-  const [target, setTarget] = useState(fixedTarget ?? initialTarget ?? PRESET_TARGETS[0].target);
+  const [target, setTarget] = useState(fixedTarget ?? initialTarget ?? "");
   const [level, setLevel] = useState(initialLevel ?? defaultLevel);
   const [sentence, setSentence] = useState("");
   const [busy, setBusy] = useState(false);
@@ -214,7 +214,8 @@ export function AiSentenceCoach({
               candidatesTestId="ai-target-ime-candidates"
               candTestIdPrefix="ai-target-cand-"
               modeToggleTestId="ai-target-ime-mode"
-              placeholder="Từ vựng hoặc cấu trúc muốn luyện (gõ Pinyin vd: shi, ba)…"
+              inputTestId="ai-target-input"
+              placeholder="Từ hoặc cấu trúc muốn luyện (để trống để chấm tự do)"
               className="w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm han-sans outline-none focus:border-primary"
             />
             <select

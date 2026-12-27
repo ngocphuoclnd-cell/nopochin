@@ -59,6 +59,8 @@ export function stateFingerprint(s: DataState): string {
     notebook: s.notebook,
     notebookUpdatedAt: s.notebookUpdatedAt,
     settings: s.settings,
+    settingsUpdatedAt: s.settingsUpdatedAt,
+    decksUpdatedAt: s.decksUpdatedAt,
     lastLesson: s.lastLesson,
     activity: s.activity,
     contributions: s.contributions,
@@ -107,6 +109,10 @@ export const useAuth = create<AuthState>()((set, get) => ({
     const next = toAuthUser(u);
     const prevId = get().user?.id;
     if (next?.id !== prevId) {
+      if (prevId) {
+        authEpoch++;
+        syncInFlight = null;
+      }
       lastSyncedFingerprint = "";
       lastBaseNotebook = undefined;
     }
@@ -184,7 +190,7 @@ export const useAuth = create<AuthState>()((set, get) => ({
     const myEpoch = authEpoch;
     syncInFlight = (async () => {
       const sb = await loadSupabase();
-      if (!sb) return false;
+      if (!sb || myEpoch !== authEpoch) return false;
       if (typeof navigator !== "undefined" && !navigator.onLine) {
         set({ syncStatus: "offline" });
         return false;
@@ -277,6 +283,12 @@ export const useAuth = create<AuthState>()((set, get) => ({
             lastSyncedFingerprint = localFp;
             lastBaseNotebook = localSnap.notebook;
           }
+          // Local activity can change while a slow upload is pending. Do not
+          // acknowledge the new progress until the corresponding write finishes.
+          if (stateFingerprint(snapshot(useProgress.getState())) !== lastSyncedFingerprint) {
+            if (attempt === 2) throw new Error("Có thay đổi chưa được lưu lên đám mây. Hãy đồng bộ lại.");
+            continue;
+          }
           break;
         }
 
@@ -289,10 +301,11 @@ export const useAuth = create<AuthState>()((set, get) => ({
         const isOffline = typeof navigator !== "undefined" && (!navigator.onLine || /fetch|network/i.test(msg));
         set({ syncStatus: isOffline ? "offline" : "error", errorMsg: translateAuthError(msg) });
         return false;
-      } finally {
-        if (myEpoch === authEpoch) syncInFlight = null;
       }
-    })();
+    })().finally(() => {
+      // Also release offline, missing-session and SDK initialization exits.
+      if (myEpoch === authEpoch) syncInFlight = null;
+    });
     return syncInFlight;
   },
 
@@ -342,7 +355,7 @@ export const useAuth = create<AuthState>()((set, get) => ({
     if (opts?.wipeLocal) {
       useProgress.getState().wipeForSignOut();
     }
-    if (sb) await sb.auth.signOut().catch(() => {});
+    if (sb) await sb.auth.signOut({ scope: "local" }).catch(() => {});
   },
 
   deleteCloudData: async () => {

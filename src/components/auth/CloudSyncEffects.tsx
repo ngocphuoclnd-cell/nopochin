@@ -72,6 +72,7 @@ export function CloudSyncEffects() {
       if (fp === getLastSyncedFingerprint()) return;
       clearTimeout(debounceRef.current);
       debounceRef.current = setTimeout(() => {
+        if (stateFingerprint(snapshot(useProgress.getState())) === getLastSyncedFingerprint()) return;
         void useAuth.getState().syncNow();
       }, 1500);
     });

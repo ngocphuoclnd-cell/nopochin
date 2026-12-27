@@ -54,6 +54,7 @@ export interface RoleplayInput {
 
 export interface RoleplayOutput {
   source: "gemini" | "offline";
+  modelUsed?: string;
   replyZh: string;
   replyPy: string;
   replyVi: string;

@@ -41,7 +41,12 @@ test("đăng nhập đồng bộ đám mây: gộp tiến độ khách + mây, �
     user: fakeUser,
   };
 
+  let delayNextUpdate = false;
+  let uploadStarted = false;
+  let releaseUpdate!: () => void;
+  const waitForRelease = new Promise<void>(resolve => { releaseUpdate = resolve; });
   let revisionConflict = false;
+  let signOutScope: string | null = null;
   await page.route("**/*.supabase.co/**", async (route) => {
     const req = route.request();
     const url = new URL(req.url());
@@ -53,6 +58,7 @@ test("đăng nhập đồng bộ đám mây: gộp tiến độ khách + mây, �
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(fakeUser) });
     }
     if (url.pathname.includes("/auth/v1/logout")) {
+      signOutScope = url.searchParams.get("scope");
       return route.fulfill({ status: 204, body: "" });
     }
     if (url.pathname.includes("/rest/v1/user_progress")) {
@@ -72,6 +78,11 @@ test("đăng nhập đồng bộ đám mây: gộp tiến độ khách + mây, �
         }
         if (req.method() === "PATCH" && url.searchParams.get("revision") !== "eq." + cloudRow?.revision) {
           return route.fulfill({ json: [] });
+        }
+        if (delayNextUpdate) {
+          delayNextUpdate = false;
+          uploadStarted = true;
+          await waitForRelease;
         }
         const payload = JSON.parse(req.postData() ?? "{}");
         const item = Array.isArray(payload) ? payload[0] : payload;
@@ -141,6 +152,26 @@ test("đăng nhập đồng bộ đám mây: gộp tiến độ khách + mây, �
   expect(revisionConflict).toBe(true);
   expect(cloudRow?.state.activity).toEqual(mergedLocal.activity);
 
+  // Keep the page open across a failed background sync, then reconnect without reloading.
+  await page.context().setOffline(true);
+  await page.getByTestId("theme-toggle").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.waitForTimeout(2000);
+  await page.context().setOffline(false);
+  await expect.poll(() => (cloudRow?.state.settings as { theme?: string })?.theme, { timeout: 7000 }).toBe("dark");
+
+  // A second change while the first upload is waiting must also reach the cloud.
+  delayNextUpdate = true;
+  await page.getByTestId("theme-toggle").click();
+  await expect.poll(() => uploadStarted).toBe(true);
+  const initialRevision = cloudRow.revision;
+  await page.getByTestId("theme-toggle").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.waitForTimeout(2000);
+  releaseUpdate();
+  await expect.poll(() => cloudRow?.revision).toBeGreaterThanOrEqual(initialRevision + 2);
+  expect((cloudRow.state.settings as { theme?: string }).theme).toBe("dark");
+
   // 3. Mở lại hộp thoại tài khoản -> chọn xóa tiến độ cục bộ (chế độ máy công cộng) -> Đăng xuất
   await page.getByRole("button", { name: "Tài khoản & trạng thái đồng bộ" }).click();
   await expect(page.getByTestId("auth-user-email")).toHaveText("hocvien@nopochin.test");
@@ -148,6 +179,8 @@ test("đăng nhập đồng bộ đám mây: gộp tiến độ khách + mây, �
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "Đăng xuất" }).click();
   await expect(page.locator("header")).toContainText("0 XP");
+
+  await expect.poll(() => signOutScope).toBe("local");
 
   // 4. Đăng nhập lại trên máy trống -> toàn bộ 130 XP và bài học được kéo từ mây về đầy đủ
   await page.getByRole("button", { name: "Đăng nhập đồng bộ" }).click();

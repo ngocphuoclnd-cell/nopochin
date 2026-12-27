@@ -7,6 +7,7 @@ import { pinyin } from "pinyin-pro";
 import {
   ROLEPLAY_SCENARIOS,
   checkSentenceOffline,
+  extractRequiredTokens,
   computeVerbatimOverlapPct,
   countHanChars,
   countWrittenConnectors,
@@ -166,6 +167,7 @@ export async function POST(request: Request) {
         return Response.json({ error: "Vui lòng nhập câu tiếng Trung cần chấm." }, { status: 400 });
       }
       const input: SentenceCheckInput = { sentence, target, grammarTitle, level };
+      const missing = extractRequiredTokens(target).filter(token => !sentence.includes(token));
 
       if (!apiKey) {
         metric("ai_tutor.requests", 1, { mode, outcome: "offline_no_key" });
@@ -200,7 +202,8 @@ export async function POST(request: Request) {
         `Câu của học viên: "${sentence}"`,
         "Nhiệm vụ:",
         "1. Chấm điểm độ đúng ngữ pháp và tự nhiên từ 0 đến 100 (nếu chưa dùng đúng từ/cấu trúc mục tiêu thì trừ điểm rõ).",
-        "2. Đưa ra câu sửa chuẩn tự nhiên bằng chữ Hán giản thể (correctedZh) và nghĩa tiếng Việt (meaningVi).",
+        "2. Đánh giá isNatural theo chính câu đã viết, độc lập với việc đáp ứng mục tiêu. Nếu câu tự nhiên, giữ nguyên câu trong correctedZh và dịch câu gốc trong meaningVi. Nếu sai, sửa tự nhiên bằng chữ Hán giản thể và dịch câu đã sửa.",
+        missing.length ? "Câu thiếu thành phần mục tiêu. Không chèn từ bắt buộc một cách gượng ép vào câu đúng, không coi thiếu mục tiêu là lỗi ngữ pháp. Hãy đưa ví dụ riêng dùng đúng cấu trúc ở alternativeZh." : "",
         "3. Nhận xét ngắn gọn, khích lệ bằng tiếng Việt (praiseVi).",
         "4. Nếu học viên mắc lỗi tư duy dịch từng chữ từ tiếng Việt sang tiếng Trung (sai vị trí trạng ngữ thời gian/địa điểm, nhầm 不/没, dùng 是 trước tính từ, thiếu bổ ngữ sau 把, sai lượng từ...), hãy giải thích rõ ở vietnameseTrapVi; nếu câu đã hoàn hảo thì bỏ trống vietnameseTrapVi.",
         `5. Gợi ý thêm 1 cách diễn đạt tự nhiên khác phù hợp từ vựng tối đa ${level >= 6 ? "HSK 7–9" : `HSK ${level + 1}`} ở alternativeZh.`,
@@ -220,11 +223,18 @@ export async function POST(request: Request) {
             abortSignal: AbortSignal.timeout(9000),
           });
           metric("ai_tutor.requests", 1, { mode, outcome: "gemini_ok" });
+          const naturalButOffTarget = output.isNatural && missing.length > 0;
+          const correctedZh = naturalButOffTarget ? sentence : output.correctedZh;
           return Response.json({
             source: "gemini",
             modelUsed: modelId,
             ...output,
-            correctedPy: pinyin(output.correctedZh),
+            ...(naturalButOffTarget && {
+              praiseVi: `Câu của bạn tự nhiên nhưng chưa dùng “${missing.join("”, “")}” theo yêu cầu của bài.`,
+              vietnameseTrapVi: undefined,
+            }),
+            correctedZh,
+            correctedPy: pinyin(correctedZh),
             alternativePy: output.alternativeZh ? pinyin(output.alternativeZh) : undefined,
             quotaRemaining: reservedRemaining,
           });
@@ -523,6 +533,7 @@ export async function POST(request: Request) {
         metric("ai_tutor.requests", 1, { mode, outcome: "gemini_ok" });
         return Response.json({
           source: "gemini",
+          modelUsed: modelId,
           replyZh: output.replyZh,
           replyPy: pinyin(output.replyZh),
           replyVi: output.replyVi,

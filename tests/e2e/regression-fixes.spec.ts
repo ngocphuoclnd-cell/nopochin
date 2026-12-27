@@ -174,3 +174,27 @@ test("xóa thẻ và xóa dữ liệu ở tab khác không làm sống lại ti�
   expect((await state(tab)).xp).toBe(0);
   expect((await state(tab)).notebook).toBe("");
 });
+
+test("chấm tự do không tự áp đặt chữ 是, vẫn giữ mục tiêu khi chọn bài", async ({ page }) => {
+  const submitted: Array<{ sentence: string; target?: string }> = [];
+  await page.route("**/api/ai-tutor/**", async route => {
+    const body = route.request().postDataJSON();
+    submitted.push(body);
+    await route.fulfill({ json: {
+      source: "gemini", score: 90, isNatural: true, correctedZh: body.sentence,
+      correctedPy: "", meaningVi: "", praiseVi: "Đúng cấu trúc",
+    } });
+  });
+  await page.goto("/cong-cu/tro-ly-ai/");
+  await expect(page.getByTestId("ai-target-input")).toHaveValue("");
+  await page.getByTestId("ai-sentence-input").fill("我每天早上都去公园跑步。");
+  await page.getByTestId("ai-sentence-submit").click();
+  await expect(page.getByTestId("ai-sentence-result")).toContainText("90/100");
+  expect(submitted[0].target).toBeUndefined();
+  await page.getByRole("button", { name: "HSK 1 · Câu chữ 是" }).click();
+  await expect(page.getByTestId("ai-target-input")).toHaveValue("是");
+  await page.getByTestId("ai-sentence-submit").click();
+  await expect.poll(() => submitted[1]?.target).toBe("是");
+  await page.goto("/cong-cu/tro-ly-ai/?target=把");
+  await expect(page.getByTestId("ai-target-input")).toHaveValue("把");
+});
