@@ -69,7 +69,8 @@ export function StatsView() {
 
   // Bản đồ chinh phục từng cấp HSK 1–9 (đã học qua bài hoặc thi vượt cấp)
   const levelMastery = LEVELS.map((m) => {
-    const skipped = !!s.skipped[m.level];
+    const byPlacement = m.level < (s.placement?.level ?? 1) && !s.skipped[m.level];
+    const skipped = !!s.skipped[m.level] || byPlacement;
     let passedInLv = 0, learnedWords = 0, learnedLessons = 0, opened = 0;
     for (let i = 1; i <= m.lessonCount; i++) {
       const entry = s.lessons[lessonId(m.level, i)];
@@ -82,7 +83,7 @@ export function StatsView() {
     }
     const exempt = skipped ? m.lessonCount - passedInLv : 0;
     const pct = skipped ? 100 : Math.round(passedInLv / m.lessonCount * 100);
-    return { ...m, passedInLv, skipped, pct, learnedWords, learnedLessons, opened, exempt };
+    return { ...m, passedInLv, byPlacement, skipped, pct, learnedWords, learnedLessons, opened, exempt };
   });
   const sum = (key: "learnedWords" | "learnedLessons" | "passedInLv" | "opened" | "exempt") =>
     levelMastery.reduce((n, m) => n + m[key], 0);
@@ -150,7 +151,7 @@ export function StatsView() {
               <div className="flex items-center justify-between text-xs font-bold gap-2">
                 <span className="truncate">{levelLabel(m.level)} · {m.short}</span>
                 <span className="tabular-nums shrink-0 text-muted">
-                  {m.skipped ? "Đã vượt cấp ✓" : `${m.passedInLv}/${m.lessonCount} bài (${m.pct}%)`}
+                  {m.byPlacement ? "Đã vượt cấp theo xếp lớp" : m.skipped ? "Đã vượt cấp ✓" : `${m.passedInLv}/${m.lessonCount} bài (${m.pct}%)`}
                 </span>
               </div>
               <div className="h-2 rounded-full bg-bg-soft overflow-hidden">

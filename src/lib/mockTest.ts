@@ -1,3 +1,4 @@
+import { matchesOrder } from "./sentenceOrder";
 // Sinh đề thi thử mô phỏng dạng bài HSK 3.0 từ dữ liệu NopoChin (không phải đề chính thức).
 import { passedMock } from "./assessment";
 import { clozeText } from "./cloze";
@@ -225,6 +226,7 @@ export function buildMockTest(level: number, words: Word[], src: MockSource, see
 /** chấm một câu (chấp nhận cả chữ Giản thể lẫn Phồn thể tương đương cho câu chữ Hán) */
 export function isCorrect(q: MockQ, given: string | undefined): boolean {
   if (!given) return false;
+  if (q.kind === "write-order") return matchesOrder(given, q.answer);
   const norm = (s: string) => s.replace(/[\s，。！？,.!?（）()　]/g, "");
   if (norm(given) === norm(q.answer)) return true;
   if (/\p{Script=Han}/u.test(q.answer) && /\p{Script=Han}/u.test(given)) {

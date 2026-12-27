@@ -1,4 +1,5 @@
 "use client";
+import { speakWord } from "@/lib/pinyinAudio";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Volume2, Plus, Check, PenLine, Maximize2, RotateCw, Lightbulb, Eye, BookOpen, Scale, Sparkles } from "lucide-react";
@@ -62,18 +63,18 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
 
   // phát âm khi hiện thẻ (component được remount bằng key mỗi khi đổi thẻ)
   useEffect(() => {
-    if (autoSpeak && zhFront) speak(word.hz);
-  }, [word.id, autoSpeak, zhFront, word.hz]);
+    if (autoSpeak && zhFront) speakWord({ hz: word.hz, pn: word.pn });
+  }, [word.id, autoSpeak, zhFront, word.hz, word.pn]);
 
   const flip = useCallback(() => {
     setFlipped((f) => {
       if (!f) {
-        if (!zhFront) speak(word.hz);
+        if (!zhFront) speakWord({ hz: word.hz, pn: word.pn });
         setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 350);
       }
       return !f;
     });
-  }, [zhFront, word.hz]);
+  }, [zhFront, word.hz, word.pn]);
 
   const check = (overrideVal?: string) => {
     const raw = overrideVal ?? input;
@@ -83,7 +84,7 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
     const isHan = /\p{Script=Han}/u.test(committed);
     const r = isHan ? (equivHanzi(committed, word.hz) || (word.tr ? equivHanzi(committed, word.tr) : false) ? "exact" : "wrong") : checkPinyin(committed, word.py);
     setResult(r);
-    speak(word.hz);
+    speakWord(word);
   };
 
   const keyHandlerRef = useRef<(e: KeyboardEvent) => void>(() => {});
@@ -104,7 +105,7 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
       }
       if (typing) return;
       if (e.code === "Space") { e.preventDefault(); flip(); }
-      else if (e.key.toLowerCase() === "a") speak(word.hz);
+      else if (e.key.toLowerCase() === "a") speakWord(word);
       else if (flipped) {
         const b = rateButtons.find((x) => x.key === e.key);
         if (b) { e.preventDefault(); b.onClick(); }
@@ -241,7 +242,7 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
                 )}
                 <div className="flex items-center gap-3 mt-2 text-xs">
                   <button onClick={() => setHint((h) => Math.min(h + 1, word.py.length))} className="text-muted hover:text-primary inline-flex items-center gap-1"><Lightbulb size={13} /> Gợi ý</button>
-                  <button onClick={() => { setResult("revealed"); speak(word.hz); }} className="text-muted hover:text-primary inline-flex items-center gap-1"><Eye size={13} /> Xem đáp án</button>
+                  <button onClick={() => { setResult("revealed"); speakWord(word); }} className="text-muted hover:text-primary inline-flex items-center gap-1"><Eye size={13} /> Xem đáp án</button>
                   <span className="ml-auto font-semibold">
                     {result === "exact" && <span className="text-jade">✓ Chính xác!</span>}
                     {result === "tone-wrong" && <span className="text-gold">Đúng chữ, sai thanh: {word.py}</span>}
@@ -331,7 +332,7 @@ export function Flashcard({ word, rateButtons, badge, autoSpeak = true }: Props)
 
       {/* thanh công cụ */}
       <div className="flex flex-wrap justify-center gap-2 mt-4">
-        <button onClick={(e) => { e.currentTarget.blur(); speak(word.hz); }} className="btn btn-ghost !bg-surface !text-ink !py-2 text-xs"><Volume2 size={15} /> NGHE</button>
+        <button onClick={(e) => { e.currentTarget.blur(); speakWord(word); }} className="btn btn-ghost !bg-surface !text-ink !py-2 text-xs"><Volume2 size={15} /> NGHE</button>
         <button
           onClick={(e) => {
             e.currentTarget.blur();

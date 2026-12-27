@@ -19,7 +19,7 @@ export function LevelResource({ level, lesson, children }: Props) {
   const [data, setData] = useState<LevelData>();
   const [failed, setFailed] = useState(false);
   const index = Math.min(lesson ?? 1, data?.lessons.length ?? 1);
-  const unlocked = useProgress(s => !lesson || !data || isUnlocked(s.lessons, data, index, !!s.skipped[level]));
+  const unlocked = useProgress(s => !lesson || !data || isUnlocked(s.lessons, data, index, !!s.skipped[level] || level < (s.placement?.level ?? 1)));
 
   useEffect(() => {
     let active = true;

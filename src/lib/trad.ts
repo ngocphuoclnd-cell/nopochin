@@ -1,6 +1,9 @@
 import s2tData from "@/data/s2t.json";
 
 const PHRASE_OVERRIDES: Record<string, string> = {
+  这只猫: "這隻貓",
+  哪只狗: "哪隻狗",
+  两只耳朵: "兩隻耳朵",
   表面: "表面",
   表示: "表示",
   表达: "表達",

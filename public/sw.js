@@ -63,7 +63,8 @@ function isCacheFirst(url) {
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
-  if (req.method !== "GET") return;
+  // The explicit pack downloader validates fresh responses and awaits its own cache writes.
+  if (req.method !== "GET" || req.headers.get("X-Nopo-Offline") === "1") return;
   const url = new URL(req.url);
   if (url.protocol !== "http:" && url.protocol !== "https:") return;
   if (url.hostname.endsWith(".supabase.co") || url.pathname.startsWith("/auth/") || url.pathname.startsWith("/api/")) return;

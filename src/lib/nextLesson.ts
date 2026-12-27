@@ -27,13 +27,16 @@ export function resolveNextHskTarget(
   lessons: Record<string, LessonProgress>,
   lastLesson?: { level: number; lesson: number },
   skipped: Record<string, boolean> = {},
+  startLevel?: number,
 ): NextHskTarget {
   const anyHskProgress = Object.keys(lessons).some((k) => /^h[1-7]-l\d{3}$/.test(k));
   const hasStarted = !!lastLesson || anyHskProgress || Object.values(skipped).some(Boolean);
-  const start = clampLessonPosition(lastLesson?.level, lastLesson?.lesson);
+  // The course choice controls recommendations. Legacy exemptions still grant access.
+  const start = clampLessonPosition(lastLesson?.level ?? startLevel, lastLesson?.lesson);
+  const omit = (lv: number) => startLevel ? lv < startLevel : skipped[lv];
 
   for (let lv = start.level; lv <= 7; lv++) {
-    if (skipped[lv]) continue;
+    if (omit(lv)) continue;
     const meta = LEVELS.find((x) => x.level === lv);
     const count = meta?.lessonCount ?? 29;
     const fromLesson = lv === start.level ? start.lesson : 1;
@@ -53,7 +56,7 @@ export function resolveNextHskTarget(
   }
 
   for (let lv = 1; lv < start.level; lv++) {
-    if (skipped[lv]) continue;
+    if (omit(lv)) continue;
     const meta = LEVELS.find((x) => x.level === lv);
     const count = meta?.lessonCount ?? 29;
     for (let idx = 1; idx <= count; idx++) {

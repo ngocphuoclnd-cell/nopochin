@@ -1,10 +1,10 @@
 "use client";
+import { speakWord } from "@/lib/pinyinAudio";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { BookOpen, ChevronDown, Lock, PenLine, Ear, Star, Trophy, Zap, ShieldCheck, Printer, Search, Volume2, MessagesSquare, BookOpenText } from "lucide-react";
 import { loadLevel } from "@/lib/data";
 import { dialoguesForLevel, readingsForLevel } from "@/lib/crossLinks";
-import { speak } from "@/lib/tts";
 import { useHz } from "@/components/common/Tone";
 import { stripTones } from "@/lib/pinyin";
 import { isUnlocked, LEVELS, LEVEL_COLORS, LEVEL_TEXT_COLORS, levelLabel, chapterKey } from "@/lib/levels";
@@ -48,6 +48,7 @@ export function LevelView({ meta }: { meta: LevelMeta }) {
   const mounted = useMounted();
   const lessons = useProgress((s) => s.lessons);
   const skipped = useProgress((s) => !!s.skipped[meta.level]);
+  const exempt = useProgress((s) => meta.level < (s.placement?.level ?? 1));
   const stats = useLevelStats(meta.level, meta.lessonCount);
 
   useEffect(() => {
@@ -80,7 +81,7 @@ export function LevelView({ meta }: { meta: LevelMeta }) {
     const qPlain = stripTones(q);
     const out: { lessonIndex: number; unlocked: boolean; word: Lesson["words"][number] }[] = [];
     for (const l of data.lessons) {
-      const unlocked = isUnlocked(lessons, data, l.index, skipped);
+      const unlocked = isUnlocked(lessons, data, l.index, skipped || exempt);
       for (const w of l.words) {
         if (oldFilter === "hsk2" && !w.old) continue;
         if (oldFilter === "new3" && w.old) continue;
@@ -98,7 +99,7 @@ export function LevelView({ meta }: { meta: LevelMeta }) {
       }
     }
     return out;
-  }, [data, wordQuery, oldFilter, lessons, skipped]);
+  }, [data, wordQuery, oldFilter, lessons, skipped, exempt]);
 
   return (
     <div className="mx-auto max-w-6xl px-4 pt-8 overflow-x-clip">
@@ -195,7 +196,7 @@ export function LevelView({ meta }: { meta: LevelMeta }) {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-80 overflow-y-auto pr-1 scrollbar-thin [&>*]:min-w-0">
                   {filteredWords.slice(0, 60).map(({ lessonIndex, unlocked, word }) => (
                     <div key={word.id} className="rounded-xl border border-border bg-surface p-2.5 flex flex-wrap sm:flex-nowrap items-center gap-2 min-w-0 overflow-hidden">
-                      <button onClick={() => speak(word.hz)} className="han text-2xl font-bold hover:text-primary shrink-0" title="Nghe phát âm">
+                      <button onClick={() => speakWord(word)} className="han text-2xl font-bold hover:text-primary shrink-0" title="Nghe phát âm">
                         {hz(word)}
                       </button>
                       <div className="min-w-0 flex-1 basis-[120px]">
@@ -211,7 +212,7 @@ export function LevelView({ meta }: { meta: LevelMeta }) {
                         <div className="text-xs text-muted truncate">{word.vi[0] ?? word.en[0]}</div>
                       </div>
                       <div className="flex items-center gap-1 shrink-0 ml-auto">
-                        <button onClick={() => speak(word.hz)} aria-label={`Nghe ${word.hz}`} className="p-1 text-muted hover:text-primary">
+                        <button onClick={() => speakWord(word)} aria-label={`Nghe ${word.hz}`} className="p-1 text-muted hover:text-primary">
                           <Volume2 size={14} />
                         </button>
                         {unlocked ? (
@@ -249,7 +250,7 @@ export function LevelView({ meta }: { meta: LevelMeta }) {
                 {open && (
                   <div className="p-3 grid grid-cols-1 gap-3 [&>*]:min-w-0">
                     {chap.map((l) => (
-                      <LessonCard key={l.id} lesson={l} unlocked={mounted && isUnlocked(lessons, data, l.index, skipped)} progress={mounted ? lessons[l.id] : undefined} isCurrent={mounted && l.index === current} />
+                      <LessonCard key={l.id} lesson={l} unlocked={mounted && isUnlocked(lessons, data, l.index, skipped || exempt)} progress={mounted ? lessons[l.id] : undefined} isCurrent={mounted && l.index === current} />
                     ))}
                     <div className={`rounded-2xl border-2 border-dashed p-4 flex flex-wrap items-center justify-between gap-3 min-w-0 ${mounted && lessons[chapterKey(meta.level, ci + 1)]?.passed ? "border-jade/50 bg-jade-soft/40" : "border-border"}`}>
                       <div className="flex items-center gap-3 min-w-0">

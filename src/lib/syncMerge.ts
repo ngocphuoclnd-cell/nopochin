@@ -185,10 +185,15 @@ export function mergeProgress(localRaw: Partial<DataState>, remoteRaw: Partial<D
   );
 
   const remoteSettingsNewer = isNewer(remote.settingsUpdatedAt, local.settingsUpdatedAt);
-  const settings = remoteSettingsNewer ? remote.settings : local.settings;
+  // A later XP change on an old device must not undo an explicit change of course.
+  const remotePlacementNewer = isNewer(remote.placement?.at, local.placement?.at);
+  const localPlacementNewer = isNewer(local.placement?.at, remote.placement?.at);
+  const placement = remotePlacementNewer ? remote.placement : local.placement;
+  const settings = { ...(remoteSettingsNewer ? remote.settings : local.settings) };
+  if (placement) settings.beginnerMode = placement.beginner;
   const settingsUpdatedAt = maxIso(local.settingsUpdatedAt, remote.settingsUpdatedAt);
 
-  const remoteNewer = isNewer(remote.updatedAt, local.updatedAt);
+  const remoteNewer = remotePlacementNewer || (!localPlacementNewer && isNewer(remote.updatedAt, local.updatedAt));
   const lastLesson = remoteNewer ? (remote.lastLesson ?? local.lastLesson) : (local.lastLesson ?? remote.lastLesson);
   const goal = remoteSettingsNewer ? (remote.goal ?? local.goal) : (local.goal ?? remote.goal);
 
@@ -196,6 +201,7 @@ export function mergeProgress(localRaw: Partial<DataState>, remoteRaw: Partial<D
     version: 3,
     lessons: earnedLessons(lessons, skipped),
     skipped,
+    placement,
     cards,
     saved,
     decks,

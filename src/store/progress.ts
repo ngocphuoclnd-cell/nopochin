@@ -61,7 +61,8 @@ export interface ProgressState {
   saveStudyDraft: (id: string, draft?: StudyDraft) => void;
   version: number;
   lessons: Record<string, LessonProgress>;
-  skipped: Record<string, boolean>;          // level đã thi vượt cấp
+  skipped: Record<string, boolean>; // quyền mở bài đã có, bao gồm miễn cấp ở bản cũ
+  placement?: { level: number; beginner: boolean; at: string };
   cards: Record<string, StoredCard>;         // itemId -> FSRS
   saved: Record<string, SavedWord>;          // từ ngoài lộ trình (+ Ôn tập từ từ điển/bài đọc)
   decks: CustomDeck[];
@@ -88,7 +89,7 @@ export interface ProgressState {
   addXp: (n: number) => void;
   logActivity: (k: ActivityKey, n?: number) => void;
   logAnswer: (correct: boolean) => void;
-  completeOnboarding: (goal: LearnGoal, dailyGoal: number, beginnerMode?: boolean) => void;
+  completeOnboarding: (goal: LearnGoal, dailyGoal: number, beginnerMode?: boolean, startLevel?: number) => void;
   openOnboarding: () => void;
   closeOnboarding: () => void;
   importBackup: (data: unknown) => boolean;
@@ -131,6 +132,7 @@ export const INITIAL_PROGRESS_DATA = {
   goal: undefined as LearnGoal | undefined,
   lessons: {} as Record<string, LessonProgress>,
   skipped: {} as Record<string, boolean>,
+  placement: undefined as ProgressState["placement"],
   cards: {} as Record<string, StoredCard>,
   saved: {} as Record<string, SavedWord>,
   decks: [] as CustomDeck[],
@@ -201,12 +203,16 @@ export const useProgress = create<ProgressState>()(
         ...accrue(s, todayKey(), { answered: 1, correct: Number(correct) }), updatedAt: nowIso(),
       })),
 
-      completeOnboarding: (goal, dailyGoal, beginnerMode = false) => {
+      completeOnboarding: (goal, dailyGoal, beginnerMode = false, startLevel) => {
         const t = nowIso();
         set((s) => ({
           onboarded: true,
           onboardingOpen: false,
           goal,
+          ...(startLevel ? {
+            placement: { level: startLevel, beginner: beginnerMode, at: t },
+            lastLesson: { level: startLevel, lesson: 1 },
+          } : {}),
           settings: { ...s.settings, dailyGoal, beginnerMode },
           settingsUpdatedAt: t,
           updatedAt: t,
@@ -652,6 +658,10 @@ export function parseBackup(data: unknown): Partial<DataState> | null {
     cards,
     xp: s.xp,
     ...(skipped ? { skipped } : {}),
+    ...(isObj(s.placement) && typeof s.placement.level === "number" &&
+      Number.isInteger(s.placement.level) && s.placement.level >= 1 && s.placement.level <= 7 &&
+      typeof s.placement.at === "string" && Number.isFinite(Date.parse(s.placement.at))
+      ? { placement: { level: s.placement.level, at: s.placement.at, beginner: s.placement.beginner === true } } : {}),
     ...(saved ? { saved } : {}),
     ...(decks ? { decks } : {}),
     ...(s.xpByDay ? { xpByDay: numMap(s.xpByDay) } : {}),

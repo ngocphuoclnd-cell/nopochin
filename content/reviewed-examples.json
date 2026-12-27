@@ -1332,8 +1332,9 @@
     "Anh ta chảy nước dãi."
   ],
   "时段": [
-    "我每天工作不同[时段]。",
-    "Mỗi ngày tôi làm việc vào những khung giờ khác nhau."
+    "我每天在不同的[时段]工作。",
+    "Mỗi ngày tôi làm việc vào một khung giờ khác nhau.",
+    ["我", "每天", "在", "不同", "的", "时段", "工作"]
   ],
   "招牌": [
     "让我们点龙虾！听说是这里的[招牌]菜。",

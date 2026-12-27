@@ -1,4 +1,5 @@
 "use client";
+import { speakWord } from "@/lib/pinyinAudio";
 import { useEffect, useRef, useState } from "react";
 import { Volume2, Check, X as XIcon, ArrowRight, Eye, EyeOff, Gauge } from "lucide-react";
 import type { Question } from "@/lib/quiz";
@@ -77,10 +78,10 @@ type PinyinArrayFn = (text: string, opts: { type: "array" }) => string[];
 let cachedQuizPy: PinyinArrayFn | null = null;
 
 /** Hiển thị câu hoặc cụm chữ Hán kèm ruby Pinyin phía trên (tải lười pinyin-pro khi bật Pinyin) */
-function HanziWithRuby({ text, fullZh, showPy }: { text: string; fullZh?: string; showPy: boolean }) {
+function HanziWithRuby({ text, fullZh, showPy, reading }: { text: string; fullZh?: string; showPy: boolean; reading?: string[] }) {
   const [pyFn, setPyFn] = useState<PinyinArrayFn | null>(() => cachedQuizPy);
   useEffect(() => {
-    if (!showPy || pyFn) return;
+    if (!showPy || pyFn || reading) return;
     let active = true;
     import("pinyin-pro")
       .then((m) => {
@@ -91,13 +92,13 @@ function HanziWithRuby({ text, fullZh, showPy }: { text: string; fullZh?: string
     return () => {
       active = false;
     };
-  }, [showPy, pyFn]);
+  }, [showPy, pyFn, reading]);
 
-  if (!showPy || !pyFn) return <>{text}</>;
+  if (!showPy || (!reading && !pyFn)) return <>{text}</>;
   const chars = [...text];
   const refChars = fullZh && [...fullZh].length === chars.length ? [...fullZh] : chars;
   const hanOnly = refChars.filter((c) => /\p{Script=Han}/u.test(c)).join("");
-  const hanPy = hanOnly ? applyNeutralToArray(hanOnly, pyFn(hanOnly, { type: "array" })) : [];
+  const hanPy = reading ?? (hanOnly && pyFn ? applyNeutralToArray(hanOnly, pyFn(hanOnly, { type: "array" })) : []);
   let hi = 0;
   return (
     <span className="leading-[2.3]">
@@ -139,7 +140,7 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
 
   useEffect(() => {
     if (!q) return;
-    if (q.type === "audio2zh" || q.type === "dictation") setTimeout(() => speak(q.word.hz), 250);
+    if (q.type === "audio2zh" || q.type === "dictation") setTimeout(() => speakWord(q.word), 250);
     if (q.type === "pinyin") setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 100);
   }, [i, q]);
 
@@ -148,7 +149,7 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
     logAnswer(ok);
     if (ok) { setCorrect((c) => c + 1); addXp(2); }
     else setWrong((w) => (w.some((x) => x.id === q.word.id) ? w : [...w, q.word]));
-    if (q.type !== "audio2zh" && q.type !== "dictation") speak(q.word.hz);
+    if (q.type !== "audio2zh" && q.type !== "dictation") speakWord(q.word);
   };
 
   const choose = (opt: string) => {
@@ -161,12 +162,21 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
     const raw = overrideVal ?? typed;
     const trimmed = raw.trim();
     if (status || !trimmed) return;
+    if (q.type === "pinyin") {
+      if (/\p{Script=Han}/u.test(trimmed)) {
+        inputRef.current?.focus();
+        return;
+      }
+      const result = checkPinyin(trimmed.normalize("NFC"), q.word.py);
+      return finishAnswer(result === "exact", result === "tone-wrong");
+    }
+    if (q.type !== "dictation") return;
     // Nếu người học gõ Pinyin kèm số thanh (vd "ni3 hao3") hoặc dấu thanh ở chế độ 英, chấm thẳng Pinyin để giữ chính xác phản hồi thanh điệu
     const isExplicitPinyin =
       !/\p{Script=Han}/u.test(trimmed) &&
       (/[1-5]/.test(trimmed) || /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(trimmed));
     const v =
-      q.type === "dictation" && !isExplicitPinyin
+      !isExplicitPinyin
         ? commitTrailingPinyin(trimmed, { pool: q.pool && q.pool.length > 1 ? q.pool : undefined }).trim()
         : trimmed;
     if (v !== typed) setTyped(v);
@@ -239,14 +249,14 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
       const nums = parts.map(Number);
       if (parts.length === 1) {
         return (
-          <span className="flex items-center justify-between gap-2 flex-1">
+          <span className="flex min-w-0 flex-wrap items-center justify-between gap-2 flex-1">
             <span className={`text-base font-extrabold t${parts[0]}`}>{TONE_SHORT_VI[parts[0]] ?? `Thanh ${parts[0]}`}</span>
             <ToneContour tones={nums} width={48} height={24} />
           </span>
         );
       }
       return (
-        <span className="flex items-center justify-between gap-2 flex-1">
+        <span className="flex min-w-0 flex-wrap items-center justify-between gap-2 flex-1">
           <span className="text-base font-extrabold">
             {parts.map((t, idx) => (
               <span key={idx} className={`t${t}`}>
@@ -267,7 +277,7 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
         <span className="han-sans text-2xl block leading-snug">{displayHz}</span>
         {showOptPyBefore && <span className="block text-xs text-muted">{ow.py}</span>}
         {status && ow && (
-          <span className="block text-xs text-muted truncate">
+          <span className="block text-xs text-muted whitespace-normal">
             {ow.py} · {meaningOf(ow)}
           </span>
         )}
@@ -306,7 +316,7 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
               {q.type === "zh2vi" && effectivePy && <div className="text-lg text-muted mt-2">{w.py}</div>}
               {q.type === "pinyin" && (
                 <div className="text-xs text-muted mt-2">
-                  Nghĩa: <b className="text-ink">{meaningOf(w)}</b> · Gõ chữ không dấu kèm số thanh 1–4
+                  Nghĩa: <b className="text-ink">{meaningOf(w)}</b> · Gõ Pinyin có dấu hoặc kèm số thanh 1–4
                 </div>
               )}
             </>
@@ -325,14 +335,14 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
           {(q.type === "audio2zh" || q.type === "dictation") && (
             <>
               <button
-                onClick={() => speak(w.hz)}
+                onClick={() => speakWord(w)}
                 aria-label="Nghe phát âm từ vựng"
                 className="w-24 h-24 rounded-full bg-primary text-on-primary grid place-items-center shadow-lg hover:scale-105 transition"
               >
                 <Volume2 size={40} />
               </button>
               <div className="flex gap-3 mt-3 text-xs">
-                <button onClick={() => speak(w.hz, { rate: 0.6 })} className="inline-flex items-center gap-1 text-muted hover:text-primary"><Gauge size={13} /> Nghe chậm</button>
+                <button onClick={() => speakWord(w, 0.6)} className="inline-flex items-center gap-1 text-muted hover:text-primary"><Gauge size={13} /> Nghe chậm</button>
               </div>
             </>
           )}
@@ -341,13 +351,13 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
               <div className="han text-6xl font-bold">{hz(w)}</div>
               <div className="text-2xl text-muted mt-2 tracking-wide">{q.prompt}</div>
               <div className="text-xs text-muted mt-1">{meaningOf(w)}</div>
-              <button onClick={() => speak(w.hz)} className="mt-3 text-sm text-primary inline-flex items-center gap-1"><Volume2 size={15} /> Nghe phát âm</button>
+              <button onClick={() => speakWord(w)} className="mt-3 text-sm text-primary inline-flex items-center gap-1"><Volume2 size={15} /> Nghe phát âm</button>
             </>
           )}
           {q.type === "cloze" && (
             <>
               <div className="han-sans text-2xl md:text-3xl leading-relaxed">
-                <HanziWithRuby text={dzh(q.prompt ?? "＿＿")} fullZh={q.fullZh ? dzh(q.fullZh) : undefined} showPy={effectivePy} />
+                <HanziWithRuby text={dzh(q.prompt ?? "＿＿")} reading={q.sentencePy} fullZh={q.fullZh ? dzh(q.fullZh) : undefined} showPy={effectivePy} />
               </div>
               <div className="text-sm text-muted mt-2">{w.ex?.[0]?.vi ?? w.ex?.[0]?.en ?? meaningOf(w)}</div>
             </>
@@ -377,13 +387,14 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
                   key={k}
                   disabled={!!status || built.includes(k)}
                   onClick={() => {
-                    speak(t);
+                    if (t === w.hz) speakWord(w);
+                    else speak(t);
                     setBuilt((b) => [...b, k]);
                   }}
                   className="han-sans text-xl px-3 py-1.5 rounded-xl border-2 border-border bg-surface hover:border-primary disabled:opacity-25 transition"
                   data-testid="order-token"
                 >
-                  <HanziWithRuby text={dzh(t)} showPy={effectivePy} />
+                  <HanziWithRuby text={dzh(t)} reading={q.tokenPy?.[k]} showPy={effectivePy} />
                 </button>
               ))}
             </div>
@@ -393,7 +404,7 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
             </div>
           </div>
         ) : isMC ? (
-          <div className="grid sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {q.options!.map((opt, idx) => {
               const isAns = opt === q.answer;
               const isPicked = opt === picked;
@@ -406,7 +417,7 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
                     : "border-border opacity-60";
               const badgeLabel = q.type === "tone" ? String.fromCharCode(65 + idx) : String(idx + 1);
               return (
-                <button key={opt + idx} onClick={() => choose(opt)} disabled={!!status} className={`relative rounded-2xl border-2 px-4 py-3 min-h-[64px] text-left flex items-center gap-3 transition ${cls}`}>
+                <button key={opt + idx} onClick={() => choose(opt)} disabled={!!status} className={`relative min-w-0 [overflow-wrap:anywhere] rounded-2xl border-2 px-4 py-3 min-h-[64px] text-left flex items-center gap-3 transition ${cls}`}>
                   <span className="kbd shrink-0">{badgeLabel}</span>
                   {optionLabel(opt)}
                   {status && isAns && <Check className="ml-auto text-jade shrink-0" size={20} />}
@@ -457,6 +468,9 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
               />
               <button onClick={() => submitTyped()} disabled={!!status || !typed.trim()} className="btn btn-primary shrink-0">Kiểm tra</button>
             </div>
+            {!status && /\p{Script=Han}/u.test(typed) && (
+              <p role="alert" className="text-sm text-danger">Hãy nhập Pinyin có dấu hoặc số thanh, ví dụ nǐ hǎo hoặc ni3 hao3. Bài này không nhận chữ Hán.</p>
+            )}
             {!status && (
               <div className="flex flex-wrap items-center justify-center gap-1.5 text-xs">
                 <span className="text-muted">Chạm số thanh:</span>
@@ -492,7 +506,7 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
                 {status === "right" ? "Chính xác! +2 XP" : status === "almost" ? "Gần đúng — sai thanh điệu" : "Chưa đúng"}
               </div>
               {q.type === "order" ? (
-                <div className="han-sans text-2xl mt-1"><HanziWithRuby text={dzh(q.answer)} showPy={effectivePy} /></div>
+                <div className="han-sans text-2xl mt-1"><HanziWithRuby text={dzh(q.answer)} reading={q.sentencePy} showPy={effectivePy} /></div>
               ) : (
                 <div className="flex items-baseline gap-3 flex-wrap mt-1">
                   <ToneHanzi hz={hz(w)} py={w.py} className="han text-3xl font-bold" />
@@ -503,7 +517,7 @@ export function QuizRunner({ questions, onComplete }: { questions: Question[]; o
               {q.type !== "order" && <div className="text-sm text-muted">{meaningOf(w)}</div>}
             </div>
             <div className="flex gap-2">
-              <button onClick={() => speak(q.type === "order" ? q.answer : w.hz)} className="btn btn-ghost !px-3" aria-label="Nghe lại đáp án"><Volume2 size={16} /></button>
+              <button onClick={() => q.type === "order" ? speak(q.answer) : speakWord(w)} className="btn btn-ghost !px-3" aria-label="Nghe lại đáp án"><Volume2 size={16} /></button>
               <button onClick={next} className="btn btn-primary">Tiếp tục <ArrowRight size={16} /></button>
             </div>
           </div>

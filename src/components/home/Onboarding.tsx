@@ -40,9 +40,6 @@ export function Onboarding() {
   const onboardingOpen = useProgress((s) => s.onboardingOpen);
   const complete = useProgress((s) => s.completeOnboarding);
   const closeOnboarding = useProgress((s) => s.closeOnboarding);
-  const skipLevel = useProgress((s) => s.skipLevel);
-  const setLastLesson = useProgress((s) => s.setLastLesson);
-
   const [step, setStep] = useState(0);
   const [tier, setTier] = useState<StartTier | null>(null);
   const [goal, setGoal] = useState<LearnGoal | null>(null);
@@ -93,14 +90,7 @@ export function Onboarding() {
   const applyTierPlacement = () => {
     const targetLv = targetLevelFromChoice();
     const isBeginner = !diagResult && tier === "zero";
-    if (!isBeginner && targetLv > 1) {
-      const toSkip = diagResult ? diagResult.skipLevels : Array.from({ length: targetLv - 1 }, (_, i) => i + 1);
-      for (const lv of toSkip) {
-        skipLevel(lv);
-      }
-      setLastLesson(targetLv, 1);
-    }
-    complete(goal ?? "ca-hai", daily, isBeginner);
+    complete(goal ?? "ca-hai", daily, isBeginner, targetLv);
     resetLocal();
   };
 

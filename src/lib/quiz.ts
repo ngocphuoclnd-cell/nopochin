@@ -1,3 +1,4 @@
+import { matchesOrder } from "./sentenceOrder";
 import { clozeText } from "./cloze";
 import type { Word } from "@/lib/types";
 import { stripTones, tonesOf, toNumeric } from "@/lib/pinyin";
@@ -13,6 +14,8 @@ export interface Question {
   pool?: Word[];          // kho từ để hiển thị Phồn thể / giải nghĩa đáp án nhiễu & bộ gõ IME
   answer: string;         // đáp án đúng (với trắc nghiệm = 1 phần tử options)
   prompt?: string;        // câu ví dụ đã che (cloze) / pinyin không dấu (tone) / nghĩa tiếng Việt (order)
+  sentencePy?: string[];
+  tokenPy?: string[][];
   fullZh?: string;        // câu gốc đầy đủ trước khi che (giữ nguyên âm chữ đa âm & biến điệu cho Ruby Pinyin)
   tokens?: string[];      // dạng sắp xếp câu: các từ đã xáo trộn
 }
@@ -156,7 +159,8 @@ export function buildQuestion(word: Word, type: QType, pool: Word[], idx: number
         word,
         answer,
         prompt: clozeText(ex, word.hz, blank),
-        fullZh: ex?.zh,
+        fullZh: ex.zh,
+        sentencePy: exampleReading(ex.zh, ex.py),
         options: shuffle([answer, ...pickDistractors(word, pool, (w) => w.hz)]),
         pool,
       };
@@ -170,7 +174,7 @@ export function buildQuestion(word: Word, type: QType, pool: Word[], idx: number
     case "order": {
       const ex = word.ex?.find((e) => e.tk && e.tk.length >= 3);
       if (!ex?.tk) return buildQuestion(word, "zh2vi", pool, idx);
-      return orderQuestion(id, word, ex.tk, ex.vi ?? ex.en ?? "");
+      return orderQuestion(id, word, ex.tk, ex.vi ?? ex.en ?? "", exampleReading(ex.zh, ex.py));
     }
     case "typing": {
       return {
@@ -186,17 +190,35 @@ export function buildQuestion(word: Word, type: QType, pool: Word[], idx: number
   }
 }
 
+function exampleReading(zh: string, py: string) {
+  const syllables = py?.split(/\s+/);
+  const chars = [...zh];
+  if (!syllables || syllables.length !== chars.length) return;
+  return syllables.filter((_, i) => /\p{Script=Han}/u.test(chars[i]));
+}
+
 /** Câu sắp xếp: xáo trộn token, đảm bảo khác thứ tự gốc */
-export function orderQuestion(id: string, word: Word, tokens: string[], meaning: string): Question {
+export function orderQuestion(id: string, word: Word, tokens: string[], meaning: string, sentencePy?: string[]): Question {
   let shuffled = shuffle(tokens);
   for (let i = 0; i < 5 && shuffled.join("") === tokens.join(""); i++) shuffled = shuffle(tokens);
-  return { id, type: "order", word, answer: tokens.join(""), tokens: shuffled, prompt: meaning };
+  const q: Question = { id, type: "order", word, answer: tokens.join(""), tokens: shuffled, prompt: meaning };
+  if (sentencePy && sentencePy.length === [...q.answer].length) {
+    let offset = 0;
+    const readings = tokens.map(t => {
+      const start = offset;
+      offset += [...t].length;
+      return sentencePy.slice(start, offset);
+    });
+    const remaining = tokens.map((token, i) => ({ token, py: readings[i] }));
+    q.tokenPy = shuffled.map(t => remaining.splice(remaining.findIndex(r => r.token === t), 1)[0].py);
+    q.sentencePy = sentencePy;
+  }
+  return q;
 }
 
 /** kiểm tra câu sắp xếp (bỏ dấu câu, khoảng trắng) */
 export function checkOrder(built: string[], answer: string): boolean {
-  const norm = (s: string) => s.replace(/[\s，。！？,.!?]/g, "");
-  return norm(built.join("")) === norm(answer);
+  return matchesOrder(built.join(""), answer);
 }
 
 /** Tạo bài tập cho 1 bài học: mỗi từ 1–2 câu, đa dạng dạng câu hỏi */

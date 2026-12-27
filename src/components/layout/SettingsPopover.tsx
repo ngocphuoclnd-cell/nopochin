@@ -4,6 +4,7 @@ import { Settings2, Download, Upload, Trash2, WifiOff, Cloud, Compass } from "lu
 import { useProgress, makeBackup, snapshot, type Settings } from "@/store/progress";
 import { useAuth } from "@/store/auth";
 import { todayKey } from "@/lib/date";
+import { saveOfflinePack } from "@/lib/offlinePack";
 import { useMounted } from "@/lib/useMounted";
 
 function Seg<T extends string | number | boolean>({ value, options, onChange }: { value: T; options: [T, string][]; onChange: (v: T) => void }) {
@@ -79,52 +80,6 @@ export function SettingsPopover() {
   );
 }
 
-const OFFLINE_CACHE_NAME = "nopochin-v12";
-const OFFLINE_URLS = [
-  "/data/hsk/1.json",
-  "/data/hsk/2.json",
-  "/data/hsk/3.json",
-  "/data/chars.json",
-  "/data/s2t.json",
-  "/data/syllables.json",
-  "/data/sentences.json",
-  "/data/mock-src.json",
-  "/data/dict-core.json",
-  "/",
-  "/lo-trinh/",
-  "/lo-trinh/nhap-mon/",
-  "/lo-trinh/ngu-phap/",
-  "/lo-trinh/hsk/1/",
-  "/lo-trinh/hsk/1/hoc/",
-  "/lo-trinh/hsk/1/bai-tap/",
-  "/lo-trinh/hsk/2/",
-  "/lo-trinh/hsk/2/hoc/",
-  "/lo-trinh/hsk/2/bai-tap/",
-  "/lo-trinh/hsk/3/",
-  "/lo-trinh/hsk/3/hoc/",
-  "/lo-trinh/hsk/3/bai-tap/",
-  "/giao-tiep/",
-  "/giao-tiep/chao-hoi/",
-  "/giao-tiep/gioi-thieu/",
-  "/on-tap/",
-  "/doc/",
-  "/doc/tu-nhap/",
-  "/doc/hsk1-01-ni-hao/",
-  "/doc/hsk1-02-wo-de-jia/",
-  "/thi-thu/",
-  "/cong-cu/",
-  "/cong-cu/tu-dien/",
-  "/cong-cu/bang-pinyin/",
-  "/cong-cu/luyen-thanh-dieu/",
-  "/cong-cu/cap-am/",
-  "/cong-cu/so-dem/",
-  "/cong-cu/luyen-viet/",
-  "/cong-cu/bo-thu/",
-  "/cong-cu/shadowing/",
-  "/cong-cu/tro-ly-ai/",
-  "/cong-cu/tu-dong-nghia/",
-];
-
 function BackupRow({ onOpenAccount }: { onOpenAccount: () => void }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const importBackup = useProgress((s) => s.importBackup);
@@ -138,17 +93,10 @@ function BackupRow({ onOpenAccount }: { onOpenAccount: () => void }) {
     setOfflineBusy(true);
     setMsg("Đang tải dữ liệu HSK 1–3…");
     try {
-      const cache = typeof caches !== "undefined" ? await caches.open(OFFLINE_CACHE_NAME) : null;
-      let done = 0;
-      for (const u of OFFLINE_URLS) {
-        const res = await fetch(u, { redirect: "follow" });
-        if (res.ok && !res.redirected && cache) await cache.put(u, res.clone());
-        done++;
-        setMsg(`Đang tải dữ liệu offline… ${Math.round((done / OFFLINE_URLS.length) * 100)}%`);
-      }
-      setMsg("✓ Đã tải dữ liệu HSK 1–3 để học offline.");
+      await saveOfflinePack(percent => setMsg(`Đang tải dữ liệu offline… ${percent}%`));
+      setMsg("✓ Đã tải dữ liệu HSK 1–3 để học offline. Âm thanh trực tuyến và bài nhập môn cần kết nối riêng.");
     } catch {
-      setMsg("Không tải đủ dữ liệu offline. Kiểm tra lại mạng.");
+      setMsg("Không tải đủ dữ liệu offline. Kiểm tra mạng, dung lượng và quyền lưu trữ rồi thử lại.");
     } finally {
       setOfflineBusy(false);
     }

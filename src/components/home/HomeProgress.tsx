@@ -11,6 +11,7 @@ import { BambooArt, BAMBOO_STAGES, GoalRing, StreakWeek, stageOf } from "@/compo
 
 export function ContinueButton() {
   const mounted = useMounted();
+  const startLevel = useProgress((s) => s.placement?.level);
   const skipped = useProgress((s) => s.skipped);
   const last = useProgress((s) => s.lastLesson);
   const lessons = useProgress((s) => s.lessons);
@@ -28,7 +29,7 @@ export function ContinueButton() {
   }
 
   if (mounted) {
-    const target = resolveNextHskTarget(lessons, last, skipped);
+    const target = resolveNextHskTarget(lessons, last, skipped, startLevel ?? (beginnerMode ? 1 : undefined));
     if (target.hasStarted || beginnerMode) {
       const lvStr = target.level === 7 ? "7–9" : String(target.level);
       return (

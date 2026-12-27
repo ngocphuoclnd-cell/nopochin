@@ -14,6 +14,7 @@ export function TodayPlan() {
   const cards = useProgress((s) => s.cards);
   const activity = useProgress((s) => s.activity);
   const lessons = useProgress((s) => s.lessons);
+  const startLevel = useProgress((s) => s.placement?.level);
   const skipped = useProgress((s) => s.skipped);
   const last = useProgress((s) => s.lastLesson);
   const goal = useProgress((s) => s.goal);
@@ -40,7 +41,7 @@ export function TodayPlan() {
 
   const now = new Date();
   const dueNow = Object.values(cards).filter((c) => isDue(c, now)).length;
-  const target = resolveNextHskTarget(lessons, last, skipped);
+  const target = resolveNextHskTarget(lessons, last, skipped, startLevel ?? (beginnerMode ? 1 : undefined));
   const hasStarterLeft = !!(beginnerMode && getNextStarterDay(lessons));
   const stageInfo = resolveLearningStage(target.level, hasStarterLeft);
   const tasks = computeTodayPlan({

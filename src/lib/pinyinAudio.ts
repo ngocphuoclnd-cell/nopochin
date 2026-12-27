@@ -75,6 +75,23 @@ export async function playPinyinSyllable(
   }
 }
 
+// A single Han character has no context for the browser's speech engine.
+// Use the card's reading, with an unambiguous homophone if the recording is unavailable.
+const fallbackSound: Record<string, string> = {
+  zhi1: "知", jiao1: "交", wei4: "位", xing2: "形", jia3: "甲", bian4: "变", chao2: "潮",
+  zhe2: "哲", gu4: "顾", gan4: "幹", dao4: "到", liang2: "良", diao4: "掉", jin4: "进",
+  juan3: "卷", qu3: "取", zhan1: "沾", jia1: "家", ying1: "英", gong1: "工", lei1: "勒",
+  fo2: "佛", huang3: "恍", ke2: "咳", bao1: "包",
+};
+
+export function speakWord(word: { hz: string; pn: string }, rate?: number) {
+  const match = /^([a-z]+)([1-4])$/.exec(word.pn);
+  if (match && /^[只教为行假便朝折故干倒量调尽卷曲粘夹应供勒佛晃壳剥]$/.test(word.hz)) {
+    return playPinyinSyllable(match[1], match[2], fallbackSound[word.pn] ?? word.hz, rate);
+  }
+  return speak(word.hz, { rate });
+}
+
 export const CORE_SYLLABLES = Array.from(
   new Set([
     "a", "o", "e", "yi", "wu", "yu",

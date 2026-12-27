@@ -50,6 +50,7 @@ export function stateFingerprint(s: DataState): string {
   return JSON.stringify({
     lessons: s.lessons,
     skipped: s.skipped,
+    placement: s.placement,
     cards: s.cards,
     saved: s.saved,
     decks: s.decks,

@@ -2,6 +2,7 @@
 // Chạy: npm run data:build  (cần chạy data:fetch trước)
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
+import { applyReadings, correctReading } from "./reviewed-readings.mjs";
 import { loadSupplementalExamples } from "./advanced-examples.mjs";
 import Bunzip from "seek-bzip";
 import { pinyin } from "pinyin-pro";
@@ -959,6 +960,7 @@ for (const w of words) for (const e of w.ex ?? []) {
   const tk = segmentSentence(e.zh);
   if (tk && tk.length >= 3 && tk.length <= 8) e.tk = tk;
 }
+applyReadings(words);
 const LEVEL_NAMES = {
   1: ["HSK 1", "Nhập môn", "Chào hỏi, số đếm, gia đình, thời gian — đặt nền phát âm và chữ Hán cơ bản."],
   2: ["HSK 2", "Sơ cấp", "Mua sắm, ăn uống, đi lại — giao tiếp đơn giản hằng ngày."],
@@ -1170,7 +1172,7 @@ for (const e of dict) {
   const k = `${e[0]}|${normPn(e[2])}`;
   const exactLv = hskLevelByKey.get(k);
   const fallbackLv = !hskMatchedHz.has(e[0]) && !/^[A-Z]/.test(e[2]) ? hskLevel.get(e[0]) : undefined;
-  const resolvedLv = exactLv ?? fallbackLv;
+  const resolvedLv = e[0] === "只" && e[1] === "秖" ? undefined : exactLv ?? fallbackLv;
   if (VI_OVERRIDE[e[0]] && resolvedLv !== undefined && !/^[A-Z]/.test(e[2])) {
     e[3] = VI_OVERRIDE[e[0]].join(" / ");
   }
@@ -1213,6 +1215,7 @@ for (let lv = 1; lv <= 7; lv++) {
     const academic = JSON.parse(await readFile(path.resolve("content/advanced-shadowing.json"), "utf8"));
     chosen.splice(0, academic.length, ...academic);
   }
+  chosen.forEach(correctReading);
   shadow[lv] = chosen;
 }
 await writeFile(path.join(OUT, "sentences.json"), JSON.stringify(shadow, (k, v) => (v === undefined ? undefined : v)));
